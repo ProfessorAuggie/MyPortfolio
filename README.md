@@ -2,14 +2,10 @@
 
 A modern, responsive, and interactive **developer portfolio website** showcasing my expertise in **Backend Development**, **Distributed Systems**, and **System Design**.
 
----
-
 ## 🌐 Live Portfolio
 
-🔗 **Live Demo:** *(Add your deployed link here)*  
-📂 **Repository:** *(Add this repository link here)*  
-
----
+🔗 **Live Demo:** *https://professor-auggie.vercel.app/*  
+📂 **Repository:** *https://github.com/ProfessorAuggie/MyPortfolio*  
 
 ## 👨‍💻 About Me
 
@@ -23,8 +19,6 @@ I’m **Vaibhav Kushwaha**, a Computer Science Engineering student passionate ab
 
 This portfolio highlights my projects, leadership experience, certifications, and coding activity.
 
----
-
 ## ✨ Features
 
 - 🌙 Dark / Light Mode (System Preference Aware)  
@@ -34,8 +28,6 @@ This portfolio highlights my projects, leadership experience, certifications, an
 - 📱 Fully Responsive Design  
 - 📊 GitHub & LeetCode Stats Integration  
 - 🧩 Interactive Project Cards  
-
----
 
 ## 🛠️ Tech Stack
 
@@ -57,19 +49,14 @@ This portfolio highlights my projects, leadership experience, certifications, an
 - LeetCode Badge Showcase  
 - GeeksForGeeks Profile Badge  
 
----
-
 ## 📂 Project Structure
 portfolio/
 │── index.html
 │── README.md
 
-
 The entire portfolio is built inside a single optimized `index.html` file using Tailwind via CDN.
 
 No build tools required.
-
----
 
 ## 📌 Sections Overview
 
@@ -128,7 +115,6 @@ No build tools required.
 - Location  
 - Coding & professional profiles  
 
----
 
 ## ⚙️ Setup Instructions
 
