@@ -4,73 +4,136 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaibhav Kushwaha | CSE Student & Problem Solving Enthusiast</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
           colors: {
-            brand: "#10b981"
+            brand: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            darkbg: '#111827',
+            darkcard: '#1f2937',
+          },
+          animation: {
+            'blob': 'blob 7s infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 8s linear infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            }
           }
         }
       }
     }
   </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .cursor::after {
+      content: '|';
+      color: #10b981;
+      animation: blink 1s step-start infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .glass {
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tech-grid {
+      background-image: radial-gradient(rgba(52, 211, 153, 0.15) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glow-hover:hover {
+      box-shadow: 0 0 25px -5px rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .timeline-dot {
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+    }
+  </style>
 </head>
 
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-[Inter] transition-colors duration-300">
+<body class="bg-gray-50 text-gray-800 dark:bg-darkbg dark:text-gray-200 transition-colors duration-300 overflow-x-hidden">
 
-<!-- NAVBAR -->
-<header class="fixed w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-700 z-50">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <h1 class="text-lg font-bold">Vaibhav Kushwaha</h1>
-    <button onclick="toggleTheme()" class="px-3 py-1 border rounded text-sm">
-      Toggle Theme
-    </button>
+<!-- Background Effects -->
+<div class="fixed inset-0 z-[-2] tech-grid pointer-events-none"></div>
+
+<!-- Header -->
+<header class="fixed w-full top-0 z-50 glass">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <span class="text-xl font-bold font-mono text-brand-500">~ /Vaibhav</span>
   </div>
 </header>
 
-<main class="max-w-6xl mx-auto px-6 pt-28">
+<main class="max-w-7xl mx-auto px-6">
 
-<!-- HERO -->
-<section class="text-center py-20">
-  <h2 class="text-4xl md:text-6xl font-bold mb-6">
-    Hi, I'm <span class="text-brand">Vaibhav Kushwaha</span>
-  </h2>
-  <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-    Computer Science student with strong foundations in Data Structures & Algorithms,
-    passionate about problem solving and building clean, efficient software solutions.
-  </p>
+<!-- Hero -->
+<section class="min-h-screen flex flex-col justify-center pt-20">
+  <div class="reveal text-center">
+    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+      Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-teal-500">Vaibhav Kushwaha</span>
+    </h1>
 
-  <div class="mt-8 flex justify-center gap-4">
-    <a href="https://github.com/ProfessorAuggie" target="_blank"
-       class="px-6 py-3 bg-brand text-white rounded-lg shadow hover:opacity-90 transition">
-      GitHub
-    </a>
-    <a href="https://www.linkedin.com/in/professorauggie/" target="_blank"
-       class="px-6 py-3 border border-gray-400 rounded-lg hover:border-brand hover:text-brand transition">
-      LinkedIn
-    </a>
+    <h2 class="text-2xl md:text-3xl font-mono text-brand-500 mb-6 h-10">
+      <span id="typing" class="cursor"></span>
+    </h2>
+
+    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+      Computer Science student with strong foundations in Data Structures & Algorithms,
+      passionate about problem solving and building clean, efficient software solutions.
+    </p>
   </div>
 </section>
 
-<!-- EDUCATION -->
-<section class="py-16">
-  <h3 class="text-3xl font-bold mb-6">Education</h3>
-  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
-    <h4 class="text-xl font-semibold">B.E. Computer Science & Engineering</h4>
-    <p class="text-gray-600 dark:text-gray-400">Chandigarh University, Mohali</p>
-    <p class="mt-2 text-sm text-gray-500">Aug 2022 – May 2026 | CGPA: 8.30</p>
+<!-- Education -->
+<section class="py-24 reveal">
+  <h2 class="text-4xl font-bold mb-6 font-mono"># Education</h2>
+  <div class="bg-white dark:bg-darkcard p-8 rounded-2xl shadow-xl">
+    <h3 class="text-xl font-bold">B.E. Computer Science & Engineering</h3>
+    <p class="text-gray-500">Chandigarh University, Mohali</p>
+    <p class="text-sm text-gray-400 mt-2">Aug 2022 – May 2026 | CGPA: 8.30</p>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section class="py-16">
-  <h3 class="text-3xl font-bold mb-10">Technical Skills</h3>
+<!-- Skills -->
+<section class="py-24 reveal">
+  <h2 class="text-4xl font-bold mb-10 font-mono"># Technical Skills</h2>
 
   <div class="grid md:grid-cols-2 gap-8">
 
@@ -80,7 +143,7 @@
     </div>
 
     <div>
-      <h4 class="font-semibold mb-3">Core Computer Science</h4>
+      <h4 class="font-semibold mb-3">Core CS</h4>
       <p>Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks</p>
     </div>
 
@@ -97,47 +160,47 @@
   </div>
 </section>
 
-<!-- PROJECT -->
-<section class="py-16">
-  <h3 class="text-3xl font-bold mb-6">Projects</h3>
+<!-- Project -->
+<section class="py-24 reveal">
+  <h2 class="text-4xl font-bold mb-6 font-mono"># Projects</h2>
 
-  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
-    <h4 class="text-xl font-semibold mb-2">Personal Portfolio Website</h4>
+  <div class="glow-hover bg-white dark:bg-darkcard p-8 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700">
+    <h3 class="text-2xl font-bold mb-3 font-mono">Personal Portfolio Website</h3>
     <p class="text-gray-600 dark:text-gray-400 mb-4">
-      Designed and developed a responsive personal portfolio website using HTML, CSS,
-      and JavaScript to showcase projects, coding profiles, and achievements.
+      Designed and developed a responsive personal portfolio website using HTML, CSS, and JavaScript
+      to showcase projects, coding profiles, and achievements.
       Ensured cross-device responsiveness and optimized performance for smooth user experience.
     </p>
     <p class="text-sm text-gray-500">Tech Stack: HTML, CSS, JavaScript</p>
   </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
-<section class="py-16">
-  <h3 class="text-3xl font-bold mb-6">Achievements</h3>
-  <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
-    <li>Solved 1000+ Data Structures and Algorithms problems across multiple platforms.</li>
+<!-- Achievements -->
+<section class="py-24 reveal">
+  <h2 class="text-4xl font-bold mb-6 font-mono"># Achievements</h2>
+  <ul class="list-disc pl-6 space-y-3">
+    <li>Solved 1000+ Data Structures and Algorithms problems across multiple competitive programming platforms.</li>
     <li>Strong understanding of algorithmic patterns and time-space complexity optimization.</li>
     <li>Actively contributed to campus coding culture through workshops and mentoring initiatives.</li>
   </ul>
 </section>
 
-<!-- LEADERSHIP -->
-<section class="py-16">
-  <h3 class="text-3xl font-bold mb-8">Leadership & Responsibilities</h3>
+<!-- Leadership -->
+<section class="py-24 reveal">
+  <h2 class="text-4xl font-bold mb-8 font-mono"># Leadership</h2>
 
-  <div class="space-y-6">
+  <div class="space-y-8">
 
     <div>
-      <h4 class="font-semibold">Secretary – C Square Club</h4>
+      <h3 class="font-semibold text-lg">Secretary – C Square Club</h3>
       <p class="text-sm text-gray-500">July 2023 – Present</p>
       <p class="text-gray-600 dark:text-gray-400">
-        Organized technical workshops, coding competitions, and large-scale events for a 4,000+ student community.
+        Organized workshops, coding competitions, and technical events for a 4,000+ student community.
       </p>
     </div>
 
     <div>
-      <h4 class="font-semibold">Campus Ambassador – Coding Ninjas</h4>
+      <h3 class="font-semibold text-lg">Campus Ambassador – Coding Ninjas</h3>
       <p class="text-sm text-gray-500">July 2023 – Dec 2025</p>
       <p class="text-gray-600 dark:text-gray-400">
         Conducted coding workshops and mentored peers in Data Structures & Algorithms.
@@ -147,36 +210,69 @@
   </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section class="py-16">
-  <h3 class="text-3xl font-bold mb-6">Certifications</h3>
-  <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
+<!-- Certifications -->
+<section class="py-24 reveal">
+  <h2 class="text-4xl font-bold mb-6 font-mono"># Certifications</h2>
+  <ul class="list-disc pl-6 space-y-2">
     <li>Google Cybersecurity Professional Certificate – Google & Coursera</li>
     <li>Cloud Digital Leader – Google & Coursera</li>
     <li>Generative AI with Google Cloud – Google & Udacity</li>
   </ul>
 </section>
 
-<!-- CONTACT -->
-<section class="py-20 text-center">
-  <h3 class="text-3xl font-bold mb-6">Contact</h3>
-  <p>Email: professorauggie@gmail.com</p>
-  <p>Phone: +91 9084542911</p>
-  <p>Location: Uttar Pradesh, India</p>
-</section>
-
 </main>
 
-<footer class="text-center py-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500">
+<footer class="border-t border-gray-200 dark:border-gray-800 py-8 text-center text-gray-500">
   © <span id="year"></span> Vaibhav Kushwaha — Built with passion for problem solving and clean software design.
 </footer>
 
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-  function toggleTheme() {
-    document.documentElement.classList.toggle("dark");
+const roles = [
+  "Problem Solving Enthusiast",
+  "CSE Undergraduate (CGPA 8.30)",
+  "Competitive Programmer (1000+ DSA)"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typingEl = document.getElementById('typing');
+
+function type() {
+  const current = roles[roleIndex];
+  if (isDeleting) {
+    typingEl.textContent = current.substring(0, charIndex--);
+  } else {
+    typingEl.textContent = current.substring(0, charIndex++);
   }
+
+  let speed = isDeleting ? 50 : 100;
+
+  if (!isDeleting && charIndex === current.length) {
+    speed = 1500;
+    isDeleting = true;
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    roleIndex = (roleIndex + 1) % roles.length;
+    speed = 400;
+  }
+
+  setTimeout(type, speed);
+}
+
+setTimeout(type, 800);
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
 </body>
