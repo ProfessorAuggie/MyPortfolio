@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaibhav Kushwaha | Backend & Distributed Systems</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --accent: #38bdf8;
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --accent: #2563eb;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+    body { background:var(--bg); color:var(--text); transition:.3s ease; scroll-behavior:smooth; }
+
+    header {
+      position:fixed; width:100%; top:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(10px);
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1rem 8%; z-index:1000;
+    }
+
+    header h2 { color:var(--accent); }
+
+    nav a {
+      margin-left:25px; text-decoration:none; color:var(--text);
+      font-weight:500; transition:.3s;
+    }
+    nav a:hover { color:var(--accent); }
+
+    .toggle-btn {
+      margin-left:20px; padding:6px 12px;
+      border:1px solid var(--accent);
+      border-radius:6px; color:var(--accent);
+      background:transparent; cursor:pointer;
+    }
+
+    section { min-height:100vh; padding:120px 8% 60px; }
+
+    .hero { display:flex; flex-direction:column; justify-content:center; }
+
+    .hero h1 { font-size:3rem; }
+
+    .typing { color:var(--accent); font-weight:600; }
+
+    .btn {
+      margin-top:25px; padding:12px 25px;
+      border:none; background:var(--accent);
+      color:#fff; border-radius:6px;
+      cursor:pointer; transition:.3s;
+    }
+    .btn:hover { transform:translateY(-3px); }
+
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px; margin-top:40px;
+    }
+
+    .card {
+      background:var(--card);
+      padding:25px; border-radius:15px;
+      transition:.3s ease;
+    }
+    .card:hover { transform:translateY(-10px); }
+
+    .skills span {
+      display:inline-block; margin:6px;
+      padding:6px 12px; background:var(--accent);
+      border-radius:20px; font-size:0.85rem;
+      color:#fff;
+    }
+
+    footer {
+      text-align:center; padding:20px;
+      background:var(--card);
+    }
+
+    .fade { opacity:0; transform:translateY(30px); transition:0.6s; }
+    .fade.show { opacity:1; transform:translateY(0); }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>ProfessorAuggie</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button class="toggle-btn" onclick="toggleTheme()">Theme</button>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h1>Hi, I'm <span style="color:var(--accent)">Vaibhav Kushwaha</span></h1>
+  <h2>CSE Major & <span class="typing"></span></h2>
+  <p style="margin-top:20px; max-width:600px;">
+    Backend and Distributed Systems enthusiast focused on building scalable systems,
+    real-time architectures, and optimized database-driven applications.
+  </p>
+  <button class="btn" onclick="scrollToSection('projects')">View My Work</button>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="grid">
+    <div class="card fade">
+      <h3>Education</h3>
+      <p><strong>B.E. Computer Science & Engineering</strong></p>
+      <p>Chandigarh University (CGPA: 8.30)</p>
+    </div>
+
+    <div class="card fade">
+      <h3>Core Skills</h3>
+      <div class="skills">
+        <span>C++</span><span>Python</span><span>Java</span><span>SQL</span>
+        <span>Node.js</span><span>Express.js</span><span>React.js</span>
+        <span>FastAPI</span><span>PostgreSQL</span><span>MongoDB</span>
+        <span>Distributed Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Featured Projects</h2>
+  <div class="grid">
+    <div class="card fade">
+      <h3>Multi-Branch Conversational Backend</h3>
+      <p>
+        Tree-based conversational backend supporting parallel branching paths.
+        Implemented context & citation tracking across 40+ nodes and reduced
+        historical retrieval latency by 25% using indexed relational storage.
+      </p>
+    </div>
+
+    <div class="card fade">
+      <h3>Real-Time Voice Interaction System</h3>
+      <p>
+        Built speech-to-text → LLM → text-to-speech pipeline with
+        &lt;2s response time. Designed async APIs supporting concurrent
+        voice sessions with efficient in-memory cleanup.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: professorauggie@gmail.com</p>
+  <p>Phone: +91 9084542911</p>
+  <p>Location: Uttar Pradesh, India</p>
+  <p>GitHub: ProfessorAuggie</p>
+  <p>LeetCode: professorauggie</p>
+</section>
+
+<footer>
+  <p>© 2026 Vaibhav Kushwaha | Backend & Distributed Systems</p>
+</footer>
+
+<script>
+  const roles = [
+    "Backend Developer",
+    "Distributed Systems Enthusiast",
+    "Competitive Programmer (1000+ DSA Problems)"
+  ];
+
+  let i=0, j=0;
+  const typing=document.querySelector('.typing');
+
+  function type(){
+    if(j<roles[i].length){
+      typing.textContent+=roles[i][j++];
+      setTimeout(type,80);
+    }else setTimeout(erase,1000);
+  }
+
+  function erase(){
+    if(j>0){
+      typing.textContent=roles[i].substring(0,--j);
+      setTimeout(erase,40);
+    }else{
+      i=(i+1)%roles.length;
+      setTimeout(type,200);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    type();
+    reveal();
+  });
+
+  function toggleTheme(){ document.body.classList.toggle('light'); }
+
+  function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }
+
+  function reveal(){
+    const f=document.querySelectorAll('.fade');
+    window.addEventListener('scroll',()=>{
+      f.forEach(el=>{
+        if(el.getBoundingClientRect().top<window.innerHeight-100)
+          el.classList.add('show');
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
