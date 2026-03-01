@@ -219,15 +219,33 @@
               <i class="fas fa-graduation-cap text-2xl text-brand-500"></i>
             </div>
             <h3 class="text-2xl font-bold mb-4">Education</h3>
-            <div class="border-l-2 border-brand-500 pl-4 ml-2 relative">
+            
+            <!-- University -->
+            <div class="border-l-2 border-brand-500 pl-4 ml-2 relative mb-6">
               <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-900 border-2 border-brand-500"></div>
-              <h4 class="text-lg font-semibold text-slate-800 dark:text-slate-200">B.E. Computer Science & Engineering</h4>
-              <p class="text-brand-600 dark:text-brand-400 font-medium my-1">Chandigarh University, Mohali</p>
-              <div class="flex justify-between items-center mt-2">
-                <p class="text-slate-500 dark:text-slate-400 text-sm">Aug 2022 — Present</p>
-                <p class="text-slate-700 dark:text-slate-300 font-mono text-sm bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded border border-slate-200 dark:border-slate-600">CGPA: 8.30</p>
+              <h4 class="text-lg font-semibold text-slate-800 dark:text-slate-200 leading-tight">B.E. Computer Science & Engineering</h4>
+              <p class="text-brand-600 dark:text-brand-400 font-medium mt-1 mb-2 text-sm">Chandigarh University, Mohali</p>
+              <div class="flex justify-between items-center">
+                <p class="text-slate-500 dark:text-slate-400 text-xs font-mono">Aug 2022 — Present</p>
+                <p class="text-slate-700 dark:text-slate-300 font-mono text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded border border-slate-200 dark:border-slate-600">CGPA: 8.30</p>
               </div>
             </div>
+
+            <!-- School (12th & 10th) -->
+            <div class="border-l-2 border-slate-300 dark:border-slate-600 pl-4 ml-2 relative">
+              <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600"></div>
+              <h4 class="text-md font-semibold text-slate-800 dark:text-slate-200 leading-tight">High School (CISCE)</h4>
+              <p class="text-slate-600 dark:text-slate-400 font-medium mt-1 mb-2 text-sm">B.P.S. Public School, Etah</p>
+              <div class="space-y-1">
+                <p class="text-slate-500 dark:text-slate-400 text-xs font-mono flex items-center justify-between">
+                  <span>Class XII</span> <span>Apr 2019 — Jul 2020</span>
+                </p>
+                <p class="text-slate-500 dark:text-slate-400 text-xs font-mono flex items-center justify-between">
+                  <span>Class X</span> <span>Apr 2017 — May 2018</span>
+                </p>
+              </div>
+            </div>
+
           </div>
 
           <!-- Achievements Card -->
@@ -256,26 +274,30 @@
             </ul>
           </div>
 
-          <!-- Fun Facts Card -->
+          <!-- Hobbies Card -->
           <div class="reveal glow-hover bg-white/80 dark:bg-slate-800/80 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 transition-all duration-300" style="transition-delay: 150ms;">
             <div class="w-12 h-12 bg-pink-100 dark:bg-pink-900/40 rounded-xl flex items-center justify-center mb-6 shadow-inner">
-              <i class="fas fa-bolt text-2xl text-pink-500"></i>
+              <i class="fas fa-gamepad text-2xl text-pink-500"></i>
             </div>
-            <h3 class="text-2xl font-bold mb-4">Fun Facts (totally serious)</h3>
-            <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-              <li class="flex items-start gap-3">
-                <i class="fas fa-mountain text-brand-500 mt-1"></i>
-                <span>I like <strong>hiking</strong> (touching grass, voluntarily)</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-chess-knight text-brand-500 mt-1"></i>
-                <span>I play <strong>chess</strong> (I blunder with confidence)</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-mug-hot text-brand-500 mt-1"></i>
-                <span><strong>Chai</strong> is basically my build system</span>
-              </li>
-            </ul>
+            <h3 class="text-2xl font-bold mb-4">Hobbies & Interests</h3>
+            <div class="grid grid-cols-2 gap-4 text-slate-600 dark:text-slate-300 text-sm font-medium">
+              <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                <i class="fas fa-chess-knight text-brand-500 text-lg"></i>
+                <span>Chess</span>
+              </div>
+              <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                <i class="fas fa-plane-departure text-purple-500 text-lg"></i>
+                <span>Traveling</span>
+              </div>
+              <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                <i class="fas fa-headset text-amber-500 text-lg"></i>
+                <span>Video Games</span>
+              </div>
+              <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                <i class="fas fa-person-snowboarding text-green-500 text-lg"></i>
+                <span>Adventurous Sports</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -399,7 +421,7 @@
         </div>
 
         <!-- Experience 3 -->
-        <div class="reveal relative flex flex-col md:flex-row justify-between items-center w-full">
+        <div class="reveal relative flex flex-col md:flex-row justify-between items-center w-full mb-12">
           <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-right md:pr-10 mb-4 md:mb-0">
             <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">Campus Ambassador</h3>
             <h4 class="text-brand-600 dark:text-brand-400 font-mono text-sm mt-1">Coding Ninjas</h4>
@@ -416,6 +438,27 @@
             </div>
           </div>
         </div>
+
+        <!-- Experience 4 (Co-Curricular) -->
+        <div class="reveal relative flex flex-col md:flex-row-reverse justify-between items-center w-full">
+          <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-left md:pl-10 mb-4 md:mb-0">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">Co-Curricular Leader</h3>
+            <h4 class="text-brand-600 dark:text-brand-400 font-mono text-sm mt-1">School & General Organizations</h4>
+            <p class="text-slate-500 text-sm font-mono mt-1 px-2 py-0.5 bg-slate-100 dark:bg-slate-800 inline-block rounded md:float-left">Pre-2022</p>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-brand-500 rounded-full transform -translate-x-[6px] md:-translate-x-1/2 timeline-dot border-4 border-slate-50 dark:border-slate-900 z-10"></div>
+          <div class="md:w-5/12 w-full pl-12 md:pl-0 md:pr-10">
+            <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg glow-hover transition-all">
+              <ul class="list-disc pl-4 text-sm text-slate-600 dark:text-slate-300 space-y-2 marker:text-brand-500">
+                <li>Served as <strong>House Captain</strong> at the School Student Council.</li>
+                <li>Led the School Kabaddi team as <strong>Captain (2017-2020)</strong>.</li>
+                <li>Acted as a <strong>Founding Member</strong> of the Student Committee.</li>
+                <li>Achieved <strong>Makeathon Winner (2nd Position)</strong> by MyEquation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
