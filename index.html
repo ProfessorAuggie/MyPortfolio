@@ -1,226 +1,486 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaibhav Kushwaha | Backend & Distributed Systems</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8', // Sky 400
+              500: '#0ea5e9', // Sky 500
+              600: '#0284c7', // Sky 600
+            }
+          },
+          animation: {
+            'blob': 'blob 7s infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --accent: #38bdf8;
+    /* Custom Styles & Utilities */
+    html { scroll-behavior: smooth; }
+    
+    .cursor::after {
+      content: '|';
+      color: #38bdf8;
+      animation: blink 1s step-start infinite;
+    }
+    
+    @keyframes blink {
+      50% { opacity: 0; }
     }
 
-    body.light {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --accent: #2563eb;
+    /* Glassmorphism utility */
+    .glass {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .light .glass {
+      background: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
 
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
-
-    body { background:var(--bg); color:var(--text); transition:.3s ease; scroll-behavior:smooth; }
-
-    header {
-      position:fixed; width:100%; top:0;
-      background:rgba(0,0,0,0.4);
-      backdrop-filter:blur(10px);
-      display:flex; justify-content:space-between; align-items:center;
-      padding:1rem 8%; z-index:1000;
+    /* Developer Tech Grid Background */
+    .tech-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
     }
 
-    header h2 { color:var(--accent); }
-
-    nav a {
-      margin-left:25px; text-decoration:none; color:var(--text);
-      font-weight:500; transition:.3s;
+    /* Scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
     }
-    nav a:hover { color:var(--accent); }
-
-    .toggle-btn {
-      margin-left:20px; padding:6px 12px;
-      border:1px solid var(--accent);
-      border-radius:6px; color:var(--accent);
-      background:transparent; cursor:pointer;
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    section { min-height:100vh; padding:120px 8% 60px; }
-
-    .hero { display:flex; flex-direction:column; justify-content:center; }
-
-    .hero h1 { font-size:3rem; }
-
-    .typing { color:var(--accent); font-weight:600; }
-
-    .btn {
-      margin-top:25px; padding:12px 25px;
-      border:none; background:var(--accent);
-      color:#fff; border-radius:6px;
-      cursor:pointer; transition:.3s;
+    /* Glowing Card Hover */
+    .glow-hover:hover {
+      box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.4);
+      border-color: rgba(56, 189, 248, 0.5);
     }
-    .btn:hover { transform:translateY(-3px); }
-
-    .grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:25px; margin-top:40px;
-    }
-
-    .card {
-      background:var(--card);
-      padding:25px; border-radius:15px;
-      transition:.3s ease;
-    }
-    .card:hover { transform:translateY(-10px); }
-
-    .skills span {
-      display:inline-block; margin:6px;
-      padding:6px 12px; background:var(--accent);
-      border-radius:20px; font-size:0.85rem;
-      color:#fff;
-    }
-
-    footer {
-      text-align:center; padding:20px;
-      background:var(--card);
-    }
-
-    .fade { opacity:0; transform:translateY(30px); transition:0.6s; }
-    .fade.show { opacity:1; transform:translateY(0); }
-
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden selection:bg-brand-500 selection:text-white">
 
-<header>
-  <h2>ProfessorAuggie</h2>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-    <button class="toggle-btn" onclick="toggleTheme()">Theme</button>
-  </nav>
-</header>
+  <!-- Dynamic Tech Grid & Blobs -->
+  <div class="fixed inset-0 z-[-2] tech-grid pointer-events-none"></div>
+  <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none opacity-40 dark:opacity-20">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+    <div class="absolute -bottom-8 left-1/3 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+  </div>
 
-<section id="home" class="hero">
-  <h1>Hi, I'm <span style="color:var(--accent)">Vaibhav Kushwaha</span></h1>
-  <h2>CSE Major & <span class="typing"></span></h2>
-  <p style="margin-top:20px; max-width:600px;">
-    Backend and Distributed Systems enthusiast focused on building scalable systems,
-    real-time architectures, and optimized database-driven applications.
-  </p>
-  <button class="btn" onclick="scrollToSection('projects')">View My Work</button>
-</section>
+  <!-- Header / Nav -->
+  <header class="fixed w-full top-0 z-50 glass transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#home" class="text-2xl font-bold tracking-tighter hover:scale-105 transition-transform flex items-center gap-2">
+        <i class="fas fa-terminal text-brand-500 text-xl"></i>
+        <span><span class="text-brand-500">Professor</span>Auggie</span>
+      </a>
+      
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-8 font-medium">
+        <a href="#home" class="hover:text-brand-500 transition-colors">Home</a>
+        <a href="#about" class="hover:text-brand-500 transition-colors">About</a>
+        <a href="#projects" class="hover:text-brand-500 transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-brand-500 transition-colors">Contact</a>
+        
+        <!-- Techie Theme Toggle -->
+        <button class="theme-toggle relative inline-flex h-7 w-14 items-center rounded-full bg-slate-300 dark:bg-slate-800 border border-slate-400 dark:border-slate-600 transition-colors focus:outline-none overflow-hidden shadow-inner" aria-label="Toggle Theme">
+          <div class="absolute inset-0 flex justify-between items-center px-2 text-[9px] font-mono font-bold pointer-events-none">
+            <span class="text-slate-500 dark:text-slate-400">01</span>
+            <span class="text-brand-600 dark:text-brand-400">10</span>
+          </div>
+          <span class="toggle-circle absolute left-1 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-slate-900 transition-transform duration-300 transform dark:translate-x-7 shadow-[0_2px_5px_rgba(0,0,0,0.2)]">
+             <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
+             <i class="fas fa-moon text-[10px] text-brand-400 hidden dark:block"></i>
+          </span>
+        </button>
+      </nav>
 
-<section id="about">
-  <h2>About Me</h2>
-  <div class="grid">
-    <div class="card fade">
-      <h3>Education</h3>
-      <p><strong>B.E. Computer Science & Engineering</strong></p>
-      <p>Chandigarh University (CGPA: 8.30)</p>
-    </div>
-
-    <div class="card fade">
-      <h3>Core Skills</h3>
-      <div class="skills">
-        <span>C++</span><span>Python</span><span>Java</span><span>SQL</span>
-        <span>Node.js</span><span>Express.js</span><span>React.js</span>
-        <span>FastAPI</span><span>PostgreSQL</span><span>MongoDB</span>
-        <span>Distributed Systems</span>
+      <!-- Mobile Menu Button & Toggle -->
+      <div class="md:hidden flex items-center space-x-5">
+        <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-300 dark:bg-slate-800 border border-slate-400 dark:border-slate-600 transition-colors focus:outline-none overflow-hidden shadow-inner" aria-label="Toggle Theme">
+          <span class="toggle-circle absolute left-1 flex h-4 w-4 items-center justify-center rounded-full bg-white dark:bg-slate-900 transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
+             <i class="fas fa-sun text-[8px] text-amber-500 dark:hidden"></i>
+             <i class="fas fa-moon text-[8px] text-brand-400 hidden dark:block"></i>
+          </span>
+        </button>
+        <button id="mobileMenuBtn" class="text-2xl focus:outline-none hover:text-brand-500 transition-colors">
+          <i class="fas fa-bars"></i>
+        </button>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="projects">
-  <h2>Featured Projects</h2>
-  <div class="grid">
-    <div class="card fade">
-      <h3>Multi-Branch Conversational Backend</h3>
-      <p>
-        Tree-based conversational backend supporting parallel branching paths.
-        Implemented context & citation tracking across 40+ nodes and reduced
-        historical retrieval latency by 25% using indexed relational storage.
-      </p>
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-slate-900 absolute w-full border-b border-slate-200 dark:border-slate-800 shadow-xl">
+      <div class="flex flex-col px-6 py-4 space-y-4 font-medium text-center">
+        <a href="#home" class="mobile-link hover:text-brand-500 transition-colors">Home</a>
+        <a href="#about" class="mobile-link hover:text-brand-500 transition-colors">About</a>
+        <a href="#projects" class="mobile-link hover:text-brand-500 transition-colors">Projects</a>
+        <a href="#contact" class="mobile-link hover:text-brand-500 transition-colors">Contact</a>
+      </div>
     </div>
+  </header>
 
-    <div class="card fade">
-      <h3>Real-Time Voice Interaction System</h3>
-      <p>
-        Built speech-to-text → LLM → text-to-speech pipeline with
-        &lt;2s response time. Designed async APIs supporting concurrent
-        voice sessions with efficient in-memory cleanup.
-      </p>
-    </div>
-  </div>
-</section>
+  <main class="max-w-7xl mx-auto px-6">
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center pt-20">
+      <div class="max-w-3xl reveal">
+        <p class="text-brand-500 font-mono text-sm mb-3 tracking-wider uppercase flex items-center gap-2">
+          <i class="fas fa-bolt text-amber-400 animate-pulse"></i> System Online
+        </p>
+        <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-4 tracking-tight">
+          Hi, I'm <br class="hidden md:block"/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-brand-500 to-purple-500">Vaibhav Kushwaha</span>
+        </h1>
+        <h2 class="text-2xl md:text-3xl font-medium text-slate-600 dark:text-slate-300 mb-6 h-10">
+          CSE Major & <span id="typing" class="text-brand-500 font-semibold cursor"></span>
+        </h2>
+        <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl leading-relaxed">
+          Backend and Distributed Systems enthusiast focused on building scalable systems, real-time architectures, and optimized database-driven applications.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-medium rounded-lg shadow-[0_0_15px_rgba(14,165,233,0.4)] transition-all hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(14,165,233,0.6)] flex items-center gap-2">
+            View Architecture <i class="fas fa-code-branch"></i>
+          </a>
+          <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-8 py-3.5 border-2 border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 font-medium rounded-lg transition-all hover:-translate-y-1 hover:text-brand-500 flex items-center gap-2 bg-white/5 backdrop-blur-sm">
+            <i class="fab fa-github text-lg"></i> GitHub Profile
+          </a>
+        </div>
+      </div>
+    </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Email: professorauggie@gmail.com</p>
-  <p>Phone: +91 9084542911</p>
-  <p>Location: Uttar Pradesh, India</p>
-  <p>GitHub: ProfessorAuggie</p>
-  <p>LeetCode: professorauggie</p>
-</section>
+    <!-- About Section -->
+    <section id="about" class="py-24">
+      <div class="reveal mb-12">
+        <h2 class="text-4xl font-bold mb-2 flex items-center gap-3">
+          <i class="fas fa-user-astronaut text-brand-500 text-3xl"></i> About Me
+        </h2>
+        <div class="w-20 h-1.5 bg-brand-500 rounded-full ml-11"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Education Card -->
+        <div class="reveal glow-hover bg-white/80 dark:bg-slate-800/80 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 transition-all duration-300">
+          <div class="w-12 h-12 bg-brand-100 dark:bg-brand-900/40 rounded-xl flex items-center justify-center mb-6 shadow-inner">
+            <i class="fas fa-graduation-cap text-2xl text-brand-500"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Education</h3>
+          <div class="border-l-2 border-brand-500 pl-4 ml-2 relative">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-900 border-2 border-brand-500"></div>
+            <h4 class="text-lg font-semibold text-slate-800 dark:text-slate-200">B.E. Computer Science & Engineering</h4>
+            <p class="text-brand-600 dark:text-brand-400 font-medium my-1">Chandigarh University</p>
+            <p class="text-slate-500 dark:text-slate-400 font-mono text-sm bg-slate-100 dark:bg-slate-800 inline-block px-2 py-1 rounded mt-1">CGPA: 8.30</p>
+          </div>
+        </div>
 
-<footer>
-  <p>© 2026 Vaibhav Kushwaha | Backend & Distributed Systems</p>
-</footer>
+        <!-- Skills Card -->
+        <div class="reveal glow-hover bg-white/80 dark:bg-slate-800/80 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 transition-all duration-300" style="transition-delay: 100ms;">
+          <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 rounded-xl flex items-center justify-center mb-6 shadow-inner">
+            <i class="fas fa-microchip text-2xl text-purple-500"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Core Stack</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-4 py-1.5 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-md text-sm font-mono border border-slate-200 dark:border-slate-600 hover:border-brand-400 transition-colors cursor-default">C++</span>
+            <span class="px-4 py-1.5 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-md text-sm font-mono border border-slate-200 dark:border-slate-600 hover:border-brand-400 transition-colors cursor-default">Python</span>
+            <span class="px-4 py-1.5 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-md text-sm font-mono border border-slate-200 dark:border-slate-600 hover:border-brand-400 transition-colors cursor-default">Java</span>
+            <span class="px-4 py-1.5 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-md text-sm font-mono border border-slate-200 dark:border-slate-600 hover:border-brand-400 transition-colors cursor-default">SQL</span>
+            <span class="px-4 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 rounded-md text-sm font-mono border border-brand-200 dark:border-brand-800 hover:bg-brand-500 hover:text-white transition-colors cursor-default">Node.js</span>
+            <span class="px-4 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 rounded-md text-sm font-mono border border-brand-200 dark:border-brand-800 hover:bg-brand-500 hover:text-white transition-colors cursor-default">Express.js</span>
+            <span class="px-4 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 rounded-md text-sm font-mono border border-brand-200 dark:border-brand-800 hover:bg-brand-500 hover:text-white transition-colors cursor-default">React.js</span>
+            <span class="px-4 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 rounded-md text-sm font-mono border border-brand-200 dark:border-brand-800 hover:bg-brand-500 hover:text-white transition-colors cursor-default">FastAPI</span>
+            <span class="px-4 py-1.5 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-md text-sm font-mono border border-green-200 dark:border-green-800 hover:bg-green-500 hover:text-white transition-colors cursor-default">PostgreSQL</span>
+            <span class="px-4 py-1.5 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-md text-sm font-mono border border-green-200 dark:border-green-800 hover:bg-green-500 hover:text-white transition-colors cursor-default">MongoDB</span>
+            <span class="px-4 py-1.5 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-md text-sm font-mono border border-purple-200 dark:border-purple-800 hover:bg-purple-500 hover:text-white transition-colors cursor-default w-full text-center mt-1">Distributed Systems</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-  const roles = [
-    "Backend Developer",
-    "Distributed Systems Enthusiast",
-    "Competitive Programmer (1000+ DSA Problems)"
-  ];
+    <!-- Projects Section -->
+    <section id="projects" class="py-24">
+      <div class="reveal mb-12">
+        <h2 class="text-4xl font-bold mb-2 flex items-center gap-3">
+          <i class="fas fa-server text-brand-500 text-3xl"></i> Featured Projects
+        </h2>
+        <div class="w-20 h-1.5 bg-brand-500 rounded-full ml-11"></div>
+      </div>
 
-  let i=0, j=0;
-  const typing=document.querySelector('.typing');
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Project 1 -->
+        <div class="reveal glow-hover group relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 transition-all duration-300 overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-400 to-purple-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 bg-slate-100 dark:bg-slate-700/80 rounded-full flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300 shadow-sm">
+              <i class="fas fa-network-wired text-xl"></i>
+            </div>
+            <span class="text-xs font-mono font-bold px-3 py-1 bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded-full">Backend</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand-500 transition-colors">Multi-Branch Conversational Backend</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+            Tree-based conversational backend supporting parallel branching paths. Implemented context & citation tracking across 40+ nodes and reduced historical retrieval latency by 25% using indexed relational storage.
+          </p>
+          <div class="flex gap-4 text-sm text-slate-500 dark:text-slate-400 font-mono">
+            <span class="flex items-center gap-1"><i class="fas fa-database text-brand-500"></i> Relational Storage</span>
+            <span class="flex items-center gap-1"><i class="fas fa-sitemap text-purple-500"></i> Tree Architecture</span>
+          </div>
+        </div>
 
-  function type(){
-    if(j<roles[i].length){
-      typing.textContent+=roles[i][j++];
-      setTimeout(type,80);
-    }else setTimeout(erase,1000);
-  }
+        <!-- Project 2 -->
+        <div class="reveal glow-hover group relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 transition-all duration-300 overflow-hidden" style="transition-delay: 100ms;">
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-400 to-purple-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 bg-slate-100 dark:bg-slate-700/80 rounded-full flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300 shadow-sm">
+              <i class="fas fa-microphone-lines text-xl"></i>
+            </div>
+            <span class="text-xs font-mono font-bold px-3 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-800 rounded-full">System Design</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 group-hover:text-brand-500 transition-colors">Real-Time Voice Interaction System</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+            Built speech-to-text &rarr; LLM &rarr; text-to-speech pipeline with &lt;2s response time. Designed async APIs supporting concurrent voice sessions with efficient in-memory cleanup.
+          </p>
+          <div class="flex gap-4 text-sm text-slate-500 dark:text-slate-400 font-mono">
+            <span class="flex items-center gap-1"><i class="fas fa-bolt text-brand-500"></i> Async APIs</span>
+            <span class="flex items-center gap-1"><i class="fas fa-brain text-purple-500"></i> LLM Pipeline</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  function erase(){
-    if(j>0){
-      typing.textContent=roles[i].substring(0,--j);
-      setTimeout(erase,40);
-    }else{
-      i=(i+1)%roles.length;
-      setTimeout(type,200);
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 pb-32">
+      <div class="reveal bg-gradient-to-br from-brand-600 to-brand-800 dark:from-slate-800 dark:to-slate-900 rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-2xl border border-brand-500/20">
+        <!-- Decorative tech elements -->
+        <div class="absolute top-0 right-0 w-full h-full tech-grid opacity-20 pointer-events-none"></div>
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-400 opacity-20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-400 to-transparent opacity-50"></div>
+        
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-center md:items-start gap-10">
+          <div class="text-white text-center md:text-left md:w-5/12">
+            <h2 class="text-4xl font-bold mb-4 font-mono tracking-tight">&lt;Let's Connect /&gt;</h2>
+            <p class="text-brand-100 dark:text-slate-300 text-lg mb-8 max-w-md mx-auto md:mx-0 leading-relaxed">
+              Open for discussions on system architecture, backend roles, or new projects. Initiate a connection protocol below.
+            </p>
+          </div>
+          
+          <div class="w-full md:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Email -->
+            <a href="mailto:professorauggie@gmail.com" class="group flex items-center p-4 bg-white/5 hover:bg-brand-500/20 border border-white/10 hover:border-brand-400/50 rounded-xl transition-all duration-300 backdrop-blur-sm text-white hover:shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+              <div class="w-12 h-12 bg-white/10 group-hover:bg-brand-500/30 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                <i class="fas fa-envelope text-xl group-hover:scale-110 transition-transform"></i>
+              </div>
+              <div class="overflow-hidden">
+                <p class="text-xs text-brand-200 uppercase tracking-wider font-mono font-bold mb-0.5">Email</p>
+                <p class="font-medium truncate text-sm">professorauggie@gmail.com</p>
+              </div>
+            </a>
+            
+            <!-- Phone -->
+            <a href="tel:+919084542911" class="group flex items-center p-4 bg-white/5 hover:bg-brand-500/20 border border-white/10 hover:border-brand-400/50 rounded-xl transition-all duration-300 backdrop-blur-sm text-white hover:shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+              <div class="w-12 h-12 bg-white/10 group-hover:bg-brand-500/30 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                <i class="fas fa-phone text-xl group-hover:scale-110 transition-transform"></i>
+              </div>
+              <div>
+                <p class="text-xs text-brand-200 uppercase tracking-wider font-mono font-bold mb-0.5">Phone</p>
+                <p class="font-medium font-mono">+91 9084542911</p>
+              </div>
+            </a>
+
+            <!-- GitHub Original Logo -->
+            <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-4 bg-white/5 hover:bg-brand-500/20 border border-white/10 hover:border-brand-400/50 rounded-xl transition-all duration-300 backdrop-blur-sm text-white hover:shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+              <div class="w-12 h-12 bg-white/10 group-hover:bg-[#24292e] rounded-lg flex items-center justify-center mr-4 transition-colors">
+                <i class="fab fa-github text-2xl group-hover:scale-110 transition-transform"></i>
+              </div>
+              <div>
+                <p class="text-xs text-brand-200 uppercase tracking-wider font-mono font-bold mb-0.5">GitHub</p>
+                <p class="font-medium truncate">ProfessorAuggie <i class="fas fa-external-link-alt text-[10px] ml-1 opacity-50"></i></p>
+              </div>
+            </a>
+
+            <!-- LeetCode Official SVG Logo -->
+            <a href="https://leetcode.com/professorauggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-4 bg-white/5 hover:bg-brand-500/20 border border-white/10 hover:border-brand-400/50 rounded-xl transition-all duration-300 backdrop-blur-sm text-white hover:shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+              <div class="w-12 h-12 bg-white/10 group-hover:bg-[#ffa116]/20 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                <svg class="text-[#ffa116] group-hover:scale-110 transition-transform" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                    <path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835s.513 2.853 1.494 3.835l4.349 4.379c.981.982 2.337 1.494 3.835 1.494s2.853-.513 3.835-1.494l2.609-2.637c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.899-.039zM20.811 13.01H10.666c-.702 0-1.27.604-1.27 1.346s.568 1.346 1.27 1.346h10.145c.701 0 1.27-.604 1.27-1.346s-.569-1.346-1.27-1.346z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs text-brand-200 uppercase tracking-wider font-mono font-bold mb-0.5">LeetCode</p>
+                <p class="font-medium truncate">professorauggie <i class="fas fa-external-link-alt text-[10px] ml-1 opacity-50"></i></p>
+              </div>
+            </a>
+
+            <!-- Location -->
+            <div class="sm:col-span-2 flex items-center p-4 bg-black/20 rounded-xl border border-white/5 text-white mt-2">
+              <i class="fas fa-location-dot text-brand-400 text-xl mr-4 ml-2 animate-bounce"></i>
+              <p class="font-mono text-sm tracking-wide">Uttar Pradesh, India [LAT: 26.8467, LONG: 80.9462]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 text-center text-slate-500 dark:text-slate-400">
+    <p class="font-medium">&copy; <span id="year"></span> Vaibhav Kushwaha. All rights reserved.</p>
+    <p class="text-sm mt-2 font-mono flex items-center justify-center gap-2">
+      <i class="fas fa-terminal"></i> Built with passion for Backend & Distributed Systems.
+    </p>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Toggling Logic for Techie Switch
+    const htmlEl = document.documentElement;
+    const themeBtns = document.querySelectorAll('.theme-toggle');
+
+    // Check system preference or localStorage
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    } else {
+      htmlEl.classList.remove('dark');
     }
-  }
 
-  document.addEventListener('DOMContentLoaded',()=>{
-    type();
-    reveal();
-  });
+    function toggleTheme() {
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        localStorage.theme = 'light';
+      } else {
+        htmlEl.classList.add('dark');
+        localStorage.theme = 'dark';
+      }
+    }
 
-  function toggleTheme(){ document.body.classList.toggle('light'); }
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', toggleTheme);
+    });
 
-  function scrollToSection(id){
-    document.getElementById(id).scrollIntoView({behavior:'smooth'});
-  }
+    // Mobile Menu Toggling
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
 
-  function reveal(){
-    const f=document.querySelectorAll('.fade');
-    window.addEventListener('scroll',()=>{
-      f.forEach(el=>{
-        if(el.getBoundingClientRect().top<window.innerHeight-100)
-          el.classList.add('show');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = mobileMenuBtn.querySelector('i');
+      if(mobileMenu.classList.contains('hidden')) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      }
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+        mobileMenuBtn.querySelector('i').classList.add('fa-bars');
       });
     });
-  }
-</script>
 
+    // Typing Animation
+    const roles = [
+      "Backend Developer",
+      "Distributed Systems Enthusiast",
+      "Competitive Programmer (1000+ DSA)"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typing');
+
+    function type() {
+      const currentRole = roles[roleIndex];
+      
+      if (isDeleting) {
+        typingEl.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingEl.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 40 : 100;
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        typeSpeed = 2000; // Pause at end of word
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        typeSpeed = 500; // Pause before typing new word
+      }
+
+      setTimeout(type, typeSpeed);
+    }
+
+    // Scroll Reveal Animation using Intersection Observer
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target); // Run once
+        }
+      });
+    }, observerOptions);
+
+    // Initialize everything on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(type, 1000); // Start typing animation after a small delay
+      
+      const revealElements = document.querySelectorAll('.reveal');
+      revealElements.forEach(el => observer.observe(el));
+    });
+  </script>
 </body>
 </html>
