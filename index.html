@@ -62,6 +62,20 @@
       50% { opacity: 0; }
     }
 
+    /* Glassmorphism utility */
+    .glass {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .light .glass {
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
     /* Developer Tech Grid Background */
     .tech-grid {
       background-image: radial-gradient(rgba(99, 102, 241, 0.25) 1px, transparent 1px);
@@ -213,9 +227,18 @@
           <h2 class="text-2xl md:text-3xl font-medium text-slate-700 dark:text-slate-300 mb-6 h-10 font-mono flex items-center justify-center md:justify-start">
             <span class="mr-2 text-brand-600 dark:text-brand-500">></span> <span id="typing" class="text-brand-600 dark:text-brand-500 font-semibold cursor"></span>
           </h2>
-          <p class="text-lg md:text-xl text-slate-700 dark:text-slate-400 mb-10 max-w-2xl leading-relaxed mx-auto md:mx-0">
+          <p class="text-lg md:text-xl text-slate-700 dark:text-slate-400 mb-8 max-w-2xl leading-relaxed mx-auto md:mx-0">
             Java Expert and DSA expert Problem Solver focused on writing highly optimized code, mastering data structures, and building robust web applications.
           </p>
+
+          <!-- Complete Experience One-Liner -->
+          <div class="mb-10 max-w-2xl mx-auto md:mx-0 border-l-2 border-brand-500 pl-4 py-1">
+             <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 font-mono leading-relaxed">
+               <span class="font-bold text-brand-600 dark:text-brand-400 block mb-1">Experience Map //</span> 
+               Technical Content Writer @ <span class="text-slate-800 dark:text-slate-200">GeeksforGeeks</span> • Secretary & Former President @ <span class="text-slate-800 dark:text-slate-200">C Square Club</span> • Blockchain Intern @ <span class="text-slate-800 dark:text-slate-200">Metacrafters</span> • Campus Lead @ <span class="text-slate-800 dark:text-slate-200">Coding Ninjas</span> • Campus Ambassador @ <span class="text-slate-800 dark:text-slate-200">Agnirva Space</span>
+             </p>
+          </div>
+
           <div class="flex flex-wrap gap-4 justify-center md:justify-start">
             <a href="#projects" class="px-8 py-3.5 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-medium rounded-lg shadow-[0_0_15px_rgba(99,102,241,0.4)] transition-all hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(99,102,241,0.6)] flex items-center gap-2 font-mono">
               View Architecture <i class="fas fa-code-branch"></i>
@@ -400,11 +423,11 @@
       </div>
     </section>
 
-    <!-- Leadership & Responsibilities Section -->
+    <!-- Professional Experience Section -->
     <section id="experience" class="py-24">
       <div class="reveal mb-12">
         <h2 class="text-4xl font-bold mb-2 flex items-center gap-3 font-mono text-slate-900 dark:text-white">
-          <span class="text-brand-600 dark:text-brand-500">#</span> Leadership & Experience
+          <span class="text-brand-600 dark:text-brand-500">#</span> Professional Experience
         </h2>
         <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-8"></div>
       </div>
@@ -413,86 +436,181 @@
         <!-- Vertical Line -->
         <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-slate-200 dark:bg-slate-700 transform md:-translate-x-1/2 rounded"></div>
 
-        <!-- Experience 1: C Square Club -->
+        <!-- Experience 1: GeeksforGeeks -->
         <div class="reveal relative flex flex-col md:flex-row justify-between items-center w-full mb-12 group">
           <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-right md:pr-10 mb-4 md:mb-0">
-            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Secretary (Former President)</h3>
-            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">C Square Club, Chandigarh University</h4>
-            <p class="text-slate-500 text-xs font-mono mt-2 px-2 py-1 bg-slate-100 dark:bg-slate-800 inline-block rounded md:float-right border border-slate-200 dark:border-slate-700">July 2023 – Present</p>
+            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Technical Content Writer</h3>
+            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">GeeksforGeeks</h4>
+            <div class="flex flex-wrap gap-2 md:justify-end mt-2">
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-calendar-alt mr-1"></i>Oct 2024 – Present</p>
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-globe mr-1"></i>Remote</p>
+            </div>
           </div>
           <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-brand-500 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 timeline-dot border-4 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:scale-125"></div>
           <div class="md:w-5/12 w-full pl-12 md:pl-10">
             <div class="bg-white dark:bg-darkcard p-5 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-lg glow-hover transition-all relative overflow-hidden">
               <div class="absolute top-0 left-0 w-1 h-full bg-brand-500 opacity-50 group-hover:opacity-100 transition-opacity"></div>
-              <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-4">
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Organized and managed technical workshops, seminars, and large-scale events, fostering a learning community of <strong>4,000+ members</strong>.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Led cross-functional teams to ensure seamless execution of coding, development, and technical initiatives.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Strengthened student engagement through collaborative, skill-driven programs and hands-on sessions.</span></li>
+              <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Researching and writing in-depth technical articles on DSA, OOP, DBMS, OS, and programming concepts.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Simplifying complex algorithms into beginner-friendly explanations.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Creating structured, SEO-optimized technical content and ensuring accuracy through code testing.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Collaborating with editorial teams for content refinement.</span></li>
               </ul>
-              <button onclick="openCSquareModal()" class="text-xs font-mono font-bold px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 w-max">
-                View Full Journey <i class="fas fa-arrow-right"></i>
-              </button>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700/50">
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Technical Writing</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Algorithms</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Content Strategy</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Experience 2 -->
+        <!-- Experience 2: Secretary C Square -->
         <div class="reveal relative flex flex-col md:flex-row-reverse justify-between items-center w-full mb-12 group">
           <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-left md:pl-10 mb-4 md:mb-0">
-            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">HackerRank Campus Crew Ambassador</h3>
-            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">HackerRank</h4>
-            <p class="text-slate-500 text-xs font-mono mt-2 px-2 py-1 bg-slate-100 dark:bg-slate-800 inline-block rounded md:float-left border border-slate-200 dark:border-slate-700">Feb 2026 – Present</p>
+            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Secretary</h3>
+            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">C SQUARE CLUB</h4>
+            <div class="flex flex-wrap gap-2 mt-2">
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-calendar-alt mr-1"></i>Jul 2024 – Present</p>
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-map-marker-alt mr-1"></i>Punjab, India</p>
+            </div>
           </div>
           <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-brand-500 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 timeline-dot border-4 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:scale-125"></div>
           <div class="md:w-5/12 w-full pl-12 md:pl-0 md:pr-10">
             <div class="bg-white dark:bg-darkcard p-5 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-lg glow-hover transition-all relative overflow-hidden">
               <div class="absolute top-0 right-0 w-1 h-full bg-brand-500 opacity-50 group-hover:opacity-100 transition-opacity"></div>
-              <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2">
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Selected as the official campus representative for HackerRank.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Leading coding initiatives, technical challenges, and community engagement programs.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Acting as a liaison between students and the HackerRank platform to boost competitive programming participation.</span></li>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 italic">Leading operations of a 4,000+ member technical community focused on coding, problem-solving, and skill development.</p>
+              <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-4">
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Managing strategic planning and execution of technical events.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Organizing coding competitions, hackathons, and workshops.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-brand-600 dark:text-brand-500 mt-1"></i><span>Driving participation in technical initiatives and promoting CP culture.</span></li>
               </ul>
+              
+              <button onclick="openCSquareModal()" class="mb-4 text-xs font-mono font-bold px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 w-max">
+                View Full Journey <i class="fas fa-arrow-right"></i>
+              </button>
+
+              <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-200 dark:border-slate-700/50">
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Leadership</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Event Management</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Community Building</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Experience 3 -->
+        <!-- Experience 3: Agnirva -->
         <div class="reveal relative flex flex-col md:flex-row justify-between items-center w-full mb-12 group">
           <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-right md:pr-10 mb-4 md:mb-0">
             <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Campus Ambassador</h3>
-            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">Coding Ninjas</h4>
-            <p class="text-slate-500 text-xs font-mono mt-2 px-2 py-1 bg-slate-100 dark:bg-slate-800 inline-block rounded md:float-right border border-slate-200 dark:border-slate-700">July 2023 – Dec 2025</p>
+            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">Agnirva Space Community</h4>
+            <div class="flex flex-wrap gap-2 md:justify-end mt-2">
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-calendar-alt mr-1"></i>Jul 2024 – Present</p>
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-globe mr-1"></i>Remote</p>
+            </div>
           </div>
           <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-slate-400 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 border-4 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:bg-brand-500"></div>
           <div class="md:w-5/12 w-full pl-12 md:pl-10">
             <div class="bg-white dark:bg-darkcard p-5 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-lg glow-hover transition-all relative overflow-hidden">
                <div class="absolute top-0 left-0 w-1 h-full bg-slate-300 dark:bg-slate-600 group-hover:bg-brand-500 transition-colors"></div>
               <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2">
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Conducted coding workshops, competitions, and hackathons to promote programming culture on campus.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Mentored peers in data structures, algorithms, and development fundamentals.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Increased coding literacy and participation through structured learning initiatives.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Representing Agnirva Space Community at the campus level and promoting innovation-driven initiatives.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Creating awareness about space-tech and engaging students in technical learning programs.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Acting as a liaison between students and the organization.</span></li>
               </ul>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700/50">
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Campus Outreach</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Technical Promotion</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Experience 4 (Co-Curricular) -->
-        <div class="reveal relative flex flex-col md:flex-row-reverse justify-between items-center w-full group">
+        <!-- Experience 4: Metacrafters -->
+        <div class="reveal relative flex flex-col md:flex-row-reverse justify-between items-center w-full mb-12 group">
           <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-left md:pl-10 mb-4 md:mb-0">
-            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Co-Curricular Leader</h3>
-            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">School & General Organizations</h4>
-            <p class="text-slate-500 text-xs font-mono mt-2 px-2 py-1 bg-slate-100 dark:bg-slate-800 inline-block rounded md:float-left border border-slate-200 dark:border-slate-700">Pre-2022</p>
+            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Blockchain Intern</h3>
+            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">Metacrafters</h4>
+            <div class="flex flex-wrap gap-2 mt-2">
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-calendar-alt mr-1"></i>May 2024 – Aug 2024</p>
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-globe mr-1"></i>Remote (US)</p>
+            </div>
           </div>
           <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-slate-400 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 border-4 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:bg-brand-500"></div>
           <div class="md:w-5/12 w-full pl-12 md:pl-0 md:pr-10">
             <div class="bg-white dark:bg-darkcard p-5 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-lg glow-hover transition-all relative overflow-hidden">
                <div class="absolute top-0 right-0 w-1 h-full bg-slate-300 dark:bg-slate-600 group-hover:bg-brand-500 transition-colors"></div>
               <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2">
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Served as <strong>House Captain</strong> at the School Student Council.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Led the School Kabaddi team as <strong>Captain (2017-2020)</strong>.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Acted as a <strong>Founding Member</strong> of the Student Committee.</span></li>
-                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Achieved <strong>Makeathon Winner (2nd Position)</strong> by MyEquation.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Worked on Ethereum and Polygon-based blockchain development projects.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Developed and deployed smart contracts using Solidity.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Implemented blockchain logic, decentralized workflows, and gained Web3 tooling experience.</span></li>
               </ul>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700/50">
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Solidity</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Ethereum</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Smart Contracts</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Web3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience 5: Coding Ninjas -->
+        <div class="reveal relative flex flex-col md:flex-row justify-between items-center w-full mb-12 group">
+          <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-right md:pr-10 mb-4 md:mb-0">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Campus Lead</h3>
+            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">Coding Ninjas</h4>
+            <div class="flex flex-wrap gap-2 md:justify-end mt-2">
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-calendar-alt mr-1"></i>Dec 2023 – Sep 2024</p>
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-globe mr-1"></i>Remote</p>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-slate-400 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 border-4 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:bg-brand-500"></div>
+          <div class="md:w-5/12 w-full pl-12 md:pl-10">
+            <div class="bg-white dark:bg-darkcard p-5 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-lg glow-hover transition-all relative overflow-hidden">
+               <div class="absolute top-0 left-0 w-1 h-full bg-slate-300 dark:bg-slate-600 group-hover:bg-brand-500 transition-colors"></div>
+              <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Led campus-level initiatives to promote coding education and structured learning programs.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Organized workshops and mentorship sessions, driving student enrollment in programs.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Promoted DSA-focused learning and built technical community engagement.</span></li>
+              </ul>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700/50">
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Student Engagement</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Technical Mentorship</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience 6: President C Square -->
+        <div class="reveal relative flex flex-col md:flex-row-reverse justify-between items-center w-full group">
+          <div class="md:w-5/12 w-full pl-12 md:pl-0 md:text-left md:pl-10 mb-4 md:mb-0">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">President</h3>
+            <h4 class="text-slate-700 dark:text-slate-400 font-mono text-sm mt-1">C SQUARE CLUB</h4>
+            <div class="flex flex-wrap gap-2 mt-2">
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-calendar-alt mr-1"></i>Aug 2023 – Jun 2024</p>
+                <p class="text-slate-500 text-xs font-mono px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-map-marker-alt mr-1"></i>Punjab, India</p>
+            </div>
+          </div>
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-slate-400 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 border-4 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:bg-brand-500"></div>
+          <div class="md:w-5/12 w-full pl-12 md:pl-0 md:pr-10">
+            <div class="bg-white dark:bg-darkcard p-5 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-lg glow-hover transition-all relative overflow-hidden">
+               <div class="absolute top-0 right-0 w-1 h-full bg-slate-300 dark:bg-slate-600 group-hover:bg-brand-500 transition-colors"></div>
+               <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 italic">Headed the organization before transitioning to the Secretary role.</p>
+              <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-4">
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Led executive team and managed overall club direction.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Organized large-scale technical events and workshops, increasing student engagement.</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-angle-right text-slate-400 group-hover:text-brand-500 mt-1 transition-colors"></i><span>Mentored students in DSA and built a collaborative environment for peer learning.</span></li>
+              </ul>
+              
+              <button onclick="openCSquareModal()" class="mb-4 text-xs font-mono font-bold px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 w-max">
+                View Full Journey <i class="fas fa-arrow-right"></i>
+              </button>
+
+              <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-200 dark:border-slate-700/50">
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Organizational Leadership</span>
+                  <span class="px-2 py-0.5 bg-slate-50 dark:bg-darkbg text-[10px] text-slate-500 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-800">Team Management</span>
+              </div>
             </div>
           </div>
         </div>
