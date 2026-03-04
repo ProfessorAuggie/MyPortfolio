@@ -1218,7 +1218,7 @@
       if (e.target === this) closeContactModal();
     });
 
-    // Contact Form Logic - constructs mailto without native form submission to avoid security warning
+    // Contact Form Logic - safely directs to mail client
     function sendMailFromModal() {
       const subjectText = document.getElementById('modalSubject').value;
       const bodyText = document.getElementById('modalBody').value;
@@ -1229,14 +1229,8 @@
       // Construct mailto string
       const mailtoUrl = `mailto:professorauggie@gmail.com?subject=${subject}&body=${body}`;
       
-      // Create a hidden link and click it to bypass most popup/navigation blockers
-      const tempLink = document.createElement('a');
-      tempLink.href = mailtoUrl;
-      tempLink.target = '_blank';
-      tempLink.rel = 'noopener noreferrer';
-      document.body.appendChild(tempLink);
-      tempLink.click();
-      document.body.removeChild(tempLink);
+      // Direct navigation
+      window.location.href = mailtoUrl;
       
       closeContactModal();
     }
