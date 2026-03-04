@@ -871,6 +871,21 @@
     </div>
   </div>
 
+  <!-- Global Hidden Terminal Overlay -->
+  <div id="globalTerminal" class="fixed bottom-0 left-0 w-full h-64 bg-slate-900/95 backdrop-blur-xl border-t border-brand-500 z-[10001] font-mono p-4 flex flex-col transition-transform duration-300 translate-y-full shadow-[0_-10px_40px_rgba(99,102,241,0.2)] hidden">
+    <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-2 shrink-0">
+      <span class="text-brand-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2"><i class="fas fa-terminal"></i> Global Terminal <span class="text-slate-500 text-[10px] normal-case">(ESC to close)</span></span>
+      <button onclick="toggleGlobalTerminal()" class="text-slate-400 hover:text-brand-400 transition-colors focus:outline-none"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="globalTerminalOutput" class="flex-grow overflow-y-auto text-xs text-slate-300 space-y-2 mb-2 custom-scrollbar">
+      <div class="text-slate-400">Welcome to the hidden terminal. Type 'help' to see available commands.</div>
+    </div>
+    <div class="flex items-center shrink-0 text-sm">
+      <span class="text-green-400 mr-2">_</span>
+      <input type="text" id="globalTerminalInput" class="bg-transparent text-slate-200 outline-none w-full border-none focus:ring-0 text-xs placeholder-slate-600" placeholder="Type a command..." autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
   <script>
     // ==========================================
     // PORTFOLIO DYNAMIC DATA CONFIGURATION
@@ -1324,7 +1339,8 @@
       "Tech Event Organizer",
       "Turning coffee into scalable backend systems",
       "Solving algorithmic puzzles one bug at a time",
-      "Debugging code and occasionally life"
+      "Debugging code and occasionally life",
+      "Powered by Java and caffeine"
     ];
     let roleIndex = 0;
     let charIndex = 0;
@@ -1551,6 +1567,116 @@
     setTimeout(() => {
       showToast("👋 Still here? Let's build something amazing together.");
     }, 20000);
+
+    // ==========================================
+    // GLOBAL HIDDEN TERMINAL LOGIC (Ctrl + `)
+    // ==========================================
+    const globalTerminal = document.getElementById('globalTerminal');
+    const globalTerminalInput = document.getElementById('globalTerminalInput');
+    const globalTerminalOutput = document.getElementById('globalTerminalOutput');
+    let isGlobalTerminalOpen = false;
+
+    function toggleGlobalTerminal() {
+      isGlobalTerminalOpen = !isGlobalTerminalOpen;
+      if (isGlobalTerminalOpen) {
+        globalTerminal.classList.remove('hidden');
+        // trigger reflow for animation
+        void globalTerminal.offsetWidth;
+        globalTerminal.classList.remove('translate-y-full');
+        globalTerminalInput.focus();
+      } else {
+        globalTerminal.classList.add('translate-y-full');
+        setTimeout(() => {
+          globalTerminal.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      // Ctrl + ` (Backtick) to toggle
+      if (e.ctrlKey && e.key === '`') {
+        e.preventDefault();
+        toggleGlobalTerminal();
+      }
+      // ESC to close if open
+      if (e.key === 'Escape' && isGlobalTerminalOpen) {
+        toggleGlobalTerminal();
+      }
+    });
+
+    if (globalTerminalInput) {
+      globalTerminalInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          const cmd = this.value.trim().toLowerCase();
+          this.value = '';
+          if (!cmd) return;
+
+          // Echo command
+          const cmdElement = document.createElement('div');
+          cmdElement.innerHTML = `<span class="text-green-400">guest@portfolio:~_</span> ${cmd}`;
+          globalTerminalOutput.appendChild(cmdElement);
+
+          // Handle response
+          const responseElement = document.createElement('div');
+          responseElement.className = 'text-brand-300 mb-2 mt-1 ml-4 border-l border-slate-700 pl-2';
+          
+          let response = '';
+
+          switch(cmd) {
+            case 'help':
+              response = 'Available commands:<br>  <span class="text-slate-200">whoami</span><br>  <span class="text-slate-200">skills</span><br>  <span class="text-slate-200">projects</span><br>  <span class="text-slate-200">experience</span><br>  <span class="text-slate-200">coffee</span><br>  <span class="text-slate-200">achievements</span><br>  <span class="text-slate-200">hire-me</span><br>  <span class="text-slate-200">contact</span><br>  <span class="text-slate-200">clear</span>';
+              break;
+            case 'whoami':
+              response = 'Vaibhav Kushwaha — Backend Developer, Java & DSA Specialist.';
+              break;
+            case 'skills':
+              response = 'Java | Data Structures | Algorithms | Backend Development | System Design';
+              break;
+            case 'projects':
+              document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+              response = 'Navigating to projects...';
+              setTimeout(toggleGlobalTerminal, 800);
+              break;
+            case 'experience':
+              document.getElementById('experience').scrollIntoView({ behavior: 'smooth' });
+              response = 'Navigating to experience...';
+              setTimeout(toggleGlobalTerminal, 800);
+              break;
+            case 'coffee':
+              response = '☕ Coffee brewed. Coding speed increased by 200%.';
+              showToast('Coding speed increased by 200% 🚀');
+              break;
+            case 'achievements':
+              response = '1000+ DSA problems solved • Organized coding contests • Built strong coding communities.';
+              break;
+            case 'hire-me':
+              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+              response = "Let's build something amazing together 🚀";
+              showToast("Let's build something amazing together 🚀");
+              setTimeout(toggleGlobalTerminal, 800);
+              break;
+            case 'contact':
+              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+              response = 'Navigating to contact...';
+              setTimeout(toggleGlobalTerminal, 800);
+              break;
+            case 'clear':
+              globalTerminalOutput.innerHTML = '';
+              return;
+            default:
+              responseElement.className = 'text-red-400 mb-2 mt-1 ml-4 border-l border-slate-700 pl-2';
+              response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
+          }
+
+          responseElement.innerHTML = response;
+          globalTerminalOutput.appendChild(responseElement);
+          
+          // Scroll to bottom
+          globalTerminalOutput.scrollTop = globalTerminalOutput.scrollHeight;
+        }
+      });
+    }
+
   </script>
 </body>
 </html>
