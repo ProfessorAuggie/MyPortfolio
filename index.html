@@ -146,6 +146,15 @@
     .light ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+
+    /* Developer Mode Effect */
+    body.dev-mode-active {
+        animation: hue-rotate 3s linear infinite;
+    }
+    @keyframes hue-rotate {
+        from { filter: hue-rotate(0deg); }
+        to { filter: hue-rotate(360deg); }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
@@ -886,6 +895,28 @@
     </div>
   </div>
 
+  <!-- Konami Code Modal -->
+  <div id="konamiModal" class="fixed inset-0 z-[10002] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
+    <div class="relative w-full max-w-md bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-brand-500 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="konamiContent">
+      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+        <h3 class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-rocket"></i> Developer Mode Enabled</h3>
+      </div>
+      <div class="p-6">
+        <p class="text-sm text-slate-800 dark:text-slate-200 mb-4 font-mono font-bold">Welcome, fellow engineer 👨‍💻</p>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2 uppercase tracking-wider font-mono">Unlocked abilities:</p>
+        <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-6 list-none font-mono">
+            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> ☕ Unlimited Coffee Mode</li>
+            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> ⚡ +200% Debugging Speed</li>
+            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🧠 Algorithmic Thinking Boost</li>
+            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🐛 Bugs fear you now</li>
+        </ul>
+        <button onclick="closeKonamiModal()" class="w-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-mono font-medium text-sm py-2.5 rounded-lg transition-colors cursor-pointer">
+          Return to Reality
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==========================================
     // PORTFOLIO DYNAMIC DATA CONFIGURATION
@@ -1201,7 +1232,7 @@
         modal.classList.add('hidden');
       }, 300);
       // Only re-enable scrolling if the other modals aren't open
-      if(document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden')) {
+      if(document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden')) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1226,7 +1257,7 @@
         modal.classList.add('hidden');
       }, 300); // match transition duration
       // Only re-enable scrolling if the resume modal isn't open
-      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden')) {
+      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden')) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1255,7 +1286,7 @@
       setTimeout(() => {
         modal.classList.add('hidden');
       }, 300);
-      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden')) {
+      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden')) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1266,6 +1297,7 @@
         if (!document.getElementById('cSquareModal').classList.contains('hidden')) closeCSquareModal();
         if (!document.getElementById('resumeModal').classList.contains('hidden')) closeResumeModal();
         if (!document.getElementById('contactModal').classList.contains('hidden')) closeContactModal();
+        if (!document.getElementById('konamiModal').classList.contains('hidden')) closeKonamiModal();
       }
     });
     
@@ -1412,7 +1444,7 @@
     // --- EASTER EGGS & DEVELOPER FEATURES ---
 
     // 1. DevTools Console Easter Egg
-    console.log("%cWelcome Developer 👨‍💻\nLooks like you're inspecting the code. Let's build something amazing together!", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
+    console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
 
     // Shared Toast Function for notifications
     function showToast(message) {
@@ -1437,11 +1469,51 @@
     // 2. Konami Code Easter Egg
     const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
     let konamiIndex = 0;
+    
+    function openKonamiModal() {
+        const modal = document.getElementById('konamiModal');
+        const content = document.getElementById('konamiContent');
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeKonamiModal() {
+        const modal = document.getElementById('konamiModal');
+        const content = document.getElementById('konamiContent');
+        modal.classList.remove('opacity-100');
+        modal.classList.add('opacity-0');
+        content.classList.remove('scale-100');
+        content.classList.add('scale-95');
+        
+        // Remove visual effect
+        document.body.classList.remove('dev-mode-active');
+        
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300);
+        if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden')) {
+            document.body.style.overflow = 'auto';
+        }
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === konamiCode[konamiIndex] || e.key.toLowerCase() === konamiCode[konamiIndex]) {
         konamiIndex++;
         if (konamiIndex === konamiCode.length) {
-          showToast("🎉 Developer Mode Activated! You know the code.");
+          showToast("🚀 Developer Mode Activated");
+          
+          // Trigger visual effect
+          document.body.classList.add('dev-mode-active');
+          
+          // Open modal after a tiny delay
+          setTimeout(openKonamiModal, 500);
+          
           konamiIndex = 0;
         }
       } else {
