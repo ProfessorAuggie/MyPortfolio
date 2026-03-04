@@ -857,15 +857,15 @@
         <div class="space-y-4">
           <div>
             <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Subject</label>
-            <input type="text" id="modalSubject" value="Hello from your Portfolio!" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors">
+            <input type="text" id="modalSubject" oninput="updateMailtoLink()" value="Hello from your Portfolio!" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors">
           </div>
           <div>
             <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Message</label>
-            <textarea id="modalBody" rows="5" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors resize-none">Hi Vaibhav,&#10;&#10;I was looking at your portfolio and wanted to connect!&#10;&#10;</textarea>
+            <textarea id="modalBody" rows="5" oninput="updateMailtoLink()" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors resize-none">Hi Vaibhav,&#10;&#10;I was looking at your portfolio and wanted to connect!&#10;&#10;</textarea>
           </div>
-          <button onclick="sendMailFromModal()" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group mt-2">
+          <a id="mailtoLink" href="mailto:professorauggie@gmail.com?subject=Hello%20from%20your%20Portfolio!&body=Hi%20Vaibhav,%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20wanted%20to%20connect!%0A%0A" target="_top" onclick="setTimeout(closeContactModal, 300)" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group mt-2 cursor-pointer">
             <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Open Email Client
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -1267,21 +1267,17 @@
       if (e.target === this) closeContactModal();
     });
 
-    // Contact Form Logic - safely directs to mail client using direct window.location assignment
-    function sendMailFromModal() {
+    // Contact Form Logic - Direct native HTML link generation to bypass browser blocks
+    function updateMailtoLink() {
       const subjectText = document.getElementById('modalSubject').value;
       const bodyText = document.getElementById('modalBody').value;
       
       const subject = encodeURIComponent(subjectText);
       const body = encodeURIComponent(bodyText);
       
-      // Construct mailto string
+      // Update the href attribute natively
       const mailtoUrl = `mailto:professorauggie@gmail.com?subject=${subject}&body=${body}`;
-      
-      // Direct navigation (reliably triggers default mail app across mostly all browser environments)
-      window.location.assign(mailtoUrl);
-      
-      closeContactModal();
+      document.getElementById('mailtoLink').href = mailtoUrl;
     }
 
     function copyEmailToClipboard() {
