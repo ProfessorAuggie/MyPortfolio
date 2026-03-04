@@ -481,9 +481,9 @@
                 <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">Whether you have a question, a project idea, or just want to connect, my inbox is open.</p>
                 
                 <div class="flex flex-col gap-3 relative">
-                  <a href="mailto:professorauggie@gmail.com?subject=Hello%20from%20your%20Portfolio!&body=Hi%20Vaibhav,%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20wanted%20to%20connect!%0A%0A" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group">
+                  <button onclick="openContactModal()" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group">
                     <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Send "Hi" via Email
-                  </a>
+                  </button>
                   <button onclick="copyEmailToClipboard()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-sm flex items-center justify-center gap-2 hover:border-brand-500 dark:hover:border-brand-500 transition-colors">
                     <i class="fas fa-copy"></i> Copy Email Address
                   </button>
@@ -672,7 +672,7 @@
 
          <!-- Role: President -->
          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-50 dark:border-darkbg bg-purple-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-darkbg bg-purple-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                <i class="fas fa-crown text-sm"></i>
             </div>
             <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-darkcard p-6 rounded-2xl border border-slate-200 dark:border-slate-700/50 shadow-sm transition-all">
@@ -791,6 +791,34 @@
          </div>
       </div>
       
+    </div>
+  </div>
+
+  <!-- Contact Modal (Replaces direct mailto) -->
+  <div id="contactModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
+    <div onclick="event.stopPropagation()" class="relative w-full max-w-md bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="contactContent">
+      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+        <h3 class="text-lg font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-envelope text-brand-500"></i> Send Message</h3>
+        <button onclick="closeContactModal()" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Type your message below. It will open in your default email client ready to send!</p>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Subject</label>
+            <input type="text" id="modalSubject" value="Hello from your Portfolio!" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Message</label>
+            <textarea id="modalBody" rows="5" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors resize-none">Hi Vaibhav,&#10;&#10;I was looking at your portfolio and wanted to connect!&#10;&#10;</textarea>
+          </div>
+          <button onclick="sendMailFromModal()" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group mt-2">
+            <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Open Email Client
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1108,8 +1136,8 @@
       setTimeout(() => {
         modal.classList.add('hidden');
       }, 300);
-      // Only re-enable scrolling if the other modal isn't open
-      if(document.getElementById('cSquareModal').classList.contains('hidden')) {
+      // Only re-enable scrolling if the other modals aren't open
+      if(document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden')) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1134,7 +1162,36 @@
         modal.classList.add('hidden');
       }, 300); // match transition duration
       // Only re-enable scrolling if the resume modal isn't open
-      if(document.getElementById('resumeModal').classList.contains('hidden')) {
+      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden')) {
+          document.body.style.overflow = 'auto';
+      }
+    }
+    
+    // Contact Modal Logic
+    function openContactModal() {
+      const modal = document.getElementById('contactModal');
+      const content = document.getElementById('contactContent');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modal.classList.add('opacity-100');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }, 10);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      const content = document.getElementById('contactContent');
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0');
+      content.classList.remove('scale-100');
+      content.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden')) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1142,12 +1199,9 @@
     // Close modal on escape key
     document.addEventListener('keydown', function(event) {
       if (event.key === "Escape") {
-        if (!document.getElementById('cSquareModal').classList.contains('hidden')) {
-           closeCSquareModal();
-        }
-        if (!document.getElementById('resumeModal').classList.contains('hidden')) {
-           closeResumeModal();
-        }
+        if (!document.getElementById('cSquareModal').classList.contains('hidden')) closeCSquareModal();
+        if (!document.getElementById('resumeModal').classList.contains('hidden')) closeResumeModal();
+        if (!document.getElementById('contactModal').classList.contains('hidden')) closeContactModal();
       }
     });
     
@@ -1159,17 +1213,60 @@
     document.getElementById('cSquareModal').addEventListener('click', function(e) {
       if (e.target === this) closeCSquareModal();
     });
+    
+    document.getElementById('contactModal').addEventListener('click', function(e) {
+      if (e.target === this) closeContactModal();
+    });
 
-    // Copy Email Function
+    // Contact Form Logic - constructs mailto without native form submission to avoid security warning
+    function sendMailFromModal() {
+      const subjectText = document.getElementById('modalSubject').value;
+      const bodyText = document.getElementById('modalBody').value;
+      
+      const subject = encodeURIComponent(subjectText);
+      const body = encodeURIComponent(bodyText);
+      
+      // Construct mailto string
+      const mailtoUrl = `mailto:professorauggie@gmail.com?subject=${subject}&body=${body}`;
+      
+      // Create a hidden link and click it to bypass most popup/navigation blockers
+      const tempLink = document.createElement('a');
+      tempLink.href = mailtoUrl;
+      tempLink.target = '_blank';
+      tempLink.rel = 'noopener noreferrer';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+      
+      closeContactModal();
+    }
+
     function copyEmailToClipboard() {
       const email = 'professorauggie@gmail.com';
-      const el = document.createElement('textarea');
-      el.value = email;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
       
+      if (navigator.clipboard && window.isSecureContext) {
+          // Navigator clipboard api method
+          navigator.clipboard.writeText(email).then(() => showCopyStatus());
+      } else {
+          // Fallback for older browsers or non-secure contexts
+          const el = document.createElement('textarea');
+          el.value = email;
+          // Move outside of viewport
+          el.style.position = 'absolute';
+          el.style.left = '-9999px';
+          document.body.appendChild(el);
+          el.select();
+          try {
+              document.execCommand('copy');
+              showCopyStatus();
+          } catch (err) {
+              console.error('Failed to copy text', err);
+          }
+          document.body.removeChild(el);
+      }
+    }
+    
+    function showCopyStatus() {
       const status = document.getElementById('copyStatus');
       status.classList.remove('opacity-0');
       status.classList.add('opacity-100');
