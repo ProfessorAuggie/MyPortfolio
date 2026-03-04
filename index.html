@@ -527,6 +527,66 @@
       </div>
     </section>
 
+    <!-- Coding Progress Section -->
+    <section id="coding-progress" class="py-24">
+      <div class="reveal mb-12 flex flex-col gap-2">
+        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
+          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
+          <span class="flex-1 break-words">Coding Progress</span>
+        </h2>
+        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
+        <p class="text-slate-600 dark:text-slate-400 text-sm font-mono mt-2 ml-9 md:ml-10">Real-time statistics from coding platforms.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto gap-6">
+        
+        <!-- LeetCode Card -->
+        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300">
+          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
+            <i class="fas fa-code text-2xl text-[#ffa116]"></i>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">LeetCode</h3>
+          </div>
+          <div id="lc-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
+            <p class="animate-pulse">Loading...</p>
+          </div>
+        </div>
+
+        <!-- CodeChef Card -->
+        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300" style="transition-delay: 100ms;">
+          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
+            <i class="fas fa-utensils text-2xl text-[#5B4638] dark:text-slate-200"></i>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">CodeChef</h3>
+          </div>
+          <div id="cc-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
+            <p class="animate-pulse">Loading...</p>
+          </div>
+        </div>
+
+        <!-- GeeksforGeeks Card -->
+        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300" style="transition-delay: 200ms;">
+          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
+            <i class="fas fa-laptop-code text-2xl text-[#2f8D46]"></i>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">GeeksforGeeks</h3>
+          </div>
+          <div id="gfg-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
+            <p class="animate-pulse">Loading...</p>
+          </div>
+        </div>
+
+        <!-- GitHub Card -->
+        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300" style="transition-delay: 300ms;">
+          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
+            <i class="fab fa-github text-2xl text-slate-900 dark:text-white"></i>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">GitHub</h3>
+          </div>
+          <div id="gh-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
+            <p class="animate-pulse">Loading...</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- Coding Activity Section -->
     <section id="activity" class="py-24">
       <div class="reveal mb-12 flex flex-col gap-2">
@@ -1660,6 +1720,249 @@
       });
     }, observerOptions);
 
+    // ==========================================
+    // 3D TECH GALAXY VISUALIZATION
+    // ==========================================
+    function initTechGalaxy() {
+      const container = document.getElementById('galaxy-container');
+      const tooltip = document.getElementById('galaxy3DTooltip');
+      if (!container || typeof THREE === 'undefined') return;
+
+      // 1. Scene Setup
+      const scene = new THREE.Scene();
+      
+      // Calculate aspect ratio
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
+      camera.position.z = 45;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      // 2. Lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambientLight);
+      
+      const pointLight = new THREE.PointLight(0xffffff, 0.8);
+      pointLight.position.set(10, 20, 30);
+      scene.add(pointLight);
+
+      // 3. Galaxy Group
+      const galaxyGroup = new THREE.Group();
+      
+      // Scale down for mobile devices
+      if (window.innerWidth < 768) {
+          galaxyGroup.scale.set(0.6, 0.6, 0.6);
+      }
+      scene.add(galaxyGroup);
+
+      // 4. Center Node (Vaibhav Kushwaha)
+      const centerGeometry = new THREE.SphereGeometry(3.5, 32, 32);
+      const centerMaterial = new THREE.MeshPhongMaterial({ 
+          color: 0x4338ca, 
+          emissive: 0x312e81,
+          shininess: 100 
+      });
+      const centerMesh = new THREE.Mesh(centerGeometry, centerMaterial);
+      centerMesh.userData = { name: "Vaibhav Kushwaha" };
+      galaxyGroup.add(centerMesh);
+
+      // Outer glow for center node
+      const glowGeometry = new THREE.SphereGeometry(4.5, 32, 32);
+      const glowMaterial = new THREE.MeshBasicMaterial({ 
+          color: 0x6366f1, 
+          transparent: true, 
+          opacity: 0.2 
+      });
+      const glowMesh = new THREE.Mesh(glowGeometry, glowMaterial);
+      galaxyGroup.add(glowMesh);
+
+      // 5. Orbiting Nodes (Tech Stack)
+      const technologies = [
+          "Java", "C++", "Python", "JavaScript", "SQL", "Node.js",
+          "Express.js", "React.js", "FastAPI", "MongoDB", "PostgreSQL",
+          "MySQL", "Git", "Linux", "VS Code", "IntelliJ IDEA", "DSA"
+      ];
+      
+      const techMeshes = [];
+      const nodePositions = {};
+      
+      // Organize into 3 rings based on index
+      technologies.forEach((tech, index) => {
+          let radius, yOffset;
+          if (index < 5) { radius = 12; yOffset = (Math.random() - 0.5) * 4; }
+          else if (index < 11) { radius = 22; yOffset = (Math.random() - 0.5) * 8; }
+          else { radius = 32; yOffset = (Math.random() - 0.5) * 12; }
+          
+          const angle = (index / technologies.length) * Math.PI * 2 + (Math.random() * 0.5);
+          const x = Math.cos(angle) * radius;
+          const z = Math.sin(angle) * radius;
+          
+          const geom = new THREE.SphereGeometry(1.2, 16, 16);
+          const mat = new THREE.MeshPhongMaterial({ 
+              color: 0xa855f7, 
+              emissive: 0x4c1d95,
+              shininess: 50 
+          });
+          const mesh = new THREE.Mesh(geom, mat);
+          mesh.position.set(x, yOffset, z);
+          mesh.userData = { name: tech };
+          
+          galaxyGroup.add(mesh);
+          techMeshes.push(mesh);
+          nodePositions[tech] = mesh.position;
+      });
+
+      // 6. Connecting Lines (Relationships)
+      const connections = [
+          ["Java", "DSA"],
+          ["Node.js", "Express.js"],
+          ["JavaScript", "React.js"],
+          ["MongoDB", "Node.js"],
+          ["Python", "FastAPI"]
+      ];
+
+      const lineMaterial = new THREE.LineBasicMaterial({ 
+          color: 0x6366f1, 
+          transparent: true, 
+          opacity: 0.4 
+      });
+
+      connections.forEach(conn => {
+          const pos1 = nodePositions[conn[0]];
+          const pos2 = nodePositions[conn[1]];
+          if (pos1 && pos2) {
+              const points = [];
+              points.push(pos1);
+              points.push(pos2);
+              const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
+              const line = new THREE.Line(lineGeom, lineMaterial);
+              galaxyGroup.add(line);
+          }
+      });
+
+      // 7. Starfield Background
+      const starGeometry = new THREE.BufferGeometry();
+      const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.1 });
+      const starVertices = [];
+      for(let i=0; i<1000; i++) {
+          const x = (Math.random() - 0.5) * 200;
+          const y = (Math.random() - 0.5) * 200;
+          const z = (Math.random() - 0.5) * 200;
+          starVertices.push(x, y, z);
+      }
+      starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+      const stars = new THREE.Points(starGeometry, starMaterial);
+      scene.add(stars);
+
+      // 8. Interaction (Raycaster & Drag)
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2();
+      let hoveredNode = null;
+      let isDragging = false;
+      let previousMousePosition = { x: 0, y: 0 };
+
+      // Drag to rotate logic
+      container.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          previousMousePosition = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      container.addEventListener('mousemove', (e) => {
+          if(isDragging) {
+              const deltaX = e.clientX - previousMousePosition.x;
+              const deltaY = e.clientY - previousMousePosition.y;
+              galaxyGroup.rotation.y += deltaX * 0.005;
+              galaxyGroup.rotation.x += deltaY * 0.005;
+              previousMousePosition = { x: e.clientX, y: e.clientY };
+          }
+          
+          // Tooltip & Hover logic
+          const rect = container.getBoundingClientRect();
+          mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+          raycaster.setFromCamera(mouse, camera);
+          const intersects = raycaster.intersectObjects([centerMesh, ...techMeshes]);
+
+          if (intersects.length > 0) {
+              if (hoveredNode !== intersects[0].object) {
+                  if (hoveredNode) hoveredNode.scale.set(1, 1, 1);
+                  hoveredNode = intersects[0].object;
+                  hoveredNode.scale.set(1.5, 1.5, 1.5);
+                  container.style.cursor = 'pointer';
+                  
+                  // Show tooltip
+                  tooltip.textContent = hoveredNode.userData.name;
+                  tooltip.style.opacity = '1';
+              }
+              // Update tooltip position to follow mouse relative to container
+              tooltip.style.left = `${e.clientX - rect.left}px`;
+              tooltip.style.top = `${e.clientY - rect.top - 20}px`;
+          } else {
+              if (hoveredNode) {
+                  hoveredNode.scale.set(1, 1, 1);
+                  hoveredNode = null;
+                  container.style.cursor = 'grab';
+                  tooltip.style.opacity = '0';
+              }
+          }
+      });
+      
+      // Touch support for drag
+      container.addEventListener('touchstart', (e) => {
+          isDragging = true;
+          previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          // Hide tooltip on touch drag start
+          tooltip.style.opacity = '0';
+          if(hoveredNode) {
+              hoveredNode.scale.set(1,1,1);
+              hoveredNode = null;
+          }
+      }, {passive: true});
+      window.addEventListener('touchend', () => { isDragging = false; });
+      container.addEventListener('touchmove', (e) => {
+          if(isDragging) {
+              const deltaX = e.touches[0].clientX - previousMousePosition.x;
+              const deltaY = e.touches[0].clientY - previousMousePosition.y;
+              galaxyGroup.rotation.y += deltaX * 0.005;
+              galaxyGroup.rotation.x += deltaY * 0.005;
+              previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }
+      }, {passive: true});
+
+      // Handle Window Resize
+      window.addEventListener('resize', () => {
+          const newWidth = container.clientWidth;
+          const newHeight = container.clientHeight;
+          camera.aspect = newWidth / newHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(newWidth, newHeight);
+          
+          if (window.innerWidth < 768) {
+              galaxyGroup.scale.set(0.6, 0.6, 0.6);
+          } else {
+              galaxyGroup.scale.set(1, 1, 1);
+          }
+      });
+
+      // 9. Animation Loop
+      const animate = function () {
+          requestAnimationFrame(animate);
+          // Slow passive rotation
+          if (!isDragging) {
+              galaxyGroup.rotation.y += 0.002;
+              galaxyGroup.rotation.x += 0.0005;
+          }
+          renderer.render(scene, camera);
+      };
+
+      animate();
+    }
+
     // Initialize everything on load
     document.addEventListener('DOMContentLoaded', () => {
       // 1. Render dynamic HTML structures first
@@ -2113,247 +2416,69 @@
     }
 
     // ==========================================
-    // 3D TECH GALAXY VISUALIZATION
+    // CODING PROGRESS (LIVE API FETCH)
     // ==========================================
-    function initTechGalaxy() {
-      const container = document.getElementById('galaxy-container');
-      const tooltip = document.getElementById('galaxy3DTooltip');
-      if (!container || typeof THREE === 'undefined') return;
-
-      // 1. Scene Setup
-      const scene = new THREE.Scene();
-      
-      // Calculate aspect ratio
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-      const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
-      camera.position.z = 45;
-
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(window.devicePixelRatio);
-      container.appendChild(renderer.domElement);
-
-      // 2. Lights
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
-      scene.add(ambientLight);
-      
-      const pointLight = new THREE.PointLight(0xffffff, 0.8);
-      pointLight.position.set(10, 20, 30);
-      scene.add(pointLight);
-
-      // 3. Galaxy Group
-      const galaxyGroup = new THREE.Group();
-      
-      // Scale down for mobile devices
-      if (window.innerWidth < 768) {
-          galaxyGroup.scale.set(0.6, 0.6, 0.6);
+    async function fetchCodingStats() {
+      // 1. Fetch LeetCode
+      try {
+        const lcRes = await fetch('https://leetcode-stats-api.herokuapp.com/professorauggie');
+        const lcData = await lcRes.json();
+        if (lcData.status === "success") {
+          document.getElementById('lc-api-stats').innerHTML = `
+            <p>Total Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${lcData.totalSolved}</span></p>
+            <p>Ranking: <span class="text-slate-800 dark:text-slate-100 font-bold">${lcData.ranking}</span></p>
+          `;
+        } else { throw new Error('LC API Error'); }
+      } catch (err) {
+        document.getElementById('lc-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
       }
-      scene.add(galaxyGroup);
 
-      // 4. Center Node (Vaibhav Kushwaha)
-      const centerGeometry = new THREE.SphereGeometry(3.5, 32, 32);
-      const centerMaterial = new THREE.MeshPhongMaterial({ 
-          color: 0x4338ca, 
-          emissive: 0x312e81,
-          shininess: 100 
-      });
-      const centerMesh = new THREE.Mesh(centerGeometry, centerMaterial);
-      centerMesh.userData = { name: "Vaibhav Kushwaha" };
-      galaxyGroup.add(centerMesh);
-
-      // Outer glow for center node
-      const glowGeometry = new THREE.SphereGeometry(4.5, 32, 32);
-      const glowMaterial = new THREE.MeshBasicMaterial({ 
-          color: 0x6366f1, 
-          transparent: true, 
-          opacity: 0.2 
-      });
-      const glowMesh = new THREE.Mesh(glowGeometry, glowMaterial);
-      galaxyGroup.add(glowMesh);
-
-      // 5. Orbiting Nodes (Tech Stack)
-      const technologies = [
-          "Java", "C++", "Python", "JavaScript", "SQL", "Node.js",
-          "Express.js", "React.js", "FastAPI", "MongoDB", "PostgreSQL",
-          "MySQL", "Git", "Linux", "VS Code", "IntelliJ IDEA", "DSA"
-      ];
-      
-      const techMeshes = [];
-      const nodePositions = {};
-      
-      // Organize into 3 rings based on index
-      technologies.forEach((tech, index) => {
-          let radius, yOffset;
-          if (index < 5) { radius = 12; yOffset = (Math.random() - 0.5) * 4; }
-          else if (index < 11) { radius = 22; yOffset = (Math.random() - 0.5) * 8; }
-          else { radius = 32; yOffset = (Math.random() - 0.5) * 12; }
-          
-          const angle = (index / technologies.length) * Math.PI * 2 + (Math.random() * 0.5);
-          const x = Math.cos(angle) * radius;
-          const z = Math.sin(angle) * radius;
-          
-          const geom = new THREE.SphereGeometry(1.2, 16, 16);
-          const mat = new THREE.MeshPhongMaterial({ 
-              color: 0xa855f7, 
-              emissive: 0x4c1d95,
-              shininess: 50 
-          });
-          const mesh = new THREE.Mesh(geom, mat);
-          mesh.position.set(x, yOffset, z);
-          mesh.userData = { name: tech };
-          
-          galaxyGroup.add(mesh);
-          techMeshes.push(mesh);
-          nodePositions[tech] = mesh.position;
-      });
-
-      // 6. Connecting Lines (Relationships)
-      const connections = [
-          ["Java", "DSA"],
-          ["Node.js", "Express.js"],
-          ["JavaScript", "React.js"],
-          ["MongoDB", "Node.js"],
-          ["Python", "FastAPI"]
-      ];
-
-      const lineMaterial = new THREE.LineBasicMaterial({ 
-          color: 0x6366f1, 
-          transparent: true, 
-          opacity: 0.4 
-      });
-
-      connections.forEach(conn => {
-          const pos1 = nodePositions[conn[0]];
-          const pos2 = nodePositions[conn[1]];
-          if (pos1 && pos2) {
-              const points = [];
-              points.push(pos1);
-              points.push(pos2);
-              const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
-              const line = new THREE.Line(lineGeom, lineMaterial);
-              galaxyGroup.add(line);
-          }
-      });
-
-      // 7. Starfield Background
-      const starGeometry = new THREE.BufferGeometry();
-      const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.1 });
-      const starVertices = [];
-      for(let i=0; i<1000; i++) {
-          const x = (Math.random() - 0.5) * 200;
-          const y = (Math.random() - 0.5) * 200;
-          const z = (Math.random() - 0.5) * 200;
-          starVertices.push(x, y, z);
+      // 2. Fetch CodeChef
+      try {
+        const ccRes = await fetch('https://codechef-api.vercel.app/profauggie');
+        const ccData = await ccRes.json();
+        if (ccData.success) {
+          document.getElementById('cc-api-stats').innerHTML = `
+            <p>Current Rating: <span class="text-brand-600 dark:text-brand-400 font-bold">${ccData.currentRating}</span></p>
+            <p>Stars: <span class="text-yellow-500 font-bold">${ccData.stars}</span></p>
+          `;
+        } else { throw new Error('CC API Error'); }
+      } catch (err) {
+        document.getElementById('cc-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
       }
-      starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
-      const stars = new THREE.Points(starGeometry, starMaterial);
-      scene.add(stars);
 
-      // 8. Interaction (Raycaster & Drag)
-      const raycaster = new THREE.Raycaster();
-      const mouse = new THREE.Vector2();
-      let hoveredNode = null;
-      let isDragging = false;
-      let previousMousePosition = { x: 0, y: 0 };
+      // 3. Fetch GeeksforGeeks
+      try {
+        const gfgRes = await fetch('https://geeks-for-geeks-api.vercel.app/professorauggie');
+        const gfgData = await gfgRes.json();
+        if (gfgData.info) {
+          document.getElementById('gfg-api-stats').innerHTML = `
+            <p>Problems Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${gfgData.info.totalProblemsSolved}</span></p>
+            <p>Overall Coding Score: <span class="text-slate-800 dark:text-slate-100 font-bold">${gfgData.info.codingScore || 'N/A'}</span></p>
+          `;
+        } else { throw new Error('GFG API Error'); }
+      } catch (err) {
+        document.getElementById('gfg-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
+      }
 
-      // Drag to rotate logic
-      container.addEventListener('mousedown', (e) => {
-          isDragging = true;
-          previousMousePosition = { x: e.clientX, y: e.clientY };
-      });
-      window.addEventListener('mouseup', () => { isDragging = false; });
-      container.addEventListener('mousemove', (e) => {
-          if(isDragging) {
-              const deltaX = e.clientX - previousMousePosition.x;
-              const deltaY = e.clientY - previousMousePosition.y;
-              galaxyGroup.rotation.y += deltaX * 0.005;
-              galaxyGroup.rotation.x += deltaY * 0.005;
-              previousMousePosition = { x: e.clientX, y: e.clientY };
-          }
-          
-          // Tooltip & Hover logic
-          const rect = container.getBoundingClientRect();
-          mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-          raycaster.setFromCamera(mouse, camera);
-          const intersects = raycaster.intersectObjects([centerMesh, ...techMeshes]);
-
-          if (intersects.length > 0) {
-              if (hoveredNode !== intersects[0].object) {
-                  if (hoveredNode) hoveredNode.scale.set(1, 1, 1);
-                  hoveredNode = intersects[0].object;
-                  hoveredNode.scale.set(1.5, 1.5, 1.5);
-                  container.style.cursor = 'pointer';
-                  
-                  // Show tooltip
-                  tooltip.textContent = hoveredNode.userData.name;
-                  tooltip.style.opacity = '1';
-              }
-              // Update tooltip position to follow mouse relative to container
-              tooltip.style.left = `${e.clientX - rect.left}px`;
-              tooltip.style.top = `${e.clientY - rect.top - 20}px`;
-          } else {
-              if (hoveredNode) {
-                  hoveredNode.scale.set(1, 1, 1);
-                  hoveredNode = null;
-                  container.style.cursor = 'grab';
-                  tooltip.style.opacity = '0';
-              }
-          }
-      });
-      
-      // Touch support for drag
-      container.addEventListener('touchstart', (e) => {
-          isDragging = true;
-          previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          // Hide tooltip on touch drag start
-          tooltip.style.opacity = '0';
-          if(hoveredNode) {
-              hoveredNode.scale.set(1,1,1);
-              hoveredNode = null;
-          }
-      }, {passive: true});
-      window.addEventListener('touchend', () => { isDragging = false; });
-      container.addEventListener('touchmove', (e) => {
-          if(isDragging) {
-              const deltaX = e.touches[0].clientX - previousMousePosition.x;
-              const deltaY = e.touches[0].clientY - previousMousePosition.y;
-              galaxyGroup.rotation.y += deltaX * 0.005;
-              galaxyGroup.rotation.x += deltaY * 0.005;
-              previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          }
-      }, {passive: true});
-
-      // Handle Window Resize
-      window.addEventListener('resize', () => {
-          const newWidth = container.clientWidth;
-          const newHeight = container.clientHeight;
-          camera.aspect = newWidth / newHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(newWidth, newHeight);
-          
-          if (window.innerWidth < 768) {
-              galaxyGroup.scale.set(0.6, 0.6, 0.6);
-          } else {
-              galaxyGroup.scale.set(1, 1, 1);
-          }
-      });
-
-      // 9. Animation Loop
-      const animate = function () {
-          requestAnimationFrame(animate);
-          // Slow passive rotation
-          if (!isDragging) {
-              galaxyGroup.rotation.y += 0.002;
-              galaxyGroup.rotation.x += 0.0005;
-          }
-          renderer.render(scene, camera);
-      };
-
-      animate();
+      // 4. Fetch GitHub
+      try {
+        const ghRes = await fetch('https://api.github.com/users/ProfessorAuggie');
+        if (!ghRes.ok) throw new Error('GitHub API Error');
+        const ghData = await ghRes.json();
+        document.getElementById('gh-api-stats').innerHTML = `
+          <p>Public Repos: <span class="text-brand-600 dark:text-brand-400 font-bold">${ghData.public_repos}</span></p>
+          <p>Followers: <span class="text-slate-800 dark:text-slate-100 font-bold">${ghData.followers}</span></p>
+        `;
+      } catch (err) {
+        document.getElementById('gh-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
+      }
     }
+
+    // Initialize API calls on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchCodingStats();
+    });
 
   </script>
 </body>
