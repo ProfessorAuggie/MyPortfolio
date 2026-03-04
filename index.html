@@ -880,18 +880,20 @@
     </div>
   </div>
 
-  <!-- Global Hidden Terminal Overlay -->
-  <div id="globalTerminal" class="fixed bottom-0 left-0 w-full h-64 bg-slate-900/95 backdrop-blur-xl border-t border-brand-500 z-[10001] font-mono p-4 flex flex-col transition-transform duration-300 translate-y-full shadow-[0_-10px_40px_rgba(99,102,241,0.2)] hidden">
-    <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-2 shrink-0">
-      <span class="text-brand-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2"><i class="fas fa-terminal"></i> Global Terminal <span class="text-slate-500 text-[10px] normal-case">(ESC to close)</span></span>
-      <button onclick="toggleGlobalTerminal()" class="text-slate-400 hover:text-brand-400 transition-colors focus:outline-none"><i class="fas fa-times"></i></button>
-    </div>
-    <div id="globalTerminalOutput" class="flex-grow overflow-y-auto text-xs text-slate-300 space-y-2 mb-2 custom-scrollbar">
-      <div class="text-slate-400">Welcome to the hidden terminal. Type 'help' to see available commands.</div>
-    </div>
-    <div class="flex items-center shrink-0 text-sm">
-      <span class="text-green-400 mr-2">_</span>
-      <input type="text" id="globalTerminalInput" class="bg-transparent text-slate-200 outline-none w-full border-none focus:ring-0 text-xs placeholder-slate-600" placeholder="Type a command..." autocomplete="off" spellcheck="false">
+  <!-- Global Hidden Terminal Overlay (Centered Modal) -->
+  <div id="globalTerminal" class="fixed inset-0 z-[10003] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8 font-mono" onclick="if(event.target === this) toggleGlobalTerminal()">
+    <div id="globalTerminalContent" class="relative w-full max-w-2xl h-[60vh] min-h-[400px] bg-[#0f172a] rounded-xl shadow-2xl border border-brand-500 overflow-hidden flex flex-col scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center bg-slate-800/80 border-b border-slate-700 p-3 shrink-0">
+        <span class="text-brand-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2"><i class="fas fa-terminal"></i> Developer Terminal <span class="text-slate-500 text-[10px] normal-case">(ESC to close)</span></span>
+        <button onclick="toggleGlobalTerminal()" class="text-slate-400 hover:text-brand-400 transition-colors focus:outline-none"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="globalTerminalOutput" class="flex-grow overflow-y-auto text-sm text-slate-300 p-4 space-y-2 custom-scrollbar">
+        <div class="text-slate-400">Welcome to the hidden terminal. Type 'help' to see available commands.</div>
+      </div>
+      <div class="flex items-center shrink-0 text-sm bg-slate-950 p-4 border-t border-slate-800">
+        <span class="text-green-400 mr-3 font-bold">_</span>
+        <input type="text" id="globalTerminalInput" class="bg-transparent text-slate-200 outline-none w-full border-none focus:ring-0 placeholder-slate-600 font-mono" placeholder="Type a command..." autocomplete="off" spellcheck="false">
+      </div>
     </div>
   </div>
 
@@ -1232,7 +1234,7 @@
         modal.classList.add('hidden');
       }, 300);
       // Only re-enable scrolling if the other modals aren't open
-      if(document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden')) {
+      if(document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1257,7 +1259,7 @@
         modal.classList.add('hidden');
       }, 300); // match transition duration
       // Only re-enable scrolling if the resume modal isn't open
-      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden')) {
+      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1286,7 +1288,7 @@
       setTimeout(() => {
         modal.classList.add('hidden');
       }, 300);
-      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden')) {
+      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
           document.body.style.overflow = 'auto';
       }
     }
@@ -1497,7 +1499,7 @@
         setTimeout(() => {
             modal.classList.add('hidden');
         }, 300);
-        if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden')) {
+        if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
             document.body.style.overflow = 'auto';
         }
     }
@@ -1560,33 +1562,6 @@
       document.querySelectorAll('.count-up').forEach(el => observerCounters.observe(el));
     }, 500);
 
-    // 5. Hidden Terminal Commands
-    const miniTerminal = document.getElementById('miniTerminal');
-    const terminalOutput = document.getElementById('terminalOutput');
-    if (miniTerminal && terminalOutput) {
-      miniTerminal.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-          const cmd = this.value.toLowerCase().trim();
-          this.value = '';
-          let response = '';
-          switch(cmd) {
-            case 'help': response = 'Available cmds: help, about, skills, coffee'; break;
-            case 'about': response = 'I am Vaibhav Kushwaha, a Java & DSA Expert.'; break;
-            case 'skills': response = 'Java, C++, Python, SQL, JS, React, Node.js'; break;
-            case 'coffee': 
-              response = '☕ Brewing... Code compiling faster now.'; 
-              showToast('Coding speed increased by 200% 🚀'); 
-              break;
-            case '': break;
-            default: response = `Command not found: ${cmd}`;
-          }
-          if(response) {
-            terminalOutput.textContent = `> ${cmd}\n${response}`;
-          }
-        }
-      });
-    }
-
     // 6. Funny Loading Messages
     const loadingMsgs = [
       "Initializing Environment...", 
@@ -1644,23 +1619,46 @@
     // GLOBAL HIDDEN TERMINAL LOGIC (Ctrl + `)
     // ==========================================
     const globalTerminal = document.getElementById('globalTerminal');
+    const globalTerminalContent = document.getElementById('globalTerminalContent');
     const globalTerminalInput = document.getElementById('globalTerminalInput');
     const globalTerminalOutput = document.getElementById('globalTerminalOutput');
     let isGlobalTerminalOpen = false;
+
+    // Command History
+    const commandHistory = [];
+    let historyIndex = -1;
 
     function toggleGlobalTerminal() {
       isGlobalTerminalOpen = !isGlobalTerminalOpen;
       if (isGlobalTerminalOpen) {
         globalTerminal.classList.remove('hidden');
-        // trigger reflow for animation
-        void globalTerminal.offsetWidth;
-        globalTerminal.classList.remove('translate-y-full');
-        globalTerminalInput.focus();
+        setTimeout(() => {
+          globalTerminal.classList.remove('opacity-0');
+          globalTerminal.classList.add('opacity-100');
+          if (globalTerminalContent) {
+              globalTerminalContent.classList.remove('scale-95');
+              globalTerminalContent.classList.add('scale-100');
+          }
+          globalTerminalInput.focus();
+        }, 10);
+        document.body.style.overflow = 'hidden';
       } else {
-        globalTerminal.classList.add('translate-y-full');
+        globalTerminal.classList.remove('opacity-100');
+        globalTerminal.classList.add('opacity-0');
+        if (globalTerminalContent) {
+            globalTerminalContent.classList.remove('scale-100');
+            globalTerminalContent.classList.add('scale-95');
+        }
         setTimeout(() => {
           globalTerminal.classList.add('hidden');
         }, 300);
+        // Only re-enable scrolling if other modals are closed
+        if(document.getElementById('resumeModal').classList.contains('hidden') && 
+           document.getElementById('cSquareModal').classList.contains('hidden') && 
+           document.getElementById('contactModal').classList.contains('hidden') && 
+           document.getElementById('konamiModal').classList.contains('hidden')) {
+            document.body.style.overflow = 'auto';
+        }
       }
     }
 
@@ -1679,24 +1677,29 @@
     if (globalTerminalInput) {
       globalTerminalInput.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') {
-          const cmd = this.value.trim().toLowerCase();
+          const cmd = this.value.trim();
+          const lowerCmd = cmd.toLowerCase();
           this.value = '';
-          if (!cmd) return;
+          if (!lowerCmd) return;
+
+          // Add to history
+          commandHistory.push(cmd);
+          historyIndex = commandHistory.length;
 
           // Echo command
           const cmdElement = document.createElement('div');
-          cmdElement.innerHTML = `<span class="text-green-400">guest@portfolio:~_</span> ${cmd}`;
+          cmdElement.innerHTML = `<span class="text-green-400 font-bold">guest@portfolio:~></span> <span class="text-slate-100">${cmd}</span>`;
           globalTerminalOutput.appendChild(cmdElement);
 
           // Handle response
           const responseElement = document.createElement('div');
-          responseElement.className = 'text-brand-300 mb-2 mt-1 ml-4 border-l border-slate-700 pl-2';
+          responseElement.className = 'text-brand-300 mb-4 mt-1 ml-4 border-l-2 border-slate-700 pl-3 py-1';
           
           let response = '';
 
-          switch(cmd) {
+          switch(lowerCmd) {
             case 'help':
-              response = 'Available commands:<br>  <span class="text-slate-200">whoami</span><br>  <span class="text-slate-200">skills</span><br>  <span class="text-slate-200">projects</span><br>  <span class="text-slate-200">experience</span><br>  <span class="text-slate-200">coffee</span><br>  <span class="text-slate-200">achievements</span><br>  <span class="text-slate-200">hire-me</span><br>  <span class="text-slate-200">contact</span><br>  <span class="text-slate-200">clear</span>';
+              response = 'Available commands:<br>  <span class="text-slate-200 font-bold">whoami</span><br>  <span class="text-slate-200 font-bold">skills</span><br>  <span class="text-slate-200 font-bold">projects</span><br>  <span class="text-slate-200 font-bold">experience</span><br>  <span class="text-slate-200 font-bold">coffee</span><br>  <span class="text-slate-200 font-bold">achievements</span><br>  <span class="text-slate-200 font-bold">hire-me</span><br>  <span class="text-slate-200 font-bold">contact</span><br>  <span class="text-slate-200 font-bold">clear</span>';
               break;
             case 'whoami':
               response = 'Vaibhav Kushwaha — Backend Developer, Java & DSA Specialist.';
@@ -1714,12 +1717,17 @@
               response = 'Navigating to experience...';
               setTimeout(toggleGlobalTerminal, 800);
               break;
+            case 'contact':
+              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+              response = 'Navigating to contact...';
+              setTimeout(toggleGlobalTerminal, 800);
+              break;
             case 'coffee':
               response = '☕ Coffee brewed. Coding speed increased by 200%.';
               showToast('Coding speed increased by 200% 🚀');
               break;
             case 'achievements':
-              response = '1000+ DSA problems solved • Organized coding contests • Built strong coding communities.';
+              response = '1000+ DSA problems solved • Organized coding contests • Built coding communities.';
               break;
             case 'hire-me':
               document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
@@ -1727,16 +1735,11 @@
               showToast("Let's build something amazing together 🚀");
               setTimeout(toggleGlobalTerminal, 800);
               break;
-            case 'contact':
-              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-              response = 'Navigating to contact...';
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
             case 'clear':
               globalTerminalOutput.innerHTML = '';
               return;
             default:
-              responseElement.className = 'text-red-400 mb-2 mt-1 ml-4 border-l border-slate-700 pl-2';
+              responseElement.className = 'text-red-400 mb-4 mt-1 ml-4 border-l-2 border-red-900/50 pl-3 py-1';
               response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
           }
 
@@ -1745,6 +1748,21 @@
           
           // Scroll to bottom
           globalTerminalOutput.scrollTop = globalTerminalOutput.scrollHeight;
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (historyIndex > 0) {
+                historyIndex--;
+                this.value = commandHistory[historyIndex];
+            }
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (historyIndex < commandHistory.length - 1) {
+                historyIndex++;
+                this.value = commandHistory[historyIndex];
+            } else {
+                historyIndex = commandHistory.length;
+                this.value = '';
+            }
         }
       });
     }
