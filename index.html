@@ -578,6 +578,29 @@
     <!-- Activity Tooltip -->
     <div id="activityTooltip" class="fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap"></div>
 
+    <!-- Live Coding Profiles Dashboard -->
+    <section id="live-coding-dashboard" class="py-24">
+      <div class="reveal mb-12 flex flex-col gap-2">
+        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
+          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
+          <span class="flex-1 break-words">Coding Profiles Dashboard</span>
+        </h2>
+        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
+        <div class="flex items-center gap-3 mt-2 ml-9 md:ml-10">
+            <p class="text-slate-600 dark:text-slate-400 text-sm font-mono break-words">My competitive programming activity across platforms.</p>
+            <span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800 uppercase tracking-wider shrink-0 shadow-sm">
+                <span class="animate-pulse">●</span> Live Data
+            </span>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto">
+        <div id="live-profiles-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Dynamically populated live cards will be injected here -->
+        </div>
+      </div>
+    </section>
+
     <!-- Coding Dashboard Section -->
     <section id="dashboard" class="py-24">
       <div class="reveal mb-12 flex flex-col gap-2">
@@ -1832,6 +1855,110 @@
     setTimeout(() => {
       showToast("👋 Still here? Let's build something amazing together.");
     }, 20000);
+
+    // ==========================================
+    // LIVE CODING PROFILES DASHBOARD
+    // ==========================================
+    const LIVE_PROFILES = [
+        { id: 'github', name: 'GitHub', username: 'ProfessorAuggie', link: 'https://github.com/ProfessorAuggie', icon: 'fab fa-github', color: 'text-slate-800 dark:text-white', borderAccent: 'border-slate-300 dark:border-slate-600', fetchFn: fetchGitHubStats },
+        { id: 'leetcode', name: 'LeetCode', username: 'professorauggie', link: 'https://leetcode.com/professorauggie', icon: 'fas fa-code', color: 'text-[#ffa116]', borderAccent: 'border-[#ffa116]/50', fetchFn: fetchLeetCodeStats },
+        { id: 'gfg', name: 'GeeksforGeeks', username: 'professorauggie', link: 'https://auth.geeksforgeeks.org/user/professorauggie', icon: 'fas fa-laptop-code', color: 'text-[#2f8D46]', borderAccent: 'border-[#2f8D46]/50', fetchFn: fetchGenericFallback },
+        { id: 'codechef', name: 'CodeChef', username: 'profauggie', link: 'https://www.codechef.com/users/profauggie', icon: 'fas fa-utensils', color: 'text-[#5B4638]', borderAccent: 'border-[#5B4638]/50', fetchFn: fetchGenericFallback },
+        { id: 'hackerrank', name: 'HackerRank', username: 'professorauggie', link: 'https://www.hackerrank.com/profile/professorauggie', icon: 'fab fa-hackerrank', color: 'text-[#00EA64]', borderAccent: 'border-[#00EA64]/50', fetchFn: fetchGenericFallback },
+        { id: 'hackerearth', name: 'HackerEarth', username: 'professorauggie', link: 'https://www.hackerearth.com/@professorauggie', icon: 'fas fa-globe', color: 'text-[#323754]', borderAccent: 'border-[#323754]/50', fetchFn: fetchGenericFallback },
+        { id: 'code360', name: 'Code360', username: 'ProfessorAuggie', link: 'https://www.codingninjas.com/studio/profile/ProfessorAuggie', icon: 'fas fa-user-ninja', color: 'text-[#F05A28]', borderAccent: 'border-[#F05A28]/50', fetchFn: fetchGenericFallback },
+        { id: 'codolio', name: 'Codolio', username: 'ProfessorAuggie', link: 'https://codolio.com/profile/ProfessorAuggie', icon: 'fas fa-chart-pie', color: 'text-[#8B5CF6]', borderAccent: 'border-[#8B5CF6]/50', fetchFn: fetchGenericFallback }
+    ];
+
+    async function fetchGitHubStats() {
+        try {
+            const res = await fetch('https://api.github.com/users/ProfessorAuggie');
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            return [
+                { label: 'Public Repos', value: data.public_repos },
+                { label: 'Followers', value: data.followers },
+                { label: 'Following', value: data.following }
+            ];
+        } catch (error) { return null; }
+    }
+
+    async function fetchLeetCodeStats() {
+        try {
+            const res = await fetch('https://alfa-leetcode-api.onrender.com/ProfessorAuggie');
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            return [
+                { label: 'Total Solved', value: data.totalSolved || '0' },
+                { label: 'Easy/Med/Hard', value: `${data.easySolved || 0}/${data.mediumSolved || 0}/${data.hardSolved || 0}` },
+                { label: 'Ranking', value: data.ranking || 'N/A' }
+            ];
+        } catch (error) { return null; }
+    }
+
+    async function fetchGenericFallback() {
+        // Simulates fetch failure for platforms without public CORS-enabled APIs
+        return new Promise(resolve => setTimeout(() => resolve(null), 800));
+    }
+
+    async function initLiveProfilesDashboard() {
+        const container = document.getElementById('live-profiles-container');
+        if (!container) return;
+
+        // Initial Placeholder Render
+        container.innerHTML = LIVE_PROFILES.map((p, index) => `
+            <div id="live-card-${p.id}" class="reveal active glow-hover bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 flex flex-col h-full transition-all duration-300 relative overflow-hidden" style="transition-delay: ${index * 50}ms;">
+                <div class="absolute top-0 left-0 w-full h-1 ${p.borderAccent}"></div>
+                <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-lg ${p.color} border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
+                        <i class="${p.icon}"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm tracking-tight break-words">${p.name}</h4>
+                        <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">@${p.username}</p>
+                    </div>
+                </div>
+                <div class="flex-grow flex flex-col justify-center items-center py-4 space-y-2" id="live-stats-${p.id}">
+                    <i class="fas fa-circle-notch animate-spin text-slate-300 dark:text-slate-600 text-xl mb-1"></i>
+                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Fetching...</span>
+                </div>
+                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="w-full py-2 mt-4 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-mono font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 group cursor-pointer">
+                    View Profile <i class="fas fa-external-link-alt group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                </a>
+            </div>
+        `).join('');
+
+        // Fetch and Update Logic
+        for (const profile of LIVE_PROFILES) {
+            const statsContainer = document.getElementById(`live-stats-${profile.id}`);
+            const statsData = await profile.fetchFn();
+            
+            if (statsData) {
+                statsContainer.className = 'flex-grow flex flex-col justify-center space-y-3 mb-2 mt-2';
+                statsContainer.innerHTML = statsData.map(stat => `
+                    <div class="flex justify-between items-center border-b border-slate-50 dark:border-slate-800/50 pb-1 last:border-0 last:pb-0">
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider break-words">${stat.label}</span>
+                        <span class="text-xs font-bold text-slate-800 dark:text-slate-200 break-words">${stat.value}</span>
+                    </div>
+                `).join('');
+            } else {
+                statsContainer.className = 'flex-grow flex flex-col justify-center items-center py-4';
+                statsContainer.innerHTML = `
+                    <i class="fas fa-exclamation-circle text-slate-300 dark:text-slate-600 text-lg mb-2"></i>
+                    <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-wider">Live data unavailable</span>
+                `;
+            }
+        }
+    }
+
+    // Call initLiveProfilesDashboard immediately on load and set up interval
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            initLiveProfilesDashboard();
+            // Refresh every 5 minutes (300000ms)
+            setInterval(initLiveProfilesDashboard, 300000);
+        }, 1500); // Small delay to let the rest of the page render smoothly
+    });
 
     // ==========================================
     // GLOBAL HIDDEN TERMINAL LOGIC (Ctrl + `)
