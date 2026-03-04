@@ -234,15 +234,18 @@
         <!-- Text Content -->
         <div class="max-w-3xl flex-grow text-center md:text-left">
           <p class="text-brand-600 dark:text-brand-400 font-mono text-sm mb-3 tracking-wider uppercase flex items-center justify-center md:justify-start gap-2">
-            <i class="fas fa-circle-notch text-brand-600 dark:text-brand-400 animate-spin shrink-0"></i> <span class="break-words">Initializing Environment...</span>
+            <i class="fas fa-circle-notch text-brand-600 dark:text-brand-400 animate-spin shrink-0"></i> <span id="loadingMsg" class="break-words">Initializing Environment...</span>
           </p>
           <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 tracking-tight text-slate-900 dark:text-white break-words">
             Hi, I'm <br class="hidden md:block"/>
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400">Vaibhav Kushwaha</span>
           </h1>
-          <h2 class="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-6 h-8 font-mono flex items-center justify-center md:justify-start">
+          <h2 class="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-2 h-8 font-mono flex items-center justify-center md:justify-start">
             <span class="mr-2 text-brand-600 dark:text-brand-500 shrink-0">></span> <span id="typing" class="text-brand-600 dark:text-brand-500 font-semibold cursor break-words"></span>
           </h2>
+          <!-- Random Developer Quote Element -->
+          <p id="devQuote" class="text-xs text-brand-500 dark:text-brand-400 font-mono italic mb-6 h-4 flex justify-center md:justify-start"></p>
+
           <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl leading-relaxed mx-auto md:mx-0">
             Backend-focused Java Developer specializing in Data Structures, Algorithms, and scalable system design. Passionate about building high-performance applications, organizing tech events, and fostering a strong coding culture.
           </p>
@@ -273,9 +276,28 @@
                class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono">
                <i class="fas fa-download text-base shrink-0"></i> Download
             </a>
+            <!-- Fun Coffee Button -->
+            <button onclick="showToast('Coding speed increased by 200%. 🚀')" class="px-6 py-3 border border-amber-700/50 text-amber-700 dark:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 backdrop-blur-sm font-mono shadow-sm">
+              <i class="fas fa-coffee shrink-0"></i> Brew Coffee
+            </button>
           </div>
-        </div>
 
+          <!-- Hidden Terminal -->
+          <div class="mt-8 max-w-lg w-full bg-slate-900 rounded-lg p-3 shadow-inner border border-slate-700 hidden md:block mx-auto md:mx-0 text-left">
+             <div class="flex items-center gap-2 mb-2 border-b border-slate-700 pb-2">
+               <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+               <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+               <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+               <span class="text-[10px] text-slate-500 font-mono ml-2">guest@portfolio:~</span>
+             </div>
+             <div class="flex items-center text-sm font-mono">
+               <span class="text-green-400 mr-2">$</span>
+               <input type="text" id="miniTerminal" class="bg-transparent text-slate-200 outline-none w-full placeholder-slate-600 border-none focus:ring-0" placeholder="Type 'help'..." autocomplete="off">
+             </div>
+             <p id="terminalOutput" class="text-xs font-mono text-brand-400 mt-2 min-h-[16px] whitespace-pre-wrap empty:hidden"></p>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -337,15 +359,15 @@
             <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Solved <strong>1000+ Data Structures and Algorithms</strong> problems across competitive programming platforms.</span>
+                <span class="break-words">Solved <strong><span class="count-up text-brand-500 dark:text-brand-400" data-target="1000">0</span>+ Data Structures and Algorithms</strong> problems across competitive programming platforms.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Organized <strong>10+ coding contests</strong> impacting <strong>1000+ students</strong> as a tech event organizer.</span>
+                <span class="break-words">Organized <strong><span class="count-up text-purple-500 dark:text-purple-400" data-target="10">0</span>+ coding contests</strong> impacting <strong><span class="count-up text-purple-500 dark:text-purple-400" data-target="1000">0</span>+ students</strong> as a tech event organizer.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Led a <strong>4000+ member</strong> technical community as Secretary of C Square Club.</span>
+                <span class="break-words">Led a <strong><span class="count-up text-pink-500 dark:text-pink-400" data-target="4000">0</span>+ member</strong> technical community as Secretary of C Square Club.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
@@ -617,6 +639,9 @@
       <i class="fas fa-terminal shrink-0"></i> <span class="break-words">Built with passion by a Java & DSA Expert.</span>
     </p>
   </footer>
+  
+  <!-- Global Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[10000] flex flex-col gap-3 pointer-events-none"></div>
 
   <!-- Resume Modal -->
   <div id="resumeModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
@@ -1218,7 +1243,7 @@
       if (e.target === this) closeContactModal();
     });
 
-    // Contact Form Logic - safely directs to mail client
+    // Contact Form Logic - safely directs to mail client using direct window.location assignment
     function sendMailFromModal() {
       const subjectText = document.getElementById('modalSubject').value;
       const bodyText = document.getElementById('modalBody').value;
@@ -1229,8 +1254,8 @@
       // Construct mailto string
       const mailtoUrl = `mailto:professorauggie@gmail.com?subject=${subject}&body=${body}`;
       
-      // Direct navigation
-      window.location.href = mailtoUrl;
+      // Direct navigation (reliably triggers default mail app across mostly all browser environments)
+      window.location.assign(mailtoUrl);
       
       closeContactModal();
     }
@@ -1344,6 +1369,165 @@
       const progress = (scrollTop / docHeight) * 100;
       document.getElementById("progressBar").style.width = progress + "%";
     });
+
+    // --- EASTER EGGS & DEVELOPER FEATURES ---
+
+    // 1. DevTools Console Easter Egg
+    console.log("%cWelcome Developer 👨‍💻\nLooks like you're inspecting the code. Let's build something amazing together!", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
+
+    // Shared Toast Function for notifications
+    function showToast(message) {
+      let container = document.getElementById('toastContainer');
+      if (!container) return;
+      
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-lg shadow-2xl font-mono text-sm transform transition-all duration-500 translate-y-10 opacity-0 flex items-center gap-3 border border-slate-700 dark:border-slate-200';
+      toast.innerHTML = `<i class="fas fa-terminal text-brand-500"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => toast.classList.remove('translate-y-10', 'opacity-0'), 10);
+      
+      // Animate out
+      setTimeout(() => {
+        toast.classList.add('translate-y-10', 'opacity-0');
+        setTimeout(() => toast.remove(), 500);
+      }, 4000);
+    }
+
+    // 2. Konami Code Easter Egg
+    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let konamiIndex = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === konamiCode[konamiIndex] || e.key.toLowerCase() === konamiCode[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konamiCode.length) {
+          showToast("🎉 Developer Mode Activated! You know the code.");
+          konamiIndex = 0;
+        }
+      } else {
+        konamiIndex = 0;
+      }
+    });
+
+    // 3. Random Developer Quotes
+    const quotes = [
+      "// 'It works on my machine.'", 
+      "// 'To understand recursion, one must first understand recursion.'", 
+      "// 'There are 10 types of people: those who understand binary, and those who don't.'", 
+      "// 'Ctrl+C, Ctrl+V: The developer's secret weapon.'",
+      "// 'I write code to solve problems I created by writing code.'"
+    ];
+    const quoteEl = document.getElementById('devQuote');
+    if(quoteEl) quoteEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+    // 4. Animated Achievement Counters
+    const observerCounters = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = parseInt(entry.target.getAttribute('data-target'));
+          const duration = 2000;
+          const step = Math.max(1, Math.floor(target / (duration / 16)));
+          let current = 0;
+          const updateCounter = () => {
+            current += step;
+            if (current >= target) {
+              entry.target.textContent = target;
+            } else {
+              entry.target.textContent = current;
+              requestAnimationFrame(updateCounter);
+            }
+          };
+          requestAnimationFrame(updateCounter);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    // Slight delay to ensure dynamic content is injected before querying
+    setTimeout(() => {
+      document.querySelectorAll('.count-up').forEach(el => observerCounters.observe(el));
+    }, 500);
+
+    // 5. Hidden Terminal Commands
+    const miniTerminal = document.getElementById('miniTerminal');
+    const terminalOutput = document.getElementById('terminalOutput');
+    if (miniTerminal && terminalOutput) {
+      miniTerminal.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          const cmd = this.value.toLowerCase().trim();
+          this.value = '';
+          let response = '';
+          switch(cmd) {
+            case 'help': response = 'Available cmds: help, about, skills, coffee'; break;
+            case 'about': response = 'I am Vaibhav Kushwaha, a Java & DSA Expert.'; break;
+            case 'skills': response = 'Java, C++, Python, SQL, JS, React, Node.js'; break;
+            case 'coffee': 
+              response = '☕ Brewing... Code compiling faster now.'; 
+              showToast('Coding speed increased by 200% 🚀'); 
+              break;
+            case '': break;
+            default: response = `Command not found: ${cmd}`;
+          }
+          if(response) {
+            terminalOutput.textContent = `> ${cmd}\n${response}`;
+          }
+        }
+      });
+    }
+
+    // 6. Funny Loading Messages
+    const loadingMsgs = [
+      "Initializing Environment...", 
+      "Compiling caffeine...", 
+      "Feeding bugs to debugger...", 
+      "Summoning StackOverflow wisdom...", 
+      "Launching developer brain..."
+    ];
+    let msgIdx = 0;
+    setInterval(() => {
+      msgIdx = (msgIdx + 1) % loadingMsgs.length;
+      const el = document.getElementById('loadingMsg');
+      if(el) el.textContent = loadingMsgs[msgIdx];
+    }, 3000);
+
+    // 7. Mouse Glow Cursor
+    document.addEventListener('mousemove', function(e) {
+      const dot = document.createElement('div');
+      dot.className = 'fixed w-1.5 h-1.5 rounded-full bg-brand-500 pointer-events-none z-[9999]';
+      dot.style.left = (e.clientX - 3) + 'px';
+      dot.style.top = (e.clientY - 3) + 'px';
+      dot.style.opacity = '0.5';
+      dot.style.transition = 'all 0.5s ease-out';
+      document.body.appendChild(dot);
+      
+      // Force reflow
+      void dot.offsetWidth;
+      
+      dot.style.opacity = '0';
+      dot.style.transform = 'scale(3)';
+      
+      setTimeout(() => {
+        if(dot.parentNode) dot.remove();
+      }, 500);
+    });
+
+    // 8. Secret Scroll Easter Egg
+    let scrollStartTime = null;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY === 0) scrollStartTime = Date.now();
+      if ((window.innerHeight + Math.ceil(window.scrollY)) >= document.body.offsetHeight - 50) {
+        if (scrollStartTime && (Date.now() - scrollStartTime < 1500)) {
+          showToast("🚀 You scroll fast... just like your code.");
+          scrollStartTime = null; // reset
+        }
+      }
+    });
+
+    // 10. Hidden Recruiter Message
+    setTimeout(() => {
+      showToast("👋 Still here? Let's build something amazing together.");
+    }, 20000);
   </script>
 </body>
 </html>
