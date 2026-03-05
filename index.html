@@ -313,9 +313,9 @@
                class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono">
                <i class="fas fa-download text-base shrink-0" aria-hidden="true"></i> Download Resume
             </a>
-            <!-- Fun Coffee Button -->
-            <button onclick="showToast('Coding speed increased by 200%. 🚀')" class="px-6 py-3 border border-amber-700/50 text-amber-700 dark:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 backdrop-blur-sm font-mono shadow-sm" aria-label="Brew Coffee">
-              <i class="fas fa-coffee shrink-0" aria-hidden="true"></i> Brew Coffee
+            <!-- Let's Talk Tech Button -->
+            <button onclick="handleTalkTechClick(this)" class="px-6 py-3 border border-amber-700/50 text-amber-700 dark:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 backdrop-blur-sm font-mono shadow-sm" aria-label="Let's Talk Tech">
+              <i class="fas fa-comments shrink-0" aria-hidden="true"></i> Let's Talk Tech
             </button>
           </div>
 
@@ -1542,6 +1542,21 @@
         status.classList.remove('opacity-100');
         status.classList.add('opacity-0');
       }, 2000);
+    }
+
+    // Interactive Button Click Action
+    function handleTalkTechClick(btn) {
+      showToast("Open to discussing tech, academics, innovative projects, events, and meaningful ideas with curious and elite minds. 🚀 Let's connect and build something impactful.");
+      
+      const contactSection = document.getElementById('contact');
+      if(contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      
+      btn.classList.add('scale-95', 'ring-2', 'ring-amber-500', 'shadow-[0_0_15px_rgba(245,158,11,0.5)]');
+      setTimeout(() => {
+          btn.classList.remove('scale-95', 'ring-2', 'ring-amber-500', 'shadow-[0_0_15px_rgba(245,158,11,0.5)]');
+      }, 300);
     }
 
     // Typing Animation
