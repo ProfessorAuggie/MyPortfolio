@@ -61,8 +61,14 @@
     }
   </script>
 
-  <style>
-    /* Custom Styles & Utilities */
+  <!-- Reusable Tailwind Components & Custom CSS -->
+  <style type="text/tailwindcss">
+    @layer components {
+      .base-card {
+        @apply bg-white dark:bg-darkcard rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 transition-all duration-300;
+      }
+    }
+    
     html, body { 
       scroll-behavior: smooth;
       width: 100%;
@@ -72,7 +78,7 @@
     
     .cursor::after {
       content: '|';
-      color: #6366f1; /* brand 500 */
+      color: #6366f1;
       animation: blink 1s step-start infinite;
     }
     
@@ -80,7 +86,6 @@
       50% { opacity: 0; }
     }
 
-    /* Glassmorphism utility */
     .glass {
       background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(12px);
@@ -94,7 +99,6 @@
       box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
 
-    /* Developer Tech Grid Background */
     .tech-grid {
       background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
       background-size: 32px 32px;
@@ -102,7 +106,6 @@
       -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
     }
 
-    /* Scroll reveal transitions */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
@@ -113,18 +116,15 @@
       transform: translateY(0);
     }
 
-    /* Glowing Card Hover */
     .glow-hover:hover {
       box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.15);
       border-color: rgba(99, 102, 241, 0.3);
     }
 
-    /* Timeline Styles */
     .timeline-dot {
       box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
     }
     
-    /* Custom Scrollbar for Modal */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -139,7 +139,6 @@
       background: rgba(99, 102, 241, 0.7); 
     }
     
-    /* Light mode scrollbar overrides */
     .light ::-webkit-scrollbar-track {
       background: #f8fafc;
     }
@@ -150,7 +149,6 @@
       background: #94a3b8;
     }
 
-    /* Developer Mode Effect */
     body.dev-mode-active {
         animation: hue-rotate 3s linear infinite;
     }
@@ -280,7 +278,7 @@
             <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono">
               <i class="fab fa-github text-base shrink-0"></i> GitHub Profile
             </a>
-            <button onclick="openResumeModal()"
+            <button onclick="openModal('resumeModal')"
                class="px-6 py-3 bg-white dark:bg-slate-800 border border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-slate-700 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono cursor-pointer shadow-sm">
                <i class="fas fa-eye shrink-0"></i> View Resume
             </button>
@@ -320,13 +318,7 @@
 
     <!-- About & Skills Section -->
     <section id="about" class="py-24">
-      <div class="reveal mb-12 flex flex-col gap-2">
-        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
-          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
-          <span class="flex-1 break-words">About Me</span>
-        </h2>
-        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
-      </div>
+      <div class="dynamic-header" data-title="About Me"></div>
 
       <div class="reveal mb-12 max-w-3xl">
         <p class="text-slate-600 dark:text-slate-400 text-base md:text-lg leading-relaxed mb-8">
@@ -351,7 +343,7 @@
         <!-- Education, Achievements & Fun Facts Column -->
         <div class="lg:col-span-5 flex flex-col gap-8">
           <!-- Education Card -->
-          <div class="reveal glow-hover bg-white dark:bg-darkcard p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 transition-all duration-300 relative overflow-hidden">
+          <div class="reveal base-card p-8 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-1 h-full bg-brand-500"></div>
             <div class="w-10 h-10 bg-brand-50 dark:bg-brand-900/20 rounded-lg flex items-center justify-center mb-6 border border-brand-100 dark:border-brand-800/50">
               <i class="fas fa-graduation-cap text-lg text-brand-600 dark:text-brand-500"></i>
@@ -382,11 +374,10 @@
                 </p>
               </div>
             </div>
-
           </div>
 
           <!-- Achievements Card -->
-          <div class="reveal glow-hover bg-white dark:bg-darkcard p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700/50 transition-all duration-300 relative overflow-hidden" style="transition-delay: 100ms;">
+          <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 100ms;">
             <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
             <div class="w-12 h-12 bg-purple-50 dark:bg-purple-900/20 rounded-xl flex items-center justify-center mb-6 border border-purple-200 dark:border-purple-800">
               <i class="fas fa-trophy text-2xl text-purple-600 dark:text-purple-400"></i>
@@ -395,15 +386,15 @@
             <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Solved <strong><span class="count-up text-brand-500 dark:text-brand-400" data-target="1000">0</span>+ Data Structures and Algorithms</strong> problems across competitive programming platforms.</span>
+                <span class="break-words">Solved <strong>1000+ Data Structures and Algorithms</strong> problems across competitive programming platforms.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Organized <strong><span class="count-up text-purple-500 dark:text-purple-400" data-target="10">0</span>+ coding contests</strong> impacting <strong><span class="count-up text-purple-500 dark:text-purple-400" data-target="1000">0</span>+ students</strong> as a tech event organizer.</span>
+                <span class="break-words">Organized <strong>10+ coding contests</strong> impacting <strong>1000+ students</strong> as a tech event organizer.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Led a <strong><span class="count-up text-pink-500 dark:text-pink-400" data-target="4000">0</span>+ member</strong> technical community as Secretary of C Square Club.</span>
+                <span class="break-words">Led a <strong>4000+ member</strong> technical community as Secretary of C Square Club.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
@@ -413,7 +404,7 @@
           </div>
 
           <!-- Hobbies Card -->
-          <div class="reveal glow-hover bg-white dark:bg-darkcard p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 transition-all duration-300 relative overflow-hidden" style="transition-delay: 150ms;">
+          <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 150ms;">
             <div class="absolute top-0 left-0 w-1 h-full bg-pink-500"></div>
             <div class="w-10 h-10 bg-pink-50 dark:bg-pink-900/20 rounded-lg flex items-center justify-center mb-6 border border-pink-100 dark:border-pink-800/50">
               <i class="fas fa-gamepad text-lg text-pink-600 dark:text-pink-400"></i>
@@ -441,10 +432,10 @@
         </div>
 
         <!-- Skills Card -->
-        <div class="lg:col-span-7 reveal glow-hover bg-white dark:bg-darkcard p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 transition-all duration-300 h-max relative overflow-hidden" style="transition-delay: 200ms;">
+        <div class="lg:col-span-7 reveal base-card p-8 glow-hover h-max relative overflow-hidden" style="transition-delay: 200ms;">
           <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500"></div>
           
-          <!-- 3D Tech Galaxy Section (Replaces Static Headers in Skills) -->
+          <!-- 3D Tech Galaxy Section -->
           <div class="mb-10 pb-8 border-b border-slate-100 dark:border-slate-700/50">
              <div class="flex items-center justify-between mb-4">
                  <div>
@@ -473,13 +464,7 @@
 
     <!-- Professional Experience Section -->
     <section id="experience" class="py-24">
-      <div class="reveal mb-12 flex flex-col gap-2">
-        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
-          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
-          <span class="flex-1 break-words">Experience & Leadership</span>
-        </h2>
-        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
-      </div>
+      <div class="dynamic-header" data-title="Experience & Leadership"></div>
 
       <!-- Internships Subheading -->
       <div class="reveal mb-10 mt-8 text-left md:text-center">
@@ -514,13 +499,7 @@
 
     <!-- Projects Section -->
     <section id="projects" class="py-24">
-      <div class="reveal mb-12 flex flex-col gap-2">
-        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
-          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
-          <span class="flex-1 break-words">Featured Projects</span>
-        </h2>
-        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
-      </div>
+      <div class="dynamic-header" data-title="Featured Projects"></div>
 
       <div class="grid md:grid-cols-1 max-w-4xl mx-auto gap-8" id="dynamic-projects-container">
         <!-- Dynamic Projects Inserted Here -->
@@ -529,19 +508,12 @@
 
     <!-- Coding Progress Section -->
     <section id="coding-progress" class="py-24">
-      <div class="reveal mb-12 flex flex-col gap-2">
-        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
-          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
-          <span class="flex-1 break-words">Coding Progress</span>
-        </h2>
-        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
-        <p class="text-slate-600 dark:text-slate-400 text-sm font-mono mt-2 ml-9 md:ml-10">Real-time statistics from coding platforms.</p>
-      </div>
+      <div class="dynamic-header" data-title="Coding Progress" data-subtitle="Real-time statistics from coding platforms."></div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto gap-6">
         
         <!-- LeetCode Card -->
-        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300">
+        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500">
           <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
             <i class="fas fa-code text-2xl text-[#ffa116]"></i>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">LeetCode</h3>
@@ -552,7 +524,7 @@
         </div>
 
         <!-- CodeChef Card -->
-        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300" style="transition-delay: 100ms;">
+        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500" style="transition-delay: 100ms;">
           <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
             <i class="fas fa-utensils text-2xl text-[#5B4638] dark:text-slate-200"></i>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">CodeChef</h3>
@@ -563,7 +535,7 @@
         </div>
 
         <!-- GeeksforGeeks Card -->
-        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300" style="transition-delay: 200ms;">
+        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500" style="transition-delay: 200ms;">
           <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
             <i class="fas fa-laptop-code text-2xl text-[#2f8D46]"></i>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">GeeksforGeeks</h3>
@@ -574,7 +546,7 @@
         </div>
 
         <!-- GitHub Card -->
-        <div class="reveal glow-hover bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300" style="transition-delay: 300ms;">
+        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500" style="transition-delay: 300ms;">
           <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
             <i class="fab fa-github text-2xl text-slate-900 dark:text-white"></i>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">GitHub</h3>
@@ -589,34 +561,27 @@
 
     <!-- Coding Activity Section -->
     <section id="activity" class="py-24">
-      <div class="reveal mb-12 flex flex-col gap-2">
-        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
-          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
-          <span class="flex-1 break-words">Coding Activity</span>
-        </h2>
-        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
-        <p class="text-slate-600 dark:text-slate-400 text-sm font-mono mt-2 ml-9 md:ml-10">My coding consistency over time.</p>
-      </div>
+      <div class="dynamic-header" data-title="Coding Activity" data-subtitle="My coding consistency over time."></div>
 
       <div class="max-w-4xl mx-auto">
         <!-- Stats Panel -->
         <div class="reveal grid grid-cols-3 gap-4 mb-8">
-          <div class="bg-white dark:bg-darkcard p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700/50 text-center">
+          <div class="base-card p-4 text-center">
             <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Total</p>
             <p id="statTotal" class="text-2xl font-bold text-brand-600 dark:text-brand-400 font-mono">0</p>
           </div>
-          <div class="bg-white dark:bg-darkcard p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700/50 text-center">
+          <div class="base-card p-4 text-center">
             <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Longest Streak</p>
             <p id="statLongest" class="text-2xl font-bold text-purple-600 dark:text-purple-400 font-mono">0</p>
           </div>
-          <div class="bg-white dark:bg-darkcard p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700/50 text-center">
+          <div class="base-card p-4 text-center">
             <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Current Streak</p>
             <p id="statCurrent" class="text-2xl font-bold text-pink-600 dark:text-pink-400 font-mono">0</p>
           </div>
         </div>
 
         <!-- Heatmap Grid -->
-        <div class="reveal bg-white dark:bg-darkcard p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 overflow-x-auto relative">
+        <div class="reveal base-card p-6 overflow-x-auto relative">
           <div class="min-w-[700px] flex justify-start">
             <div id="heatmap-grid" class="grid grid-rows-7 grid-flow-col gap-1 w-max">
               <!-- Dynamically inserted squares -->
@@ -640,19 +605,7 @@
 
     <!-- Live Coding Profiles Dashboard -->
     <section id="live-coding-dashboard" class="py-24">
-      <div class="reveal mb-12 flex flex-col gap-2">
-        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
-          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
-          <span class="flex-1 break-words">Coding Profiles Dashboard</span>
-        </h2>
-        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
-        <div class="flex items-center gap-3 mt-2 ml-9 md:ml-10">
-            <p class="text-slate-600 dark:text-slate-400 text-sm font-mono break-words">My competitive programming activity across platforms.</p>
-            <span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800 uppercase tracking-wider shrink-0 shadow-sm">
-                <span class="animate-pulse">●</span> Live Data
-            </span>
-        </div>
-      </div>
+      <div class="dynamic-header" data-title="Coding Profiles Dashboard" data-subtitle="My competitive programming activity across platforms." data-live="true"></div>
 
       <div class="max-w-7xl mx-auto">
         <div id="live-profiles-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -663,14 +616,7 @@
 
     <!-- Coding Dashboard Section -->
     <section id="dashboard" class="py-24">
-      <div class="reveal mb-12 flex flex-col gap-2">
-        <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
-          <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
-          <span class="flex-1 break-words">Coding Dashboard</span>
-        </h2>
-        <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
-        <p class="text-slate-600 dark:text-slate-400 text-sm font-mono mt-2 ml-9 md:ml-10">My real-time coding journey across platforms.</p>
-      </div>
+      <div class="dynamic-header" data-title="Coding Dashboard" data-subtitle="My real-time coding journey across platforms."></div>
 
       <div class="max-w-6xl mx-auto">
         <!-- Total Stats Panel -->
@@ -724,7 +670,7 @@
                 <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">Whether you have a question, a project idea, or just want to connect, my inbox is open.</p>
                 
                 <div class="flex flex-col gap-3 relative">
-                  <button onclick="openContactModal()" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group">
+                  <button onclick="openModal('contactModal')" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group">
                     <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Send "Hi" via Email
                   </button>
                   <button onclick="copyEmailToClipboard()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-sm flex items-center justify-center gap-2 hover:border-brand-500 dark:hover:border-brand-500 transition-colors">
@@ -744,109 +690,8 @@
           
           <div class="w-full md:w-7/12 mt-12 md:mt-0">
             <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-200 dark:border-slate-700 pb-2 inline-block font-mono tracking-tight"><i class="fas fa-link text-brand-600 dark:text-brand-500 mr-2 text-sm shrink-0"></i> Profiles & Networks</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              
-              <!-- LinkedIn -->
-              <a href="https://www.linkedin.com/in/professorauggie/" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 hover:bg-[#0A66C2]/10 border border-slate-200 dark:border-slate-700 hover:border-[#0A66C2]/50 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#0A66C2]/20 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-[#0A66C2]/30 shrink-0">
-                  <i class="fab fa-linkedin text-xl text-slate-400 group-hover:text-[#0A66C2] transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">LinkedIn</p>
-                  <p class="font-medium text-sm truncate font-mono">professorauggie</p>
-                </div>
-              </a>
-
-              <!-- GitHub -->
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-slate-200 dark:group-hover:bg-slate-800 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-slate-400 dark:group-hover:border-slate-600 shrink-0">
-                  <i class="fab fa-github text-xl text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">GitHub</p>
-                  <p class="font-medium text-sm truncate font-mono">ProfessorAuggie</p>
-                </div>
-              </a>
-
-              <!-- LeetCode -->
-              <a href="https://leetcode.com/professorauggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 hover:bg-[#ffa116]/10 border border-slate-200 dark:border-slate-700 hover:border-[#ffa116]/50 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#ffa116]/20 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-[#ffa116]/30 shrink-0">
-                  <svg class="text-slate-400 group-hover:text-[#ffa116] transition-colors" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-                      <path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835s.513 2.853 1.494 3.835l4.349 4.379c.981.982 2.337 1.494 3.835 1.494s2.853-.513 3.835-1.494l2.609-2.637c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.899-.039zM20.811 13.01H10.666c-.702 0-1.27.604-1.27 1.346s.568 1.346 1.27 1.346h10.145c.701 0 1.27-.604 1.27-1.346s-.569-1.346-1.27-1.346z"/>
-                  </svg>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">LeetCode</p>
-                  <p class="font-medium text-sm truncate font-mono">professorauggie</p>
-                </div>
-              </a>
-
-              <!-- GeeksForGeeks -->
-              <a href="https://auth.geeksforgeeks.org/user/professorauggie/" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 hover:border-[#2f8D46]/30 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#2f8D46]/10 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-[#2f8D46]/20 shrink-0">
-                  <i class="fas fa-code text-xl text-slate-400 group-hover:text-[#2f8D46] transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">GeeksForGeeks</p>
-                  <p class="font-medium text-sm truncate font-mono">professorauggie</p>
-                </div>
-              </a>
-
-              <!-- HackerRank -->
-              <a href="https://www.hackerrank.com/profile/professorauggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 hover:border-[#00EA64]/30 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#00EA64]/10 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-[#00EA64]/20 shrink-0">
-                  <i class="fab fa-hackerrank text-xl text-slate-400 group-hover:text-[#00EA64] transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">HackerRank</p>
-                  <p class="font-medium text-sm truncate font-mono">professorauggie</p>
-                </div>
-              </a>
-
-              <!-- CodeChef -->
-              <a href="https://www.codechef.com/users/profauggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 hover:border-[#5B4638]/30 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#5B4638]/10 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-[#5B4638]/20 shrink-0">
-                  <i class="fas fa-utensils text-xl text-slate-400 group-hover:text-[#5B4638] transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">CodeChef</p>
-                  <p class="font-medium text-sm truncate font-mono">profauggie</p>
-                </div>
-              </a>
-
-              <!-- HackerEarth -->
-              <a href="https://www.hackerearth.com/@professorauggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 hover:border-[#323754]/30 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#323754]/10 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-700 group-hover:border-[#323754]/20 shrink-0">
-                  <i class="fas fa-globe text-xl text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">HackerEarth</p>
-                  <p class="font-medium text-sm truncate font-mono">professorauggie</p>
-                </div>
-              </a>
-
-              <!-- Code360 -->
-              <a href="https://www.codingninjas.com/studio/profile/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 hover:border-[#F05A28]/30 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#F05A28]/10 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-[#F05A28]/20 shrink-0">
-                  <i class="fas fa-user-ninja text-xl text-slate-400 group-hover:text-[#F05A28] transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">Code360</p>
-                  <p class="font-medium text-sm truncate font-mono">ProfessorAuggie</p>
-                </div>
-              </a>
-
-              <!-- Codolio -->
-              <a href="https://codolio.com/profile/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 hover:border-[#8B5CF6]/30 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm">
-                <div class="w-10 h-10 bg-white dark:bg-slate-900 group-hover:bg-[#8B5CF6]/10 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 group-hover:border-[#8B5CF6]/20 shrink-0">
-                  <i class="fas fa-chart-pie text-xl text-slate-400 group-hover:text-[#8B5CF6] transition-colors"></i>
-                </div>
-                <div class="overflow-hidden">
-                  <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">Codolio</p>
-                  <p class="font-medium text-sm truncate font-mono">ProfessorAuggie</p>
-                </div>
-              </a>
-
+            <div id="dynamic-social-profiles" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <!-- Dynamic Social Profiles Inserted Here -->
             </div>
           </div>
         </div>
@@ -866,14 +711,14 @@
 
   <!-- Resume Modal -->
   <div id="resumeModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
-    <div onclick="event.stopPropagation()" class="relative w-full max-w-5xl h-[85vh] bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="resumeContent">
+    <div onclick="event.stopPropagation()" class="modal-content" id="resumeContent">
       <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
         <h3 class="text-xl font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-file-alt text-brand-500"></i> Resume</h3>
         <div class="flex items-center gap-4">
            <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" title="Download Resume">
               <i class="fas fa-download"></i>
            </a>
-           <button onclick="closeResumeModal()" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-2xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
+           <button onclick="closeModal('resumeModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-2xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
              <i class="fas fa-times"></i>
            </button>
         </div>
@@ -886,8 +731,8 @@
 
   <!-- C Square Journey Modal -->
   <div id="cSquareModal" class="fixed inset-0 z-[100] hidden bg-slate-50 dark:bg-darkbg overflow-y-auto transition-opacity duration-300 opacity-0 backdrop-blur-sm">
-    <div class="max-w-5xl mx-auto px-6 py-20 relative" onclick="event.stopPropagation()">
-      <button onclick="closeCSquareModal()" class="fixed top-6 right-6 text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-4xl focus:outline-none transition-colors z-50 bg-white dark:bg-darkcard w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-slate-200 dark:border-slate-700 shrink-0">
+    <div class="max-w-5xl mx-auto px-6 py-20 relative transition-transform duration-300 scale-95" id="cSquareContent" onclick="event.stopPropagation()">
+      <button onclick="closeModal('cSquareModal')" class="fixed top-6 right-6 text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-4xl focus:outline-none transition-colors z-50 bg-white dark:bg-darkcard w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-slate-200 dark:border-slate-700 shrink-0">
         <i class="fas fa-times"></i>
       </button>
       
@@ -903,7 +748,7 @@
             <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-50 dark:border-darkbg bg-brand-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                <i class="fas fa-star text-sm"></i>
             </div>
-            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-darkcard p-6 rounded-2xl border border-slate-200 dark:border-slate-700/50 shadow-sm transition-all">
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] base-card p-6 transition-all">
                <div class="flex flex-col mb-4">
                   <h3 class="text-xl font-bold text-slate-900 dark:text-white break-words">Secretary</h3>
                   <p class="text-brand-600 dark:text-brand-400 font-mono text-sm break-words">July 2024 – Present</p>
@@ -921,7 +766,7 @@
             <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-darkbg bg-purple-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                <i class="fas fa-crown text-sm"></i>
             </div>
-            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-darkcard p-6 rounded-2xl border border-slate-200 dark:border-slate-700/50 shadow-sm transition-all">
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] base-card p-6 shadow-xl transition-all">
                <div class="flex flex-col mb-4">
                   <h3 class="text-xl font-bold text-slate-900 dark:text-white break-words">President</h3>
                   <p class="text-purple-600 dark:text-purple-400 font-mono text-sm break-words">July 2023 – June 2024</p>
@@ -1040,12 +885,12 @@
     </div>
   </div>
 
-  <!-- Contact Modal (Replaces direct mailto) -->
+  <!-- Contact Modal -->
   <div id="contactModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
-    <div onclick="event.stopPropagation()" class="relative w-full max-w-md bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="contactContent">
+    <div onclick="event.stopPropagation()" class="modal-content" id="contactContent">
       <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
         <h3 class="text-lg font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-envelope text-brand-500"></i> Send Message</h3>
-        <button onclick="closeContactModal()" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
+        <button onclick="closeModal('contactModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
           <i class="fas fa-times"></i>
         </button>
       </div>
@@ -1060,7 +905,7 @@
             <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Message</label>
             <textarea id="modalBody" rows="5" oninput="updateMailtoLink()" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors resize-none">Hi Vaibhav,&#10;&#10;I was looking at your portfolio and wanted to connect!&#10;&#10;</textarea>
           </div>
-          <a id="mailtoLink" href="mailto:professorauggie@gmail.com?subject=Hello%20from%20your%20Portfolio!&body=Hi%20Vaibhav,%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20wanted%20to%20connect!%0A%0A" target="_blank" rel="noopener noreferrer" onclick="setTimeout(closeContactModal, 300)" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group mt-2 cursor-pointer">
+          <a id="mailtoLink" href="mailto:professorauggie@gmail.com?subject=Hello%20from%20your%20Portfolio!&body=Hi%20Vaibhav,%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20wanted%20to%20connect!%0A%0A" target="_blank" rel="noopener noreferrer" onclick="setTimeout(()=>closeModal('contactModal'), 300)" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group mt-2 cursor-pointer">
             <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Open Email Client
           </a>
         </div>
@@ -1087,7 +932,7 @@
 
   <!-- Konami Code Modal -->
   <div id="konamiModal" class="fixed inset-0 z-[10002] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
-    <div class="relative w-full max-w-md bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-brand-500 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="konamiContent">
+    <div class="modal-content border-brand-500 max-w-md" id="konamiContent">
       <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
         <h3 class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-rocket"></i> Developer Mode Enabled</h3>
       </div>
@@ -1100,7 +945,7 @@
             <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🧠 Algorithmic Thinking Boost</li>
             <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🐛 Bugs fear you now</li>
         </ul>
-        <button onclick="closeKonamiModal()" class="w-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-mono font-medium text-sm py-2.5 rounded-lg transition-colors cursor-pointer">
+        <button onclick="closeModal('konamiModal')" class="w-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-mono font-medium text-sm py-2.5 rounded-lg transition-colors cursor-pointer">
           Return to Reality
         </button>
       </div>
@@ -1182,7 +1027,7 @@
             "Driving participation in technical initiatives and promoting CP culture."
           ],
           tags: ["Leadership", "Event Management", "Community Building"],
-          button: { text: "View Full Journey", icon: "fas fa-arrow-right", onclick: "openCSquareModal()" }
+          button: { text: "View Full Journey", icon: "fas fa-arrow-right", onclick: "openModal('cSquareModal')" }
         },
         {
           title: "Campus Ambassador",
@@ -1229,84 +1074,85 @@
         }
       ],
       dashboard: {
-        totals: {
-            problems: 1045,
-            platforms: 5,
-            articles: 50
-        },
+        totals: { problems: 1045, platforms: 5, articles: 50 },
         platforms: [
-            {
-                name: "GitHub",
-                icon: "fab fa-github",
-                username: "ProfessorAuggie",
-                color: "text-slate-800 dark:text-white",
-                borderAccent: "border-slate-300 dark:border-slate-600",
-                link: "https://github.com/ProfessorAuggie",
-                stats: [
-                    { label: "Public Repos", value: "24" },
-                    { label: "Followers", value: "15" },
-                    { label: "Total Stars", value: "42" }
-                ]
-            },
-            {
-                name: "LeetCode",
-                icon: "fas fa-code", // closest standard font-awesome to leetcode
-                username: "professorauggie",
-                color: "text-[#ffa116]",
-                borderAccent: "border-[#ffa116]/50",
-                link: "https://leetcode.com/professorauggie",
-                stats: [
-                    { label: "Problems Solved", value: "350+" },
-                    { label: "Easy / Med / Hard", value: "150 / 180 / 20" },
-                    { label: "Ranking", value: "Top 15%" }
-                ]
-            },
-            {
-                name: "GeeksforGeeks",
-                icon: "fas fa-code", // GFG logo is just green text usually, code icon fits
-                username: "professorauggie",
-                color: "text-[#2f8D46]",
-                borderAccent: "border-[#2f8D46]/50",
-                link: "https://auth.geeksforgeeks.org/user/professorauggie/",
-                stats: [
-                    { label: "Articles Published", value: "50+" },
-                    { label: "Problems Solved", value: "400+" },
-                    { label: "Coding Score", value: "850" }
-                ]
-            },
-            {
-                name: "CodeChef",
-                icon: "fas fa-utensils",
-                username: "profauggie",
-                color: "text-[#5B4638]",
-                borderAccent: "border-[#5B4638]/50",
-                link: "https://www.codechef.com/users/profauggie",
-                stats: [
-                    { label: "Current Rating", value: "1520" },
-                    { label: "Highest Rating", value: "1610" },
-                    { label: "Stars", value: "2★" }
-                ]
-            },
-            {
-                name: "HackerRank",
-                icon: "fab fa-hackerrank",
-                username: "professorauggie",
-                color: "text-[#00EA64]",
-                borderAccent: "border-[#00EA64]/50",
-                link: "https://www.hackerrank.com/profile/professorauggie",
-                stats: [
-                    { label: "Problem Solving", value: "5★" },
-                    { label: "Java", value: "5★" },
-                    { label: "Badges Earned", value: "12" }
-                ]
-            }
+            { name: "GitHub", icon: "fab fa-github", username: "ProfessorAuggie", color: "text-slate-800 dark:text-white", borderAccent: "border-slate-300 dark:border-slate-600", link: "https://github.com/ProfessorAuggie", stats: [{ label: "Public Repos", value: "24" }, { label: "Followers", value: "15" }, { label: "Total Stars", value: "42" }] },
+            { name: "LeetCode", icon: "fas fa-code", username: "professorauggie", color: "text-[#ffa116]", borderAccent: "border-[#ffa116]/50", link: "https://leetcode.com/professorauggie", stats: [{ label: "Problems Solved", value: "350+" }, { label: "Easy / Med / Hard", value: "150 / 180 / 20" }, { label: "Ranking", value: "Top 15%" }] },
+            { name: "GeeksforGeeks", icon: "fas fa-code", username: "professorauggie", color: "text-[#2f8D46]", borderAccent: "border-[#2f8D46]/50", link: "https://auth.geeksforgeeks.org/user/professorauggie/", stats: [{ label: "Articles Published", value: "50+" }, { label: "Problems Solved", value: "400+" }, { label: "Coding Score", value: "850" }] },
+            { name: "CodeChef", icon: "fas fa-utensils", username: "profauggie", color: "text-[#5B4638]", borderAccent: "border-[#5B4638]/50", link: "https://www.codechef.com/users/profauggie", stats: [{ label: "Current Rating", value: "1520" }, { label: "Highest Rating", value: "1610" }, { label: "Stars", value: "2★" }] },
+            { name: "HackerRank", icon: "fab fa-hackerrank", username: "professorauggie", color: "text-[#00EA64]", borderAccent: "border-[#00EA64]/50", link: "https://www.hackerrank.com/profile/professorauggie", stats: [{ label: "Problem Solving", value: "5★" }, { label: "Java", value: "5★" }, { label: "Badges Earned", value: "12" }] }
         ]
       }
     };
 
+    const SOCIAL_LINKS = [
+      { name: "LinkedIn", handle: "professorauggie", icon: '<i class="fab fa-linkedin text-xl"></i>', link: "https://www.linkedin.com/in/professorauggie/", wrapperHover: "hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/50", iconBgHover: "group-hover:bg-[#0A66C2]/20 group-hover:border-[#0A66C2]/30", iconTextHover: "group-hover:text-[#0A66C2]" },
+      { name: "GitHub", handle: "ProfessorAuggie", icon: '<i class="fab fa-github text-xl"></i>', link: "https://github.com/ProfessorAuggie", wrapperHover: "hover:bg-slate-200 dark:hover:bg-slate-700/80 hover:border-slate-400 dark:hover:border-slate-500", iconBgHover: "group-hover:bg-slate-200 dark:group-hover:bg-slate-800 group-hover:border-slate-400 dark:group-hover:border-slate-600", iconTextHover: "group-hover:text-slate-900 dark:group-hover:text-white" },
+      { name: "LeetCode", handle: "professorauggie", icon: '<svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835s.513 2.853 1.494 3.835l4.349 4.379c.981.982 2.337 1.494 3.835 1.494s2.853-.513 3.835-1.494l2.609-2.637c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.899-.039zM20.811 13.01H10.666c-.702 0-1.27.604-1.27 1.346s.568 1.346 1.27 1.346h10.145c.701 0 1.27-.604 1.27-1.346s-.569-1.346-1.27-1.346z"/></svg>', link: "https://leetcode.com/professorauggie", wrapperHover: "hover:bg-[#ffa116]/10 hover:border-[#ffa116]/50", iconBgHover: "group-hover:bg-[#ffa116]/20 group-hover:border-[#ffa116]/30", iconTextHover: "group-hover:text-[#ffa116]" },
+      { name: "GeeksForGeeks", handle: "professorauggie", icon: '<i class="fas fa-code text-xl"></i>', link: "https://auth.geeksforgeeks.org/user/professorauggie/", wrapperHover: "hover:bg-[#2f8D46]/10 hover:border-[#2f8D46]/50", iconBgHover: "group-hover:bg-[#2f8D46]/20 group-hover:border-[#2f8D46]/30", iconTextHover: "group-hover:text-[#2f8D46]" },
+      { name: "HackerRank", handle: "professorauggie", icon: '<i class="fab fa-hackerrank text-xl"></i>', link: "https://www.hackerrank.com/profile/professorauggie", wrapperHover: "hover:bg-[#00EA64]/10 hover:border-[#00EA64]/50", iconBgHover: "group-hover:bg-[#00EA64]/20 group-hover:border-[#00EA64]/30", iconTextHover: "group-hover:text-[#00EA64]" },
+      { name: "CodeChef", handle: "profauggie", icon: '<i class="fas fa-utensils text-xl"></i>', link: "https://www.codechef.com/users/profauggie", wrapperHover: "hover:bg-[#5B4638]/10 hover:border-[#5B4638]/50", iconBgHover: "group-hover:bg-[#5B4638]/20 group-hover:border-[#5B4638]/30", iconTextHover: "group-hover:text-[#5B4638]" },
+      { name: "HackerEarth", handle: "professorauggie", icon: '<i class="fas fa-globe text-xl"></i>', link: "https://www.hackerearth.com/@professorauggie", wrapperHover: "hover:bg-[#323754]/10 hover:border-[#323754]/50", iconBgHover: "group-hover:bg-[#323754]/20 group-hover:border-[#323754]/30", iconTextHover: "group-hover:text-[#323754]" },
+      { name: "Code360", handle: "ProfessorAuggie", icon: '<i class="fas fa-user-ninja text-xl"></i>', link: "https://www.codingninjas.com/studio/profile/ProfessorAuggie", wrapperHover: "hover:bg-[#F05A28]/10 hover:border-[#F05A28]/50", iconBgHover: "group-hover:bg-[#F05A28]/20 group-hover:border-[#F05A28]/30", iconTextHover: "group-hover:text-[#F05A28]" },
+      { name: "Codolio", handle: "ProfessorAuggie", icon: '<i class="fas fa-chart-pie text-xl"></i>', link: "https://codolio.com/profile/ProfessorAuggie", wrapperHover: "hover:bg-[#8B5CF6]/10 hover:border-[#8B5CF6]/50", iconBgHover: "group-hover:bg-[#8B5CF6]/20 group-hover:border-[#8B5CF6]/30", iconTextHover: "group-hover:text-[#8B5CF6]" }
+    ];
+
     // ==========================================
-    // DYNAMIC RENDERING FUNCTIONS
+    // REUSABLE HELPER FUNCTIONS
     // ==========================================
+    function createSectionHeader(title, subtitle = null, isLive = false) {
+      let subtitleHTML = '';
+      if (subtitle) {
+          if (isLive) {
+              subtitleHTML = `
+              <div class="flex items-center gap-3 mt-2 ml-9 md:ml-10">
+                  <p class="text-slate-600 dark:text-slate-400 text-sm font-mono break-words">${subtitle}</p>
+                  <span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800 uppercase tracking-wider shrink-0 shadow-sm">
+                      <span class="animate-pulse">●</span> Live Data
+                  </span>
+              </div>`;
+          } else {
+              subtitleHTML = `<p class="text-slate-600 dark:text-slate-400 text-sm font-mono mt-2 ml-9 md:ml-10">${subtitle}</p>`;
+          }
+      }
+
+      return `
+        <div class="reveal mb-12 flex flex-col gap-2">
+            <h2 class="text-3xl md:text-4xl font-bold flex items-start md:items-center gap-3 font-mono text-slate-900 dark:text-white whitespace-normal">
+              <span class="text-brand-600 dark:text-brand-500 shrink-0 mt-1 md:mt-0">#</span> 
+              <span class="flex-1 break-words">${title}</span>
+            </h2>
+            <div class="w-20 h-1.5 bg-brand-600 dark:bg-brand-500 rounded-full ml-9 md:ml-10"></div>
+            ${subtitleHTML}
+        </div>
+      `;
+    }
+
+    function renderSectionHeaders() {
+      document.querySelectorAll('.dynamic-header').forEach(el => {
+          const title = el.getAttribute('data-title');
+          const subtitle = el.getAttribute('data-subtitle');
+          const isLive = el.getAttribute('data-live') === 'true';
+          el.innerHTML = createSectionHeader(title, subtitle, isLive);
+      });
+    }
+
+    function renderSocialProfiles() {
+      const container = document.getElementById('dynamic-social-profiles');
+      if (!container) return;
+      container.innerHTML = SOCIAL_LINKS.map(s => `
+        <a href="${s.link}" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm ${s.wrapperHover}">
+          <div class="w-10 h-10 bg-white dark:bg-slate-900 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 shrink-0 text-slate-400 ${s.iconBgHover} ${s.iconTextHover}">
+            ${s.icon}
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">${s.name}</p>
+            <p class="font-medium text-sm truncate font-mono">${s.handle}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
     function renderDynamicContent() {
       // 1. Render Skills
       const skillsContainer = document.getElementById('dynamic-skills-container');
@@ -1329,10 +1175,7 @@
           const textRightClass = isEven ? 'md:text-right md:pr-10' : 'md:text-left md:pl-10';
           const flexJustifyClass = isEven ? 'md:justify-end' : '';
           const cardPlClass = isEven ? 'md:pl-10' : 'md:pr-10';
-          
-          const dotClass = exp.isActive 
-              ? 'bg-brand-500 timeline-dot' 
-              : 'bg-slate-400 group-hover:bg-brand-500';
+          const dotClass = exp.isActive ? 'bg-brand-500 timeline-dot' : 'bg-slate-400 group-hover:bg-brand-500';
 
           return `
           <div class="reveal relative flex flex-col ${flexDirClass} justify-between items-center w-full mb-12 group">
@@ -1346,7 +1189,7 @@
             </div>
             <div class="absolute left-4 md:left-1/2 w-3 h-3 ${dotClass} rounded-full transform -translate-x-[5px] md:-translate-x-1.5 border-2 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:scale-125"></div>
             <div class="md:w-5/12 w-full pl-12 md:pl-0 ${cardPlClass}">
-              <div class="bg-white dark:bg-darkcard p-6 rounded-2xl border border-slate-200 dark:border-slate-700/50 shadow-sm glow-hover transition-all relative overflow-hidden">
+              <div class="base-card p-6 glow-hover relative overflow-hidden">
                 <div class="absolute top-0 ${isEven ? 'left-0' : 'right-0'} w-1 h-full ${exp.isActive ? 'bg-brand-500 opacity-50 group-hover:opacity-100' : 'bg-slate-300 dark:bg-slate-600 group-hover:bg-brand-500'} transition-opacity transition-colors"></div>
                 ${exp.description ? `<p class="text-sm text-slate-600 dark:text-slate-400 mb-4 italic break-words">${exp.description}</p>` : ''}
                 <ul class="list-none text-sm text-slate-700 dark:text-slate-300 space-y-3 ${exp.button ? 'mb-5' : ''}">
@@ -1367,23 +1210,15 @@
         }).join('');
       };
 
-      // 2. Render Internships
-      const internshipsContainer = document.getElementById('dynamic-internships-container');
-      if (internshipsContainer) {
-        internshipsContainer.innerHTML = renderExperienceCards(PORTFOLIO_DATA.internships);
-      }
+      // 2. Render Internships & Leadership
+      if (document.getElementById('dynamic-internships-container')) document.getElementById('dynamic-internships-container').innerHTML = renderExperienceCards(PORTFOLIO_DATA.internships);
+      if (document.getElementById('dynamic-leadership-container')) document.getElementById('dynamic-leadership-container').innerHTML = renderExperienceCards(PORTFOLIO_DATA.leadership);
 
-      // 3. Render Leadership
-      const leadershipContainer = document.getElementById('dynamic-leadership-container');
-      if (leadershipContainer) {
-        leadershipContainer.innerHTML = renderExperienceCards(PORTFOLIO_DATA.leadership);
-      }
-
-      // 4. Render Projects
+      // 3. Render Projects
       const projectsContainer = document.getElementById('dynamic-projects-container');
       if (projectsContainer) {
         projectsContainer.innerHTML = PORTFOLIO_DATA.projects.map(proj => `
-          <div class="reveal glow-hover group relative bg-white dark:bg-darkcard p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 transition-all duration-300 overflow-hidden">
+          <div class="reveal base-card p-8 glow-hover group relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
             
             <div class="flex justify-between items-start mb-6">
@@ -1412,17 +1247,15 @@
         `).join('');
       }
 
-      // 5. Render Coding Dashboard
+      // 4. Render Coding Dashboard
       const dashContainer = document.getElementById('dynamic-dashboard-container');
       if (dashContainer) {
-          // Update Totals
           document.getElementById('dashTotalProblems').textContent = PORTFOLIO_DATA.dashboard.totals.problems;
           document.getElementById('dashTotalPlatforms').textContent = PORTFOLIO_DATA.dashboard.totals.platforms;
           document.getElementById('dashTotalArticles').textContent = PORTFOLIO_DATA.dashboard.totals.articles;
 
-          // Render Platform Cards
           dashContainer.innerHTML = PORTFOLIO_DATA.dashboard.platforms.map((platform, index) => `
-            <div class="reveal glow-hover bg-white dark:bg-darkcard p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 flex flex-col h-full transition-all duration-300 relative overflow-hidden" style="transition-delay: ${index * 50}ms;">
+            <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden" style="transition-delay: ${index * 50}ms;">
                 <div class="absolute top-0 left-0 w-full h-1 ${platform.borderAccent}"></div>
                 <div class="flex items-center gap-4 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
                     <div class="w-12 h-12 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-2xl ${platform.color} border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
@@ -1449,15 +1282,79 @@
       }
     }
 
+    // ==========================================
+    // UNIFIED MODAL SYSTEM
+    // ==========================================
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const content = document.getElementById(modalId.replace('Modal', 'Content')); 
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            if (content) {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }
+        }, 10);
+        document.body.style.overflow = 'hidden'; 
+    }
 
-    // Set current year
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const content = document.getElementById(modalId.replace('Modal', 'Content'));
+        if (!modal) return;
+        modal.classList.remove('opacity-100');
+        modal.classList.add('opacity-0');
+        if (content) {
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+        }
+        
+        if (modalId === 'konamiModal') {
+            document.body.classList.remove('dev-mode-active');
+        }
+
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10002\\]')).some(m => !m.classList.contains('hidden'));
+            if (!anyOpen && (typeof isGlobalTerminalOpen === 'undefined' || !isGlobalTerminalOpen)) {
+                document.body.style.overflow = 'auto';
+            }
+        }, 300);
+    }
+
+    // Attach click listeners to all modals for backdrop close
+    document.querySelectorAll('.fixed.inset-0').forEach(modal => {
+        if(modal.id !== 'globalTerminal') {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) closeModal(this.id);
+            });
+        }
+    });
+
+    // Close on Escape Key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === "Escape") {
+        document.querySelectorAll('.fixed.inset-0:not(.hidden)').forEach(modal => {
+            if(modal.id === 'globalTerminal') {
+               if(typeof toggleGlobalTerminal === 'function') toggleGlobalTerminal();
+            } else {
+               closeModal(modal.id);
+            }
+        });
+      }
+    });
+
+    // ==========================================
+    // UTILITIES & EFFECTS
+    // ==========================================
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Theme Toggling Logic for Techie Switch
     const htmlEl = document.documentElement;
     const themeBtns = document.querySelectorAll('.theme-toggle');
 
-    // Check system preference or localStorage
     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       htmlEl.classList.add('dark');
       htmlEl.classList.remove('light');
@@ -1477,12 +1374,8 @@
         localStorage.theme = 'dark';
       }
     }
+    themeBtns.forEach(btn => btn.addEventListener('click', toggleTheme));
 
-    themeBtns.forEach(btn => {
-      btn.addEventListener('click', toggleTheme);
-    });
-
-    // Mobile Menu Toggling
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileLinks = document.querySelectorAll('.mobile-link');
@@ -1507,147 +1400,27 @@
       });
     });
 
-    // Resume Modal Logic
-    function openResumeModal() {
-      const modal = document.getElementById('resumeModal');
-      const content = document.getElementById('resumeContent');
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        modal.classList.add('opacity-100');
-        content.classList.remove('scale-95');
-        content.classList.add('scale-100');
-      }, 10);
-      document.body.style.overflow = 'hidden'; // prevent scrolling on main body
-    }
-
-    function closeResumeModal() {
-      const modal = document.getElementById('resumeModal');
-      const content = document.getElementById('resumeContent');
-      modal.classList.remove('opacity-100');
-      modal.classList.add('opacity-0');
-      content.classList.remove('scale-100');
-      content.classList.add('scale-95');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-      }, 300);
-      // Only re-enable scrolling if the other modals aren't open
-      if(document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
-          document.body.style.overflow = 'auto';
-      }
-    }
-
-    // C Square Modal Logic
-    function openCSquareModal() {
-      const modal = document.getElementById('cSquareModal');
-      modal.classList.remove('hidden');
-      // small delay to allow display:block to apply before opacity transition
-      setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        modal.classList.add('opacity-100');
-      }, 10);
-      document.body.style.overflow = 'hidden'; // prevent scrolling on main body
-    }
-
-    function closeCSquareModal() {
-      const modal = document.getElementById('cSquareModal');
-      modal.classList.remove('opacity-100');
-      modal.classList.add('opacity-0');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-      }, 300); // match transition duration
-      // Only re-enable scrolling if the resume modal isn't open
-      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
-          document.body.style.overflow = 'auto';
-      }
-    }
-    
-    // Contact Modal Logic
-    function openContactModal() {
-      const modal = document.getElementById('contactModal');
-      const content = document.getElementById('contactContent');
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        modal.classList.add('opacity-100');
-        content.classList.remove('scale-95');
-        content.classList.add('scale-100');
-      }, 10);
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeContactModal() {
-      const modal = document.getElementById('contactModal');
-      const content = document.getElementById('contactContent');
-      modal.classList.remove('opacity-100');
-      modal.classList.add('opacity-0');
-      content.classList.remove('scale-100');
-      content.classList.add('scale-95');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-      }, 300);
-      if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('konamiModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
-          document.body.style.overflow = 'auto';
-      }
-    }
-
-    // Close modal on escape key
-    document.addEventListener('keydown', function(event) {
-      if (event.key === "Escape") {
-        if (!document.getElementById('cSquareModal').classList.contains('hidden')) closeCSquareModal();
-        if (!document.getElementById('resumeModal').classList.contains('hidden')) closeResumeModal();
-        if (!document.getElementById('contactModal').classList.contains('hidden')) closeContactModal();
-        if (!document.getElementById('konamiModal').classList.contains('hidden')) closeKonamiModal();
-      }
-    });
-    
-    // Close modals on backdrop click
-    document.getElementById('resumeModal').addEventListener('click', function(e) {
-      if (e.target === this) closeResumeModal();
-    });
-
-    document.getElementById('cSquareModal').addEventListener('click', function(e) {
-      if (e.target === this) closeCSquareModal();
-    });
-    
-    document.getElementById('contactModal').addEventListener('click', function(e) {
-      if (e.target === this) closeContactModal();
-    });
-
-    // Contact Form Logic - Direct native HTML link generation to bypass browser blocks
     function updateMailtoLink() {
       const subjectText = document.getElementById('modalSubject').value;
       const bodyText = document.getElementById('modalBody').value;
-      
       const subject = encodeURIComponent(subjectText);
       const body = encodeURIComponent(bodyText);
-      
-      // Update the href attribute natively
       const mailtoUrl = `mailto:professorauggie@gmail.com?subject=${subject}&body=${body}`;
       document.getElementById('mailtoLink').href = mailtoUrl;
     }
 
     function copyEmailToClipboard() {
       const email = 'professorauggie@gmail.com';
-      
       if (navigator.clipboard && window.isSecureContext) {
-          // Navigator clipboard api method
           navigator.clipboard.writeText(email).then(() => showCopyStatus());
       } else {
-          // Fallback for older browsers or non-secure contexts
           const el = document.createElement('textarea');
           el.value = email;
-          // Move outside of viewport
           el.style.position = 'absolute';
           el.style.left = '-9999px';
           document.body.appendChild(el);
           el.select();
-          try {
-              document.execCommand('copy');
-              showCopyStatus();
-          } catch (err) {
-              console.error('Failed to copy text', err);
-          }
+          try { document.execCommand('copy'); showCopyStatus(); } catch (err) {}
           document.body.removeChild(el);
       }
     }
@@ -1662,26 +1435,17 @@
       }, 2000);
     }
 
-    // Typing Animation updated for new roles
+    // Typing Animation
     const roles = [
-      "Backend Developer",
-      "Java & DSA Specialist",
-      "System Design Enthusiast",
-      "Competitive Programmer",
-      "Tech Event Organizer",
-      "Turning coffee into scalable backend systems",
-      "Solving algorithmic puzzles one bug at a time",
-      "Debugging code and occasionally life",
-      "Powered by Java and caffeine"
+      "Backend Developer", "Java & DSA Specialist", "System Design Enthusiast", "Competitive Programmer",
+      "Tech Event Organizer", "Turning coffee into scalable backend systems", "Solving algorithmic puzzles one bug at a time",
+      "Debugging code and occasionally life", "Powered by Java and caffeine"
     ];
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    let roleIndex = 0, charIndex = 0, isDeleting = false;
     const typingEl = document.getElementById('typing');
 
     function type() {
       const currentRole = roles[roleIndex];
-      
       if (isDeleting) {
         typingEl.textContent = currentRole.substring(0, charIndex - 1);
         charIndex--;
@@ -1689,36 +1453,34 @@
         typingEl.textContent = currentRole.substring(0, charIndex + 1);
         charIndex++;
       }
-
       let typeSpeed = isDeleting ? 40 : 100;
-
       if (!isDeleting && charIndex === currentRole.length) {
-        typeSpeed = 2000; // Pause at end of word
+        typeSpeed = 2000;
         isDeleting = true;
       } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
-        typeSpeed = 500; // Pause before typing new word
+        typeSpeed = 500;
       }
-
       setTimeout(type, typeSpeed);
     }
 
-    // Scroll Reveal Animation using Intersection Observer
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.15
-    };
-
+    // Scroll Reveal
     const observer = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          observer.unobserve(entry.target); // Run once
+          observer.unobserve(entry.target);
         }
       });
-    }, observerOptions);
+    }, { root: null, rootMargin: '0px', threshold: 0.15 });
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById("progressBar").style.width = progress + "%";
+    });
 
     // ==========================================
     // 3D TECH GALAXY VISUALIZATION
@@ -1728,12 +1490,8 @@
       const tooltip = document.getElementById('galaxy3DTooltip');
       if (!container || typeof THREE === 'undefined') return;
 
-      // 1. Scene Setup
       const scene = new THREE.Scene();
-      
-      // Calculate aspect ratio
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+      const width = container.clientWidth, height = container.clientHeight;
       const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
       camera.position.z = 45;
 
@@ -1742,55 +1500,30 @@
       renderer.setPixelRatio(window.devicePixelRatio);
       container.appendChild(renderer.domElement);
 
-      // 2. Lights
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
-      scene.add(ambientLight);
-      
+      scene.add(new THREE.AmbientLight(0xffffff, 0.6));
       const pointLight = new THREE.PointLight(0xffffff, 0.8);
       pointLight.position.set(10, 20, 30);
       scene.add(pointLight);
 
-      // 3. Galaxy Group
       const galaxyGroup = new THREE.Group();
-      
-      // Scale down for mobile devices
-      if (window.innerWidth < 768) {
-          galaxyGroup.scale.set(0.6, 0.6, 0.6);
-      }
+      if (window.innerWidth < 768) galaxyGroup.scale.set(0.6, 0.6, 0.6);
       scene.add(galaxyGroup);
 
-      // 4. Center Node (Vaibhav Kushwaha)
-      const centerGeometry = new THREE.SphereGeometry(3.5, 32, 32);
-      const centerMaterial = new THREE.MeshPhongMaterial({ 
-          color: 0x4338ca, 
-          emissive: 0x312e81,
-          shininess: 100 
-      });
-      const centerMesh = new THREE.Mesh(centerGeometry, centerMaterial);
+      const centerMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(3.5, 32, 32), 
+          new THREE.MeshPhongMaterial({ color: 0x4338ca, emissive: 0x312e81, shininess: 100 })
+      );
       centerMesh.userData = { name: "Vaibhav Kushwaha" };
       galaxyGroup.add(centerMesh);
 
-      // Outer glow for center node
-      const glowGeometry = new THREE.SphereGeometry(4.5, 32, 32);
-      const glowMaterial = new THREE.MeshBasicMaterial({ 
-          color: 0x6366f1, 
-          transparent: true, 
-          opacity: 0.2 
-      });
-      const glowMesh = new THREE.Mesh(glowGeometry, glowMaterial);
-      galaxyGroup.add(glowMesh);
+      galaxyGroup.add(new THREE.Mesh(
+          new THREE.SphereGeometry(4.5, 32, 32),
+          new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.2 })
+      ));
 
-      // 5. Orbiting Nodes (Tech Stack)
-      const technologies = [
-          "Java", "C++", "Python", "JavaScript", "SQL", "Node.js",
-          "Express.js", "React.js", "FastAPI", "MongoDB", "PostgreSQL",
-          "MySQL", "Git", "Linux", "VS Code", "IntelliJ IDEA", "DSA"
-      ];
+      const technologies = ["Java", "C++", "Python", "JavaScript", "SQL", "Node.js", "Express.js", "React.js", "FastAPI", "MongoDB", "PostgreSQL", "MySQL", "Git", "Linux", "VS Code", "IntelliJ IDEA", "DSA"];
+      const techMeshes = [], nodePositions = {};
       
-      const techMeshes = [];
-      const nodePositions = {};
-      
-      // Organize into 3 rings based on index
       technologies.forEach((tech, index) => {
           let radius, yOffset;
           if (index < 5) { radius = 12; yOffset = (Math.random() - 0.5) * 4; }
@@ -1798,17 +1531,11 @@
           else { radius = 32; yOffset = (Math.random() - 0.5) * 12; }
           
           const angle = (index / technologies.length) * Math.PI * 2 + (Math.random() * 0.5);
-          const x = Math.cos(angle) * radius;
-          const z = Math.sin(angle) * radius;
-          
-          const geom = new THREE.SphereGeometry(1.2, 16, 16);
-          const mat = new THREE.MeshPhongMaterial({ 
-              color: 0xa855f7, 
-              emissive: 0x4c1d95,
-              shininess: 50 
-          });
-          const mesh = new THREE.Mesh(geom, mat);
-          mesh.position.set(x, yOffset, z);
+          const mesh = new THREE.Mesh(
+              new THREE.SphereGeometry(1.2, 16, 16), 
+              new THREE.MeshPhongMaterial({ color: 0xa855f7, emissive: 0x4c1d95, shininess: 50 })
+          );
+          mesh.position.set(Math.cos(angle) * radius, yOffset, Math.sin(angle) * radius);
           mesh.userData = { name: tech };
           
           galaxyGroup.add(mesh);
@@ -1816,75 +1543,39 @@
           nodePositions[tech] = mesh.position;
       });
 
-      // 6. Connecting Lines (Relationships)
-      const connections = [
-          ["Java", "DSA"],
-          ["Node.js", "Express.js"],
-          ["JavaScript", "React.js"],
-          ["MongoDB", "Node.js"],
-          ["Python", "FastAPI"]
-      ];
-
-      const lineMaterial = new THREE.LineBasicMaterial({ 
-          color: 0x6366f1, 
-          transparent: true, 
-          opacity: 0.4 
-      });
+      const connections = [["Java", "DSA"], ["Node.js", "Express.js"], ["JavaScript", "React.js"], ["MongoDB", "Node.js"], ["Python", "FastAPI"]];
+      const lineMaterial = new THREE.LineBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.4 });
 
       connections.forEach(conn => {
-          const pos1 = nodePositions[conn[0]];
-          const pos2 = nodePositions[conn[1]];
-          if (pos1 && pos2) {
-              const points = [];
-              points.push(pos1);
-              points.push(pos2);
-              const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
-              const line = new THREE.Line(lineGeom, lineMaterial);
-              galaxyGroup.add(line);
+          if (nodePositions[conn[0]] && nodePositions[conn[1]]) {
+              galaxyGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([nodePositions[conn[0]], nodePositions[conn[1]]]), lineMaterial));
           }
       });
 
-      // 7. Starfield Background
-      const starGeometry = new THREE.BufferGeometry();
-      const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.1 });
-      const starVertices = [];
-      for(let i=0; i<1000; i++) {
-          const x = (Math.random() - 0.5) * 200;
-          const y = (Math.random() - 0.5) * 200;
-          const z = (Math.random() - 0.5) * 200;
-          starVertices.push(x, y, z);
-      }
-      starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
-      const stars = new THREE.Points(starGeometry, starMaterial);
-      scene.add(stars);
+      const starGeo = new THREE.BufferGeometry(), starVerts = [];
+      for(let i=0; i<1000; i++) starVerts.push((Math.random() - 0.5) * 200, (Math.random() - 0.5) * 200, (Math.random() - 0.5) * 200);
+      starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
+      scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.1 })));
 
-      // 8. Interaction (Raycaster & Drag)
-      const raycaster = new THREE.Raycaster();
-      const mouse = new THREE.Vector2();
-      let hoveredNode = null;
-      let isDragging = false;
-      let previousMousePosition = { x: 0, y: 0 };
+      const raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
+      let hoveredNode = null, isDragging = false, previousMousePosition = { x: 0, y: 0 };
 
-      // Drag to rotate logic
-      container.addEventListener('mousedown', (e) => {
-          isDragging = true;
-          previousMousePosition = { x: e.clientX, y: e.clientY };
-      });
-      window.addEventListener('mouseup', () => { isDragging = false; });
-      container.addEventListener('mousemove', (e) => {
+      const handleDragStart = (x, y) => { isDragging = true; previousMousePosition = { x, y }; if(hoveredNode){ hoveredNode.scale.set(1,1,1); hoveredNode=null; tooltip.style.opacity = '0'; }};
+      const handleDragMove = (x, y) => {
           if(isDragging) {
-              const deltaX = e.clientX - previousMousePosition.x;
-              const deltaY = e.clientY - previousMousePosition.y;
-              galaxyGroup.rotation.y += deltaX * 0.005;
-              galaxyGroup.rotation.x += deltaY * 0.005;
-              previousMousePosition = { x: e.clientX, y: e.clientY };
+              galaxyGroup.rotation.y += (x - previousMousePosition.x) * 0.005;
+              galaxyGroup.rotation.x += (y - previousMousePosition.y) * 0.005;
+              previousMousePosition = { x, y };
           }
-          
-          // Tooltip & Hover logic
+      };
+
+      container.addEventListener('mousedown', (e) => handleDragStart(e.clientX, e.clientY));
+      window.addEventListener('mouseup', () => isDragging = false);
+      container.addEventListener('mousemove', (e) => {
+          handleDragMove(e.clientX, e.clientY);
           const rect = container.getBoundingClientRect();
           mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
           raycaster.setFromCamera(mouse, camera);
           const intersects = raycaster.intersectObjects([centerMesh, ...techMeshes]);
 
@@ -1894,348 +1585,139 @@
                   hoveredNode = intersects[0].object;
                   hoveredNode.scale.set(1.5, 1.5, 1.5);
                   container.style.cursor = 'pointer';
-                  
-                  // Show tooltip
                   tooltip.textContent = hoveredNode.userData.name;
                   tooltip.style.opacity = '1';
               }
-              // Update tooltip position to follow mouse relative to container
               tooltip.style.left = `${e.clientX - rect.left}px`;
               tooltip.style.top = `${e.clientY - rect.top - 20}px`;
-          } else {
-              if (hoveredNode) {
-                  hoveredNode.scale.set(1, 1, 1);
-                  hoveredNode = null;
-                  container.style.cursor = 'grab';
-                  tooltip.style.opacity = '0';
-              }
+          } else if (hoveredNode) {
+              hoveredNode.scale.set(1, 1, 1);
+              hoveredNode = null;
+              container.style.cursor = 'grab';
+              tooltip.style.opacity = '0';
           }
       });
       
-      // Touch support for drag
-      container.addEventListener('touchstart', (e) => {
-          isDragging = true;
-          previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          // Hide tooltip on touch drag start
-          tooltip.style.opacity = '0';
-          if(hoveredNode) {
-              hoveredNode.scale.set(1,1,1);
-              hoveredNode = null;
-          }
-      }, {passive: true});
-      window.addEventListener('touchend', () => { isDragging = false; });
-      container.addEventListener('touchmove', (e) => {
-          if(isDragging) {
-              const deltaX = e.touches[0].clientX - previousMousePosition.x;
-              const deltaY = e.touches[0].clientY - previousMousePosition.y;
-              galaxyGroup.rotation.y += deltaX * 0.005;
-              galaxyGroup.rotation.x += deltaY * 0.005;
-              previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          }
-      }, {passive: true});
+      container.addEventListener('touchstart', (e) => handleDragStart(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
+      window.addEventListener('touchend', () => isDragging = false);
+      container.addEventListener('touchmove', (e) => handleDragMove(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
 
-      // Handle Window Resize
       window.addEventListener('resize', () => {
-          const newWidth = container.clientWidth;
-          const newHeight = container.clientHeight;
-          camera.aspect = newWidth / newHeight;
+          const w = container.clientWidth, h = container.clientHeight;
+          camera.aspect = w / h;
           camera.updateProjectionMatrix();
-          renderer.setSize(newWidth, newHeight);
-          
-          if (window.innerWidth < 768) {
-              galaxyGroup.scale.set(0.6, 0.6, 0.6);
-          } else {
-              galaxyGroup.scale.set(1, 1, 1);
-          }
+          renderer.setSize(w, h);
+          galaxyGroup.scale.setScalar(window.innerWidth < 768 ? 0.6 : 1);
       });
 
-      // 9. Animation Loop
       const animate = function () {
           requestAnimationFrame(animate);
-          // Slow passive rotation
-          if (!isDragging) {
-              galaxyGroup.rotation.y += 0.002;
-              galaxyGroup.rotation.x += 0.0005;
-          }
+          if (!isDragging) { galaxyGroup.rotation.y += 0.002; galaxyGroup.rotation.x += 0.0005; }
           renderer.render(scene, camera);
       };
-
       animate();
     }
 
-    // Initialize everything on load
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Render dynamic HTML structures first
-      renderDynamicContent();
+    // ==========================================
+    // CODING ACTIVITY HEATMAP LOGIC
+    // ==========================================
+    function initActivityHeatmap() {
+      const grid = document.getElementById('heatmap-grid');
+      const tooltip = document.getElementById('activityTooltip');
+      if (!grid) return;
 
-      // 2. Start typing animation after a small delay
-      setTimeout(type, 1000); 
-      
-      // 3. Initialize scroll reveals safely after DOM is built
-      const revealElements = document.querySelectorAll('.reveal');
-      revealElements.forEach(el => observer.observe(el));
+      const activityData = [];
+      let total = 0, longestStreak = 0, currentStreak = 0, tempStreak = 0;
+      const today = new Date();
 
-      // Initialize 3D Galaxy
-      initTechGalaxy();
-    });
-    
-    // Scroll Progress Bar
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.body.scrollHeight - window.innerHeight;
-      const progress = (scrollTop / docHeight) * 100;
-      document.getElementById("progressBar").style.width = progress + "%";
-    });
-
-    // --- EASTER EGGS & DEVELOPER FEATURES ---
-
-    // 1. DevTools Console Easter Egg
-    console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
-
-    // Shared Toast Function for notifications
-    function showToast(message) {
-      let container = document.getElementById('toastContainer');
-      if (!container) return;
-      
-      const toast = document.createElement('div');
-      toast.className = 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-lg shadow-2xl font-mono text-sm transform transition-all duration-500 translate-y-10 opacity-0 flex items-center gap-3 border border-slate-700 dark:border-slate-200';
-      toast.innerHTML = `<i class="fas fa-terminal text-brand-500"></i> <span>${message}</span>`;
-      container.appendChild(toast);
-      
-      // Animate in
-      setTimeout(() => toast.classList.remove('translate-y-10', 'opacity-0'), 10);
-      
-      // Animate out
-      setTimeout(() => {
-        toast.classList.add('translate-y-10', 'opacity-0');
-        setTimeout(() => toast.remove(), 500);
-      }, 4000);
-    }
-
-    // 2. Konami Code Easter Egg
-    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    let konamiIndex = 0;
-    
-    function openKonamiModal() {
-        const modal = document.getElementById('konamiModal');
-        const content = document.getElementById('konamiContent');
-        modal.classList.remove('hidden');
-        setTimeout(() => {
-            modal.classList.remove('opacity-0');
-            modal.classList.add('opacity-100');
-            content.classList.remove('scale-95');
-            content.classList.add('scale-100');
-        }, 10);
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeKonamiModal() {
-        const modal = document.getElementById('konamiModal');
-        const content = document.getElementById('konamiContent');
-        modal.classList.remove('opacity-100');
-        modal.classList.add('opacity-0');
-        content.classList.remove('scale-100');
-        content.classList.add('scale-95');
-        
-        // Remove visual effect
-        document.body.classList.remove('dev-mode-active');
-        
-        setTimeout(() => {
-            modal.classList.add('hidden');
-        }, 300);
-        if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
-            document.body.style.overflow = 'auto';
+      for (let i = 364; i >= 0; i--) {
+        const d = new Date(today); d.setDate(today.getDate() - i);
+        let count = 0;
+        const rand = Math.random();
+        if (rand > 0.4) {
+          if (rand > 0.85) count = Math.floor(Math.random() * 5) + 8;
+          else if (rand > 0.6) count = Math.floor(Math.random() * 4) + 4;
+          else count = Math.floor(Math.random() * 3) + 1;
         }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === konamiCode[konamiIndex] || e.key.toLowerCase() === konamiCode[konamiIndex]) {
-        konamiIndex++;
-        if (konamiIndex === konamiCode.length) {
-          showToast("🚀 Developer Mode Activated");
-          
-          // Trigger visual effect
-          document.body.classList.add('dev-mode-active');
-          
-          // Open modal after a tiny delay
-          setTimeout(openKonamiModal, 500);
-          
-          konamiIndex = 0;
-        }
-      } else {
-        konamiIndex = 0;
+        activityData.push({ date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), count });
+        total += count;
+        if (count > 0) { tempStreak++; longestStreak = Math.max(longestStreak, tempStreak); } 
+        else { tempStreak = 0; }
       }
-    });
+      
+      for (let i = activityData.length - 1; i >= 0; i--) {
+        if (activityData[i].count > 0) currentStreak++; else break;
+      }
 
-    // 3. Random Developer Quotes
-    const quotes = [
-      "// 'It works on my machine.'", 
-      "// 'To understand recursion, one must first understand recursion.'", 
-      "// 'There are 10 types of people: those who understand binary, and those who don't.'", 
-      "// 'Ctrl+C, Ctrl+V: The developer's secret weapon.'",
-      "// 'I write code to solve problems I created by writing code.'"
-    ];
-    const quoteEl = document.getElementById('devQuote');
-    if(quoteEl) quoteEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+      if(document.getElementById('statTotal')) document.getElementById('statTotal').textContent = total;
+      if(document.getElementById('statLongest')) document.getElementById('statLongest').textContent = longestStreak;
+      if(document.getElementById('statCurrent')) document.getElementById('statCurrent').textContent = currentStreak;
 
-    // 4. Animated Achievement Counters
-    const observerCounters = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const target = parseInt(entry.target.getAttribute('data-target'));
-          const duration = 2000;
-          const step = Math.max(1, Math.floor(target / (duration / 16)));
-          let current = 0;
-          const updateCounter = () => {
-            current += step;
-            if (current >= target) {
-              entry.target.textContent = target;
-            } else {
-              entry.target.textContent = current;
-              requestAnimationFrame(updateCounter);
-            }
-          };
-          requestAnimationFrame(updateCounter);
-          observer.unobserve(entry.target);
-        }
+      const fragment = document.createDocumentFragment();
+      activityData.forEach(day => {
+        const cell = document.createElement('div');
+        let bgClass = 'bg-slate-200 dark:bg-slate-800'; 
+        if (day.count > 0 && day.count < 4) bgClass = 'bg-brand-300 dark:bg-brand-900/60'; 
+        else if (day.count >= 4 && day.count < 8) bgClass = 'bg-brand-500'; 
+        else if (day.count >= 8) bgClass = 'bg-purple-600 dark:bg-purple-500'; 
+        cell.className = `w-3 h-3 md:w-3.5 md:h-3.5 rounded-sm transition-transform hover:scale-125 cursor-pointer ${bgClass}`;
+        cell.addEventListener('mouseenter', (e) => {
+          tooltip.textContent = `${day.count === 0 ? 'No' : day.count} contributions on ${day.date}`;
+          tooltip.style.left = `${e.pageX}px`;
+          tooltip.style.top = `${e.pageY - 15}px`;
+          tooltip.classList.remove('hidden');
+        });
+        cell.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+        fragment.appendChild(cell);
       });
-    }, { threshold: 0.5 });
-    
-    // Slight delay to ensure dynamic content is injected before querying
-    setTimeout(() => {
-      document.querySelectorAll('.count-up').forEach(el => observerCounters.observe(el));
-    }, 500);
-
-    // 6. Funny Loading Messages
-    const loadingMsgs = [
-      "Initializing Environment...", 
-      "Compiling caffeine...", 
-      "Feeding bugs to debugger...", 
-      "Summoning StackOverflow wisdom...", 
-      "Launching developer brain..."
-    ];
-    let msgIdx = 0;
-    setInterval(() => {
-      msgIdx = (msgIdx + 1) % loadingMsgs.length;
-      const el = document.getElementById('loadingMsg');
-      if(el) el.textContent = loadingMsgs[msgIdx];
-    }, 3000);
-
-    // 7. Mouse Glow Cursor
-    document.addEventListener('mousemove', function(e) {
-      const dot = document.createElement('div');
-      dot.className = 'fixed w-1.5 h-1.5 rounded-full bg-brand-500 pointer-events-none z-[9999]';
-      dot.style.left = (e.clientX - 3) + 'px';
-      dot.style.top = (e.clientY - 3) + 'px';
-      dot.style.opacity = '0.5';
-      dot.style.transition = 'all 0.5s ease-out';
-      document.body.appendChild(dot);
-      
-      // Force reflow
-      void dot.offsetWidth;
-      
-      dot.style.opacity = '0';
-      dot.style.transform = 'scale(3)';
-      
-      setTimeout(() => {
-        if(dot.parentNode) dot.remove();
-      }, 500);
-    });
-
-    // 8. Secret Scroll Easter Egg
-    let scrollStartTime = null;
-    window.addEventListener('scroll', () => {
-      if (window.scrollY === 0) scrollStartTime = Date.now();
-      if ((window.innerHeight + Math.ceil(window.scrollY)) >= document.body.offsetHeight - 50) {
-        if (scrollStartTime && (Date.now() - scrollStartTime < 1500)) {
-          showToast("🚀 You scroll fast... just like your code.");
-          scrollStartTime = null; // reset
-        }
-      }
-    });
-
-    // 10. Hidden Recruiter Message
-    setTimeout(() => {
-      showToast("👋 Still here? Let's build something amazing together.");
-    }, 20000);
+      grid.appendChild(fragment);
+    }
 
     // ==========================================
-    // LIVE CODING PROFILES DASHBOARD
+    // LIVE CODING API FETCH LOGIC
     // ==========================================
     const LIVE_PROFILES = [
-        { id: 'github', name: 'GitHub', username: 'ProfessorAuggie', link: 'https://github.com/ProfessorAuggie', icon: 'fab fa-github', color: 'text-slate-800 dark:text-white', borderAccent: 'border-slate-300 dark:border-slate-600', fetchFn: fetchGitHubStats },
-        { id: 'leetcode', name: 'LeetCode', username: 'professorauggie', link: 'https://leetcode.com/professorauggie', icon: 'fas fa-code', color: 'text-[#ffa116]', borderAccent: 'border-[#ffa116]/50', fetchFn: fetchLeetCodeStats },
-        { id: 'gfg', name: 'GeeksforGeeks', username: 'professorauggie', link: 'https://auth.geeksforgeeks.org/user/professorauggie', icon: 'fas fa-laptop-code', color: 'text-[#2f8D46]', borderAccent: 'border-[#2f8D46]/50', fetchFn: fetchGenericFallback },
-        { id: 'codechef', name: 'CodeChef', username: 'profauggie', link: 'https://www.codechef.com/users/profauggie', icon: 'fas fa-utensils', color: 'text-[#5B4638]', borderAccent: 'border-[#5B4638]/50', fetchFn: fetchGenericFallback },
-        { id: 'hackerrank', name: 'HackerRank', username: 'professorauggie', link: 'https://www.hackerrank.com/profile/professorauggie', icon: 'fab fa-hackerrank', color: 'text-[#00EA64]', borderAccent: 'border-[#00EA64]/50', fetchFn: fetchGenericFallback },
-        { id: 'hackerearth', name: 'HackerEarth', username: 'professorauggie', link: 'https://www.hackerearth.com/@professorauggie', icon: 'fas fa-globe', color: 'text-[#323754]', borderAccent: 'border-[#323754]/50', fetchFn: fetchGenericFallback },
-        { id: 'code360', name: 'Code360', username: 'ProfessorAuggie', link: 'https://www.codingninjas.com/studio/profile/ProfessorAuggie', icon: 'fas fa-user-ninja', color: 'text-[#F05A28]', borderAccent: 'border-[#F05A28]/50', fetchFn: fetchGenericFallback },
-        { id: 'codolio', name: 'Codolio', username: 'ProfessorAuggie', link: 'https://codolio.com/profile/ProfessorAuggie', icon: 'fas fa-chart-pie', color: 'text-[#8B5CF6]', borderAccent: 'border-[#8B5CF6]/50', fetchFn: fetchGenericFallback }
+        { id: 'github', name: 'GitHub', username: 'ProfessorAuggie', link: 'https://github.com/ProfessorAuggie', icon: 'fab fa-github', color: 'text-slate-800 dark:text-white', borderAccent: 'border-slate-300 dark:border-slate-600', fetchFn: async () => { try { const res = await fetch('https://api.github.com/users/ProfessorAuggie'); if (!res.ok) throw new Error(); const data = await res.json(); return [ { label: 'Public Repos', value: data.public_repos }, { label: 'Followers', value: data.followers }, { label: 'Following', value: data.following } ]; } catch (e) { return null; } } },
+        { id: 'leetcode', name: 'LeetCode', username: 'professorauggie', link: 'https://leetcode.com/professorauggie', icon: 'fas fa-code', color: 'text-[#ffa116]', borderAccent: 'border-[#ffa116]/50', fetchFn: async () => { try { const res = await fetch('https://alfa-leetcode-api.onrender.com/ProfessorAuggie'); if (!res.ok) throw new Error(); const data = await res.json(); return [ { label: 'Total Solved', value: data.totalSolved || '0' }, { label: 'Easy/Med/Hard', value: `${data.easySolved || 0}/${data.mediumSolved || 0}/${data.hardSolved || 0}` }, { label: 'Ranking', value: data.ranking || 'N/A' } ]; } catch (e) { return null; } } },
+        { id: 'gfg', name: 'GeeksforGeeks', username: 'professorauggie', link: 'https://auth.geeksforgeeks.org/user/professorauggie', icon: 'fas fa-laptop-code', color: 'text-[#2f8D46]', borderAccent: 'border-[#2f8D46]/50', fetchFn: () => new Promise(res => setTimeout(() => res(null), 800)) },
+        { id: 'codechef', name: 'CodeChef', username: 'profauggie', link: 'https://www.codechef.com/users/profauggie', icon: 'fas fa-utensils', color: 'text-[#5B4638]', borderAccent: 'border-[#5B4638]/50', fetchFn: () => new Promise(res => setTimeout(() => res(null), 800)) },
+        { id: 'hackerrank', name: 'HackerRank', username: 'professorauggie', link: 'https://www.hackerrank.com/profile/professorauggie', icon: 'fab fa-hackerrank', color: 'text-[#00EA64]', borderAccent: 'border-[#00EA64]/50', fetchFn: () => new Promise(res => setTimeout(() => res(null), 800)) },
+        { id: 'hackerearth', name: 'HackerEarth', username: 'professorauggie', link: 'https://www.hackerearth.com/@professorauggie', icon: 'fas fa-globe', color: 'text-[#323754]', borderAccent: 'border-[#323754]/50', fetchFn: () => new Promise(res => setTimeout(() => res(null), 800)) },
+        { id: 'code360', name: 'Code360', username: 'ProfessorAuggie', link: 'https://www.codingninjas.com/studio/profile/ProfessorAuggie', icon: 'fas fa-user-ninja', color: 'text-[#F05A28]', borderAccent: 'border-[#F05A28]/50', fetchFn: () => new Promise(res => setTimeout(() => res(null), 800)) },
+        { id: 'codolio', name: 'Codolio', username: 'ProfessorAuggie', link: 'https://codolio.com/profile/ProfessorAuggie', icon: 'fas fa-chart-pie', color: 'text-[#8B5CF6]', borderAccent: 'border-[#8B5CF6]/50', fetchFn: () => new Promise(res => setTimeout(() => res(null), 800)) }
     ];
-
-    async function fetchGitHubStats() {
-        try {
-            const res = await fetch('https://api.github.com/users/ProfessorAuggie');
-            if (!res.ok) throw new Error();
-            const data = await res.json();
-            return [
-                { label: 'Public Repos', value: data.public_repos },
-                { label: 'Followers', value: data.followers },
-                { label: 'Following', value: data.following }
-            ];
-        } catch (error) { return null; }
-    }
-
-    async function fetchLeetCodeStats() {
-        try {
-            const res = await fetch('https://alfa-leetcode-api.onrender.com/ProfessorAuggie');
-            if (!res.ok) throw new Error();
-            const data = await res.json();
-            return [
-                { label: 'Total Solved', value: data.totalSolved || '0' },
-                { label: 'Easy/Med/Hard', value: `${data.easySolved || 0}/${data.mediumSolved || 0}/${data.hardSolved || 0}` },
-                { label: 'Ranking', value: data.ranking || 'N/A' }
-            ];
-        } catch (error) { return null; }
-    }
-
-    async function fetchGenericFallback() {
-        // Simulates fetch failure for platforms without public CORS-enabled APIs
-        return new Promise(resolve => setTimeout(() => resolve(null), 800));
-    }
 
     async function initLiveProfilesDashboard() {
         const container = document.getElementById('live-profiles-container');
         if (!container) return;
 
-        // Initial Placeholder Render
-        container.innerHTML = LIVE_PROFILES.map((p, index) => `
-            <div id="live-card-${p.id}" class="reveal active glow-hover bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 flex flex-col h-full transition-all duration-300 relative overflow-hidden" style="transition-delay: ${index * 50}ms;">
-                <div class="absolute top-0 left-0 w-full h-1 ${p.borderAccent}"></div>
-                <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
-                    <div class="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-lg ${p.color} border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
-                        <i class="${p.icon}"></i>
+        if (container.children.length === 0) {
+            container.innerHTML = LIVE_PROFILES.map((p, index) => `
+                <div class="reveal active base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden" style="transition-delay: ${index * 50}ms;">
+                    <div class="absolute top-0 left-0 w-full h-1 ${p.borderAccent}"></div>
+                    <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-lg ${p.color} border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
+                            <i class="${p.icon}"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-sm tracking-tight break-words">${p.name}</h4>
+                            <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">@${p.username}</p>
+                        </div>
                     </div>
-                    <div class="overflow-hidden">
-                        <h4 class="font-bold text-slate-900 dark:text-white text-sm tracking-tight break-words">${p.name}</h4>
-                        <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">@${p.username}</p>
+                    <div class="flex-grow flex flex-col justify-center items-center py-4 space-y-2" id="live-stats-${p.id}">
+                        <i class="fas fa-circle-notch animate-spin text-slate-300 dark:text-slate-600 text-xl mb-1"></i>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Fetching...</span>
                     </div>
+                    <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="w-full py-2 mt-4 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-mono font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 group cursor-pointer">
+                        View Profile <i class="fas fa-external-link-alt group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                    </a>
                 </div>
-                <div class="flex-grow flex flex-col justify-center items-center py-4 space-y-2" id="live-stats-${p.id}">
-                    <i class="fas fa-circle-notch animate-spin text-slate-300 dark:text-slate-600 text-xl mb-1"></i>
-                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Fetching...</span>
-                </div>
-                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="w-full py-2 mt-4 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-mono font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 group cursor-pointer">
-                    View Profile <i class="fas fa-external-link-alt group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                </a>
-            </div>
-        `).join('');
+            `).join('');
+        }
 
-        // Fetch and Update Logic
         for (const profile of LIVE_PROFILES) {
             const statsContainer = document.getElementById(`live-stats-${profile.id}`);
             const statsData = await profile.fetchFn();
-            
             if (statsData) {
                 statsContainer.className = 'flex-grow flex flex-col justify-center space-y-3 mb-2 mt-2';
                 statsContainer.innerHTML = statsData.map(stat => `
@@ -2254,25 +1736,85 @@
         }
     }
 
-    // Call initLiveProfilesDashboard immediately on load and set up interval
-    document.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => {
-            initLiveProfilesDashboard();
-            // Refresh every 5 minutes (300000ms)
-            setInterval(initLiveProfilesDashboard, 300000);
-        }, 1500); // Small delay to let the rest of the page render smoothly
+    async function fetchCodingStats() {
+      const renderErr = id => { if(document.getElementById(id)) document.getElementById(id).innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>'; };
+      
+      try {
+        const lcRes = await fetch('https://leetcode-stats-api.herokuapp.com/professorauggie');
+        const lcData = await lcRes.json();
+        if (lcData.status === "success") document.getElementById('lc-api-stats').innerHTML = `<p>Total Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${lcData.totalSolved}</span></p><p>Ranking: <span class="text-slate-800 dark:text-slate-100 font-bold">${lcData.ranking}</span></p>`;
+        else throw new Error();
+      } catch (err) { renderErr('lc-api-stats'); }
+
+      try {
+        const ccRes = await fetch('https://codechef-api.vercel.app/profauggie');
+        const ccData = await ccRes.json();
+        if (ccData.success) document.getElementById('cc-api-stats').innerHTML = `<p>Current Rating: <span class="text-brand-600 dark:text-brand-400 font-bold">${ccData.currentRating}</span></p><p>Stars: <span class="text-yellow-500 font-bold">${ccData.stars}</span></p>`;
+        else throw new Error();
+      } catch (err) { renderErr('cc-api-stats'); }
+
+      try {
+        const gfgRes = await fetch('https://geeks-for-geeks-api.vercel.app/professorauggie');
+        const gfgData = await gfgRes.json();
+        if (gfgData.info) document.getElementById('gfg-api-stats').innerHTML = `<p>Problems Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${gfgData.info.totalProblemsSolved}</span></p><p>Overall Score: <span class="text-slate-800 dark:text-slate-100 font-bold">${gfgData.info.codingScore || 'N/A'}</span></p>`;
+        else throw new Error();
+      } catch (err) { renderErr('gfg-api-stats'); }
+
+      try {
+        const ghRes = await fetch('https://api.github.com/users/ProfessorAuggie');
+        if (!ghRes.ok) throw new Error();
+        const ghData = await ghRes.json();
+        document.getElementById('gh-api-stats').innerHTML = `<p>Public Repos: <span class="text-brand-600 dark:text-brand-400 font-bold">${ghData.public_repos}</span></p><p>Followers: <span class="text-slate-800 dark:text-slate-100 font-bold">${ghData.followers}</span></p>`;
+      } catch (err) { renderErr('gh-api-stats'); }
+    }
+
+    // --- EASTER EGGS & DEVELOPER FEATURES ---
+    console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
+
+    function showToast(message) {
+      let container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-lg shadow-2xl font-mono text-sm transform transition-all duration-500 translate-y-10 opacity-0 flex items-center gap-3 border border-slate-700 dark:border-slate-200';
+      toast.innerHTML = `<i class="fas fa-terminal text-brand-500"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-10', 'opacity-0'), 10);
+      setTimeout(() => { toast.classList.add('translate-y-10', 'opacity-0'); setTimeout(() => toast.remove(), 500); }, 4000);
+    }
+
+    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let konamiIndex = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === konamiCode[konamiIndex] || e.key.toLowerCase() === konamiCode[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konamiCode.length) {
+          showToast("🚀 Developer Mode Activated");
+          document.body.classList.add('dev-mode-active');
+          setTimeout(() => openModal('konamiModal'), 500);
+          konamiIndex = 0;
+        }
+      } else { konamiIndex = 0; }
     });
 
-    // ==========================================
-    // GLOBAL HIDDEN TERMINAL LOGIC (Ctrl + `)
-    // ==========================================
+    const quotes = ["// 'It works on my machine.'", "// 'To understand recursion, one must first understand recursion.'", "// 'There are 10 types of people: those who understand binary, and those who don't.'", "// 'Ctrl+C, Ctrl+V: The developer's secret weapon.'", "// 'I write code to solve problems I created by writing code.'"];
+    if(document.getElementById('devQuote')) document.getElementById('devQuote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+    let scrollStartTime = null;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY === 0) scrollStartTime = Date.now();
+      if ((window.innerHeight + Math.ceil(window.scrollY)) >= document.body.offsetHeight - 50) {
+        if (scrollStartTime && (Date.now() - scrollStartTime < 1500)) {
+          showToast("🚀 You scroll fast... just like your code.");
+          scrollStartTime = null; 
+        }
+      }
+    });
+
     const globalTerminal = document.getElementById('globalTerminal');
     const globalTerminalContent = document.getElementById('globalTerminalContent');
     const globalTerminalInput = document.getElementById('globalTerminalInput');
     const globalTerminalOutput = document.getElementById('globalTerminalOutput');
     let isGlobalTerminalOpen = false;
-
-    // Command History
     const commandHistory = [];
     let historyIndex = -1;
 
@@ -2283,202 +1825,112 @@
         setTimeout(() => {
           globalTerminal.classList.remove('opacity-0');
           globalTerminal.classList.add('opacity-100');
-          if (globalTerminalContent) {
-              globalTerminalContent.classList.remove('scale-95');
-              globalTerminalContent.classList.add('scale-100');
-          }
+          if (globalTerminalContent) { globalTerminalContent.classList.remove('scale-95'); globalTerminalContent.classList.add('scale-100'); }
           globalTerminalInput.focus();
         }, 10);
         document.body.style.overflow = 'hidden';
       } else {
         globalTerminal.classList.remove('opacity-100');
         globalTerminal.classList.add('opacity-0');
-        if (globalTerminalContent) {
-            globalTerminalContent.classList.remove('scale-100');
-            globalTerminalContent.classList.add('scale-95');
-        }
-        setTimeout(() => {
-          globalTerminal.classList.add('hidden');
-        }, 300);
-        // Only re-enable scrolling if other modals are closed
-        if(document.getElementById('resumeModal').classList.contains('hidden') && 
-           document.getElementById('cSquareModal').classList.contains('hidden') && 
-           document.getElementById('contactModal').classList.contains('hidden') && 
-           document.getElementById('konamiModal').classList.contains('hidden')) {
-            document.body.style.overflow = 'auto';
-        }
+        if (globalTerminalContent) { globalTerminalContent.classList.remove('scale-100'); globalTerminalContent.classList.add('scale-95'); }
+        setTimeout(() => globalTerminal.classList.add('hidden'), 300);
+        const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10002\\]')).some(m => !m.classList.contains('hidden'));
+        if (!anyOpen) document.body.style.overflow = 'auto';
       }
     }
-
-    document.addEventListener('keydown', function(e) {
-      // Ctrl + ` (Backtick) to toggle
-      if (e.ctrlKey && e.key === '`') {
-        e.preventDefault();
-        toggleGlobalTerminal();
-      }
-      // ESC to close if open
-      if (e.key === 'Escape' && isGlobalTerminalOpen) {
-        toggleGlobalTerminal();
-      }
-    });
 
     if (globalTerminalInput) {
       globalTerminalInput.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') {
-          const cmd = this.value.trim();
-          const lowerCmd = cmd.toLowerCase();
-          this.value = '';
+          const cmd = this.value.trim(); const lowerCmd = cmd.toLowerCase(); this.value = '';
           if (!lowerCmd) return;
-
-          // Add to history
-          commandHistory.push(cmd);
-          historyIndex = commandHistory.length;
-
-          // Echo command
+          commandHistory.push(cmd); historyIndex = commandHistory.length;
+          
           const cmdElement = document.createElement('div');
           cmdElement.innerHTML = `<span class="text-green-400 font-bold">guest@portfolio:~></span> <span class="text-slate-100">${cmd}</span>`;
           globalTerminalOutput.appendChild(cmdElement);
 
-          // Handle response
           const responseElement = document.createElement('div');
           responseElement.className = 'text-brand-300 mb-4 mt-1 ml-4 border-l-2 border-slate-700 pl-3 py-1';
-          
           let response = '';
 
           switch(lowerCmd) {
-            case 'help':
-              response = 'Available commands:<br>  <span class="text-slate-200 font-bold">whoami</span><br>  <span class="text-slate-200 font-bold">skills</span><br>  <span class="text-slate-200 font-bold">projects</span><br>  <span class="text-slate-200 font-bold">experience</span><br>  <span class="text-slate-200 font-bold">coffee</span><br>  <span class="text-slate-200 font-bold">achievements</span><br>  <span class="text-slate-200 font-bold">hire-me</span><br>  <span class="text-slate-200 font-bold">contact</span><br>  <span class="text-slate-200 font-bold">clear</span>';
-              break;
-            case 'whoami':
-              response = 'Vaibhav Kushwaha — Backend Developer, Java & DSA Specialist.';
-              break;
-            case 'skills':
-              response = 'Java | Data Structures | Algorithms | Backend Development | System Design';
-              break;
-            case 'projects':
-              document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
-              response = 'Navigating to projects...';
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'experience':
-              document.getElementById('experience').scrollIntoView({ behavior: 'smooth' });
-              response = 'Navigating to experience...';
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'contact':
-              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-              response = 'Navigating to contact...';
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'coffee':
-              response = '☕ Coffee brewed. Coding speed increased by 200%.';
-              showToast('Coding speed increased by 200% 🚀');
-              break;
-            case 'achievements':
-              response = '1000+ DSA problems solved • Organized coding contests • Built coding communities.';
-              break;
-            case 'hire-me':
-              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-              response = "Let's build something amazing together 🚀";
-              showToast("Let's build something amazing together 🚀");
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'clear':
-              globalTerminalOutput.innerHTML = '';
-              return;
-            default:
-              responseElement.className = 'text-red-400 mb-4 mt-1 ml-4 border-l-2 border-red-900/50 pl-3 py-1';
-              response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
+            case 'help': response = 'Available commands:<br>  <span class="text-slate-200 font-bold">whoami</span><br>  <span class="text-slate-200 font-bold">skills</span><br>  <span class="text-slate-200 font-bold">projects</span><br>  <span class="text-slate-200 font-bold">experience</span><br>  <span class="text-slate-200 font-bold">coffee</span><br>  <span class="text-slate-200 font-bold">achievements</span><br>  <span class="text-slate-200 font-bold">hire-me</span><br>  <span class="text-slate-200 font-bold">contact</span><br>  <span class="text-slate-200 font-bold">clear</span>'; break;
+            case 'whoami': response = 'Vaibhav Kushwaha — Backend Developer, Java & DSA Specialist.'; break;
+            case 'skills': response = 'Java | Data Structures | Algorithms | Backend Development | System Design'; break;
+            case 'projects': document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to projects...'; setTimeout(toggleGlobalTerminal, 800); break;
+            case 'experience': document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to experience...'; setTimeout(toggleGlobalTerminal, 800); break;
+            case 'contact': document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to contact...'; setTimeout(toggleGlobalTerminal, 800); break;
+            case 'coffee': response = '☕ Coffee brewed. Coding speed increased by 200%.'; showToast('Coding speed increased by 200% 🚀'); break;
+            case 'achievements': response = '1000+ DSA problems solved • Organized coding contests • Built coding communities.'; break;
+            case 'hire-me': document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); response = "Let's build something amazing together 🚀"; showToast("Let's build something amazing together 🚀"); setTimeout(toggleGlobalTerminal, 800); break;
+            case 'clear': globalTerminalOutput.innerHTML = ''; return;
+            default: responseElement.className = 'text-red-400 mb-4 mt-1 ml-4 border-l-2 border-red-900/50 pl-3 py-1'; response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
           }
-
           responseElement.innerHTML = response;
           globalTerminalOutput.appendChild(responseElement);
-          
-          // Scroll to bottom
           globalTerminalOutput.scrollTop = globalTerminalOutput.scrollHeight;
         } else if (e.key === 'ArrowUp') {
             e.preventDefault();
-            if (historyIndex > 0) {
-                historyIndex--;
-                this.value = commandHistory[historyIndex];
-            }
+            if (historyIndex > 0) { historyIndex--; this.value = commandHistory[historyIndex]; }
         } else if (e.key === 'ArrowDown') {
             e.preventDefault();
-            if (historyIndex < commandHistory.length - 1) {
-                historyIndex++;
-                this.value = commandHistory[historyIndex];
-            } else {
-                historyIndex = commandHistory.length;
-                this.value = '';
-            }
+            if (historyIndex < commandHistory.length - 1) { historyIndex++; this.value = commandHistory[historyIndex]; } 
+            else { historyIndex = commandHistory.length; this.value = ''; }
+        }
+      });
+    }
+
+    const miniTerminal = document.getElementById('miniTerminal');
+    const terminalOutput = document.getElementById('terminalOutput');
+    if (miniTerminal && terminalOutput) {
+      miniTerminal.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          const cmd = this.value.toLowerCase().trim(); this.value = ''; let response = '';
+          switch(cmd) {
+            case 'help': response = 'Available cmds: help, about, skills, coffee'; break;
+            case 'about': response = 'I am Vaibhav Kushwaha, a Java & DSA Expert.'; break;
+            case 'skills': response = 'Java, C++, Python, SQL, JS, React, Node.js'; break;
+            case 'coffee': response = '☕ Brewing... Code compiling faster now.'; showToast('Coding speed increased by 200% 🚀'); break;
+            case '': break;
+            default: response = `Command not found: ${cmd}`;
+          }
+          if(response) terminalOutput.textContent = `> ${cmd}\n${response}`;
         }
       });
     }
 
     // ==========================================
-    // CODING PROGRESS (LIVE API FETCH)
+    // CENTRALIZED INITIALIZATION
     // ==========================================
-    async function fetchCodingStats() {
-      // 1. Fetch LeetCode
-      try {
-        const lcRes = await fetch('https://leetcode-stats-api.herokuapp.com/professorauggie');
-        const lcData = await lcRes.json();
-        if (lcData.status === "success") {
-          document.getElementById('lc-api-stats').innerHTML = `
-            <p>Total Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${lcData.totalSolved}</span></p>
-            <p>Ranking: <span class="text-slate-800 dark:text-slate-100 font-bold">${lcData.ranking}</span></p>
-          `;
-        } else { throw new Error('LC API Error'); }
-      } catch (err) {
-        document.getElementById('lc-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
-      }
+    function init() {
+      // 1. Dynamic DOM Injections
+      renderSectionHeaders();
+      renderDynamicContent();
+      renderSocialProfiles();
 
-      // 2. Fetch CodeChef
-      try {
-        const ccRes = await fetch('https://codechef-api.vercel.app/profauggie');
-        const ccData = await ccRes.json();
-        if (ccData.success) {
-          document.getElementById('cc-api-stats').innerHTML = `
-            <p>Current Rating: <span class="text-brand-600 dark:text-brand-400 font-bold">${ccData.currentRating}</span></p>
-            <p>Stars: <span class="text-yellow-500 font-bold">${ccData.stars}</span></p>
-          `;
-        } else { throw new Error('CC API Error'); }
-      } catch (err) {
-        document.getElementById('cc-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
-      }
+      // 2. Typing Animation
+      setTimeout(type, 1000); 
 
-      // 3. Fetch GeeksforGeeks
-      try {
-        const gfgRes = await fetch('https://geeks-for-geeks-api.vercel.app/professorauggie');
-        const gfgData = await gfgRes.json();
-        if (gfgData.info) {
-          document.getElementById('gfg-api-stats').innerHTML = `
-            <p>Problems Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${gfgData.info.totalProblemsSolved}</span></p>
-            <p>Overall Coding Score: <span class="text-slate-800 dark:text-slate-100 font-bold">${gfgData.info.codingScore || 'N/A'}</span></p>
-          `;
-        } else { throw new Error('GFG API Error'); }
-      } catch (err) {
-        document.getElementById('gfg-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
-      }
+      // 3. Scroll Reveals
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      // 4. Fetch GitHub
-      try {
-        const ghRes = await fetch('https://api.github.com/users/ProfessorAuggie');
-        if (!ghRes.ok) throw new Error('GitHub API Error');
-        const ghData = await ghRes.json();
-        document.getElementById('gh-api-stats').innerHTML = `
-          <p>Public Repos: <span class="text-brand-600 dark:text-brand-400 font-bold">${ghData.public_repos}</span></p>
-          <p>Followers: <span class="text-slate-800 dark:text-slate-100 font-bold">${ghData.followers}</span></p>
-        `;
-      } catch (err) {
-        document.getElementById('gh-api-stats').innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>';
-      }
+      // 4. 3D Features
+      initTechGalaxy();
+
+      // 5. Async / Delayed Data Initializations
+      setTimeout(() => {
+          initActivityHeatmap();
+          initLiveProfilesDashboard();
+          setInterval(initLiveProfilesDashboard, 300000);
+          fetchCodingStats();
+      }, 500);
+
+      // 6. Recruiter Message
+      setTimeout(() => showToast("👋 Still here? Let's build something amazing together."), 20000);
     }
 
-    // Initialize API calls on DOM load
-    document.addEventListener('DOMContentLoaded', () => {
-      fetchCodingStats();
-    });
+    document.addEventListener('DOMContentLoaded', init);
 
   </script>
 </body>
