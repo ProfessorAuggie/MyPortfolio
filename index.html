@@ -1641,8 +1641,16 @@
     // ==========================================
     function initActivityHeatmap() {
       const grid = document.getElementById('heatmap-grid');
-      const tooltip = document.getElementById('activityTooltip');
+      let tooltip = document.getElementById('activityTooltip');
       if (!grid) return;
+
+      // Defensive creation of tooltip if it's missing from DOM
+      if (!tooltip) {
+          tooltip = document.createElement('div');
+          tooltip.id = 'activityTooltip';
+          tooltip.className = 'fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap';
+          document.body.appendChild(tooltip);
+      }
 
       const activityData = [];
       let total = 0, longestStreak = 0, currentStreak = 0, tempStreak = 0;
@@ -1680,12 +1688,15 @@
         else if (day.count >= 8) bgClass = 'bg-purple-600 dark:bg-purple-500'; 
         cell.className = `w-3 h-3 md:w-3.5 md:h-3.5 rounded-sm transition-transform hover:scale-125 cursor-pointer ${bgClass}`;
         cell.addEventListener('mouseenter', (e) => {
+          if (!tooltip) return; // extra safety
           tooltip.textContent = `${day.count === 0 ? 'No' : day.count} contributions on ${day.date}`;
           tooltip.style.left = `${e.pageX}px`;
           tooltip.style.top = `${e.pageY - 15}px`;
           tooltip.classList.remove('hidden');
         });
-        cell.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+        cell.addEventListener('mouseleave', () => {
+            if(tooltip) tooltip.classList.add('hidden');
+        });
         fragment.appendChild(cell);
       });
       grid.appendChild(fragment);
