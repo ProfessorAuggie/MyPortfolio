@@ -609,67 +609,10 @@
 
       <div class="relative max-w-4xl mx-auto mt-10">
         <!-- Vertical Line for Leadership -->
-        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2 hidden md:block lg:block"></div>
-        <div id="dynamic-leadership-container">
-           <!-- Dynamic Leadership Inserted Here -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-24">
-      <div class="dynamic-header" data-title="Featured Projects"></div>
-
-      <div class="grid md:grid-cols-1 max-w-4xl mx-auto gap-8" id="dynamic-projects-container">
-        <!-- Dynamic Projects Inserted Here -->
-      </div>
-    </section>
-
-    <!-- Coding Activity Section -->
-    <section id="activity" class="py-24">
-      <div class="dynamic-header" data-title="Coding Activity" data-subtitle="My coding consistency over time."></div>
-
-      <div class="max-w-4xl mx-auto">
-        <!-- Stats Panel -->
-        <div class="reveal grid grid-cols-3 gap-4 mb-8">
-          <div class="base-card p-4 text-center">
-            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Total</p>
-            <p id="statTotal" class="text-2xl font-bold text-brand-600 dark:text-brand-400 font-mono">0</p>
-          </div>
-          <div class="base-card p-4 text-center">
-            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Longest Streak</p>
-            <p id="statLongest" class="text-2xl font-bold text-purple-600 dark:text-purple-400 font-mono">0</p>
-          </div>
-          <div class="base-card p-4 text-center">
-            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Current Streak</p>
-            <p id="statCurrent" class="text-2xl font-bold text-pink-600 dark:text-pink-400 font-mono">0</p>
-          </div>
-        </div>
-
-        <!-- Heatmap Grid -->
-        <div class="reveal base-card p-6 overflow-x-auto relative">
-          <div class="min-w-[700px] flex justify-start">
-            <div id="heatmap-grid" class="grid grid-rows-7 grid-flow-col gap-1 w-max">
-              <!-- Dynamically inserted squares -->
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 mt-4 text-xs font-mono text-slate-500 dark:text-slate-400 justify-end w-full min-w-[700px]">
-            <span>Less</span>
-            <div class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-800"></div>
-            <div class="w-3 h-3 rounded-sm bg-brand-300 dark:bg-brand-900/60"></div>
-            <div class="w-3 h-3 rounded-sm bg-brand-500"></div>
-            <div class="w-3 h-3 rounded-sm bg-purple-600 dark:bg-purple-500"></div>
-            <span>More</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Activity Tooltip -->
     <div id="activityTooltip" class="fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap"></div>
 
-    <!-- Unified Coding Profiles Dashboard Section -->
+    <!-- Coding Profiles & Live Stats Section -->
     <section id="coding-profiles-live" class="py-24">
       <div class="dynamic-header" data-title="Coding Profiles & Live Stats" data-subtitle="My live stat widgets and competitive programming profiles." data-live="true"></div>
 
@@ -677,34 +620,6 @@
         <!-- Stats Widgets Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           
-          <!-- GitHub Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Stats</h4>
-              </div>
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img src="https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=default" alt="GitHub Stats" class="max-w-full h-auto">
-            </div>
-          </div>
-
-          <!-- GitHub Streak -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Streak</h4>
-              </div>
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img src="https://streak-stats.demolab.com?user=ProfessorAuggie" alt="GitHub Streak" class="max-w-full h-auto">
-            </div>
-          </div>
-
           <!-- LeetCode Stats -->
           <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
             <div class="flex justify-between items-center mb-4">
@@ -734,7 +649,7 @@
           </div>
 
           <!-- CodeChef Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden lg:col-span-2">
+          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden lg:col-span-1">
             <div class="flex justify-between items-center mb-4">
               <div class="flex items-center gap-2">
                 <i class="fas fa-utensils text-lg text-[#5B4638] dark:text-slate-200"></i>
@@ -747,23 +662,6 @@
             </div>
           </div>
           
-        </div>
-
-        <!-- Full Width Widget -->
-        <div class="grid grid-cols-1 gap-6 mb-12">
-            <!-- GitHub Activity Graph -->
-            <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-                <div class="flex justify-between items-center mb-4">
-                <div class="flex items-center gap-2">
-                    <i class="fas fa-chart-line text-lg text-brand-500"></i>
-                    <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Activity</h4>
-                </div>
-                <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-                </div>
-                <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-                <img src="https://github-readme-activity-graph.vercel.app/graph?username=ProfessorAuggie" alt="GitHub Activity Graph" class="max-w-full h-auto min-w-[600px]">
-                </div>
-            </div>
         </div>
 
         <!-- Other Profiles Grid -->
@@ -810,6 +708,64 @@
                 </div>
             </a>
 
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GitHub Activity & Open Source Section -->
+    <section id="github-activity" class="py-24 border-t border-slate-200 dark:border-slate-800">
+      <div class="dynamic-header" data-title="GitHub Activity" data-subtitle="My open-source contributions and repository activity." data-live="true"></div>
+
+      <div class="max-w-7xl mx-auto">
+        <!-- Stats Widgets Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          
+          <!-- GitHub Stats -->
+          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex items-center gap-2">
+                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
+                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Stats</h4>
+              </div>
+              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+            </div>
+            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
+              <img src="https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=default" alt="GitHub Stats" class="max-w-full h-auto">
+            </div>
+          </div>
+
+          <!-- GitHub Streak -->
+          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex items-center gap-2">
+                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
+                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Streak</h4>
+              </div>
+              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+            </div>
+            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
+              <img src="https://streak-stats.demolab.com?user=ProfessorAuggie" alt="GitHub Streak" class="max-w-full h-auto">
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- Full Width Widget -->
+        <div class="grid grid-cols-1 gap-6">
+            <!-- GitHub Activity Graph -->
+            <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
+                <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-chart-line text-lg text-brand-500"></i>
+                    <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Activity Graph</h4>
+                </div>
+                <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+                </div>
+                <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
+                <img src="https://github-readme-activity-graph.vercel.app/graph?username=ProfessorAuggie" alt="GitHub Activity Graph" class="max-w-full h-auto min-w-[600px]">
+                </div>
+            </div>
         </div>
 
       </div>
@@ -963,7 +919,7 @@
 
   <!-- Resume Modal -->
   <div id="resumeModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog" aria-labelledby="resumeTitle">
-    <div class="modal-content w-full max-w-5xl h-[85vh] base-card overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="resumeContent" onclick="event.stopPropagation()">
+    <div class="w-full max-w-5xl bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="resumeContent" onclick="event.stopPropagation()" style="height: 85vh;">
       <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 shrink-0">
         <h3 id="resumeTitle" class="text-xl font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-file-alt text-brand-500" aria-hidden="true"></i> Resume</h3>
         <div class="flex items-center gap-4">
@@ -975,7 +931,7 @@
            </button>
         </div>
       </div>
-      <div class="flex-1 w-full h-full bg-slate-100 dark:bg-slate-900 overflow-hidden relative">
+      <div class="flex-1 w-full bg-slate-100 dark:bg-slate-900 relative" style="min-height: 50vh;">
         <iframe src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview" class="absolute inset-0 w-full h-full border-none" allow="autoplay" title="Resume Preview"></iframe>
       </div>
     </div>
@@ -1805,11 +1761,12 @@
     // ==========================================
     // CODING ACTIVITY HEATMAP LOGIC
     // ==========================================
-    function initActivityHeatmap() {
+    async function initActivityHeatmap() {
       const grid = document.getElementById('heatmap-grid');
       let tooltip = document.getElementById('activityTooltip');
       if (!grid) return;
 
+      // Defensive creation of tooltip if it's missing from DOM
       if (!tooltip) {
           tooltip = document.createElement('div');
           tooltip.id = 'activityTooltip';
@@ -1817,41 +1774,87 @@
           document.body.appendChild(tooltip);
       }
 
+      // Show loading state in stats
+      if(document.getElementById('statTotal')) document.getElementById('statTotal').innerHTML = '<i class="fas fa-circle-notch animate-spin text-sm text-slate-400"></i>';
+      if(document.getElementById('statLongest')) document.getElementById('statLongest').innerHTML = '<i class="fas fa-circle-notch animate-spin text-sm text-slate-400"></i>';
+      if(document.getElementById('statCurrent')) document.getElementById('statCurrent').innerHTML = '<i class="fas fa-circle-notch animate-spin text-sm text-slate-400"></i>';
+
       const activityData = [];
-      let total = 0, longestStreak = 0, currentStreak = 0, tempStreak = 0;
+      let total = 0, longestStreak = 0, currentStreak = 0;
       const today = new Date();
 
-      for (let i = 364; i >= 0; i--) {
-        const d = new Date(today); d.setDate(today.getDate() - i);
-        let count = 0;
-        const rand = Math.random();
-        if (rand > 0.4) {
-          if (rand > 0.85) count = Math.floor(Math.random() * 5) + 8;
-          else if (rand > 0.6) count = Math.floor(Math.random() * 4) + 4;
-          else count = Math.floor(Math.random() * 3) + 1;
-        }
-        activityData.push({ date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), count });
-        total += count;
-        if (count > 0) { tempStreak++; longestStreak = Math.max(longestStreak, tempStreak); } 
-        else { tempStreak = 0; }
-      }
-      
-      for (let i = activityData.length - 1; i >= 0; i--) {
-        if (activityData[i].count > 0) currentStreak++; else break;
+      try {
+          // Fetch real LeetCode calendar data
+          const res = await fetch('https://alfa-leetcode-api.onrender.com/ProfessorAuggie/calendar');
+          if (!res.ok) throw new Error('API failed');
+          const data = await res.json();
+          const calendarStr = data.submissionCalendar;
+          const calendar = calendarStr ? JSON.parse(calendarStr) : {};
+
+          // Build a lookup map of YYYY-MM-DD to count
+          const countMap = {};
+          for (const [timestamp, count] of Object.entries(calendar)) {
+              const date = new Date(parseInt(timestamp) * 1000);
+              const dateString = date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+              countMap[dateString] = count;
+          }
+
+          let tempStreak = 0;
+          for (let i = 364; i >= 0; i--) {
+              const d = new Date(today);
+              d.setDate(today.getDate() - i);
+              const dateString = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+              
+              const count = countMap[dateString] || 0;
+              activityData.push({ 
+                  date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), 
+                  count: count 
+              });
+
+              total += count;
+              if (count > 0) { 
+                  tempStreak++; 
+                  longestStreak = Math.max(longestStreak, tempStreak); 
+              } else { 
+                  tempStreak = 0; 
+              }
+          }
+
+          // Calculate current streak backwards from today
+          for (let i = activityData.length - 1; i >= 0; i--) {
+              if (activityData[i].count > 0) currentStreak++;
+              else break;
+          }
+
+      } catch (err) {
+          console.error('Heatmap fetch error:', err);
+          // Fallback to empty data if fetch fails
+          for (let i = 364; i >= 0; i--) {
+              const d = new Date(today);
+              d.setDate(today.getDate() - i);
+              activityData.push({ 
+                  date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), 
+                  count: 0 
+              });
+          }
       }
 
+      // Update UI Stats
       if(document.getElementById('statTotal')) document.getElementById('statTotal').textContent = total;
       if(document.getElementById('statLongest')) document.getElementById('statLongest').textContent = longestStreak;
       if(document.getElementById('statCurrent')) document.getElementById('statCurrent').textContent = currentStreak;
 
+      // Render the Grid
       const fragment = document.createDocumentFragment();
       activityData.forEach(day => {
         const cell = document.createElement('div');
         let bgClass = 'bg-slate-200 dark:bg-slate-800'; 
-        if (day.count > 0 && day.count < 4) bgClass = 'bg-brand-300 dark:bg-brand-900/60'; 
-        else if (day.count >= 4 && day.count < 8) bgClass = 'bg-brand-500'; 
-        else if (day.count >= 8) bgClass = 'bg-purple-600 dark:bg-purple-500'; 
+        if (day.count > 0 && day.count < 3) bgClass = 'bg-brand-300 dark:bg-brand-900/60'; 
+        else if (day.count >= 3 && day.count < 6) bgClass = 'bg-brand-500'; 
+        else if (day.count >= 6) bgClass = 'bg-purple-600 dark:bg-purple-500'; 
+        
         cell.className = `w-3 h-3 md:w-3.5 md:h-3.5 rounded-sm transition-transform hover:scale-125 cursor-pointer ${bgClass}`;
+        
         cell.addEventListener('mouseenter', (e) => {
           if (!tooltip) return;
           tooltip.textContent = `${day.count === 0 ? 'No' : day.count} contributions on ${day.date}`;
@@ -1859,11 +1862,15 @@
           tooltip.style.top = `${e.pageY - 15}px`;
           tooltip.classList.remove('hidden');
         });
+        
         cell.addEventListener('mouseleave', () => {
             if(tooltip) tooltip.classList.add('hidden');
         });
+        
         fragment.appendChild(cell);
       });
+      
+      grid.innerHTML = ''; // Clear prior nodes if re-rendered
       grid.appendChild(fragment);
     }
 
@@ -2200,8 +2207,6 @@
           }, { threshold: 0.1 });
           const chartsContainer = document.getElementById('github-analytics');
           if(chartsContainer) chartsObserver.observe(chartsContainer);
-
-          initActivityHeatmap();
       }, 500);
 
       // 5. Recruiter Message
