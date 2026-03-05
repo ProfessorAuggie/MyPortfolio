@@ -19,8 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <!-- Three.js for 3D Galaxy -->
+  <!-- Three.js for 3D Galaxy & Chart.js for Analytics -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,18 +36,19 @@
           },
           colors: {
             brand: {
-              400: '#818cf8', // Indigo 400
-              500: '#6366f1', // Indigo 500
-              600: '#4f46e5', // Indigo 600
-              700: '#4338ca', // Indigo 700
+              400: '#818cf8', 
+              500: '#6366f1', 
+              600: '#4f46e5', 
+              700: '#4338ca', 
             },
-            darkbg: '#0f172a', // Slate 900
-            darkcard: '#1e293b', // Slate 800
+            darkbg: '#0f172a', 
+            darkcard: '#1e293b', 
           },
           animation: {
             'blob': 'blob 7s infinite',
             'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             'spin-slow': 'spin 8s linear infinite',
+            'slide-up': 'slideUp 0.5s ease-out forwards',
           },
           keyframes: {
             blob: {
@@ -54,6 +56,10 @@
               '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
               '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
               '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
             }
           }
         }
@@ -156,6 +162,18 @@
         from { filter: hue-rotate(0deg); }
         to { filter: hue-rotate(360deg); }
     }
+
+    /* Recruiter Mode Overrides */
+    body.recruiter-mode .animate-blob,
+    body.recruiter-mode .tech-grid,
+    body.recruiter-mode #galaxy-container {
+        display: none !important;
+    }
+    body.recruiter-mode .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
@@ -172,56 +190,65 @@
   </div>
 
   <!-- Header / Nav -->
-  <header class="fixed w-full top-0 z-50 glass transition-all duration-300">
+  <header class="fixed w-full top-0 z-50 glass transition-all duration-300" role="banner">
     <div class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
-      <a href="#home" class="text-xl sm:text-2xl font-bold tracking-tight hover:scale-105 transition-transform flex items-center gap-2 font-mono text-slate-900 dark:text-white shrink-0">
-        <i class="fas fa-terminal text-brand-600 dark:text-brand-500 text-lg"></i>
+      <a href="#home" aria-label="Home" class="text-xl sm:text-2xl font-bold tracking-tight hover:scale-105 transition-transform flex items-center gap-2 font-mono text-slate-900 dark:text-white shrink-0">
+        <i class="fas fa-terminal text-brand-600 dark:text-brand-500 text-lg" aria-hidden="true"></i>
         <span class="truncate"><span class="text-brand-600 dark:text-brand-500">Professor</span> Auggie</span>
       </a>
       
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center space-x-8 font-medium text-sm font-mono text-slate-600 dark:text-slate-300">
-        <a href="#home" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./home</a>
+      <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-sm font-mono text-slate-600 dark:text-slate-300" role="navigation" aria-label="Main Navigation">
         <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./about</a>
         <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./experience</a>
         <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./projects</a>
         <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./contact</a>
         
-        <!-- Techie Theme Toggle -->
-        <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden ml-2 shrink-0" aria-label="Toggle Theme">
-          <div class="absolute inset-0 flex justify-between items-center px-1.5 text-[8px] font-mono font-bold pointer-events-none">
-            <span class="text-slate-500 dark:text-slate-500">01</span>
-            <span class="text-brand-600 dark:text-brand-500">10</span>
-          </div>
-          <span class="toggle-circle absolute left-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-darkbg transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
-             <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
-             <i class="fas fa-moon text-[10px] text-brand-400 hidden dark:block"></i>
-          </span>
-        </button>
+        <div class="flex items-center border-l border-slate-300 dark:border-slate-700 pl-6 space-x-4">
+            <!-- Recruiter Mode Toggle -->
+            <button onclick="toggleRecruiterMode()" id="recruiterToggleBtn" class="text-[10px] font-mono font-bold px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:border-brand-500 transition-colors flex items-center gap-1.5" aria-label="Toggle Recruiter Mode">
+                <i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode
+            </button>
+
+            <!-- Techie Theme Toggle -->
+            <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden shrink-0" aria-label="Toggle Theme">
+            <div class="absolute inset-0 flex justify-between items-center px-1.5 text-[8px] font-mono font-bold pointer-events-none">
+                <span class="text-slate-500 dark:text-slate-500">01</span>
+                <span class="text-brand-600 dark:text-brand-500">10</span>
+            </div>
+            <span class="toggle-circle absolute left-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-darkbg transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
+                <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
+                <i class="fas fa-moon text-[10px] text-brand-400 hidden dark:block"></i>
+            </span>
+            </button>
+        </div>
       </nav>
 
       <!-- Mobile Menu Button & Toggle -->
-      <div class="md:hidden flex items-center space-x-4">
+      <div class="md:hidden flex items-center space-x-3">
+        <button onclick="toggleRecruiterMode()" class="text-[10px] font-mono font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 transition-colors flex items-center gap-1" aria-label="Toggle Recruiter Mode">
+            <i class="fas fa-user-tie text-brand-500"></i>
+        </button>
         <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden shrink-0" aria-label="Toggle Theme">
           <span class="toggle-circle absolute left-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-darkbg transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
              <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
              <i class="fas fa-moon text-[8px] text-brand-400 hidden dark:block"></i>
           </span>
         </button>
-        <button id="mobileMenuBtn" class="text-xl focus:outline-none text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors shrink-0">
+        <button id="mobileMenuBtn" class="text-xl focus:outline-none text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors shrink-0" aria-label="Open Menu" aria-expanded="false">
           <i class="fas fa-bars"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav -->
-    <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-darkbg absolute w-full border-b border-slate-200 dark:border-slate-800 shadow-xl font-mono text-sm text-slate-700 dark:text-slate-300">
+    <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-darkbg absolute w-full border-b border-slate-200 dark:border-slate-800 shadow-xl font-mono text-sm text-slate-700 dark:text-slate-300" role="menu">
       <div class="flex flex-col px-6 py-4 space-y-4 font-medium text-center">
-        <a href="#home" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./home</a>
-        <a href="#about" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./about</a>
-        <a href="#experience" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./experience</a>
-        <a href="#projects" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./projects</a>
-        <a href="#contact" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./contact</a>
+        <a href="#home" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./home</a>
+        <a href="#about" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./about</a>
+        <a href="#experience" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./experience</a>
+        <a href="#projects" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./projects</a>
+        <a href="#contact" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./contact</a>
       </div>
     </div>
   </header>
@@ -244,13 +271,13 @@
         <!-- Text Content -->
         <div class="max-w-3xl flex-grow text-center md:text-left">
           <p class="text-brand-600 dark:text-brand-400 font-mono text-sm mb-3 tracking-wider uppercase flex items-center justify-center md:justify-start gap-2">
-            <i class="fas fa-circle-notch text-brand-600 dark:text-brand-400 animate-spin shrink-0"></i> <span id="loadingMsg" class="break-words">Initializing Environment...</span>
+            <i class="fas fa-circle-notch text-brand-600 dark:text-brand-400 animate-spin shrink-0" aria-hidden="true"></i> <span id="loadingMsg" class="break-words" aria-live="polite">Initializing Environment...</span>
           </p>
           <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 tracking-tight text-slate-900 dark:text-white break-words">
             Hi, I'm <br class="hidden md:block"/>
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400">Vaibhav Kushwaha</span>
           </h1>
-          <h2 class="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-2 h-8 font-mono flex items-center justify-center md:justify-start">
+          <h2 class="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-2 h-8 font-mono flex items-center justify-center md:justify-start" aria-live="polite">
             <span class="mr-2 text-brand-600 dark:text-brand-500 shrink-0">></span> <span id="typing" class="text-brand-600 dark:text-brand-500 font-semibold cursor break-words"></span>
           </h2>
           <!-- Random Developer Quote Element -->
@@ -263,7 +290,7 @@
           <!-- Complete Experience One-Liner Box -->
           <div class="mb-10 max-w-2xl mx-auto md:mx-0 bg-white/50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/50 rounded-xl p-4 md:p-5 backdrop-blur-sm shadow-sm">
              <div class="flex items-start gap-3">
-               <i class="fas fa-compass text-brand-500 mt-1 shrink-0"></i>
+               <i class="fas fa-compass text-brand-500 mt-1 shrink-0" aria-hidden="true"></i>
                <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 font-mono leading-relaxed">
                  <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">Experience Map //</span> 
                  Technical Content Writer @ <strong class="text-slate-800 dark:text-slate-200">GeeksforGeeks</strong> • Secretary & Former President @ <strong class="text-slate-800 dark:text-slate-200">C Square Club</strong> • Blockchain Intern @ <strong class="text-slate-800 dark:text-slate-200">Metacrafters</strong> • Campus Lead @ <strong class="text-slate-800 dark:text-slate-200">Coding Ninjas</strong> • Campus Ambassador @ <strong class="text-slate-800 dark:text-slate-200">Agnirva Space</strong>
@@ -273,22 +300,22 @@
 
           <div class="flex flex-wrap gap-3 justify-center md:justify-start">
             <a href="#projects" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white text-sm font-medium rounded-lg shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono">
-              View Architecture <i class="fas fa-code-branch shrink-0"></i>
+              View Architecture <i class="fas fa-code-branch shrink-0" aria-hidden="true"></i>
             </a>
-            <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono">
-              <i class="fab fa-github text-base shrink-0"></i> GitHub Profile
+            <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono" aria-label="GitHub Profile">
+              <i class="fab fa-github text-base shrink-0" aria-hidden="true"></i> GitHub Profile
             </a>
-            <button onclick="openModal('resumeModal')"
+            <button onclick="openModal('resumeModal')" aria-label="View Resume"
                class="px-6 py-3 bg-white dark:bg-slate-800 border border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-slate-700 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono cursor-pointer shadow-sm">
-               <i class="fas fa-eye shrink-0"></i> View Resume
+               <i class="fas fa-eye shrink-0" aria-hidden="true"></i> View Resume
             </button>
-            <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" 
+            <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" aria-label="Download Resume"
                class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono">
-               <i class="fas fa-download text-base shrink-0"></i> Download Resume
+               <i class="fas fa-download text-base shrink-0" aria-hidden="true"></i> Download Resume
             </a>
             <!-- Fun Coffee Button -->
-            <button onclick="showToast('Coding speed increased by 200%. 🚀')" class="px-6 py-3 border border-amber-700/50 text-amber-700 dark:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 backdrop-blur-sm font-mono shadow-sm">
-              <i class="fas fa-coffee shrink-0"></i> Brew Coffee
+            <button onclick="showToast('Coding speed increased by 200%. 🚀')" class="px-6 py-3 border border-amber-700/50 text-amber-700 dark:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 backdrop-blur-sm font-mono shadow-sm" aria-label="Brew Coffee">
+              <i class="fas fa-coffee shrink-0" aria-hidden="true"></i> Brew Coffee
             </button>
           </div>
 
@@ -298,7 +325,7 @@
           </p>
 
           <!-- Hidden Terminal -->
-          <div class="mt-8 max-w-lg w-full bg-slate-900 rounded-lg p-3 shadow-inner border border-slate-700 hidden md:block mx-auto md:mx-0 text-left">
+          <div class="mt-8 max-w-lg w-full bg-slate-900 rounded-lg p-3 shadow-inner border border-slate-700 hidden md:block mx-auto md:mx-0 text-left" aria-hidden="true">
              <div class="flex items-center gap-2 mb-2 border-b border-slate-700 pb-2">
                <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
@@ -307,9 +334,9 @@
              </div>
              <div class="flex items-center text-sm font-mono">
                <span class="text-green-400 mr-2">$</span>
-               <input type="text" id="miniTerminal" class="bg-transparent text-slate-200 outline-none w-full placeholder-slate-600 border-none focus:ring-0" placeholder="Type 'help'..." autocomplete="off">
+               <input type="text" id="miniTerminal" class="bg-transparent text-slate-200 outline-none w-full placeholder-slate-600 border-none focus:ring-0" placeholder="Type 'help'..." autocomplete="off" aria-label="Terminal Input">
              </div>
-             <p id="terminalOutput" class="text-xs font-mono text-brand-400 mt-2 min-h-[16px] whitespace-pre-wrap empty:hidden"></p>
+             <p id="terminalOutput" class="text-xs font-mono text-brand-400 mt-2 min-h-[16px] whitespace-pre-wrap empty:hidden" aria-live="polite"></p>
           </div>
 
         </div>
@@ -432,34 +459,111 @@
         </div>
 
         <!-- Skills Card -->
-        <div class="lg:col-span-7 reveal base-card p-8 glow-hover h-max relative overflow-hidden" style="transition-delay: 200ms;">
-          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500"></div>
+        <div class="lg:col-span-7 h-max relative">
           
-          <!-- 3D Tech Galaxy Section -->
-          <div class="mb-10 pb-8 border-b border-slate-100 dark:border-slate-700/50">
-             <div class="flex items-center justify-between mb-4">
-                 <div>
-                    <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-white flex items-center gap-2">
-                       <i class="fas fa-globe-asia text-brand-500"></i> Tech Galaxy
-                    </h3>
-                    <p class="text-slate-500 dark:text-slate-400 text-xs font-mono mt-1">My technology universe. Click and drag to explore.</p>
+          <!-- DSA Journey Section -->
+          <div class="reveal base-card p-8 glow-hover mb-8 relative overflow-hidden" style="transition-delay: 150ms;">
+             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-400 to-red-500"></div>
+             <h3 class="text-xl font-bold mb-6 font-mono border-b border-slate-100 dark:border-slate-700/50 pb-4 text-slate-900 dark:text-white flex items-center gap-2">
+                 <i class="fas fa-route text-orange-500"></i> DSA Journey
+             </h3>
+             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 text-center">
+                 <div class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                     <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Total</p>
+                     <p class="text-xl font-bold text-slate-800 dark:text-slate-200 font-mono count-up" data-target="1045">0</p>
+                 </div>
+                 <div class="bg-emerald-50 dark:bg-emerald-900/10 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800/30 text-emerald-700 dark:text-emerald-400">
+                     <p class="text-[10px] uppercase tracking-wider font-mono font-bold mb-1">Easy</p>
+                     <p class="text-xl font-bold font-mono count-up" data-target="350">0</p>
+                 </div>
+                 <div class="bg-amber-50 dark:bg-amber-900/10 p-3 rounded-lg border border-amber-200 dark:border-amber-800/30 text-amber-700 dark:text-amber-400">
+                     <p class="text-[10px] uppercase tracking-wider font-mono font-bold mb-1">Medium</p>
+                     <p class="text-xl font-bold font-mono count-up" data-target="500">0</p>
+                 </div>
+                 <div class="bg-red-50 dark:bg-red-900/10 p-3 rounded-lg border border-red-200 dark:border-red-800/30 text-red-700 dark:text-red-400">
+                     <p class="text-[10px] uppercase tracking-wider font-mono font-bold mb-1">Hard</p>
+                     <p class="text-xl font-bold font-mono count-up" data-target="195">0</p>
                  </div>
              </div>
              
-             <!-- 3D Canvas Container -->
-             <div id="galaxy-container" class="w-full h-[300px] md:h-[400px] bg-slate-900 rounded-xl border border-slate-700/50 overflow-hidden relative cursor-grab active:cursor-grabbing shadow-inner">
-                <!-- 3D Tooltip -->
-                <div id="galaxy3DTooltip" class="absolute z-10 px-3 py-1.5 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-mono font-bold text-xs rounded border border-brand-500 shadow-lg pointer-events-none opacity-0 transition-opacity duration-200 transform -translate-x-1/2 -translate-y-full mt-[-10px]"></div>
+             <!-- Progress Bar -->
+             <div class="mb-4">
+                 <div class="flex justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+                     <span>Easy (33%)</span>
+                     <span>Medium (48%)</span>
+                     <span>Hard (19%)</span>
+                 </div>
+                 <div class="w-full h-2 flex rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700">
+                     <div class="bg-emerald-500 h-full" style="width: 33%"></div>
+                     <div class="bg-amber-500 h-full" style="width: 48%"></div>
+                     <div class="bg-red-500 h-full" style="width: 19%"></div>
+                 </div>
+             </div>
+
+             <div class="flex flex-wrap gap-2 mt-4">
+                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Graphs</span>
+                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Dynamic Programming</span>
+                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Trees</span>
+                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Sliding Window</span>
              </div>
           </div>
 
-          <h3 class="text-xl font-bold mb-6 font-mono border-b border-slate-100 dark:border-slate-700/50 pb-4 text-slate-900 dark:text-white flex items-center gap-2"><i class="fas fa-microchip text-slate-500"></i> Technical Architecture</h3>
-          
-          <div id="dynamic-skills-container" class="space-y-8">
-            <!-- Dynamic Skills Inserted Here -->
+          <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 200ms;">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500"></div>
+            
+            <!-- 3D Tech Galaxy Section -->
+            <div class="mb-10 pb-8 border-b border-slate-100 dark:border-slate-700/50">
+               <div class="flex items-center justify-between mb-4">
+                   <div>
+                      <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-white flex items-center gap-2">
+                         <i class="fas fa-globe-asia text-brand-500"></i> Tech Galaxy
+                      </h3>
+                      <p class="text-slate-500 dark:text-slate-400 text-xs font-mono mt-1">My technology universe. Click a node to inspect.</p>
+                   </div>
+               </div>
+               
+               <!-- 3D Canvas Container -->
+               <div id="galaxy-container" class="w-full h-[300px] md:h-[400px] bg-slate-900 rounded-xl border border-slate-700/50 overflow-hidden relative cursor-grab active:cursor-grabbing shadow-inner">
+                  <!-- 3D Tooltip (Hover) -->
+                  <div id="galaxy3DTooltip" class="absolute z-10 px-3 py-1.5 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-mono font-bold text-xs rounded border border-brand-500 shadow-lg pointer-events-none opacity-0 transition-opacity duration-200 transform -translate-x-1/2 -translate-y-full mt-[-10px]"></div>
+               </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-6 font-mono border-b border-slate-100 dark:border-slate-700/50 pb-4 text-slate-900 dark:text-white flex items-center gap-2"><i class="fas fa-microchip text-slate-500"></i> Technical Architecture</h3>
+            
+            <div id="dynamic-skills-container" class="space-y-8">
+              <!-- Dynamic Skills Inserted Here -->
+            </div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Currently Building Section -->
+    <section id="building" class="py-24">
+       <div class="dynamic-header" data-title="Currently Building"></div>
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          <div class="reveal base-card p-6 border-t-4 border-t-brand-500 hover:-translate-y-1">
+             <i class="fas fa-server text-3xl text-brand-500 mb-4 block"></i>
+             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">Backend API Dev</h4>
+             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Designing scalable RESTful services and microservices using modern Java frameworks.</p>
+          </div>
+          <div class="reveal base-card p-6 border-t-4 border-t-purple-500 hover:-translate-y-1" style="transition-delay: 100ms;">
+             <i class="fas fa-network-wired text-3xl text-purple-500 mb-4 block"></i>
+             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">System Design</h4>
+             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Studying distributed systems, load balancing, caching strategies, and database sharding.</p>
+          </div>
+          <div class="reveal base-card p-6 border-t-4 border-t-pink-500 hover:-translate-y-1" style="transition-delay: 200ms;">
+             <i class="fas fa-trophy text-3xl text-pink-500 mb-4 block"></i>
+             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">Competitive Prog.</h4>
+             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Actively participating in contests and consistently upskilling on LeetCode and CodeChef.</p>
+          </div>
+          <div class="reveal base-card p-6 border-t-4 border-t-emerald-500 hover:-translate-y-1" style="transition-delay: 300ms;">
+             <i class="fas fa-pen-fancy text-3xl text-emerald-500 mb-4 block"></i>
+             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">Technical Writing</h4>
+             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Simplifying complex DSA and Backend concepts for the developer community on GeeksforGeeks.</p>
+          </div>
+       </div>
     </section>
 
     <!-- Professional Experience Section -->
@@ -475,7 +579,7 @@
 
       <div class="relative max-w-4xl mx-auto mt-10">
         <!-- Vertical Line for Internships -->
-        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2"></div>
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2 hidden md:block lg:block"></div>
         <div id="dynamic-internships-container">
            <!-- Dynamic Internships Inserted Here -->
         </div>
@@ -490,7 +594,7 @@
 
       <div class="relative max-w-4xl mx-auto mt-10">
         <!-- Vertical Line for Leadership -->
-        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2"></div>
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2 hidden md:block lg:block"></div>
         <div id="dynamic-leadership-container">
            <!-- Dynamic Leadership Inserted Here -->
         </div>
@@ -550,9 +654,9 @@
     <!-- Activity Tooltip -->
     <div id="activityTooltip" class="fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap"></div>
 
-    <!-- Coding Profiles & Live Stats Section -->
+    <!-- Unified Coding Profiles Dashboard Section -->
     <section id="coding-profiles-live" class="py-24">
-      <div class="dynamic-header" data-title="Coding Profiles & Live Stats" data-subtitle="My live stat widgets and competitive programming profiles."></div>
+      <div class="dynamic-header" data-title="Coding Profiles & Live Stats" data-subtitle="My live stat widgets and competitive programming profiles." data-live="true"></div>
 
       <div class="max-w-7xl mx-auto">
         <!-- Stats Widgets Grid -->
@@ -696,8 +800,57 @@
       </div>
     </section>
 
+    <!-- Interactive GitHub Analytics Section -->
+    <section id="github-analytics" class="py-24">
+       <div class="dynamic-header" data-title="GitHub Analytics" data-subtitle="Visualization of my repository stats and languages."></div>
+       <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
+           <div class="reveal base-card p-6">
+               <h3 class="font-bold text-slate-900 dark:text-white font-mono mb-4 text-sm"><i class="fas fa-code-branch text-brand-500 mr-2"></i> Languages Used</h3>
+               <div class="relative h-64 w-full flex items-center justify-center">
+                   <canvas id="ghLangChart"></canvas>
+               </div>
+           </div>
+           <div class="reveal base-card p-6">
+               <h3 class="font-bold text-slate-900 dark:text-white font-mono mb-4 text-sm"><i class="fas fa-chart-bar text-purple-500 mr-2"></i> Commits (Past 6 Months)</h3>
+               <div class="relative h-64 w-full flex items-center justify-center">
+                   <canvas id="ghCommitChart"></canvas>
+               </div>
+           </div>
+       </div>
+    </section>
+
+    <!-- Bug Hunt Mini Game -->
+    <section id="bug-hunt" class="py-24">
+       <div class="dynamic-header" data-title="Bug Hunt Mini-Game" data-subtitle="Can you fix the code? Edit the text below."></div>
+       <div class="max-w-3xl mx-auto reveal base-card p-6 lg:p-8">
+           <div class="flex items-center gap-3 mb-4">
+               <i class="fas fa-bug text-red-500 text-xl"></i>
+               <h3 class="font-bold text-slate-900 dark:text-white font-mono text-lg">Challenge: Fix the Addition</h3>
+               <span class="ml-auto text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-1 rounded">JavaScript</span>
+           </div>
+           <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This function is supposed to return the sum of two numbers, but it has a bug. Find it and fix it!</p>
+           
+           <div class="relative rounded-lg overflow-hidden border border-slate-700/50 bg-[#0d1117] mb-4">
+               <div class="flex items-center gap-1.5 px-4 py-2 bg-slate-900/50 border-b border-slate-700/50">
+                   <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div><div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div><div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+                   <span class="text-[10px] font-mono text-slate-500 ml-2">math.js</span>
+               </div>
+               <textarea id="bugCode" spellcheck="false" class="w-full h-32 bg-transparent text-green-400 font-mono text-sm p-4 outline-none resize-none">function add(a, b) {
+    // There is a bug here!
+    return a - b;
+}</textarea>
+           </div>
+           <div class="flex items-center justify-between">
+               <button onclick="checkBugHunt()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-sm font-mono font-bold rounded-lg transition-colors flex items-center gap-2">
+                   Run Tests <i class="fas fa-play text-xs"></i>
+               </button>
+               <div id="bugHuntResult" class="text-sm font-mono font-bold hidden"></div>
+           </div>
+       </div>
+    </section>
+
     <!-- Contact & Profiles Section -->
-    <section id="contact" class="py-24 pb-32">
+    <section id="contact" class="py-24 pb-12">
       <div class="reveal bg-white dark:bg-darkcard rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700/50">
         <!-- Decorative tech elements -->
         <div class="absolute top-0 right-0 w-full h-full tech-grid opacity-30 dark:opacity-10 pointer-events-none"></div>
@@ -751,6 +904,36 @@
         </div>
       </div>
     </section>
+
+    <!-- AI Recruiter Chatbot Section -->
+    <section id="ai-recruiter" class="py-12 pb-32">
+        <div class="dynamic-header" data-title="AI Recruiter Assistant" data-subtitle="Ask the AI about my skills, projects, and experience."></div>
+        <div class="max-w-2xl mx-auto base-card overflow-hidden flex flex-col h-[500px]">
+            <div class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 p-4 flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center text-white shrink-0 shadow-md">
+                    <i class="fas fa-robot text-lg"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Portfolio Assistant AI</h4>
+                    <p class="text-[10px] text-green-500 font-mono flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 block"></span> Online</p>
+                </div>
+            </div>
+            <div id="chatMessages" class="flex-grow p-6 overflow-y-auto bg-slate-50 dark:bg-[#0f172a]/50 flex flex-col gap-4">
+                <div class="flex items-end gap-2">
+                    <div class="w-6 h-6 rounded-full bg-brand-500 flex items-center justify-center text-white text-[10px] shrink-0"><i class="fas fa-robot"></i></div>
+                    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-2xl rounded-bl-sm shadow-sm max-w-[80%]">
+                        <p class="text-sm text-slate-700 dark:text-slate-300 font-mono">Hi! I'm the AI assistant for Vaibhav's portfolio. Ask me about his <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='skills'; handleChat();">skills</span>, <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='experience'; handleChat();">experience</span>, or <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='projects'; handleChat();">projects</span>.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-white dark:bg-darkcard border-t border-slate-200 dark:border-slate-700 shrink-0 flex gap-2">
+                <input type="text" id="chatInput" class="flex-grow bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full px-4 py-2 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 transition-colors" placeholder="Type a message..." onkeypress="if(event.key === 'Enter') handleChat()">
+                <button onclick="handleChat()" class="w-10 h-10 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center transition-colors shrink-0 shadow-md">
+                    <i class="fas fa-paper-plane text-xs translate-x-[-1px] translate-y-[1px]"></i>
+                </button>
+            </div>
+        </div>
+    </section>
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-darkbg py-8 text-center text-slate-500 dark:text-slate-400">
@@ -764,29 +947,29 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[10000] flex flex-col gap-3 pointer-events-none"></div>
 
   <!-- Resume Modal -->
-  <div id="resumeModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
-    <div onclick="event.stopPropagation()" class="relative w-full max-w-5xl h-[85vh] bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="resumeContent">
-      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-        <h3 class="text-xl font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-file-alt text-brand-500"></i> Resume</h3>
+  <div id="resumeModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog" aria-labelledby="resumeTitle">
+    <div class="modal-content w-full max-w-5xl h-[85vh] base-card overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="resumeContent" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 shrink-0">
+        <h3 id="resumeTitle" class="text-xl font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-file-alt text-brand-500" aria-hidden="true"></i> Resume</h3>
         <div class="flex items-center gap-4">
-           <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" title="Download Resume">
+           <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" title="Download Resume" aria-label="Download Resume">
               <i class="fas fa-download"></i>
            </a>
-           <button onclick="closeModal('resumeModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-2xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
+           <button onclick="closeModal('resumeModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-2xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close Modal">
              <i class="fas fa-times"></i>
            </button>
         </div>
       </div>
-      <div class="flex-1 w-full h-full bg-slate-100 dark:bg-slate-900">
-        <iframe src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview" class="w-full h-full border-none" allow="autoplay"></iframe>
+      <div class="flex-1 w-full h-full bg-slate-100 dark:bg-slate-900 overflow-hidden relative">
+        <iframe src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview" class="absolute inset-0 w-full h-full border-none" allow="autoplay" title="Resume Preview"></iframe>
       </div>
     </div>
   </div>
 
   <!-- C Square Journey Modal -->
-  <div id="cSquareModal" class="fixed inset-0 z-[100] hidden bg-slate-50 dark:bg-darkbg overflow-y-auto transition-opacity duration-300 opacity-0 backdrop-blur-sm">
+  <div id="cSquareModal" class="fixed inset-0 z-[100] hidden bg-slate-50 dark:bg-darkbg overflow-y-auto transition-opacity duration-300 opacity-0 backdrop-blur-sm" aria-modal="true" role="dialog">
     <div class="max-w-5xl mx-auto px-6 py-20 relative transition-transform duration-300 scale-95" id="cSquareContent" onclick="event.stopPropagation()">
-      <button onclick="closeModal('cSquareModal')" class="fixed top-6 right-6 text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-4xl focus:outline-none transition-colors z-50 bg-white dark:bg-darkcard w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-slate-200 dark:border-slate-700 shrink-0">
+      <button onclick="closeModal('cSquareModal')" class="fixed top-6 right-6 text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-4xl focus:outline-none transition-colors z-50 bg-white dark:bg-darkcard w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-slate-200 dark:border-slate-700 shrink-0" aria-label="Close Modal">
         <i class="fas fa-times"></i>
       </button>
       
@@ -912,7 +1095,6 @@
          </div>
          
          <div class="flex flex-wrap justify-center gap-6">
-            <!-- Placeholder cards for Team members -->
             <div class="flex flex-col items-center bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 w-40 text-center hover:-translate-y-1 transition-transform">
                <img src="https://ui-avatars.com/api/?name=Vice+President&background=8b5cf6&color=fff" class="w-16 h-16 rounded-full mb-3 shadow border border-slate-200 dark:border-slate-700 shrink-0" alt="Vice President">
                <h5 class="text-sm font-bold text-slate-900 dark:text-white break-words">Name Here</h5>
@@ -940,11 +1122,11 @@
   </div>
 
   <!-- Contact Modal -->
-  <div id="contactModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
-    <div onclick="event.stopPropagation()" class="relative w-full max-w-md bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="contactContent">
+  <div id="contactModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
+    <div class="modal-content w-full max-w-md base-card flex flex-col scale-95 transition-transform duration-300" id="contactContent" onclick="event.stopPropagation()">
       <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
         <h3 class="text-lg font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-envelope text-brand-500"></i> Send Message</h3>
-        <button onclick="closeModal('contactModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700">
+        <button onclick="closeModal('contactModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close Modal">
           <i class="fas fa-times"></i>
         </button>
       </div>
@@ -967,26 +1149,46 @@
     </div>
   </div>
 
+  <!-- Tech Details Modal (Galaxy Click) -->
+  <div id="techModal" class="fixed inset-0 z-[10004] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
+    <div class="modal-content w-full max-w-md base-card flex flex-col scale-95 transition-transform duration-300 border-brand-500" id="techContent" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+        <h3 id="techModalTitle" class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-microchip"></i> Technology</h3>
+        <button onclick="closeModal('techModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close Modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <p class="text-sm text-slate-800 dark:text-slate-200 mb-4 font-mono">Exploring relationships in the tech galaxy.</p>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2 uppercase tracking-wider font-mono">Related Nodes:</p>
+        <ul id="techModalList" class="text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-4 list-none font-mono flex flex-wrap gap-2">
+            <!-- Dynamic items populated by JS -->
+        </ul>
+        <p class="text-xs italic text-slate-500 dark:text-slate-500 mt-4 font-mono">* Found in my tech stack</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Global Hidden Terminal Overlay (Centered Modal) -->
   <div id="globalTerminal" class="fixed inset-0 z-[10003] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8 font-mono" onclick="if(event.target === this) toggleGlobalTerminal()">
     <div id="globalTerminalContent" class="relative w-full max-w-2xl h-[60vh] min-h-[400px] bg-[#0f172a] rounded-xl shadow-2xl border border-brand-500 overflow-hidden flex flex-col scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
       <div class="flex justify-between items-center bg-slate-800/80 border-b border-slate-700 p-3 shrink-0">
         <span class="text-brand-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2"><i class="fas fa-terminal"></i> Developer Terminal <span class="text-slate-500 text-[10px] normal-case">(ESC to close)</span></span>
-        <button onclick="toggleGlobalTerminal()" class="text-slate-400 hover:text-brand-400 transition-colors focus:outline-none"><i class="fas fa-times"></i></button>
+        <button onclick="toggleGlobalTerminal()" class="text-slate-400 hover:text-brand-400 transition-colors focus:outline-none" aria-label="Close Terminal"><i class="fas fa-times"></i></button>
       </div>
       <div id="globalTerminalOutput" class="flex-grow overflow-y-auto text-sm text-slate-300 p-4 space-y-2 custom-scrollbar">
         <div class="text-slate-400">Welcome to the hidden terminal. Type 'help' to see available commands.</div>
       </div>
       <div class="flex items-center shrink-0 text-sm bg-slate-950 p-4 border-t border-slate-800">
         <span class="text-green-400 mr-3 font-bold">_</span>
-        <input type="text" id="globalTerminalInput" class="bg-transparent text-slate-200 outline-none w-full border-none focus:ring-0 placeholder-slate-600 font-mono" placeholder="Type a command..." autocomplete="off" spellcheck="false">
+        <input type="text" id="globalTerminalInput" class="bg-transparent text-slate-200 outline-none w-full border-none focus:ring-0 placeholder-slate-600 font-mono" placeholder="Type a command..." autocomplete="off" spellcheck="false" aria-label="Terminal Input">
       </div>
     </div>
   </div>
 
   <!-- Konami Code Modal -->
-  <div id="konamiModal" class="fixed inset-0 z-[10002] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8">
-    <div class="relative w-full max-w-md bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-brand-500 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="konamiContent">
+  <div id="konamiModal" class="fixed inset-0 z-[10002] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
+    <div class="modal-content w-full max-w-md base-card border-brand-500 flex flex-col scale-95 transition-transform duration-300" id="konamiContent">
       <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
         <h3 class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-rocket"></i> Developer Mode Enabled</h3>
       </div>
@@ -1012,120 +1214,23 @@
     // ==========================================
     const PORTFOLIO_DATA = {
       skills: [
-        {
-          title: "Languages",
-          icon: "fas fa-code text-brand-500",
-          items: ["C++", "Python", "Java", "SQL", "JavaScript"]
-        },
-        {
-          title: "Frameworks & Libraries",
-          icon: "fas fa-layer-group text-purple-500",
-          items: ["Node.js", "Express.js", "React.js", "FastAPI"]
-        },
-        {
-          title: "Databases",
-          icon: "fas fa-database text-pink-500",
-          items: ["PostgreSQL", "MySQL", "MongoDB"]
-        },
-        {
-          title: "Tools & Platforms",
-          icon: "fas fa-toolbox text-blue-500",
-          items: ["Git", "Linux", "VS Code", "IntelliJ IDEA"]
-        },
-        {
-          title: "Core Concepts",
-          icon: "fas fa-brain text-brand-500",
-          items: ["Data Structures & Algorithms", "OOP", "REST APIs", "Distributed Systems"]
-        }
+        { title: "Languages", icon: "fas fa-code text-brand-500", items: ["C++", "Python", "Java", "SQL", "JavaScript"] },
+        { title: "Frameworks & Libraries", icon: "fas fa-layer-group text-purple-500", items: ["Node.js", "Express.js", "React.js", "FastAPI"] },
+        { title: "Databases", icon: "fas fa-database text-pink-500", items: ["PostgreSQL", "MySQL", "MongoDB"] },
+        { title: "Tools & Platforms", icon: "fas fa-toolbox text-blue-500", items: ["Git", "Linux", "VS Code", "IntelliJ IDEA"] },
+        { title: "Core Concepts", icon: "fas fa-brain text-brand-500", items: ["Data Structures & Algorithms", "OOP", "REST APIs", "Distributed Systems"] }
       ],
       internships: [
-        {
-          title: "Technical Content Writer",
-          company: "GeeksforGeeks",
-          date: "Oct 2024 – Feb 2026",
-          location: "Remote",
-          isActive: true,
-          points: [
-            "Authored 50+ in-depth technical articles on DSA, OOP, DBMS, OS, and programming concepts, reaching 100K+ readers monthly.",
-            "Simplifying complex algorithms into beginner-friendly explanations.",
-            "Creating structured, SEO-optimized technical content and ensuring accuracy through code testing.",
-            "Collaborating with editorial teams for content refinement."
-          ],
-          tags: ["Technical Writing", "Algorithms", "Content Strategy"]
-        },
-        {
-          title: "Blockchain Intern",
-          company: "Metacrafters",
-          date: "May 2024 – Aug 2024",
-          location: "Remote (US)",
-          isActive: false,
-          points: [
-            "Worked on Ethereum and Polygon-based blockchain development projects.",
-            "Developed and deployed smart contracts using Solidity, reducing transaction gas costs by 15%.",
-            "Implemented blockchain logic, decentralized workflows, and gained Web3 tooling experience."
-          ],
-          tags: ["Solidity", "Ethereum", "Smart Contracts", "Web3"]
-        }
+        { title: "Technical Content Writer", company: "GeeksforGeeks", date: "Oct 2024 – Feb 2026", location: "Remote", isActive: true, points: ["Authored 50+ in-depth technical articles on DSA, OOP, DBMS, OS, and programming concepts, reaching 100K+ readers monthly.", "Simplifying complex algorithms into beginner-friendly explanations.", "Creating structured, SEO-optimized technical content and ensuring accuracy through code testing.", "Collaborating with editorial teams for content refinement."], tags: ["Technical Writing", "Algorithms", "Content Strategy"] },
+        { title: "Blockchain Intern", company: "Metacrafters", date: "May 2024 – Aug 2024", location: "Remote (US)", isActive: false, points: ["Worked on Ethereum and Polygon-based blockchain development projects.", "Developed and deployed smart contracts using Solidity, reducing transaction gas costs by 15%.", "Implemented blockchain logic, decentralized workflows, and gained Web3 tooling experience."], tags: ["Solidity", "Ethereum", "Smart Contracts", "Web3"] }
       ],
       leadership: [
-        {
-          title: "Secretary (Former President)",
-          company: "C SQUARE CLUB",
-          date: "Jul 2023 – Present",
-          location: "Punjab, India",
-          isActive: true,
-          description: "Leading operations of a 4,000+ member technical community focused on coding, problem-solving, and skill development.",
-          points: [
-            "Managing strategic planning and execution of technical events.",
-            "Organized 10+ coding events and large-scale technical seminars, actively engaging 1000+ students.",
-            "Driving participation in technical initiatives and promoting CP culture."
-          ],
-          tags: ["Leadership", "Event Management", "Community Building"],
-          button: { text: "View Full Journey", icon: "fas fa-arrow-right", onclick: "openModal('cSquareModal')" }
-        },
-        {
-          title: "Campus Ambassador",
-          company: "Agnirva Space Community",
-          date: "Jul 2024 – Present",
-          location: "Remote",
-          isActive: false,
-          points: [
-            "Representing Agnirva Space Community at the campus level and promoting innovation-driven initiatives.",
-            "Creating awareness about space-tech and engaging students in technical learning programs.",
-            "Acting as a liaison between students and the organization."
-          ],
-          tags: ["Campus Outreach", "Technical Promotion"]
-        },
-        {
-          title: "Campus Lead",
-          company: "Coding Ninjas",
-          date: "Dec 2023 – Sep 2024",
-          location: "Remote",
-          isActive: false,
-          points: [
-            "Led campus-level initiatives to promote coding education and structured learning programs.",
-            "Organized workshops and mentorship sessions, driving a 30% increase in student enrollment in programs.",
-            "Promoted DSA-focused learning and built technical community engagement."
-          ],
-          tags: ["Student Engagement", "Technical Mentorship"]
-        }
+        { title: "Secretary (Former President)", company: "C SQUARE CLUB", date: "Jul 2023 – Present", location: "Punjab, India", isActive: true, description: "Leading operations of a 4,000+ member technical community focused on coding, problem-solving, and skill development.", points: ["Managing strategic planning and execution of technical events.", "Organized 10+ coding events and large-scale technical seminars, actively engaging 1000+ students.", "Driving participation in technical initiatives and promoting CP culture."], tags: ["Leadership", "Event Management", "Community Building"], button: { text: "View Full Journey", icon: "fas fa-arrow-right", onclick: "openModal('cSquareModal')" } },
+        { title: "Campus Ambassador", company: "Agnirva Space Community", date: "Jul 2024 – Present", location: "Remote", isActive: false, points: ["Representing Agnirva Space Community at the campus level and promoting innovation-driven initiatives.", "Creating awareness about space-tech and engaging students in technical learning programs.", "Acting as a liaison between students and the organization."], tags: ["Campus Outreach", "Technical Promotion"] },
+        { title: "Campus Lead", company: "Coding Ninjas", date: "Dec 2023 – Sep 2024", location: "Remote", isActive: false, points: ["Led campus-level initiatives to promote coding education and structured learning programs.", "Organized workshops and mentorship sessions, driving a 30% increase in student enrollment in programs.", "Promoted DSA-focused learning and built technical community engagement."], tags: ["Student Engagement", "Technical Mentorship"] }
       ],
       projects: [
-        {
-          title: "Personal Portfolio Website",
-          icon: "fas fa-laptop-code",
-          demoLink: "#",
-          points: [
-            "Designed and developed a responsive personal portfolio website to showcase projects, coding profiles, and achievements.",
-            "Implemented structured sections for skills, certifications, and contact information with a clean and intuitive UI.",
-            "Ensured cross-device responsiveness and optimized performance for faster load times."
-          ],
-          tags: [
-            { name: "HTML", icon: "fab fa-html5 text-orange-500" },
-            { name: "CSS", icon: "fab fa-css3-alt text-blue-500" },
-            { name: "JavaScript", icon: "fab fa-js text-yellow-400" }
-          ]
-        }
+        { title: "Personal Portfolio Website", icon: "fas fa-laptop-code", demoLink: "#", points: ["Designed and developed a responsive personal portfolio website to showcase projects, coding profiles, and achievements.", "Implemented structured sections for skills, certifications, and contact information with a clean and intuitive UI.", "Ensured cross-device responsiveness and optimized performance for faster load times."], tags: [{ name: "HTML", icon: "fab fa-html5 text-orange-500" }, { name: "CSS", icon: "fab fa-css3-alt text-blue-500" }, { name: "JavaScript", icon: "fab fa-js text-yellow-400" }] }
       ]
     };
 
@@ -1151,7 +1256,7 @@
               subtitleHTML = `
               <div class="flex items-center gap-3 mt-2 ml-9 md:ml-10">
                   <p class="text-slate-600 dark:text-slate-400 text-sm font-mono break-words">${subtitle}</p>
-                  <span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800 uppercase tracking-wider shrink-0 shadow-sm">
+                  <span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800 uppercase tracking-wider shrink-0 shadow-sm" aria-label="Live Data active">
                       <span class="animate-pulse">●</span> Live Data
                   </span>
               </div>`;
@@ -1185,8 +1290,8 @@
       const container = document.getElementById('dynamic-social-profiles');
       if (!container) return;
       container.innerHTML = SOCIAL_LINKS.map(s => `
-        <a href="${s.link}" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm ${s.wrapperHover}">
-          <div class="w-10 h-10 bg-white dark:bg-slate-900 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 shrink-0 text-slate-400 ${s.iconBgHover} ${s.iconTextHover}">
+        <a href="${s.link}" target="_blank" rel="noopener noreferrer" aria-label="${s.name} Profile" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm ${s.wrapperHover}">
+          <div class="w-10 h-10 bg-white dark:bg-slate-900 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 shrink-0 text-slate-400 ${s.iconBgHover} ${s.iconTextHover}" aria-hidden="true">
             ${s.icon}
           </div>
           <div class="overflow-hidden">
@@ -1198,7 +1303,6 @@
     }
 
     function renderDynamicContent() {
-      // 1. Render Skills
       const skillsContainer = document.getElementById('dynamic-skills-container');
       if (skillsContainer) {
         skillsContainer.innerHTML = PORTFOLIO_DATA.skills.map(skill => `
@@ -1211,7 +1315,6 @@
         `).join('');
       }
 
-      // Helper function for rendering experience cards
       const renderExperienceCards = (dataArray) => {
         return dataArray.map((exp, index) => {
           const isEven = index % 2 === 0;
@@ -1231,7 +1334,7 @@
                   <p class="text-slate-500 text-xs font-mono px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700"><i class="fas fa-globe mr-1 shrink-0"></i>${exp.location}</p>
               </div>
             </div>
-            <div class="absolute left-4 md:left-1/2 w-3 h-3 ${dotClass} rounded-full transform -translate-x-[5px] md:-translate-x-1.5 border-2 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:scale-125"></div>
+            <div class="absolute left-4 md:left-1/2 w-3 h-3 ${dotClass} rounded-full transform -translate-x-[5px] md:-translate-x-1.5 border-2 border-slate-50 dark:border-darkbg z-10 transition-transform group-hover:scale-125 hidden md:block lg:block"></div>
             <div class="md:w-5/12 w-full pl-12 md:pl-0 ${cardPlClass}">
               <div class="base-card p-6 glow-hover relative overflow-hidden">
                 <div class="absolute top-0 ${isEven ? 'left-0' : 'right-0'} w-1 h-full ${exp.isActive ? 'bg-brand-500 opacity-50 group-hover:opacity-100' : 'bg-slate-300 dark:bg-slate-600 group-hover:bg-brand-500'} transition-opacity transition-colors"></div>
@@ -1240,7 +1343,7 @@
                   ${exp.points.map(pt => `<li class="flex items-start gap-3"><i class="fas fa-angle-right ${exp.isActive ? 'text-brand-600 dark:text-brand-500' : 'text-slate-400 group-hover:text-brand-500'} mt-1 text-[10px] shrink-0 transition-colors"></i><span class="break-words">${pt}</span></li>`).join('')}
                 </ul>
                 ${exp.button ? `
-                <button onclick="${exp.button.onclick}" class="mb-4 text-xs font-mono font-bold px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 w-max whitespace-normal break-words">
+                <button onclick="${exp.button.onclick}" class="mb-4 text-xs font-mono font-bold px-4 py-2 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 w-max whitespace-normal break-words" aria-label="${exp.button.text}">
                   ${exp.button.text} <i class="${exp.button.icon} shrink-0"></i>
                 </button>
                 ` : ''}
@@ -1254,11 +1357,9 @@
         }).join('');
       };
 
-      // 2. Render Internships & Leadership
       if (document.getElementById('dynamic-internships-container')) document.getElementById('dynamic-internships-container').innerHTML = renderExperienceCards(PORTFOLIO_DATA.internships);
       if (document.getElementById('dynamic-leadership-container')) document.getElementById('dynamic-leadership-container').innerHTML = renderExperienceCards(PORTFOLIO_DATA.leadership);
 
-      // 3. Render Projects
       const projectsContainer = document.getElementById('dynamic-projects-container');
       if (projectsContainer) {
         projectsContainer.innerHTML = PORTFOLIO_DATA.projects.map(proj => `
@@ -1269,7 +1370,7 @@
               <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center group-hover:bg-brand-600 dark:group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300 border border-slate-200 dark:border-slate-700 group-hover:border-brand-500 text-slate-600 dark:text-slate-400">
                 <i class="${proj.icon} text-lg"></i>
               </div>
-              <a href="${proj.demoLink}" class="text-xs font-mono font-bold px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 tracking-wider break-words text-center">
+              <a href="${proj.demoLink}" class="text-xs font-mono font-bold px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 tracking-wider break-words text-center" aria-label="Live Demo for ${proj.title}">
                 Live Demo <i class="fas fa-external-link-alt shrink-0"></i>
               </a>
             </div>
@@ -1328,14 +1429,13 @@
 
         setTimeout(() => {
             modal.classList.add('hidden');
-            const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10002\\]')).some(m => !m.classList.contains('hidden'));
+            const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10002\\], .fixed.inset-0.z-\\[10004\\]')).some(m => !m.classList.contains('hidden'));
             if (!anyOpen && (typeof isGlobalTerminalOpen === 'undefined' || !isGlobalTerminalOpen)) {
                 document.body.style.overflow = 'auto';
             }
         }, 300);
     }
 
-    // Attach click listeners to all modals for backdrop close
     document.querySelectorAll('.fixed.inset-0').forEach(modal => {
         if(modal.id !== 'globalTerminal') {
             modal.addEventListener('click', function(e) {
@@ -1344,7 +1444,6 @@
         }
     });
 
-    // Close on Escape Key
     document.addEventListener('keydown', function(event) {
       if (event.key === "Escape") {
         document.querySelectorAll('.fixed.inset-0:not(.hidden)').forEach(modal => {
@@ -1492,6 +1591,21 @@
       document.getElementById("progressBar").style.width = progress + "%";
     });
 
+    // Recruiter Mode Toggle
+    let isRecruiterMode = false;
+    function toggleRecruiterMode() {
+        isRecruiterMode = !isRecruiterMode;
+        if(isRecruiterMode) {
+            document.body.classList.add('recruiter-mode');
+            document.getElementById('recruiterToggleBtn').innerHTML = '<i class="fas fa-check-circle text-green-500"></i> Recruiter Mode';
+            showToast("Recruiter Mode Enabled: Simplified layout.");
+        } else {
+            document.body.classList.remove('recruiter-mode');
+            document.getElementById('recruiterToggleBtn').innerHTML = '<i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode';
+            showToast("Developer Mode Restored: Animations active.");
+        }
+    }
+
     // ==========================================
     // 3D TECH GALAXY VISUALIZATION
     // ==========================================
@@ -1523,7 +1637,7 @@
           new THREE.SphereGeometry(3.5, 32, 32), 
           new THREE.MeshPhongMaterial({ color: 0x4338ca, emissive: 0x312e81, shininess: 100 })
       );
-      centerMesh.userData = { name: "Vaibhav Kushwaha" };
+      centerMesh.userData = { name: "Vaibhav Kushwaha", type: "center" };
       galaxyGroup.add(centerMesh);
 
       galaxyGroup.add(new THREE.Mesh(
@@ -1546,7 +1660,7 @@
               new THREE.MeshPhongMaterial({ color: 0xa855f7, emissive: 0x4c1d95, shininess: 50 })
           );
           mesh.position.set(Math.cos(angle) * radius, yOffset, Math.sin(angle) * radius);
-          mesh.userData = { name: tech };
+          mesh.userData = { name: tech, type: "tech" };
           
           galaxyGroup.add(mesh);
           techMeshes.push(mesh);
@@ -1569,18 +1683,28 @@
 
       const raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
       let hoveredNode = null, isDragging = false, previousMousePosition = { x: 0, y: 0 };
+      let dragDistance = 0;
 
-      const handleDragStart = (x, y) => { isDragging = true; previousMousePosition = { x, y }; if(hoveredNode){ hoveredNode.scale.set(1,1,1); hoveredNode=null; tooltip.style.opacity = '0'; }};
+      const handleDragStart = (x, y) => { isDragging = true; dragDistance = 0; previousMousePosition = { x, y }; if(hoveredNode){ hoveredNode.scale.set(1,1,1); hoveredNode=null; tooltip.style.opacity = '0'; }};
       const handleDragMove = (x, y) => {
           if(isDragging) {
-              galaxyGroup.rotation.y += (x - previousMousePosition.x) * 0.005;
-              galaxyGroup.rotation.x += (y - previousMousePosition.y) * 0.005;
+              const dx = x - previousMousePosition.x;
+              const dy = y - previousMousePosition.y;
+              dragDistance += Math.abs(dx) + Math.abs(dy);
+              galaxyGroup.rotation.y += dx * 0.005;
+              galaxyGroup.rotation.x += dy * 0.005;
               previousMousePosition = { x, y };
           }
       };
 
       container.addEventListener('mousedown', (e) => handleDragStart(e.clientX, e.clientY));
-      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mouseup', (e) => { 
+          isDragging = false; 
+          // Click detection for nodes
+          if(dragDistance < 5 && hoveredNode && hoveredNode.userData.type === 'tech') {
+              showTechModal(hoveredNode.userData.name);
+          }
+      });
       container.addEventListener('mousemove', (e) => {
           handleDragMove(e.clientX, e.clientY);
           const rect = container.getBoundingClientRect();
@@ -1595,7 +1719,7 @@
                   hoveredNode = intersects[0].object;
                   hoveredNode.scale.set(1.5, 1.5, 1.5);
                   container.style.cursor = 'pointer';
-                  tooltip.textContent = hoveredNode.userData.name;
+                  tooltip.textContent = hoveredNode.userData.name + (hoveredNode.userData.type === 'tech' ? ' (Click for details)' : '');
                   tooltip.style.opacity = '1';
               }
               tooltip.style.left = `${e.clientX - rect.left}px`;
@@ -1628,6 +1752,26 @@
       animate();
     }
 
+    function showTechModal(techName) {
+        const modal = document.getElementById('techModal');
+        const title = document.getElementById('techModalTitle');
+        const list = document.getElementById('techModalList');
+        if(!modal || !title || !list) return;
+
+        title.innerHTML = `<i class="fas fa-microchip"></i> ${techName}`;
+        
+        // Mock relations logic
+        let relations = [];
+        if(['Java', 'C++', 'Python'].includes(techName)) relations = ['Algorithms', 'Data Structures', 'Competitive Programming', 'Backend Dev'];
+        else if(['Node.js', 'Express.js', 'FastAPI'].includes(techName)) relations = ['REST APIs', 'Backend Dev', 'Microservices'];
+        else if(['MongoDB', 'PostgreSQL', 'MySQL', 'SQL'].includes(techName)) relations = ['Database Design', 'Backend Dev', 'Data Modeling'];
+        else if(['JavaScript', 'React.js'].includes(techName)) relations = ['Frontend Dev', 'UI/UX', 'Web Applications'];
+        else relations = ['Software Engineering', 'System Tools', 'Development Environment'];
+
+        list.innerHTML = relations.map(r => `<li class="px-2 py-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs">${r}</li>`).join('');
+        openModal('techModal');
+    }
+
     // ==========================================
     // CODING ACTIVITY HEATMAP LOGIC
     // ==========================================
@@ -1636,7 +1780,6 @@
       let tooltip = document.getElementById('activityTooltip');
       if (!grid) return;
 
-      // Defensive creation of tooltip if it's missing from DOM
       if (!tooltip) {
           tooltip = document.createElement('div');
           tooltip.id = 'activityTooltip';
@@ -1680,7 +1823,7 @@
         else if (day.count >= 8) bgClass = 'bg-purple-600 dark:bg-purple-500'; 
         cell.className = `w-3 h-3 md:w-3.5 md:h-3.5 rounded-sm transition-transform hover:scale-125 cursor-pointer ${bgClass}`;
         cell.addEventListener('mouseenter', (e) => {
-          if (!tooltip) return; // extra safety
+          if (!tooltip) return;
           tooltip.textContent = `${day.count === 0 ? 'No' : day.count} contributions on ${day.date}`;
           tooltip.style.left = `${e.pageX}px`;
           tooltip.style.top = `${e.pageY - 15}px`;
@@ -1693,6 +1836,129 @@
       });
       grid.appendChild(fragment);
     }
+
+    // ==========================================
+    // GITHUB ANALYTICS (CHART.JS)
+    // ==========================================
+    function initGitHubCharts() {
+        const langCtx = document.getElementById('ghLangChart');
+        const commitCtx = document.getElementById('ghCommitChart');
+        if (!langCtx || !commitCtx) return;
+
+        // Theme colors matching portfolio dark mode aesthetic
+        const chartColors = ['#6366f1', '#a855f7', '#ec4899', '#10b981', '#f59e0b'];
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'JetBrains Mono', monospace";
+
+        // Mock Language Distribution
+        new Chart(langCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Java', 'C++', 'Python', 'JavaScript', 'Other'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: chartColors,
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'right', labels: { boxWidth: 12 } } }
+            }
+        });
+
+        // Mock Commits History
+        new Chart(commitCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
+                datasets: [{
+                    label: 'Commits',
+                    data: [120, 150, 90, 200, 180, 250],
+                    backgroundColor: '#6366f1',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.1)' } },
+                    x: { grid: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    // ==========================================
+    // BUG HUNT MINI GAME
+    // ==========================================
+    function checkBugHunt() {
+        const code = document.getElementById('bugCode').value;
+        const resDiv = document.getElementById('bugHuntResult');
+        if(!resDiv) return;
+        
+        resDiv.classList.remove('hidden', 'text-green-500', 'text-red-500');
+        
+        // Simple logic checks for fixing "return a - b" to "return a + b"
+        if(code.includes('return a + b') || code.includes('return a+b')) {
+            resDiv.textContent = "✅ Tests Passed! Bug Fixed.";
+            resDiv.classList.add('text-green-500');
+            showToast("Bug Hunt Complete! +50 XP");
+        } else {
+            resDiv.textContent = "❌ Tests Failed. Expected addition.";
+            resDiv.classList.add('text-red-500');
+        }
+    }
+
+    // ==========================================
+    // AI RECRUITER CHATBOT LOGIC
+    // ==========================================
+    function handleChat() {
+        const input = document.getElementById('chatInput');
+        const msgs = document.getElementById('chatMessages');
+        if(!input || !msgs) return;
+
+        const val = input.value.trim();
+        if(!val) return;
+
+        // Add user msg
+        msgs.innerHTML += `
+            <div class="flex items-end justify-end gap-2 animation-slide-up">
+                <div class="bg-brand-600 text-white p-3 rounded-2xl rounded-br-sm shadow-sm max-w-[80%]">
+                    <p class="text-sm font-mono">${val}</p>
+                </div>
+            </div>`;
+        
+        input.value = '';
+        msgs.scrollTop = msgs.scrollHeight;
+
+        // Process response
+        setTimeout(() => {
+            const lowerVal = val.toLowerCase();
+            let reply = "I'm the AI assistant for Vaibhav's portfolio. Ask me about <strong>skills</strong>, <strong>projects</strong>, <strong>experience</strong>, <strong>achievements</strong>, <strong>resume</strong>, or <strong>contact</strong>.";
+            
+            if(lowerVal.includes('skill')) reply = "Vaibhav specializes in Backend Development, Java, C++, Python, Data Structures & Algorithms, Node.js, and System Design. He has solved 1000+ DSA problems!";
+            else if(lowerVal.includes('project')) reply = "He has built various scalable systems and this responsive portfolio. Check out the <a href='#projects' class='text-brand-500 underline'>Projects Section</a> for details.";
+            else if(lowerVal.includes('experience') || lowerVal.includes('work')) reply = "Vaibhav worked as a Technical Content Writer at GeeksforGeeks, a Blockchain Intern at Metacrafters, and held leadership roles like President of C Square Club.";
+            else if(lowerVal.includes('achieve')) reply = "Key achievements: 1000+ DSA problems solved, organized 10+ coding contests impacting 1000+ students, and led a 4000+ member technical community.";
+            else if(lowerVal.includes('resume')) reply = "You can view his full resume by clicking the 'View Resume' button in the hero section, or <span class='text-brand-500 cursor-pointer underline' onclick='openModal(\"resumeModal\")'>click right here</span>.";
+            else if(lowerVal.includes('contact') || lowerVal.includes('hire')) reply = "You can reach Vaibhav at his email. Scroll down to the <a href='#contact' class='text-brand-500 underline'>Contact Section</a> to drop a quick hi!";
+
+            msgs.innerHTML += `
+                <div class="flex items-end gap-2 animation-slide-up">
+                    <div class="w-6 h-6 rounded-full bg-brand-500 flex items-center justify-center text-white text-[10px] shrink-0"><i class="fas fa-robot"></i></div>
+                    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-2xl rounded-bl-sm shadow-sm max-w-[80%]">
+                        <p class="text-sm text-slate-700 dark:text-slate-300 font-mono">${reply}</p>
+                    </div>
+                </div>`;
+            msgs.scrollTop = msgs.scrollHeight;
+        }, 600);
+    }
+
 
     // --- EASTER EGGS & DEVELOPER FEATURES ---
     console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
@@ -1715,35 +1981,7 @@
     let konamiIndex = 0;
     
     function openKonamiModal() {
-        const modal = document.getElementById('konamiModal');
-        const content = document.getElementById('konamiContent');
-        modal.classList.remove('hidden');
-        setTimeout(() => {
-            modal.classList.remove('opacity-0');
-            modal.classList.add('opacity-100');
-            content.classList.remove('scale-95');
-            content.classList.add('scale-100');
-        }, 10);
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeKonamiModal() {
-        const modal = document.getElementById('konamiModal');
-        const content = document.getElementById('konamiContent');
-        modal.classList.remove('opacity-100');
-        modal.classList.add('opacity-0');
-        content.classList.remove('scale-100');
-        content.classList.add('scale-95');
-        
-        // Remove visual effect
-        document.body.classList.remove('dev-mode-active');
-        
-        setTimeout(() => {
-            modal.classList.add('hidden');
-        }, 300);
-        if(document.getElementById('resumeModal').classList.contains('hidden') && document.getElementById('cSquareModal').classList.contains('hidden') && document.getElementById('contactModal').classList.contains('hidden') && !isGlobalTerminalOpen) {
-            document.body.style.overflow = 'auto';
-        }
+        openModal('konamiModal');
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1751,13 +1989,8 @@
         konamiIndex++;
         if (konamiIndex === konamiCode.length) {
           showToast("🚀 Developer Mode Activated");
-          
-          // Trigger visual effect
           document.body.classList.add('dev-mode-active');
-          
-          // Open modal after a tiny delay
           setTimeout(openKonamiModal, 500);
-          
           konamiIndex = 0;
         }
       } else {
@@ -1824,25 +2057,13 @@
           globalTerminal.classList.add('hidden');
         }, 300);
         // Only re-enable scrolling if other modals are closed
-        if(document.getElementById('resumeModal').classList.contains('hidden') && 
-           document.getElementById('cSquareModal').classList.contains('hidden') && 
-           document.getElementById('contactModal').classList.contains('hidden') && 
-           document.getElementById('konamiModal').classList.contains('hidden')) {
-            document.body.style.overflow = 'auto';
-        }
+        const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10002\\], .fixed.inset-0.z-\\[10004\\]')).some(m => !m.classList.contains('hidden'));
+        if (!anyOpen) document.body.style.overflow = 'auto';
       }
     }
 
     document.addEventListener('keydown', function(e) {
-      // Ctrl + ` (Backtick) to toggle
-      if (e.ctrlKey && e.key === '`') {
-        e.preventDefault();
-        toggleGlobalTerminal();
-      }
-      // ESC to close if open
-      if (e.key === 'Escape' && isGlobalTerminalOpen) {
-        toggleGlobalTerminal();
-      }
+      if (e.ctrlKey && e.key === '`') { e.preventDefault(); toggleGlobalTerminal(); }
     });
 
     if (globalTerminalInput) {
@@ -1853,87 +2074,43 @@
           this.value = '';
           if (!lowerCmd) return;
 
-          // Add to history
           commandHistory.push(cmd);
           historyIndex = commandHistory.length;
 
-          // Echo command
           const cmdElement = document.createElement('div');
           cmdElement.innerHTML = `<span class="text-green-400 font-bold">guest@portfolio:~></span> <span class="text-slate-100">${cmd}</span>`;
           globalTerminalOutput.appendChild(cmdElement);
 
-          // Handle response
           const responseElement = document.createElement('div');
           responseElement.className = 'text-brand-300 mb-4 mt-1 ml-4 border-l-2 border-slate-700 pl-3 py-1';
           
           let response = '';
 
           switch(lowerCmd) {
-            case 'help':
-              response = 'Available commands:<br>  <span class="text-slate-200 font-bold">whoami</span><br>  <span class="text-slate-200 font-bold">skills</span><br>  <span class="text-slate-200 font-bold">projects</span><br>  <span class="text-slate-200 font-bold">experience</span><br>  <span class="text-slate-200 font-bold">coffee</span><br>  <span class="text-slate-200 font-bold">achievements</span><br>  <span class="text-slate-200 font-bold">hire-me</span><br>  <span class="text-slate-200 font-bold">contact</span><br>  <span class="text-slate-200 font-bold">clear</span>';
-              break;
-            case 'whoami':
-              response = 'Vaibhav Kushwaha — Backend Developer, Java & DSA Specialist.';
-              break;
-            case 'skills':
-              response = 'Java | Data Structures | Algorithms | Backend Development | System Design';
-              break;
-            case 'projects':
-              document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
-              response = 'Navigating to projects...';
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'experience':
-              document.getElementById('experience').scrollIntoView({ behavior: 'smooth' });
-              response = 'Navigating to experience...';
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'contact':
-              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-              response = 'Navigating to contact...';
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'coffee':
-              response = '☕ Coffee brewed. Coding speed increased by 200%.';
-              showToast('Coding speed increased by 200% 🚀');
-              break;
-            case 'achievements':
-              response = '1000+ DSA problems solved • Organized coding contests • Built coding communities.';
-              break;
-            case 'hire-me':
-              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-              response = "Let's build something amazing together 🚀";
-              showToast("Let's build something amazing together 🚀");
-              setTimeout(toggleGlobalTerminal, 800);
-              break;
-            case 'clear':
-              globalTerminalOutput.innerHTML = '';
-              return;
-            default:
-              responseElement.className = 'text-red-400 mb-4 mt-1 ml-4 border-l-2 border-red-900/50 pl-3 py-1';
-              response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
+            case 'help': response = 'Available commands:<br>  <span class="text-slate-200 font-bold">whoami</span><br>  <span class="text-slate-200 font-bold">skills</span><br>  <span class="text-slate-200 font-bold">projects</span><br>  <span class="text-slate-200 font-bold">experience</span><br>  <span class="text-slate-200 font-bold">resume</span><br>  <span class="text-slate-200 font-bold">coffee</span><br>  <span class="text-slate-200 font-bold">achievements</span><br>  <span class="text-slate-200 font-bold">hire-me</span><br>  <span class="text-slate-200 font-bold">contact</span><br>  <span class="text-slate-200 font-bold">clear</span>'; break;
+            case 'whoami': response = 'Vaibhav Kushwaha — Backend Developer, Java & DSA Specialist.'; break;
+            case 'skills': response = 'Java | Data Structures | Algorithms | Backend Development | System Design'; break;
+            case 'projects': document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to projects...'; setTimeout(toggleGlobalTerminal, 800); break;
+            case 'experience': document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to experience...'; setTimeout(toggleGlobalTerminal, 800); break;
+            case 'contact': document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to contact...'; setTimeout(toggleGlobalTerminal, 800); break;
+            case 'resume': openModal('resumeModal'); response = 'Opening resume...'; setTimeout(toggleGlobalTerminal, 800); break;
+            case 'coffee': response = '☕ Coffee brewed. Coding speed increased by 200%.'; showToast('Coding speed increased by 200% 🚀'); break;
+            case 'achievements': response = '1000+ DSA problems solved • Organized coding contests • Built coding communities.'; break;
+            case 'hire-me': document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); response = "Let's build something amazing together 🚀"; showToast("Let's build something amazing together 🚀"); setTimeout(toggleGlobalTerminal, 800); break;
+            case 'clear': globalTerminalOutput.innerHTML = ''; return;
+            default: responseElement.className = 'text-red-400 mb-4 mt-1 ml-4 border-l-2 border-red-900/50 pl-3 py-1'; response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
           }
 
           responseElement.innerHTML = response;
           globalTerminalOutput.appendChild(responseElement);
-          
-          // Scroll to bottom
           globalTerminalOutput.scrollTop = globalTerminalOutput.scrollHeight;
         } else if (e.key === 'ArrowUp') {
             e.preventDefault();
-            if (historyIndex > 0) {
-                historyIndex--;
-                this.value = commandHistory[historyIndex];
-            }
+            if (historyIndex > 0) { historyIndex--; this.value = commandHistory[historyIndex]; }
         } else if (e.key === 'ArrowDown') {
             e.preventDefault();
-            if (historyIndex < commandHistory.length - 1) {
-                historyIndex++;
-                this.value = commandHistory[historyIndex];
-            } else {
-                historyIndex = commandHistory.length;
-                this.value = '';
-            }
+            if (historyIndex < commandHistory.length - 1) { historyIndex++; this.value = commandHistory[historyIndex]; } 
+            else { historyIndex = commandHistory.length; this.value = ''; }
         }
       });
     }
@@ -1945,9 +2122,10 @@
         if (e.key === 'Enter') {
           const cmd = this.value.toLowerCase().trim(); this.value = ''; let response = '';
           switch(cmd) {
-            case 'help': response = 'Available cmds: help, about, skills, coffee'; break;
+            case 'help': response = 'Available cmds: help, about, skills, coffee, resume'; break;
             case 'about': response = 'I am Vaibhav Kushwaha, a Java & DSA Expert.'; break;
             case 'skills': response = 'Java, C++, Python, SQL, JS, React, Node.js'; break;
+            case 'resume': openModal('resumeModal'); response = 'Opening Resume...'; break;
             case 'coffee': response = '☕ Brewing... Code compiling faster now.'; showToast('Coding speed increased by 200% 🚀'); break;
             case '': break;
             default: response = `Command not found: ${cmd}`;
@@ -1972,15 +2150,31 @@
       // 3. Scroll Reveals
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      // 4. 3D Features
-      initTechGalaxy();
-
-      // 5. Async / Delayed Data Initializations
+      // 4. Deferred Heavy initializations (Lazy loading via timeout/observer logic)
       setTimeout(() => {
+          // Wrap 3D in IntersectionObserver for lazy loading performance
+          const galaxyObserver = new IntersectionObserver((entries, obs) => {
+              if (entries[0].isIntersecting) {
+                  initTechGalaxy();
+                  obs.disconnect();
+              }
+          }, { threshold: 0.1 });
+          const galaxyContainer = document.getElementById('galaxy-container');
+          if(galaxyContainer) galaxyObserver.observe(galaxyContainer);
+          
+          const chartsObserver = new IntersectionObserver((entries, obs) => {
+              if(entries[0].isIntersecting) {
+                  initGitHubCharts();
+                  obs.disconnect();
+              }
+          }, { threshold: 0.1 });
+          const chartsContainer = document.getElementById('github-analytics');
+          if(chartsContainer) chartsObserver.observe(chartsContainer);
+
           initActivityHeatmap();
       }, 500);
 
-      // 6. Recruiter Message
+      // 5. Recruiter Message
       setTimeout(() => showToast("👋 Still here? Let's build something amazing together."), 20000);
     }
 
