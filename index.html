@@ -506,59 +506,6 @@
       </div>
     </section>
 
-    <!-- Coding Progress Section -->
-    <section id="coding-progress" class="py-24">
-      <div class="dynamic-header" data-title="Coding Progress" data-subtitle="Real-time statistics from coding platforms."></div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto gap-6">
-        
-        <!-- LeetCode Card -->
-        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500">
-          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
-            <i class="fas fa-code text-2xl text-[#ffa116]"></i>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">LeetCode</h3>
-          </div>
-          <div id="lc-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
-            <p class="animate-pulse">Loading...</p>
-          </div>
-        </div>
-
-        <!-- CodeChef Card -->
-        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500" style="transition-delay: 100ms;">
-          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
-            <i class="fas fa-utensils text-2xl text-[#5B4638] dark:text-slate-200"></i>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">CodeChef</h3>
-          </div>
-          <div id="cc-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
-            <p class="animate-pulse">Loading...</p>
-          </div>
-        </div>
-
-        <!-- GeeksforGeeks Card -->
-        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500" style="transition-delay: 200ms;">
-          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
-            <i class="fas fa-laptop-code text-2xl text-[#2f8D46]"></i>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">GeeksforGeeks</h3>
-          </div>
-          <div id="gfg-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
-            <p class="animate-pulse">Loading...</p>
-          </div>
-        </div>
-
-        <!-- GitHub Card -->
-        <div class="reveal glow-hover base-card p-6 hover:border-brand-500 dark:hover:border-brand-500" style="transition-delay: 300ms;">
-          <div class="flex items-center gap-3 mb-4 border-b border-slate-100 dark:border-slate-700 pb-3">
-            <i class="fab fa-github text-2xl text-slate-900 dark:text-white"></i>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono">GitHub</h3>
-          </div>
-          <div id="gh-api-stats" class="space-y-2 text-sm font-mono text-slate-600 dark:text-slate-300">
-            <p class="animate-pulse">Loading...</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- Coding Activity Section -->
     <section id="activity" class="py-24">
       <div class="dynamic-header" data-title="Coding Activity" data-subtitle="My coding consistency over time."></div>
@@ -603,41 +550,13 @@
     <!-- Activity Tooltip -->
     <div id="activityTooltip" class="fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap"></div>
 
-    <!-- Live Coding Profiles Dashboard -->
-    <section id="live-coding-dashboard" class="py-24">
-      <div class="dynamic-header" data-title="Coding Profiles Dashboard" data-subtitle="My competitive programming activity across platforms." data-live="true"></div>
+    <!-- Unified Coding Profiles Dashboard Section -->
+    <section id="coding-profiles" class="py-24">
+      <div class="dynamic-header" data-title="Coding Profiles" data-subtitle="My competitive programming activity and stats across platforms." data-live="true"></div>
 
       <div class="max-w-7xl mx-auto">
         <div id="live-profiles-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Dynamically populated live cards will be injected here -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Coding Dashboard Section -->
-    <section id="dashboard" class="py-24">
-      <div class="dynamic-header" data-title="Coding Dashboard" data-subtitle="My real-time coding journey across platforms."></div>
-
-      <div class="max-w-6xl mx-auto">
-        <!-- Total Stats Panel -->
-        <div class="reveal flex flex-wrap justify-center gap-4 mb-10">
-          <div class="bg-white dark:bg-darkcard px-6 py-3 rounded-full shadow-sm border border-slate-200 dark:border-slate-700/50 flex items-center gap-3">
-             <i class="fas fa-code text-brand-500"></i>
-             <span class="text-sm font-mono text-slate-600 dark:text-slate-300"><strong class="text-slate-900 dark:text-white" id="dashTotalProblems">0</strong> Total Problems</span>
-          </div>
-          <div class="bg-white dark:bg-darkcard px-6 py-3 rounded-full shadow-sm border border-slate-200 dark:border-slate-700/50 flex items-center gap-3">
-             <i class="fas fa-globe text-purple-500"></i>
-             <span class="text-sm font-mono text-slate-600 dark:text-slate-300"><strong class="text-slate-900 dark:text-white" id="dashTotalPlatforms">0</strong> Platforms Active</span>
-          </div>
-          <div class="bg-white dark:bg-darkcard px-6 py-3 rounded-full shadow-sm border border-slate-200 dark:border-slate-700/50 flex items-center gap-3">
-             <i class="fas fa-pen-nib text-pink-500"></i>
-             <span class="text-sm font-mono text-slate-600 dark:text-slate-300"><strong class="text-slate-900 dark:text-white" id="dashTotalArticles">0</strong> Articles Written</span>
-          </div>
-        </div>
-
-        <!-- Platform Cards Grid -->
-        <div id="dynamic-dashboard-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Dynamic Platform Cards Inserted Here -->
         </div>
       </div>
     </section>
@@ -1072,17 +991,7 @@
             { name: "JavaScript", icon: "fab fa-js text-yellow-400" }
           ]
         }
-      ],
-      dashboard: {
-        totals: { problems: 1045, platforms: 5, articles: 50 },
-        platforms: [
-            { name: "GitHub", icon: "fab fa-github", username: "ProfessorAuggie", color: "text-slate-800 dark:text-white", borderAccent: "border-slate-300 dark:border-slate-600", link: "https://github.com/ProfessorAuggie", stats: [{ label: "Public Repos", value: "24" }, { label: "Followers", value: "15" }, { label: "Total Stars", value: "42" }] },
-            { name: "LeetCode", icon: "fas fa-code", username: "professorauggie", color: "text-[#ffa116]", borderAccent: "border-[#ffa116]/50", link: "https://leetcode.com/professorauggie", stats: [{ label: "Problems Solved", value: "350+" }, { label: "Easy / Med / Hard", value: "150 / 180 / 20" }, { label: "Ranking", value: "Top 15%" }] },
-            { name: "GeeksforGeeks", icon: "fas fa-code", username: "professorauggie", color: "text-[#2f8D46]", borderAccent: "border-[#2f8D46]/50", link: "https://auth.geeksforgeeks.org/user/professorauggie/", stats: [{ label: "Articles Published", value: "50+" }, { label: "Problems Solved", value: "400+" }, { label: "Coding Score", value: "850" }] },
-            { name: "CodeChef", icon: "fas fa-utensils", username: "profauggie", color: "text-[#5B4638]", borderAccent: "border-[#5B4638]/50", link: "https://www.codechef.com/users/profauggie", stats: [{ label: "Current Rating", value: "1520" }, { label: "Highest Rating", value: "1610" }, { label: "Stars", value: "2★" }] },
-            { name: "HackerRank", icon: "fab fa-hackerrank", username: "professorauggie", color: "text-[#00EA64]", borderAccent: "border-[#00EA64]/50", link: "https://www.hackerrank.com/profile/professorauggie", stats: [{ label: "Problem Solving", value: "5★" }, { label: "Java", value: "5★" }, { label: "Badges Earned", value: "12" }] }
-        ]
-      }
+      ]
     };
 
     const SOCIAL_LINKS = [
@@ -1245,40 +1154,6 @@
             </div>
           </div>
         `).join('');
-      }
-
-      // 4. Render Coding Dashboard
-      const dashContainer = document.getElementById('dynamic-dashboard-container');
-      if (dashContainer) {
-          document.getElementById('dashTotalProblems').textContent = PORTFOLIO_DATA.dashboard.totals.problems;
-          document.getElementById('dashTotalPlatforms').textContent = PORTFOLIO_DATA.dashboard.totals.platforms;
-          document.getElementById('dashTotalArticles').textContent = PORTFOLIO_DATA.dashboard.totals.articles;
-
-          dashContainer.innerHTML = PORTFOLIO_DATA.dashboard.platforms.map((platform, index) => `
-            <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden" style="transition-delay: ${index * 50}ms;">
-                <div class="absolute top-0 left-0 w-full h-1 ${platform.borderAccent}"></div>
-                <div class="flex items-center gap-4 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
-                    <div class="w-12 h-12 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-2xl ${platform.color} border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
-                        <i class="${platform.icon}"></i>
-                    </div>
-                    <div class="overflow-hidden">
-                        <h4 class="font-bold text-slate-900 dark:text-white text-lg tracking-tight break-words">${platform.name}</h4>
-                        <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">@${platform.username}</p>
-                    </div>
-                </div>
-                <div class="flex-grow space-y-4 mb-6">
-                    ${platform.stats.map(stat => `
-                        <div class="flex justify-between items-center">
-                            <span class="text-xs text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider break-words">${stat.label}</span>
-                            <span class="text-sm font-bold text-slate-800 dark:text-slate-200 break-words">${stat.value}</span>
-                        </div>
-                    `).join('')}
-                </div>
-                <a href="${platform.link}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 group mt-auto cursor-pointer">
-                    View Profile <i class="fas fa-external-link-alt group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                </a>
-            </div>
-          `).join('');
       }
     }
 
@@ -1736,38 +1611,6 @@
         }
     }
 
-    async function fetchCodingStats() {
-      const renderErr = id => { if(document.getElementById(id)) document.getElementById(id).innerHTML = '<p class="text-red-500 font-bold">Data unavailable</p>'; };
-      
-      try {
-        const lcRes = await fetch('https://leetcode-stats-api.herokuapp.com/professorauggie');
-        const lcData = await lcRes.json();
-        if (lcData.status === "success") document.getElementById('lc-api-stats').innerHTML = `<p>Total Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${lcData.totalSolved}</span></p><p>Ranking: <span class="text-slate-800 dark:text-slate-100 font-bold">${lcData.ranking}</span></p>`;
-        else throw new Error();
-      } catch (err) { renderErr('lc-api-stats'); }
-
-      try {
-        const ccRes = await fetch('https://codechef-api.vercel.app/profauggie');
-        const ccData = await ccRes.json();
-        if (ccData.success) document.getElementById('cc-api-stats').innerHTML = `<p>Current Rating: <span class="text-brand-600 dark:text-brand-400 font-bold">${ccData.currentRating}</span></p><p>Stars: <span class="text-yellow-500 font-bold">${ccData.stars}</span></p>`;
-        else throw new Error();
-      } catch (err) { renderErr('cc-api-stats'); }
-
-      try {
-        const gfgRes = await fetch('https://geeks-for-geeks-api.vercel.app/professorauggie');
-        const gfgData = await gfgRes.json();
-        if (gfgData.info) document.getElementById('gfg-api-stats').innerHTML = `<p>Problems Solved: <span class="text-brand-600 dark:text-brand-400 font-bold">${gfgData.info.totalProblemsSolved}</span></p><p>Overall Score: <span class="text-slate-800 dark:text-slate-100 font-bold">${gfgData.info.codingScore || 'N/A'}</span></p>`;
-        else throw new Error();
-      } catch (err) { renderErr('gfg-api-stats'); }
-
-      try {
-        const ghRes = await fetch('https://api.github.com/users/ProfessorAuggie');
-        if (!ghRes.ok) throw new Error();
-        const ghData = await ghRes.json();
-        document.getElementById('gh-api-stats').innerHTML = `<p>Public Repos: <span class="text-brand-600 dark:text-brand-400 font-bold">${ghData.public_repos}</span></p><p>Followers: <span class="text-slate-800 dark:text-slate-100 font-bold">${ghData.followers}</span></p>`;
-      } catch (err) { renderErr('gh-api-stats'); }
-    }
-
     // --- EASTER EGGS & DEVELOPER FEATURES ---
     console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
 
@@ -1923,7 +1766,6 @@
           initActivityHeatmap();
           initLiveProfilesDashboard();
           setInterval(initLiveProfilesDashboard, 300000);
-          fetchCodingStats();
       }, 500);
 
       // 6. Recruiter Message
