@@ -547,20 +547,12 @@
       </div>
     </section>
 
-    <!-- Unified Coding Profiles Dashboard Section -->
-    <section id="coding-profiles" class="py-24">
-      <div class="dynamic-header" data-title="Coding Profiles" data-subtitle="My competitive programming activity and stats across platforms." data-live="true"></div>
-
-      <div class="max-w-7xl mx-auto">
-        <div id="live-profiles-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Dynamically populated live cards will be injected here -->
-        </div>
     <!-- Activity Tooltip -->
     <div id="activityTooltip" class="fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap"></div>
 
     <!-- Coding Profiles & Live Stats Section -->
     <section id="coding-profiles-live" class="py-24">
-      <div class="dynamic-header" data-title="Coding Profiles & Live Stats" data-subtitle="My live stat widgets and competitive programming profiles."></div>
+      <div class="dynamic-header" data-title="Coding Profiles & Live Stats" data-subtitle="My live stat widgets and competitive programming profiles." data-live="true"></div>
 
       <div class="max-w-7xl mx-auto">
         <!-- Stats Widgets Grid -->
@@ -1713,7 +1705,10 @@
       toast.innerHTML = `<i class="fas fa-terminal text-brand-500"></i> <span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => toast.classList.remove('translate-y-10', 'opacity-0'), 10);
-      setTimeout(() => { toast.classList.add('translate-y-10', 'opacity-0'); setTimeout(() => toast.remove(), 500); }, 4000);
+      setTimeout(() => {
+        toast.classList.add('translate-y-10', 'opacity-0');
+        setTimeout(() => toast.remove(), 500);
+      }, 4000);
     }
 
     const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
