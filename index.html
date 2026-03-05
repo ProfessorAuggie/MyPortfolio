@@ -609,6 +609,63 @@
 
       <div class="relative max-w-4xl mx-auto mt-10">
         <!-- Vertical Line for Leadership -->
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2 hidden md:block lg:block"></div>
+        <div id="dynamic-leadership-container">
+           <!-- Dynamic Leadership Inserted Here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24">
+      <div class="dynamic-header" data-title="Featured Projects"></div>
+
+      <div class="grid md:grid-cols-1 max-w-4xl mx-auto gap-8" id="dynamic-projects-container">
+        <!-- Dynamic Projects Inserted Here -->
+      </div>
+    </section>
+
+    <!-- Coding Activity Section -->
+    <section id="activity" class="py-24">
+      <div class="dynamic-header" data-title="Coding Activity" data-subtitle="My real-time LeetCode contribution consistency." data-live="true"></div>
+
+      <div class="max-w-4xl mx-auto">
+        <!-- Stats Panel -->
+        <div class="reveal grid grid-cols-3 gap-4 mb-8">
+          <div class="base-card p-4 text-center">
+            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Total</p>
+            <p id="statTotal" class="text-2xl font-bold text-brand-600 dark:text-brand-400 font-mono">0</p>
+          </div>
+          <div class="base-card p-4 text-center">
+            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Longest Streak</p>
+            <p id="statLongest" class="text-2xl font-bold text-purple-600 dark:text-purple-400 font-mono">0</p>
+          </div>
+          <div class="base-card p-4 text-center">
+            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Current Streak</p>
+            <p id="statCurrent" class="text-2xl font-bold text-pink-600 dark:text-pink-400 font-mono">0</p>
+          </div>
+        </div>
+
+        <!-- Heatmap Grid -->
+        <div class="reveal base-card p-6 overflow-x-auto relative">
+          <div class="min-w-[700px] flex justify-start">
+            <div id="heatmap-grid" class="grid grid-rows-7 grid-flow-col gap-1 w-max">
+              <!-- Dynamically inserted squares -->
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 mt-4 text-xs font-mono text-slate-500 dark:text-slate-400 justify-end w-full min-w-[700px]">
+            <span>Less</span>
+            <div class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-800"></div>
+            <div class="w-3 h-3 rounded-sm bg-brand-300 dark:bg-brand-900/60"></div>
+            <div class="w-3 h-3 rounded-sm bg-brand-500"></div>
+            <div class="w-3 h-3 rounded-sm bg-purple-600 dark:bg-purple-500"></div>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Activity Tooltip -->
     <div id="activityTooltip" class="fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap"></div>
 
@@ -711,6 +768,82 @@
         </div>
 
       </div>
+    </section>
+
+    <!-- Coding Activity Heatmaps Section -->
+    <section id="coding-heatmaps" class="py-24 border-t border-slate-200 dark:border-slate-800">
+       <div class="dynamic-header" data-title="Coding Activity Heatmaps" data-subtitle="My daily contributions and problem-solving streaks across platforms." data-live="true"></div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto">
+           
+           <!-- GitHub Heatmap -->
+           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
+               <div class="flex justify-between items-center mb-4">
+                   <div class="flex items-center gap-2">
+                       <i class="fab fa-github text-xl text-slate-800 dark:text-white"></i>
+                       <div>
+                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub</h4>
+                           <p class="text-[10px] text-slate-500 font-mono">@ProfessorAuggie</p>
+                       </div>
+                   </div>
+                   <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+               </div>
+               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
+                   <img data-src="https://ghchart.rshah.org/6366f1/ProfessorAuggie" alt="GitHub Heatmap" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[500px]">
+               </div>
+           </div>
+
+           <!-- LeetCode Heatmap -->
+           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
+               <div class="flex justify-between items-center mb-4">
+                   <div class="flex items-center gap-2">
+                       <i class="fas fa-code text-xl text-[#ffa116]"></i>
+                       <div>
+                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">LeetCode</h4>
+                           <p class="text-[10px] text-slate-500 font-mono">@professorauggie</p>
+                       </div>
+                   </div>
+                   <a href="https://leetcode.com/professorauggie/" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+               </div>
+               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
+                   <img data-src="https://leetcard.jacoblin.cool/professorauggie?ext=heatmap" alt="LeetCode Heatmap" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[500px]">
+               </div>
+           </div>
+
+           <!-- Codeforces Heatmap -->
+           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
+               <div class="flex justify-between items-center mb-4">
+                   <div class="flex items-center gap-2">
+                       <i class="fas fa-chart-bar text-xl text-[#1f8acb] dark:text-[#3b82f6]"></i>
+                       <div>
+                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Codeforces</h4>
+                           <p class="text-[10px] text-slate-500 font-mono">@profauggie</p>
+                       </div>
+                   </div>
+                   <a href="https://codeforces.com/profile/profauggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+               </div>
+               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
+                   <img data-src="https://codeforces-readme-stats.vercel.app/api/graph?username=profauggie&theme=transparent" alt="Codeforces Activity Chart" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[500px]" onerror="this.src='https://placehold.co/600x200/1e293b/3b82f6?text=Codeforces+Activity'">
+               </div>
+           </div>
+
+           <!-- GeeksforGeeks Heatmap -->
+           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
+               <div class="flex justify-between items-center mb-4">
+                   <div class="flex items-center gap-2">
+                       <i class="fas fa-laptop-code text-xl text-[#2f8D46]"></i>
+                       <div>
+                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GeeksforGeeks</h4>
+                           <p class="text-[10px] text-slate-500 font-mono">@professorauggie</p>
+                       </div>
+                   </div>
+                   <a href="https://auth.geeksforgeeks.org/user/professorauggie/" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+               </div>
+               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
+                   <img data-src="https://gfgstatscard.vercel.app/professorauggie" alt="GeeksforGeeks Timeline" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[400px]">
+               </div>
+           </div>
+
+       </div>
     </section>
 
     <!-- GitHub Activity & Open Source Section -->
@@ -2207,7 +2340,23 @@
           }, { threshold: 0.1 });
           const chartsContainer = document.getElementById('github-analytics');
           if(chartsContainer) chartsObserver.observe(chartsContainer);
+
+          initActivityHeatmap();
       }, 500);
+
+      // 7. Lazy Load Activity Heatmaps
+      const heatmapObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  const img = entry.target;
+                  img.src = img.getAttribute('data-src');
+                  img.onload = () => img.classList.remove('opacity-0');
+                  obs.unobserve(img);
+              }
+          });
+      }, { rootMargin: "200px" });
+      
+      document.querySelectorAll('.lazy-heatmap').forEach(img => heatmapObserver.observe(img));
 
       // 5. Recruiter Message
       setTimeout(() => showToast("👋 Still here? Let's build something amazing together."), 20000);
