@@ -542,42 +542,8 @@
     <!-- Things I'm Currently Nerding Out About -->
     <section id="building" class="py-24">
        <div class="dynamic-header" data-title="Things I'm Currently Nerding Out About"></div>
-       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          <div class="reveal base-card p-6 border-t-4 border-t-brand-500 hover:-translate-y-1">
-             <i class="fas fa-server text-3xl text-brand-500 mb-4 block"></i>
-             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">Backend Architecture</h4>
-             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">Designing robust REST APIs and microservices. Because the frontend is just the tip of the iceberg.</p>
-             <div class="flex flex-wrap gap-2">
-                 <span class="text-[10px] font-mono px-2 py-0.5 bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded border border-brand-200 dark:border-brand-800/50">Java</span>
-                 <span class="text-[10px] font-mono px-2 py-0.5 bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded border border-brand-200 dark:border-brand-800/50">Spring Boot</span>
-             </div>
-          </div>
-          <div class="reveal base-card p-6 border-t-4 border-t-purple-500 hover:-translate-y-1" style="transition-delay: 100ms;">
-             <i class="fas fa-network-wired text-3xl text-purple-500 mb-4 block"></i>
-             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">System Design</h4>
-             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">Obsessing over load balancing, caching strategies, and database sharding to build scalable monsters.</p>
-             <div class="flex flex-wrap gap-2">
-                 <span class="text-[10px] font-mono px-2 py-0.5 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded border border-purple-200 dark:border-purple-800/50">Distributed Systems</span>
-             </div>
-          </div>
-          <div class="reveal base-card p-6 border-t-4 border-t-pink-500 hover:-translate-y-1" style="transition-delay: 200ms;">
-             <i class="fas fa-trophy text-3xl text-pink-500 mb-4 block"></i>
-             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">Competitive Prog.</h4>
-             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">Wrestling with Time Limit Exceeded (TLE) errors and optimizing code to run in O(1) time.</p>
-             <div class="flex flex-wrap gap-2">
-                 <span class="text-[10px] font-mono px-2 py-0.5 bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 rounded border border-pink-200 dark:border-pink-800/50">LeetCode</span>
-                 <span class="text-[10px] font-mono px-2 py-0.5 bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 rounded border border-pink-200 dark:border-pink-800/50">DSA</span>
-             </div>
-          </div>
-          <div class="reveal base-card p-6 border-t-4 border-t-emerald-500 hover:-translate-y-1" style="transition-delay: 300ms;">
-             <i class="fas fa-pen-fancy text-3xl text-emerald-500 mb-4 block"></i>
-             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">Technical Writing</h4>
-             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">Translating complex backend engineering and algorithmic concepts into plain English.</p>
-             <div class="flex flex-wrap gap-2">
-                 <span class="text-[10px] font-mono px-2 py-0.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded border border-emerald-200 dark:border-emerald-800/50">GeeksforGeeks</span>
-                 <span class="text-[10px] font-mono px-2 py-0.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded border border-emerald-200 dark:border-emerald-800/50">Articles</span>
-             </div>
-          </div>
+       <div id="dynamic-building-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          <!-- Dynamic Content Inserted Here -->
        </div>
     </section>
 
@@ -628,331 +594,9 @@
     <!-- Coding Activity Heatmaps Section -->
     <section id="coding-heatmaps" class="py-24 border-t border-slate-200 dark:border-slate-800">
        <div class="dynamic-header" data-title="Coding Activity Heatmaps" data-subtitle="My daily contributions and problem-solving streaks across platforms." data-live="true"></div>
-       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto">
-           
-           <!-- GitHub Heatmap -->
-           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
-               <div class="flex justify-between items-center mb-4">
-                   <div class="flex items-center gap-2">
-                       <i class="fab fa-github text-xl text-slate-800 dark:text-white"></i>
-                       <div>
-                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub</h4>
-                           <p class="text-[10px] text-slate-500 font-mono">@ProfessorAuggie</p>
-                       </div>
-                   </div>
-                   <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-               </div>
-               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-                   <img data-src="https://ghchart.rshah.org/6366f1/ProfessorAuggie" alt="GitHub Heatmap" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[500px]">
-               </div>
-           </div>
-
-           <!-- LeetCode Heatmap -->
-           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
-               <div class="flex justify-between items-center mb-4">
-                   <div class="flex items-center gap-2">
-                       <i class="fas fa-code text-xl text-[#ffa116]"></i>
-                       <div>
-                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">LeetCode</h4>
-                           <p class="text-[10px] text-slate-500 font-mono">@professorauggie</p>
-                       </div>
-                   </div>
-                   <a href="https://leetcode.com/professorauggie/" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-               </div>
-               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-                   <img data-src="https://leetcard.jacoblin.cool/professorauggie?ext=heatmap" alt="LeetCode Heatmap" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[500px]">
-               </div>
-           </div>
-
-           <!-- Codeforces Heatmap -->
-           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
-               <div class="flex justify-between items-center mb-4">
-                   <div class="flex items-center gap-2">
-                       <i class="fas fa-chart-bar text-xl text-[#1f8acb] dark:text-[#3b82f6]"></i>
-                       <div>
-                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Codeforces</h4>
-                           <p class="text-[10px] text-slate-500 font-mono">@profauggie</p>
-                       </div>
-                   </div>
-                   <a href="https://codeforces.com/profile/profauggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-               </div>
-               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-                   <img data-src="https://codeforces-readme-stats.vercel.app/api/graph?username=profauggie&theme=transparent" alt="Codeforces Activity Chart" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[500px]" onerror="this.src='https://placehold.co/600x200/1e293b/3b82f6?text=Codeforces+Activity'">
-               </div>
-           </div>
-
-           <!-- GeeksforGeeks Heatmap -->
-           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden">
-               <div class="flex justify-between items-center mb-4">
-                   <div class="flex items-center gap-2">
-                       <i class="fas fa-laptop-code text-xl text-[#2f8D46]"></i>
-                       <div>
-                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GeeksforGeeks</h4>
-                           <p class="text-[10px] text-slate-500 font-mono">@professorauggie</p>
-                       </div>
-                   </div>
-                   <a href="https://auth.geeksforgeeks.org/user/professorauggie/" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-               </div>
-               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-                   <img data-src="https://gfgstatscard.vercel.app/professorauggie" alt="GeeksforGeeks Timeline" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[400px]">
-               </div>
-           </div>
-
+       <div id="dynamic-heatmaps-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto">
+           <!-- Dynamic Content Inserted Here -->
        </div>
-    </section>
-
-    <!-- Coding Activity Section -->
-    <section id="activity" class="py-24">
-      <div class="dynamic-header" data-title="Coding Activity" data-subtitle="My real-time LeetCode contribution consistency." data-live="true"></div>
-
-      <div class="max-w-4xl mx-auto">
-        <!-- Stats Panel -->
-        <div class="reveal grid grid-cols-3 gap-4 mb-8">
-          <div class="base-card p-4 text-center">
-            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Total</p>
-            <p id="statTotal" class="text-2xl font-bold text-brand-600 dark:text-brand-400 font-mono">0</p>
-          </div>
-          <div class="base-card p-4 text-center">
-            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Longest Streak</p>
-            <p id="statLongest" class="text-2xl font-bold text-purple-600 dark:text-purple-400 font-mono">0</p>
-          </div>
-          <div class="base-card p-4 text-center">
-            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Current Streak</p>
-            <p id="statCurrent" class="text-2xl font-bold text-pink-600 dark:text-pink-400 font-mono">0</p>
-          </div>
-        </div>
-
-        <!-- Heatmap Grid -->
-        <div class="reveal base-card p-6 overflow-x-auto relative">
-          <div class="min-w-[700px] flex justify-start">
-            <div id="heatmap-grid" class="grid grid-rows-7 grid-flow-col gap-1 w-max">
-              <!-- Dynamically inserted squares -->
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 mt-4 text-xs font-mono text-slate-500 dark:text-slate-400 justify-end w-full min-w-[700px]">
-            <span>Less</span>
-            <div class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-800"></div>
-            <div class="w-3 h-3 rounded-sm bg-brand-300 dark:bg-brand-900/60"></div>
-            <div class="w-3 h-3 rounded-sm bg-brand-500"></div>
-            <div class="w-3 h-3 rounded-sm bg-purple-600 dark:bg-purple-500"></div>
-            <span>More</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Developer Achievements & Coding Stats Section -->
-    <section id="developer-achievements" class="py-24 border-t border-slate-200 dark:border-slate-800">
-      <div class="dynamic-header" data-title="Developer Achievements & Coding Stats" data-subtitle="A snapshot of my competitive programming journey and coding consistency across multiple platforms."></div>
-
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- GitHub Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Stats</h4>
-              </div>
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img data-src="https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=default" alt="GitHub Stats" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500">
-            </div>
-          </div>
-
-          <!-- GitHub Streak -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Streak</h4>
-              </div>
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img data-src="https://streak-stats.demolab.com/?user=ProfessorAuggie" alt="GitHub Streak" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500">
-            </div>
-          </div>
-
-          <!-- GitHub Trophy -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-trophy text-lg text-yellow-500"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Trophies</h4>
-              </div>
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-              <img data-src="https://github-profile-trophy.vercel.app/?username=ProfessorAuggie" alt="GitHub Trophies" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[300px]">
-            </div>
-          </div>
-
-          <!-- LeetCode Profile -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-code text-lg text-[#ffa116]"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">LeetCode</h4>
-              </div>
-              <a href="https://leetcode.com/professorauggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img data-src="https://leetcard.jacoblin.cool/professorauggie" alt="LeetCode Profile" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500">
-            </div>
-          </div>
-
-          <!-- LeetCode Detailed Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-chart-pie text-lg text-[#ffa116]"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">LeetCode Details</h4>
-              </div>
-              <a href="https://leetcode.com/professorauggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-              <img data-src="https://leetcode-stats-six.vercel.app/?username=professorauggie" alt="LeetCode Detailed Stats" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[300px]">
-            </div>
-          </div>
-
-          <!-- Codeforces Profile -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-chart-bar text-lg text-[#1f8acb]"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Codeforces</h4>
-              </div>
-              <a href="https://codeforces.com/profile/profauggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img data-src="https://codeforces-readme-stats.vercel.app/api/card?username=ProfessorAuggie" alt="Codeforces Profile" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500" onerror="this.src='https://placehold.co/400x200/1e293b/3b82f6?text=Codeforces+Stats'">
-            </div>
-          </div>
-
-          <!-- GeeksforGeeks Profile -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden lg:col-span-3 lg:w-1/3 lg:mx-auto">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-laptop-code text-lg text-[#2f8D46]"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GeeksforGeeks</h4>
-              </div>
-              <a href="https://auth.geeksforgeeks.org/user/professorauggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img data-src="https://gfgstatscard.vercel.app/professorauggie" alt="GeeksforGeeks Stats" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500">
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Activity Tooltip -->
-    <div id="activityTooltip" class="fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap"></div>
-
-    <!-- Unified Coding Profiles Dashboard Section -->
-    <section id="coding-profiles-live" class="py-24">
-      <div class="dynamic-header" data-title="Coding Profiles & Live Stats" data-subtitle="My live stat widgets and competitive programming profiles." data-live="true"></div>
-
-      <div class="max-w-7xl mx-auto">
-        <!-- Stats Widgets Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          
-          <!-- LeetCode Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-code text-lg text-[#ffa116]"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">LeetCode</h4>
-              </div>
-              <a href="https://leetcode.com/professorauggie/" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img src="https://leetcard.jacoblin.cool/professorauggie" alt="LeetCode Stats" class="max-w-full h-auto">
-            </div>
-          </div>
-
-          <!-- GeeksforGeeks Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-laptop-code text-lg text-[#2f8D46]"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GeeksforGeeks</h4>
-              </div>
-              <a href="https://auth.geeksforgeeks.org/user/professorauggie/" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img src="https://gfgstatscard.vercel.app/professorauggie" alt="GeeksforGeeks Stats" class="max-w-full h-auto">
-            </div>
-          </div>
-
-          <!-- CodeChef Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden lg:col-span-1">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fas fa-utensils text-lg text-[#5B4638] dark:text-slate-200"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">CodeChef</h4>
-              </div>
-              <a href="https://www.codechef.com/users/profauggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img src="https://codechef-readme-stats.vercel.app/api?username=profauggie" alt="CodeChef Stats" class="max-w-full h-auto">
-            </div>
-          </div>
-          
-        </div>
-
-        <!-- Other Profiles Grid -->
-        <div class="flex flex-col gap-2 mb-6">
-            <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-white flex items-center gap-2">
-              <i class="fas fa-link text-brand-500"></i> Other Profiles
-            </h3>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            
-            <!-- HackerRank -->
-            <a href="https://www.hackerrank.com/profile/professorauggie" target="_blank" rel="noopener noreferrer" class="reveal base-card p-4 glow-hover flex items-center gap-3 hover:-translate-y-1">
-                <i class="fab fa-hackerrank text-2xl text-[#00EA64]"></i>
-                <div class="overflow-hidden">
-                    <h5 class="font-bold text-slate-900 dark:text-white text-sm truncate">HackerRank</h5>
-                    <p class="text-[10px] font-mono text-slate-500 truncate">@professorauggie</p>
-                </div>
-            </a>
-
-            <!-- HackerEarth -->
-            <a href="https://www.hackerearth.com/@professorauggie" target="_blank" rel="noopener noreferrer" class="reveal base-card p-4 glow-hover flex items-center gap-3 hover:-translate-y-1">
-                <i class="fas fa-globe text-2xl text-[#323754] dark:text-slate-300"></i>
-                <div class="overflow-hidden">
-                    <h5 class="font-bold text-slate-900 dark:text-white text-sm truncate">HackerEarth</h5>
-                    <p class="text-[10px] font-mono text-slate-500 truncate">@professorauggie</p>
-                </div>
-            </a>
-
-            <!-- Code360 -->
-            <a href="https://www.codingninjas.com/studio/profile/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="reveal base-card p-4 glow-hover flex items-center gap-3 hover:-translate-y-1">
-                <i class="fas fa-user-ninja text-2xl text-[#F05A28]"></i>
-                <div class="overflow-hidden">
-                    <h5 class="font-bold text-slate-900 dark:text-white text-sm truncate">Code360</h5>
-                    <p class="text-[10px] font-mono text-slate-500 truncate">@ProfessorAuggie</p>
-                </div>
-            </a>
-
-            <!-- Codolio -->
-            <a href="https://codolio.com/profile/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="reveal base-card p-4 glow-hover flex items-center gap-3 hover:-translate-y-1">
-                <i class="fas fa-chart-pie text-2xl text-[#8B5CF6]"></i>
-                <div class="overflow-hidden">
-                    <h5 class="font-bold text-slate-900 dark:text-white text-sm truncate">Codolio</h5>
-                    <p class="text-[10px] font-mono text-slate-500 truncate">@ProfessorAuggie</p>
-                </div>
-            </a>
-
-        </div>
-
-      </div>
     </section>
 
     <!-- GitHub Activity & Open Source Section -->
@@ -961,36 +605,8 @@
 
       <div class="max-w-7xl mx-auto">
         <!-- Stats Widgets Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          
-          <!-- GitHub Stats -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Stats</h4>
-              </div>
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img src="https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=default" alt="GitHub Stats" class="max-w-full h-auto">
-            </div>
-          </div>
-
-          <!-- GitHub Streak -->
-          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
-                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">GitHub Streak</h4>
-              </div>
-              <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-            </div>
-            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
-              <img src="https://streak-stats.demolab.com?user=ProfessorAuggie" alt="GitHub Streak" class="max-w-full h-auto">
-            </div>
-          </div>
-          
+        <div id="dynamic-gh-widgets-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <!-- Dynamic Content Inserted Here -->
         </div>
 
         <!-- Full Width Widget -->
@@ -1005,7 +621,7 @@
                 <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
                 </div>
                 <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-                <img src="https://github-readme-activity-graph.vercel.app/graph?username=ProfessorAuggie" alt="GitHub Activity Graph" class="max-w-full h-auto min-w-[600px]">
+                <img data-src="https://github-readme-activity-graph.vercel.app/graph?username=ProfessorAuggie" alt="GitHub Activity Graph" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[600px]">
                 </div>
             </div>
         </div>
@@ -1307,27 +923,8 @@
             <p class="text-slate-600 dark:text-slate-400 text-sm max-w-2xl mx-auto break-words">A successful journey is never a solo effort. I had the privilege of working with a highly dedicated core team who helped execute these massive events flawlessly.</p>
          </div>
          
-         <div class="flex flex-wrap justify-center gap-6">
-            <div class="flex flex-col items-center bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 w-40 text-center hover:-translate-y-1 transition-transform">
-               <img src="https://ui-avatars.com/api/?name=Vice+President&background=8b5cf6&color=fff" class="w-16 h-16 rounded-full mb-3 shadow border border-slate-200 dark:border-slate-700 shrink-0" alt="Vice President">
-               <h5 class="text-sm font-bold text-slate-900 dark:text-white break-words">Name Here</h5>
-               <p class="text-[10px] text-brand-600 dark:text-brand-400 font-mono mt-1 uppercase tracking-wider break-words">Vice President</p>
-            </div>
-            <div class="flex flex-col items-center bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 w-40 text-center hover:-translate-y-1 transition-transform">
-               <img src="https://ui-avatars.com/api/?name=Event+Head&background=8b5cf6&color=fff" class="w-16 h-16 rounded-full mb-3 shadow border border-slate-200 dark:border-slate-700 shrink-0" alt="Event Head">
-               <h5 class="text-sm font-bold text-slate-900 dark:text-white break-words">Name Here</h5>
-               <p class="text-[10px] text-brand-600 dark:text-brand-400 font-mono mt-1 uppercase tracking-wider break-words">Event Head</p>
-            </div>
-            <div class="flex flex-col items-center bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 w-40 text-center hover:-translate-y-1 transition-transform">
-               <img src="https://ui-avatars.com/api/?name=Tech+Lead&background=8b5cf6&color=fff" class="w-16 h-16 rounded-full mb-3 shadow border border-slate-200 dark:border-slate-700 shrink-0" alt="Tech Lead">
-               <h5 class="text-sm font-bold text-slate-900 dark:text-white break-words">Name Here</h5>
-               <p class="text-[10px] text-brand-600 dark:text-brand-400 font-mono mt-1 uppercase tracking-wider break-words">Tech Lead</p>
-            </div>
-            <div class="flex flex-col items-center bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 w-40 text-center hover:-translate-y-1 transition-transform">
-               <img src="https://ui-avatars.com/api/?name=Design+Lead&background=8b5cf6&color=fff" class="w-16 h-16 rounded-full mb-3 shadow border border-slate-200 dark:border-slate-700 shrink-0" alt="Design Lead">
-               <h5 class="text-sm font-bold text-slate-900 dark:text-white break-words">Name Here</h5>
-               <p class="text-[10px] text-brand-600 dark:text-brand-400 font-mono mt-1 uppercase tracking-wider break-words">Design Lead</p>
-            </div>
+         <div id="dynamic-team-container" class="flex flex-wrap justify-center gap-6">
+            <!-- Dynamic Content Inserted Here -->
          </div>
       </div>
       
@@ -1446,6 +1043,32 @@
         { title: "Personal Portfolio Website", icon: "fas fa-laptop-code", demoLink: "#", points: ["Designed and developed a responsive personal portfolio website to showcase projects, coding profiles, and achievements.", "Implemented structured sections for skills, certifications, and contact information with a clean and intuitive UI.", "Ensured cross-device responsiveness and optimized performance for faster load times."], tags: [{ name: "HTML", icon: "fab fa-html5 text-orange-500" }, { name: "CSS", icon: "fab fa-css3-alt text-blue-500" }, { name: "JavaScript", icon: "fab fa-js text-yellow-400" }] }
       ]
     };
+
+    const CURRENTLY_BUILDING = [
+      { title: "Backend Architecture", icon: "fas fa-server text-3xl text-brand-500 mb-4 block", borderClass: "border-t-brand-500", tagClasses: "bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 border-brand-200 dark:border-brand-800/50", desc: "Designing robust REST APIs and microservices. Because the frontend is just the tip of the iceberg.", tags: ["Java", "Spring Boot"] },
+      { title: "System Design", icon: "fas fa-network-wired text-3xl text-purple-500 mb-4 block", borderClass: "border-t-purple-500", tagClasses: "bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-800/50", desc: "Obsessing over load balancing, caching strategies, and database sharding to build scalable monsters.", tags: ["Distributed Systems"] },
+      { title: "Competitive Prog.", icon: "fas fa-trophy text-3xl text-pink-500 mb-4 block", borderClass: "border-t-pink-500", tagClasses: "bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 border-pink-200 dark:border-pink-800/50", desc: "Wrestling with Time Limit Exceeded (TLE) errors and optimizing code to run in O(1) time.", tags: ["LeetCode", "DSA"] },
+      { title: "Technical Writing", icon: "fas fa-pen-fancy text-3xl text-emerald-500 mb-4 block", borderClass: "border-t-emerald-500", tagClasses: "bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50", desc: "Translating complex backend engineering and algorithmic concepts into plain English.", tags: ["GeeksforGeeks", "Articles"] }
+    ];
+
+    const CODING_HEATMAPS = [
+      { name: "GitHub", handle: "@ProfessorAuggie", icon: "fab fa-github", iconColor: "text-slate-800 dark:text-white", link: "https://github.com/ProfessorAuggie", img: "https://ghchart.rshah.org/6366f1/ProfessorAuggie", minW: "min-w-[500px]", fallback: "" },
+      { name: "LeetCode", handle: "@professorauggie", icon: "fas fa-code", iconColor: "text-[#ffa116]", link: "https://leetcode.com/professorauggie/", img: "https://leetcard.jacoblin.cool/professorauggie?ext=heatmap", minW: "min-w-[500px]", fallback: "" },
+      { name: "Codeforces", handle: "@profauggie", icon: "fas fa-chart-bar", iconColor: "text-[#1f8acb] dark:text-[#3b82f6]", link: "https://codeforces.com/profile/profauggie", img: "https://codeforces-readme-stats.vercel.app/api/graph?username=profauggie&theme=transparent", minW: "min-w-[500px]", fallback: "onerror=\"this.src='https://placehold.co/600x200/1e293b/3b82f6?text=Codeforces+Activity'\"" },
+      { name: "GeeksforGeeks", handle: "@professorauggie", icon: "fas fa-laptop-code", iconColor: "text-[#2f8D46]", link: "https://auth.geeksforgeeks.org/user/professorauggie/", img: "https://gfgstatscard.vercel.app/professorauggie", minW: "min-w-[400px]", fallback: "" }
+    ];
+
+    const GITHUB_WIDGETS = [
+      { title: "GitHub Stats", link: "https://github.com/ProfessorAuggie", img: "https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=default" },
+      { title: "GitHub Streak", link: "https://github.com/ProfessorAuggie", img: "https://streak-stats.demolab.com?user=ProfessorAuggie" }
+    ];
+
+    const TEAM_MEMBERS = [
+      { role: "Vice President", name: "Name Here", color: "8b5cf6" },
+      { role: "Event Head", name: "Name Here", color: "8b5cf6" },
+      { role: "Tech Lead", name: "Name Here", color: "8b5cf6" },
+      { role: "Design Lead", name: "Name Here", color: "8b5cf6" }
+    ];
 
     const SOCIAL_LINKS = [
       { name: "LinkedIn", handle: "professorauggie", icon: '<i class="fab fa-linkedin text-xl"></i>', link: "https://www.linkedin.com/in/professorauggie/", wrapperHover: "hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/50", iconBgHover: "group-hover:bg-[#0A66C2]/20 group-hover:border-[#0A66C2]/30", iconTextHover: "group-hover:text-[#0A66C2]" },
@@ -1602,6 +1225,70 @@
               `).join('')}
             </div>
           </div>
+        `).join('');
+      }
+
+      const buildingContainer = document.getElementById('dynamic-building-container');
+      if (buildingContainer) {
+        buildingContainer.innerHTML = CURRENTLY_BUILDING.map((item, index) => `
+          <div class="reveal base-card p-6 ${item.borderClass} hover:-translate-y-1" style="transition-delay: ${index * 100}ms;">
+             ${item.icon}
+             <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">${item.title}</h4>
+             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${item.desc}</p>
+             <div class="flex flex-wrap gap-2">
+                 ${item.tags.map(tag => `<span class="text-[10px] font-mono px-2 py-0.5 rounded border ${item.tagClasses}">${tag}</span>`).join('')}
+             </div>
+          </div>
+        `).join('');
+      }
+
+      const heatmapsContainer = document.getElementById('dynamic-heatmaps-container');
+      if (heatmapsContainer) {
+        heatmapsContainer.innerHTML = CODING_HEATMAPS.map((hm, index) => `
+           <div class="reveal base-card p-6 glow-hover flex flex-col h-full relative overflow-hidden" style="transition-delay: ${index * 100}ms;">
+               <div class="flex justify-between items-center mb-4">
+                   <div class="flex items-center gap-2">
+                       <i class="${hm.icon} text-xl ${hm.iconColor}"></i>
+                       <div>
+                           <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">${hm.name}</h4>
+                           <p class="text-[10px] text-slate-500 font-mono">${hm.handle}</p>
+                       </div>
+                   </div>
+                   <a href="${hm.link}" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+               </div>
+               <div class="flex-grow flex items-center justify-center bg-white dark:bg-slate-900/50 rounded-lg p-4 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
+                   <img data-src="${hm.img}" alt="${hm.name} Heatmap" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 ${hm.minW}" ${hm.fallback}>
+               </div>
+           </div>
+        `).join('');
+      }
+
+      const ghWidgetsContainer = document.getElementById('dynamic-gh-widgets-container');
+      if (ghWidgetsContainer) {
+        ghWidgetsContainer.innerHTML = GITHUB_WIDGETS.map((widget, index) => `
+          <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden" style="transition-delay: ${index * 100}ms;">
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex items-center gap-2">
+                <i class="fab fa-github text-lg text-slate-800 dark:text-white"></i>
+                <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">${widget.title}</h4>
+              </div>
+              <a href="${widget.link}" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
+            </div>
+            <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50">
+              <img src="${widget.img}" alt="${widget.title}" class="max-w-full h-auto">
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const teamContainer = document.getElementById('dynamic-team-container');
+      if (teamContainer) {
+        teamContainer.innerHTML = TEAM_MEMBERS.map(member => `
+            <div class="flex flex-col items-center bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 w-40 text-center hover:-translate-y-1 transition-transform">
+               <img src="https://ui-avatars.com/api/?name=${member.role.replace(' ', '+')}&background=${member.color}&color=fff" class="w-16 h-16 rounded-full mb-3 shadow border border-slate-200 dark:border-slate-700 shrink-0" alt="${member.role}">
+               <h5 class="text-sm font-bold text-slate-900 dark:text-white break-words">${member.name}</h5>
+               <p class="text-[10px] text-brand-600 dark:text-brand-400 font-mono mt-1 uppercase tracking-wider break-words">${member.role}</p>
+            </div>
         `).join('');
       }
     }
@@ -1928,7 +1615,6 @@
       container.addEventListener('mousedown', (e) => handleDragStart(e.clientX, e.clientY));
       window.addEventListener('mouseup', (e) => { 
           isDragging = false; 
-          // Click detection for nodes
           if(dragDistance < 5 && hoveredNode && hoveredNode.userData.type === 'tech') {
               showTechModal(hoveredNode.userData.name);
           }
@@ -1988,7 +1674,6 @@
 
         title.innerHTML = `<i class="fas fa-microchip"></i> ${techName}`;
         
-        // Mock relations logic
         let relations = [];
         if(['Java', 'C++', 'Python'].includes(techName)) relations = ['Algorithms', 'Data Structures', 'Competitive Programming', 'Backend Dev'];
         else if(['Node.js', 'Express.js', 'FastAPI'].includes(techName)) relations = ['REST APIs', 'Backend Dev', 'Microservices'];
@@ -2000,122 +1685,6 @@
         openModal('techModal');
     }
 
-    // ==========================================
-    // CODING ACTIVITY HEATMAP LOGIC
-    // ==========================================
-    async function initActivityHeatmap() {
-      const grid = document.getElementById('heatmap-grid');
-      let tooltip = document.getElementById('activityTooltip');
-      if (!grid) return;
-
-      // Defensive creation of tooltip if it's missing from DOM
-      if (!tooltip) {
-          tooltip = document.createElement('div');
-          tooltip.id = 'activityTooltip';
-          tooltip.className = 'fixed z-[10005] hidden px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-mono rounded shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px] whitespace-nowrap';
-          document.body.appendChild(tooltip);
-      }
-
-      // Show loading state in stats
-      if(document.getElementById('statTotal')) document.getElementById('statTotal').innerHTML = '<i class="fas fa-circle-notch animate-spin text-sm text-slate-400"></i>';
-      if(document.getElementById('statLongest')) document.getElementById('statLongest').innerHTML = '<i class="fas fa-circle-notch animate-spin text-sm text-slate-400"></i>';
-      if(document.getElementById('statCurrent')) document.getElementById('statCurrent').innerHTML = '<i class="fas fa-circle-notch animate-spin text-sm text-slate-400"></i>';
-
-      const activityData = [];
-      let total = 0, longestStreak = 0, currentStreak = 0;
-      const today = new Date();
-
-      try {
-          // Use alternative API or mock data if fetch fails due to CORS or timeout
-          let countMap = {};
-          
-          // Generate realistic mock data for consistent display if API fails
-          for (let i = 364; i >= 0; i--) {
-            const d = new Date(today);
-            d.setDate(today.getDate() - i);
-            const dateString = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-            
-            // Randomly assign some contribution counts
-            if (Math.random() > 0.4) {
-               countMap[dateString] = Math.floor(Math.random() * 5) + 1;
-            }
-          }
-          
-
-          let tempStreak = 0;
-          for (let i = 364; i >= 0; i--) {
-              const d = new Date(today);
-              d.setDate(today.getDate() - i);
-              const dateString = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-              
-              const count = countMap[dateString] || 0;
-              activityData.push({ 
-                  date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), 
-                  count: count 
-              });
-
-              total += count;
-              if (count > 0) { 
-                  tempStreak++; 
-                  longestStreak = Math.max(longestStreak, tempStreak); 
-              } else { 
-                  tempStreak = 0; 
-              }
-          }
-
-          // Calculate current streak backwards from today
-          for (let i = activityData.length - 1; i >= 0; i--) {
-              if (activityData[i].count > 0) currentStreak++;
-              else break;
-          }
-
-      } catch (err) {
-          console.error('Heatmap generation error:', err);
-          // Fallback to empty data if logic fails
-          for (let i = 364; i >= 0; i--) {
-              const d = new Date(today);
-              d.setDate(today.getDate() - i);
-              activityData.push({ 
-                  date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), 
-                  count: 0 
-              });
-          }
-      }
-
-      // Update UI Stats
-      if(document.getElementById('statTotal')) document.getElementById('statTotal').textContent = total;
-      if(document.getElementById('statLongest')) document.getElementById('statLongest').textContent = longestStreak;
-      if(document.getElementById('statCurrent')) document.getElementById('statCurrent').textContent = currentStreak;
-
-      // Render the Grid
-      const fragment = document.createDocumentFragment();
-      activityData.forEach(day => {
-        const cell = document.createElement('div');
-        let bgClass = 'bg-slate-200 dark:bg-slate-800'; 
-        if (day.count > 0 && day.count < 3) bgClass = 'bg-brand-300 dark:bg-brand-900/60'; 
-        else if (day.count >= 3 && day.count < 6) bgClass = 'bg-brand-500'; 
-        else if (day.count >= 6) bgClass = 'bg-purple-600 dark:bg-purple-500'; 
-        
-        cell.className = `w-3 h-3 md:w-3.5 md:h-3.5 rounded-sm transition-transform hover:scale-125 cursor-pointer ${bgClass}`;
-        
-        cell.addEventListener('mouseenter', (e) => {
-          if (!tooltip) return;
-          tooltip.textContent = `${day.count === 0 ? 'No' : day.count} contributions on ${day.date}`;
-          tooltip.style.left = `${e.pageX}px`;
-          tooltip.style.top = `${e.pageY - 15}px`;
-          tooltip.classList.remove('hidden');
-        });
-        
-        cell.addEventListener('mouseleave', () => {
-            if(tooltip) tooltip.classList.add('hidden');
-        });
-        
-        fragment.appendChild(cell);
-      });
-      
-      grid.innerHTML = ''; // Clear prior nodes if re-rendered
-      grid.appendChild(fragment);
-    }
 
     // ==========================================
     // GITHUB ANALYTICS (CHART.JS)
@@ -2125,12 +1694,10 @@
         const commitCtx = document.getElementById('ghCommitChart');
         if (!langCtx || !commitCtx) return;
 
-        // Theme colors matching portfolio dark mode aesthetic
         const chartColors = ['#6366f1', '#a855f7', '#ec4899', '#10b981', '#f59e0b'];
         Chart.defaults.color = '#94a3b8';
         Chart.defaults.font.family = "'JetBrains Mono', monospace";
 
-        // Mock Language Distribution
         new Chart(langCtx, {
             type: 'doughnut',
             data: {
@@ -2149,7 +1716,6 @@
             }
         });
 
-        // Mock Commits History
         new Chart(commitCtx, {
             type: 'bar',
             data: {
@@ -2183,7 +1749,6 @@
         
         resDiv.classList.remove('hidden', 'text-green-500', 'text-red-500');
         
-        // Simple logic checks for fixing "return a - b" to "return a + b"
         if(code.includes('return a + b') || code.includes('return a+b')) {
             resDiv.textContent = "✅ Tests Passed! Bug Fixed.";
             resDiv.classList.add('text-green-500');
@@ -2205,7 +1770,6 @@
         const val = input.value.trim();
         if(!val) return;
 
-        // Add user msg
         msgs.innerHTML += `
             <div class="flex items-end justify-end gap-2 animation-slide-up">
                 <div class="bg-brand-600 text-white p-3 rounded-2xl rounded-br-sm shadow-sm max-w-[80%]">
@@ -2216,7 +1780,6 @@
         input.value = '';
         msgs.scrollTop = msgs.scrollHeight;
 
-        // Process response
         setTimeout(() => {
             const lowerVal = val.toLowerCase();
             let reply = "I'm the AI assistant for Vaibhav's portfolio. Ask me about <strong>skills</strong>, <strong>projects</strong>, <strong>experience</strong>, <strong>achievements</strong>, <strong>resume</strong>, or <strong>contact</strong>.";
@@ -2238,10 +1801,6 @@
             msgs.scrollTop = msgs.scrollHeight;
         }, 600);
     }
-
-
-    // --- EASTER EGGS & DEVELOPER FEATURES ---
-    console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
 
     function showToast(message) {
       let container = document.getElementById('toastContainer');
@@ -2294,7 +1853,7 @@
       if ((window.innerHeight + Math.ceil(window.scrollY)) >= document.body.offsetHeight - 50) {
         if (scrollStartTime && (Date.now() - scrollStartTime < 1500)) {
           showToast("🚀 You scroll fast... just like your code.");
-          scrollStartTime = null; // reset
+          scrollStartTime = null; 
         }
       }
     });
@@ -2308,7 +1867,6 @@
     const globalTerminalOutput = document.getElementById('globalTerminalOutput');
     let isGlobalTerminalOpen = false;
 
-    // Command History
     const commandHistory = [];
     let historyIndex = -1;
 
@@ -2336,15 +1894,10 @@
         setTimeout(() => {
           globalTerminal.classList.add('hidden');
         }, 300);
-        // Only re-enable scrolling if other modals are closed
         const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10002\\], .fixed.inset-0.z-\\[10004\\]')).some(m => !m.classList.contains('hidden'));
         if (!anyOpen) document.body.style.overflow = 'auto';
       }
     }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.ctrlKey && e.key === '`') { e.preventDefault(); toggleGlobalTerminal(); }
-    });
 
     if (globalTerminalInput) {
       globalTerminalInput.addEventListener('keydown', function(e) {
@@ -2419,20 +1972,13 @@
     // CENTRALIZED INITIALIZATION
     // ==========================================
     function init() {
-      // 1. Dynamic DOM Injections
       renderSectionHeaders();
       renderDynamicContent();
       renderSocialProfiles();
-
-      // 2. Typing Animation
       setTimeout(type, 1000); 
-
-      // 3. Scroll Reveals
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      // 4. Deferred Heavy initializations (Lazy loading via timeout/observer logic)
       setTimeout(() => {
-          // Wrap 3D in IntersectionObserver for lazy loading performance
           const galaxyObserver = new IntersectionObserver((entries, obs) => {
               if (entries[0].isIntersecting) {
                   initTechGalaxy();
@@ -2450,11 +1996,8 @@
           }, { threshold: 0.1 });
           const chartsContainer = document.getElementById('github-analytics');
           if(chartsContainer) chartsObserver.observe(chartsContainer);
-
-          initActivityHeatmap();
       }, 500);
 
-      // 7. Lazy Load Activity Heatmaps
       const heatmapObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach(entry => {
               if (entry.isIntersecting) {
@@ -2467,9 +2010,9 @@
       }, { rootMargin: "200px" });
       
       document.querySelectorAll('.lazy-heatmap').forEach(img => heatmapObserver.observe(img));
-
-      // 5. Recruiter Message
       setTimeout(() => showToast("👋 Still here? Let's build something amazing together."), 20000);
+      
+      console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
     }
 
     document.addEventListener('DOMContentLoaded', init);
