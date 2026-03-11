@@ -1291,6 +1291,34 @@
             </div>
         `).join('');
       }
+      
+      // Animated Number Counters initialization logic
+      const animatedCounters = document.querySelectorAll('.count-up');
+      if (animatedCounters.length > 0) {
+        const observerCounters = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    const duration = 2000;
+                    const step = Math.max(1, Math.floor(target / (duration / 16)));
+                    let current = 0;
+                    const updateCounter = () => {
+                        current += step;
+                        if (current >= target) {
+                            entry.target.textContent = target;
+                        } else {
+                            entry.target.textContent = current;
+                            requestAnimationFrame(updateCounter);
+                        }
+                    };
+                    requestAnimationFrame(updateCounter);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        animatedCounters.forEach(el => observerCounters.observe(el));
+      }
     }
 
     // ==========================================
@@ -1615,6 +1643,7 @@
       container.addEventListener('mousedown', (e) => handleDragStart(e.clientX, e.clientY));
       window.addEventListener('mouseup', (e) => { 
           isDragging = false; 
+          // Click detection for nodes
           if(dragDistance < 5 && hoveredNode && hoveredNode.userData.type === 'tech') {
               showTechModal(hoveredNode.userData.name);
           }
@@ -1899,6 +1928,10 @@
       }
     }
 
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.key === '`') { e.preventDefault(); toggleGlobalTerminal(); }
+    });
+
     if (globalTerminalInput) {
       globalTerminalInput.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') {
@@ -2013,6 +2046,36 @@
       setTimeout(() => showToast("👋 Still here? Let's build something amazing together."), 20000);
       
       console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
+      
+      // Initialize counters after DOM has fully loaded and rendered
+      setTimeout(() => {
+        const animatedCounters = document.querySelectorAll('.count-up');
+        if (animatedCounters.length > 0) {
+          const observerCounters = new IntersectionObserver((entries, observer) => {
+              entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                      const target = parseInt(entry.target.getAttribute('data-target'));
+                      const duration = 2000;
+                      const step = Math.max(1, Math.floor(target / (duration / 16)));
+                      let current = 0;
+                      const updateCounter = () => {
+                          current += step;
+                          if (current >= target) {
+                              entry.target.textContent = target;
+                          } else {
+                              entry.target.textContent = current;
+                              requestAnimationFrame(updateCounter);
+                          }
+                      };
+                      requestAnimationFrame(updateCounter);
+                      observer.unobserve(entry.target);
+                  }
+              });
+          }, { threshold: 0.5 });
+          
+          animatedCounters.forEach(el => observerCounters.observe(el));
+        }
+      }, 1000);
     }
 
     document.addEventListener('DOMContentLoaded', init);
