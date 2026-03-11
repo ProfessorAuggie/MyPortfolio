@@ -1232,7 +1232,7 @@
       if (buildingContainer) {
         buildingContainer.innerHTML = CURRENTLY_BUILDING.map((item, index) => `
           <div class="reveal base-card p-6 ${item.borderClass} hover:-translate-y-1" style="transition-delay: ${index * 100}ms;">
-             ${item.icon}
+             <i class="${item.icon}"></i>
              <h4 class="font-bold text-slate-900 dark:text-white font-mono mb-2">${item.title}</h4>
              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${item.desc}</p>
              <div class="flex flex-wrap gap-2">
