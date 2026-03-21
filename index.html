@@ -178,6 +178,9 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
 
+  <!-- 3D Galaxy Background -->
+  <div id="galaxy-container" class="fixed inset-0 z-[-3] pointer-events-none opacity-50"></div>
+
   <!-- Scroll Progress Bar -->
   <div id="progressBar" class="fixed top-0 left-0 h-1 bg-brand-500 z-[9999] transition-all duration-150"></div>
 
@@ -1801,7 +1804,7 @@
 
         msgs.innerHTML += `
             <div class="flex items-end justify-end gap-2 animation-slide-up">
-                <div class="bg-brand-600 text-white p-3 rounded-2xl rounded-br-sm shadow-sm max-w-[80%]">
+                <div class="bg-brand-600 text-white p-3 rounded-2xl rounded-bl-sm shadow-sm max-w-[80%]">
                     <p class="text-sm font-mono">${val}</p>
                 </div>
             </div>`;
@@ -1960,11 +1963,11 @@
             case 'experience': document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to experience...'; setTimeout(toggleGlobalTerminal, 800); break;
             case 'contact': document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); response = 'Navigating to contact...'; setTimeout(toggleGlobalTerminal, 800); break;
             case 'resume': openModal('resumeModal'); response = 'Opening resume...'; setTimeout(toggleGlobalTerminal, 800); break;
-            case 'coffee': response = '☕ Coffee brewed. Coding speed increased by 200%.'; showToast('Coding speed increased by 200% 🚀'); break;
+            case 'coffee': response = '☕ Brewing... Code compiling faster now.'; showToast('Coding speed increased by 200% 🚀'); break;
             case 'achievements': response = '1000+ DSA problems solved • Organized coding contests • Built coding communities.'; break;
             case 'hire-me': document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); response = "Let's build something amazing together 🚀"; showToast("Let's build something amazing together 🚀"); setTimeout(toggleGlobalTerminal, 800); break;
             case 'clear': globalTerminalOutput.innerHTML = ''; return;
-            default: responseElement.className = 'text-red-400 mb-4 mt-1 ml-4 border-l-2 border-red-900/50 pl-3 py-1'; response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
+            default: response = `Command not found: ${cmd}`;
           }
 
           responseElement.innerHTML = response;
