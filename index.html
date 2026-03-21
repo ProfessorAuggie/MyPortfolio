@@ -20,161 +20,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Three.js for 3D Galaxy & Chart.js for Analytics -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              400: '#818cf8', 
-              500: '#6366f1', 
-              600: '#4f46e5', 
-              700: '#4338ca', 
-            },
-            darkbg: '#0f172a', 
-            darkcard: '#1e293b', 
-          },
-          animation: {
-            'blob': 'blob 7s infinite',
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'spin-slow': 'spin 8s linear infinite',
-            'slide-up': 'slideUp 0.5s ease-out forwards',
-          },
-          keyframes: {
-            blob: {
-              '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-              '100%': { transform: 'translate(0px, 0px) scale(1)' },
-            },
-            slideUp: {
-              '0%': { transform: 'translateY(20px)', opacity: '0' },
-              '100%': { transform: 'translateY(0)', opacity: '1' },
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Reusable Tailwind Components & Custom CSS -->
-  <style type="text/tailwindcss">
-    @layer components {
-      .base-card {
-        @apply bg-white dark:bg-darkcard rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/50 transition-all duration-300;
-      }
-    }
-    
-    html, body { 
-      scroll-behavior: smooth;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-    
-    .cursor::after {
-      content: '|';
-      color: #6366f1;
-      animation: blink 1s step-start infinite;
-    }
-    
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    .glass {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    
-    .light .glass {
-      background: rgba(255, 255, 255, 0.95);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-    }
-
-    .tech-grid {
-      background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-      -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .glow-hover:hover {
-      box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.15);
-      border-color: rgba(99, 102, 241, 0.3);
-    }
-
-    .timeline-dot {
-      box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
-    }
-    
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 1); 
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(99, 102, 241, 0.4); 
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(99, 102, 241, 0.7); 
-    }
-    
-    .light ::-webkit-scrollbar-track {
-      background: #f8fafc;
-    }
-    .light ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-    }
-    .light ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    body.dev-mode-active {
-        animation: hue-rotate 3s linear infinite;
-    }
-    @keyframes hue-rotate {
-        from { filter: hue-rotate(0deg); }
-        to { filter: hue-rotate(360deg); }
-    }
-
-    /* Recruiter Mode Overrides */
-    body.recruiter-mode .animate-blob,
-    body.recruiter-mode .tech-grid,
-    body.recruiter-mode #galaxy-container {
-        display: none !important;
-    }
-    body.recruiter-mode .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/data.js" defer></script>
+  <script src="js/galaxy.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
 
@@ -267,7 +120,7 @@
           <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 to-purple-500 rounded-full blur opacity-40 group-hover:opacity-70 transition duration-1000 animate-pulse-slow"></div>
           <div class="absolute inset-0 bg-gradient-to-r from-brand-500 to-purple-500 rounded-full animate-spin-slow opacity-20"></div>
           <div class="relative w-44 h-44 md:w-60 md:h-60 rounded-full border border-white dark:border-darkbg overflow-hidden shadow-2xl z-10 bg-slate-200 dark:bg-slate-800 p-1">
-             <img src="Vaibhav.jpeg" alt="Vaibhav Kushwaha" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://ui-avatars.com/api/?name=Vaibhav+Kushwaha&background=6366f1&color=fff&size=256'" />
+             <img src="assets/images/optimized/Vaibhav.jpeg" alt="Vaibhav Kushwaha" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://ui-avatars.com/api/?name=Vaibhav+Kushwaha&background=6366f1&color=fff&size=256'" />
           </div>
         </div>
 
