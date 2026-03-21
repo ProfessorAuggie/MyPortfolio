@@ -28,8 +28,16 @@
   <script src="js/galaxy.js" defer></script>
   <script src="js/chatbot.js" defer></script>
   <script src="js/main.js" defer></script>
+  <style>
+    .recruiter-mode .animate-blob {
+      display: none;
+    }
+    .recruiter-mode #galaxy-container {
+        display: none;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white recruiter-mode">
 
   <!-- 3D Galaxy Background -->
   <div id="galaxy-container" class="fixed inset-0 z-[-3] pointer-events-none opacity-50"></div>
@@ -62,7 +70,7 @@
         
         <div class="flex items-center border-l border-slate-300 dark:border-slate-700 pl-6 space-x-4">
             <!-- Recruiter Mode Toggle -->
-            <button onclick="toggleRecruiterMode()" id="recruiterToggleBtn" class="text-[10px] font-mono font-bold px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:border-brand-500 transition-colors flex items-center gap-1.5" aria-label="Toggle Recruiter Mode">
+            <button id="recruiterToggleBtn" class="text-[10px] font-mono font-bold px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:border-brand-500 transition-colors flex items-center gap-1.5" aria-label="Toggle Recruiter Mode">
                 <i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode
             </button>
 
@@ -82,7 +90,7 @@
 
       <!-- Mobile Menu Button & Toggle -->
       <div class="md:hidden flex items-center space-x-3">
-        <button onclick="toggleRecruiterMode()" class="text-[10px] font-mono font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 transition-colors flex items-center gap-1" aria-label="Toggle Recruiter Mode">
+        <button class="text-[10px] font-mono font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 transition-colors flex items-center gap-1" aria-label="Toggle Recruiter Mode">
             <i class="fas fa-user-tie text-brand-500"></i>
         </button>
         <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden shrink-0" aria-label="Toggle Theme">
@@ -155,24 +163,20 @@
           </div>
 
           <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-            <a href="#projects" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white text-sm font-medium rounded-lg shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono">
-              View Architecture <i class="fas fa-code-branch shrink-0" aria-hidden="true"></i>
-            </a>
-            <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono" aria-label="GitHub Profile">
-              <i class="fab fa-github text-base shrink-0" aria-hidden="true"></i> GitHub Profile
-            </a>
-            <button onclick="openModal('resumeModal')" aria-label="View Resume"
-               class="px-6 py-3 bg-white dark:bg-slate-800 border border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-slate-700 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono cursor-pointer shadow-sm">
-               <i class="fas fa-eye shrink-0" aria-hidden="true"></i> View Resume
-            </button>
             <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" aria-label="Download Resume"
-               class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono">
+               class="px-6 py-3 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white text-sm font-medium rounded-lg shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono">
                <i class="fas fa-download text-base shrink-0" aria-hidden="true"></i> Download Resume
             </a>
-            <!-- Let's Talk Tech Button -->
-            <button onclick="handleTalkTechClick(this)" class="px-6 py-3 border border-amber-700/50 text-amber-700 dark:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 backdrop-blur-sm font-mono shadow-sm" aria-label="Let's Talk Tech">
-              <i class="fas fa-comments shrink-0" aria-hidden="true"></i> Let's Talk Tech
+             <button onclick="openModal('contactModal')" aria-label="Hire Me"
+               class="px-6 py-3 bg-white dark:bg-slate-800 border border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-slate-700 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono cursor-pointer shadow-sm">
+               <i class="fas fa-paper-plane shrink-0" aria-hidden="true"></i> Hire Me
             </button>
+            <a href="#projects" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono" aria-label="View Projects">
+              View Projects <i class="fas fa-code-branch shrink-0" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono" aria-label="GitHub Profile">
+              <i class="fab fa-github text-base shrink-0" aria-hidden="true"></i> GitHub
+            </a>
           </div>
 
           <!-- Developer Motto -->
@@ -1389,21 +1393,6 @@
       const progress = (scrollTop / docHeight) * 100;
       document.getElementById("progressBar").style.width = progress + "%";
     });
-
-    // Recruiter Mode Toggle
-    let isRecruiterMode = false;
-    function toggleRecruiterMode() {
-        isRecruiterMode = !isRecruiterMode;
-        if(isRecruiterMode) {
-            document.body.classList.add('recruiter-mode');
-            document.getElementById('recruiterToggleBtn').innerHTML = '<i class="fas fa-check-circle text-green-500"></i> Recruiter Mode';
-            showToast("Recruiter Mode Enabled: Simplified layout.");
-        } else {
-            document.body.classList.remove('recruiter-mode');
-            document.getElementById('recruiterToggleBtn').innerHTML = '<i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode';
-            showToast("Developer Mode Restored: Animations active.");
-        }
-    }
 
     // ==========================================
     // 3D TECH GALAXY VISUALIZATION

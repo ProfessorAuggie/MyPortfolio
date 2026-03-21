@@ -94,20 +94,62 @@ window.addEventListener('scroll', revealSections);
 // Year for footer
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// ...existing code...
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Recruiter Mode Toggle
+let isRecruiterMode = true; // Enabled by default
+
+function toggleRecruiterMode() {
+    isRecruiterMode = !isRecruiterMode;
+    updateRecruiterMode();
+}
+
+function updateRecruiterMode() {
+    const recruiterToggleBtn = document.getElementById('recruiterToggleBtn');
+    if (isRecruiterMode) {
+        document.body.classList.add('recruiter-mode');
+        if (recruiterToggleBtn) {
+            recruiterToggleBtn.innerHTML = '<i class="fas fa-check-circle text-green-500"></i> Recruiter Mode';
+        }
+        showToast("Recruiter Mode Enabled: Simplified layout.");
+    } else {
+        document.body.classList.remove('recruiter-mode');
+        if (recruiterToggleBtn) {
+            recruiterToggleBtn.innerHTML = '<i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode';
+        }
+        showToast("Recruiter Mode Disabled: Full experience restored.");
+        // If galaxy doesn't exist, initialize it
+        if (!window.galaxy) {
+            initGalaxy();
+        }
+    }
+}
+
+// Set initial state for Recruiter Mode on page load
+document.addEventListener('DOMContentLoaded', () => {
+    updateRecruiterMode();
+    
+    // Make sure the toggle button exists before adding event listener
+    const recruiterToggleBtn = document.getElementById('recruiterToggleBtn');
+    if(recruiterToggleBtn) {
+        recruiterToggleBtn.addEventListener('click', toggleRecruiterMode);
+    }
+    const recruiterToggleBtnMobile = document.querySelector('.mobile-link[onclick*="toggleRecruiterMode"]');
+    if(recruiterToggleBtnMobile) {
+        recruiterToggleBtnMobile.addEventListener('click', (e) => {
+            e.preventDefault(); // prevent navigation
+            toggleRecruiterMode();
+        });
+    }
+});
+
+
 // Modal Logic
 function openModal(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
-  modal.classList.remove('hidden');
-  setTimeout(() => {
-    modal.classList.add('opacity-100');
-    modal.querySelector('.modal-content, #cSquareContent, #resumeContent, #techContent, #globalTerminalContent').classList.add('scale-100');
-    document.body.style.overflow = 'hidden';
-    if (modalId === 'cSquareModal') {
-      modal.scrollTop = 0;
-    }
-  }, 10);
-}
+// ...existing code...
 
 function closeModal(modalId) {
   const modal = document.getElementById(modalId);
