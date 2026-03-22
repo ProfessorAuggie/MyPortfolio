@@ -42,6 +42,8 @@ body {
   font-family: "Space Grotesk", sans-serif;
   background: radial-gradient(circle at 10% 10%, #fff6de 0%, var(--bg) 60%), var(--bg);
   color: var(--text);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
   overflow-x: hidden;
 }
 
@@ -118,9 +120,10 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem clamp(1rem, 4vw, 4rem);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px);
   background: color-mix(in srgb, var(--paper) 80%, transparent);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
 .logo {
@@ -141,10 +144,14 @@ body {
   color: var(--text);
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.9rem;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .nav-links a:hover {
   color: var(--accent);
+  transform: translateY(-1px);
 }
 
 main {
@@ -154,7 +161,7 @@ main {
 }
 
 .section {
-  padding: 3.5rem 0;
+  padding: 4rem 0;
 }
 
 .hero {
@@ -162,7 +169,7 @@ main {
   grid-template-columns: 1.2fr 0.8fr;
   gap: 2rem;
   align-items: center;
-  min-height: 80vh;
+  min-height: 84vh;
 }
 
 .eyebrow {
@@ -198,6 +205,11 @@ h2 {
   border-radius: 1.5rem;
   border: 2px solid #ffffff;
   box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.hero-media img:hover {
+  transform: translateY(-3px);
 }
 
 .hero-cta {
@@ -212,11 +224,14 @@ h2 {
   border-radius: 0.7rem;
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.88rem;
-  transition: transform 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .btn-primary {
@@ -245,6 +260,18 @@ h2 {
   border-radius: 1rem;
   padding: 1rem;
   box-shadow: var(--shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card:hover,
+.timeline-item:hover,
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: 0 14px 30px rgba(20, 20, 20, 0.14);
 }
 
 .stat h3,
@@ -419,6 +446,11 @@ h2 {
   border-radius: 0.9rem;
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(8, 12, 18, 0.24);
+  transition: transform 0.2s ease;
+}
+
+.terminal-shell:hover {
+  transform: translateY(-2px);
 }
 
 .terminal-bar {
@@ -522,9 +554,10 @@ h2 {
 }
 
 .app-dock {
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--accent-2));
   border-radius: 0.9rem;
-  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
   padding: 0.8rem;
   display: grid;
@@ -534,23 +567,32 @@ h2 {
 
 .dock-app {
   border: 1px solid var(--line);
-  background: transparent;
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
   border-radius: 0.6rem;
   padding: 0.6rem;
   text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: "IBM Plex Mono", monospace;
   color: var(--text);
   cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .dock-app:hover {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--paper) 88%, var(--accent) 12%);
+  transform: translateY(-2px);
 }
 
 .desktop {
   position: relative;
   min-height: 560px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--line) 62%, var(--accent-2));
   border-radius: 1rem;
   overflow: hidden;
   background:
@@ -565,6 +607,7 @@ h2 {
       transparent 45%
     ),
     color-mix(in srgb, var(--paper) 70%, #000 30%);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.2);
 }
 
 .os-window {
@@ -576,6 +619,25 @@ h2 {
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
   color: #e7effb;
   overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.os-window.is-open {
+  animation: window-in 0.22s ease;
+}
+
+.os-window.is-closing {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.os-window.drag-active {
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45);
 }
 
 .os-window.hidden {
@@ -595,6 +657,12 @@ h2 {
   user-select: none;
 }
 
+.window-title-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .window-close {
   border: 1px solid #495a75;
   border-radius: 0.35rem;
@@ -606,6 +674,14 @@ h2 {
   line-height: 1;
   font-size: 1rem;
   padding: 0;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.window-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
 }
 
 .window-content {
@@ -769,15 +845,39 @@ h2 {
   transform: translateY(0);
 }
 
-@media (max-width: 900px) {
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1200px) {
   .hero {
     grid-template-columns: 1fr;
+    min-height: 70vh;
   }
 
   .hero-media {
     order: -1;
   }
 
+  .card-grid,
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .desktop {
+    min-height: 760px;
+  }
+}
+
+@media (max-width: 900px) {
   .nav-links {
     display: none;
   }
@@ -795,7 +895,38 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .app-dock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .dock-app {
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    font-size: 0.72rem;
+    min-height: 4.8rem;
+  }
+
+  .dock-app i {
+    font-size: 1rem;
+  }
+
   .desktop {
     min-height: 680px;
+    overflow: auto;
+    padding: 0.4rem;
+  }
+
+  .os-window {
+    position: relative;
+    width: 100%;
+    left: 0 !important;
+    top: 0 !important;
+    margin-bottom: 0.6rem;
+  }
+
+  .window-title-bar {
+    cursor: default;
   }
 }

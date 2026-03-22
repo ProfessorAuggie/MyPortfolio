@@ -391,9 +391,22 @@
     function openWindowById(windowId) {
       const win = document.getElementById(windowId);
       if (!win) return false;
+      win.classList.remove("is-closing");
       win.classList.remove("hidden");
       bringToFront(win);
+      win.classList.add("is-open");
+      window.setTimeout(() => {
+        win.classList.remove("is-open");
+      }, 240);
       return true;
+    }
+
+    function closeWindow(win) {
+      win.classList.add("is-closing");
+      window.setTimeout(() => {
+        win.classList.add("hidden");
+        win.classList.remove("is-closing");
+      }, 190);
     }
 
     function openAppByKey(key) {
@@ -408,7 +421,7 @@
 
       if (closeBtn) {
         closeBtn.addEventListener("click", () => {
-          win.classList.add("hidden");
+          closeWindow(win);
         });
       }
 
@@ -419,6 +432,10 @@
       if (!handle) return;
 
       handle.addEventListener("mousedown", (downEvent) => {
+        if (window.matchMedia("(max-width: 900px)").matches) {
+          return;
+        }
+
         if (downEvent.target instanceof HTMLElement && downEvent.target.closest("button")) {
           return;
         }
@@ -430,6 +447,7 @@
         const offsetY = downEvent.clientY - rect.top;
 
         function onMove(moveEvent) {
+          win.classList.add("drag-active");
           const maxLeft = desktop.clientWidth - rect.width;
           const maxTop = desktop.clientHeight - rect.height;
           const left = Math.max(
@@ -445,6 +463,7 @@
         }
 
         function onUp() {
+          win.classList.remove("drag-active");
           document.removeEventListener("mousemove", onMove);
           document.removeEventListener("mouseup", onUp);
         }

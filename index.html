@@ -173,17 +173,32 @@
         </p>
         <div class="os-layout">
           <aside class="app-dock" id="app-dock" aria-label="App launcher">
-            <button type="button" class="dock-app" data-app="os-terminal-window">Terminal</button>
-            <button type="button" class="dock-app" data-app="os-explorer-window">Explorer</button>
-            <button type="button" class="dock-app" data-app="os-editor-window">Editor</button>
-            <button type="button" class="dock-app" data-app="os-browser-window">Browser</button>
-            <button type="button" class="dock-app" data-app="os-game-window">Typing</button>
+            <button type="button" class="dock-app" data-app="os-terminal-window">
+              <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+              <span>Terminal</span>
+            </button>
+            <button type="button" class="dock-app" data-app="os-explorer-window">
+              <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
+              <span>Explorer</span>
+            </button>
+            <button type="button" class="dock-app" data-app="os-editor-window">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              <span>Editor</span>
+            </button>
+            <button type="button" class="dock-app" data-app="os-browser-window">
+              <i class="fa-solid fa-globe" aria-hidden="true"></i>
+              <span>Browser</span>
+            </button>
+            <button type="button" class="dock-app" data-app="os-game-window">
+              <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+              <span>Typing</span>
+            </button>
           </aside>
 
           <div id="desktop" class="desktop" aria-label="Desktop workspace">
-            <article class="os-window" id="os-terminal-window" data-window>
+            <article class="os-window hidden" id="os-terminal-window" data-window>
               <header class="window-title-bar" data-handle>
-                <span>Terminal.app</span>
+                <span><i class="fa-solid fa-terminal" aria-hidden="true"></i> Terminal.app</span>
                 <button type="button" class="window-close" data-close aria-label="Close terminal">
                   x
                 </button>
@@ -204,9 +219,9 @@
               </div>
             </article>
 
-            <article class="os-window" id="os-explorer-window" data-window>
+            <article class="os-window hidden" id="os-explorer-window" data-window>
               <header class="window-title-bar" data-handle>
-                <span>Explorer.app</span>
+                <span><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Explorer.app</span>
                 <button type="button" class="window-close" data-close aria-label="Close explorer">
                   x
                 </button>
@@ -217,9 +232,9 @@
               </div>
             </article>
 
-            <article class="os-window" id="os-editor-window" data-window>
+            <article class="os-window hidden" id="os-editor-window" data-window>
               <header class="window-title-bar" data-handle>
-                <span>Editor.app</span>
+                <span><i class="fa-solid fa-code" aria-hidden="true"></i> Editor.app</span>
                 <button type="button" class="window-close" data-close aria-label="Close editor">
                   x
                 </button>
@@ -239,9 +254,9 @@ console.log(greet("Developer"));
               </div>
             </article>
 
-            <article class="os-window" id="os-browser-window" data-window>
+            <article class="os-window hidden" id="os-browser-window" data-window>
               <header class="window-title-bar" data-handle>
-                <span>Browser.app</span>
+                <span><i class="fa-solid fa-globe" aria-hidden="true"></i> Browser.app</span>
                 <button type="button" class="window-close" data-close aria-label="Close browser">
                   x
                 </button>
@@ -255,9 +270,9 @@ console.log(greet("Developer"));
               </div>
             </article>
 
-            <article class="os-window" id="os-game-window" data-window>
+            <article class="os-window hidden" id="os-game-window" data-window>
               <header class="window-title-bar" data-handle>
-                <span>Typing.app</span>
+                <span><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Typing.app</span>
                 <button type="button" class="window-close" data-close aria-label="Close typing app">
                   x
                 </button>
