@@ -46,12 +46,79 @@
     <header class="site-header">
       <a class="logo" href="#terminal">Vaibhav</a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
         <a href="#terminal">Terminal</a>
         <a href="#dev-os">Dev OS</a>
       </nav>
     </header>
 
     <main>
+      <section id="about" class="section hero reveal">
+        <div>
+          <p class="eyebrow">Backend Developer</p>
+          <h1>Vaibhav Kushwaha</h1>
+          <p class="lead">
+            I build backend-first systems with a strong focus on DSA, clean API design, and
+            reliability under scale. I enjoy converting complex problems into simple, maintainable
+            engineering solutions.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-ghost" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/images/Vaibhav.jpeg" alt="Portrait of Vaibhav Kushwaha" />
+        </div>
+      </section>
+
+      <section class="section reveal" aria-label="Portfolio stats">
+        <h2>Impact Snapshot</h2>
+        <div id="stats" class="stat-grid"></div>
+      </section>
+
+      <section id="projects" class="section reveal">
+        <h2>Featured Projects</h2>
+        <div id="projects-grid" class="card-grid"></div>
+      </section>
+
+      <section id="backend" class="section reveal">
+        <h2>Backend Showcase</h2>
+        <div id="backend-grid" class="card-grid"></div>
+      </section>
+
+      <section id="experience" class="section reveal">
+        <h2>Experience</h2>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section id="bug-hunt" class="section reveal">
+        <h2>Bug Hunt Arena</h2>
+        <p class="lead">
+          Solve short debugging challenges to see how I approach logic, edge cases, and clean fixes.
+        </p>
+        <div class="bug-hunt-layout">
+          <div id="bug-game-list" class="bug-game-list" aria-label="Bug challenges"></div>
+          <div class="bug-game-panel">
+            <h3 id="bug-game-title"></h3>
+            <p id="bug-game-prompt" class="bug-game-prompt"></p>
+            <textarea id="bug-code" class="bug-code" spellcheck="false"></textarea>
+            <div class="bug-actions">
+              <button id="bug-run" type="button" class="btn btn-primary">Run Tests</button>
+              <button id="bug-reset" type="button" class="btn btn-ghost">Reset</button>
+              <p id="bug-result" class="bug-result"></p>
+            </div>
+            <ul id="bug-test-results" class="bug-test-results"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="hiring" class="section reveal">
+        <h2>Why Hire Me</h2>
+        <ul id="hiring-list" class="signal-list"></ul>
+      </section>
+
       <section id="terminal" class="section reveal">
         <h2>Developer Terminal</h2>
         <p>
@@ -274,6 +341,22 @@
             </button>
             <button type="button" data-action="theme-dark" role="menuitem">Theme: Dark</button>
           </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section reveal">
+        <h2>Contact</h2>
+        <div class="contact-links">
+          <a href="mailto:professorauggie@gmail.com">professorauggie@gmail.com</a>
+          <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/professorauggie/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
         </div>
       </section>
     </main>
