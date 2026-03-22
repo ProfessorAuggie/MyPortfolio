@@ -29,6 +29,16 @@ body.theme-matrix {
   --accent-2: #9cffb2;
 }
 
+body.theme-dark {
+  --bg: #0f1621;
+  --paper: #151f2f;
+  --text: #eaf1ff;
+  --muted: #9fb2ce;
+  --line: #324560;
+  --accent: #4e9cff;
+  --accent-2: #66d6ff;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -610,9 +620,50 @@ h2 {
   box-shadow: 0 20px 46px rgba(0, 0, 0, 0.2);
 }
 
+.desktop-icons {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  display: grid;
+  gap: 0.55rem;
+  z-index: 2;
+}
+
+.desktop-icon {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.65rem;
+  width: 82px;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  color: #eef5ff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.67rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.desktop-icon i {
+  font-size: 1rem;
+}
+
+.desktop-icon:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
 .os-window {
   position: absolute;
-  width: min(480px, calc(100% - 1rem));
+  width: min(480px, calc(100% - 6rem));
   border: 1px solid #2d3b51;
   border-radius: 0.75rem;
   background: #0f1824;
@@ -722,6 +773,64 @@ h2 {
 #os-game-window {
   left: 480px;
   top: 220px;
+}
+
+.os-taskbar {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.6rem;
+  z-index: 80;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 22, 33, 0.75);
+  border-radius: 0.7rem;
+  padding: 0.35rem 0.6rem;
+  backdrop-filter: blur(8px);
+  color: #dce9ff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.taskbar-system,
+.taskbar-clock {
+  white-space: nowrap;
+}
+
+.desktop-context-menu {
+  position: fixed;
+  z-index: 12;
+  min-width: 180px;
+  border: 1px solid #394a65;
+  border-radius: 0.55rem;
+  background: #151f2d;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+  padding: 0.35rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.desktop-context-menu.hidden {
+  display: none;
+}
+
+.desktop-context-menu button {
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #dce8ff;
+  text-align: left;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.4rem 0.45rem;
+  cursor: pointer;
+}
+
+.desktop-context-menu button:hover {
+  border-color: #4d658b;
+  background: #1c2a3d;
 }
 
 .os-meta {
@@ -918,12 +1027,38 @@ h2 {
     padding: 0.4rem;
   }
 
+  .desktop-icons {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-bottom: 0.6rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .desktop-icon {
+    width: 100%;
+    min-height: 5rem;
+  }
+
   .os-window {
     position: relative;
     width: 100%;
     left: 0 !important;
     top: 0 !important;
     margin-bottom: 0.6rem;
+  }
+
+  .os-taskbar {
+    position: sticky;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin-top: 0.4rem;
+  }
+
+  .desktop-context-menu {
+    display: none !important;
   }
 
   .window-title-bar {

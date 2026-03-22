@@ -196,6 +196,29 @@
           </aside>
 
           <div id="desktop" class="desktop" aria-label="Desktop workspace">
+            <div id="desktop-icons" class="desktop-icons" aria-label="Desktop icons">
+              <button type="button" class="desktop-icon" data-app="os-terminal-window">
+                <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                <span>Terminal</span>
+              </button>
+              <button type="button" class="desktop-icon" data-app="os-explorer-window">
+                <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
+                <span>Explorer</span>
+              </button>
+              <button type="button" class="desktop-icon" data-app="os-editor-window">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <span>Editor</span>
+              </button>
+              <button type="button" class="desktop-icon" data-app="os-browser-window">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <span>Browser</span>
+              </button>
+              <button type="button" class="desktop-icon" data-app="os-game-window">
+                <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                <span>Typing</span>
+              </button>
+            </div>
+
             <article class="os-window hidden" id="os-terminal-window" data-window>
               <header class="window-title-bar" data-handle>
                 <span><i class="fa-solid fa-terminal" aria-hidden="true"></i> Terminal.app</span>
@@ -288,6 +311,25 @@ console.log(greet("Developer"));
                 <p id="typing-result" class="typing-result"></p>
               </div>
             </article>
+
+            <div class="os-taskbar" id="os-taskbar" aria-label="System taskbar">
+              <span id="taskbar-system" class="taskbar-system"></span>
+              <span id="taskbar-clock" class="taskbar-clock"></span>
+            </div>
+          </div>
+
+          <div id="desktop-context-menu" class="desktop-context-menu hidden" role="menu">
+            <button type="button" data-action="open-terminal" role="menuitem">Open Terminal</button>
+            <button type="button" data-action="open-explorer" role="menuitem">Open Explorer</button>
+            <button type="button" data-action="close-focused" role="menuitem">
+              Close Focused Window
+            </button>
+            <button type="button" data-action="theme-light" role="menuitem">Theme: Light</button>
+            <button type="button" data-action="theme-matrix" role="menuitem">Theme: Matrix</button>
+            <button type="button" data-action="theme-cyberpunk" role="menuitem">
+              Theme: Cyberpunk
+            </button>
+            <button type="button" data-action="theme-dark" role="menuitem">Theme: Dark</button>
           </div>
         </div>
       </section>
