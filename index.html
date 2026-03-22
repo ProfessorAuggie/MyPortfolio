@@ -271,14 +271,18 @@
                 </button>
               </header>
               <div class="window-content">
-                <textarea id="os-editor-input" class="os-editor-input" spellcheck="false">
-function greet(name) {
-  return "Hello " + name;
-}
-
-console.log(greet("Developer"));
-                </textarea>
+                <div class="os-editor-meta">
+                  <span id="os-editor-file" class="os-editor-file">/home/about.txt</span>
+                  <span id="os-editor-status" class="os-editor-status">Loading editor...</span>
+                </div>
+                <div id="os-editor-monaco" class="os-editor-monaco" aria-label="Code editor"></div>
+                <textarea
+                  id="os-editor-input"
+                  class="os-editor-input hidden"
+                  spellcheck="false"
+                ></textarea>
                 <div class="os-editor-actions">
+                  <button type="button" id="os-editor-save" class="btn btn-ghost">Save</button>
                   <button type="button" id="os-editor-run" class="btn btn-primary">Run</button>
                 </div>
                 <pre id="os-editor-output" class="os-editor-output"></pre>

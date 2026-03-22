@@ -874,8 +874,52 @@ h2 {
   resize: vertical;
 }
 
+.os-editor-input.hidden {
+  display: none;
+}
+
+.os-editor-meta {
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+}
+
+.os-editor-file {
+  color: #b9d3f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.os-editor-status {
+  color: #8fb2df;
+}
+
+.os-editor-monaco {
+  width: 100%;
+  min-height: 190px;
+  height: 230px;
+  border: 1px solid #33425a;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+body.theme-matrix .os-editor-monaco {
+  border-color: #2f6234;
+}
+
+body.theme-cyberpunk .os-editor-monaco {
+  border-color: #4b3680;
+}
+
 .os-editor-actions {
   margin-top: 0.55rem;
+  display: flex;
+  gap: 0.5rem;
 }
 
 .os-editor-output {

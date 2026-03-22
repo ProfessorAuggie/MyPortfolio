@@ -136,20 +136,94 @@
     return null;
   }
 
-  function applyTheme(name) {
-    document.body.classList.remove("theme-cyberpunk", "theme-matrix");
-    if (name === "cyberpunk") {
+  const OS_SESSION_STORAGE_KEY = "portfolio_os_session_v1";
+
+  function setBodyTheme(themeName) {
+    const theme = String(themeName || "light").toLowerCase();
+    document.body.classList.remove("theme-cyberpunk", "theme-matrix", "theme-dark");
+
+    if (theme === "cyberpunk") {
       document.body.classList.add("theme-cyberpunk");
-      return "Theme changed: cyberpunk";
+      return "cyberpunk";
     }
-    if (name === "matrix") {
+
+    if (theme === "matrix") {
       document.body.classList.add("theme-matrix");
-      return "Theme changed: matrix";
+      return "matrix";
     }
-    if (name === "light") {
-      return "Theme changed: light";
+
+    if (theme === "dark") {
+      document.body.classList.add("theme-dark");
+      return "dark";
     }
-    return "Unknown theme. Use: theme cyberpunk|matrix|light";
+
+    return "light";
+  }
+
+  function getBodyTheme() {
+    if (document.body.classList.contains("theme-cyberpunk")) return "cyberpunk";
+    if (document.body.classList.contains("theme-matrix")) return "matrix";
+    if (document.body.classList.contains("theme-dark")) return "dark";
+    return "light";
+  }
+
+  function readSessionState() {
+    const raw = safeReadLocalStorage(OS_SESSION_STORAGE_KEY);
+    if (!raw) {
+      return {
+        theme: "light",
+        openWindows: [],
+        windowPositions: {},
+        lastEditorFilePath: "/home/about.txt",
+        fileSystem: createDefaultFileSystem(),
+      };
+    }
+
+    try {
+      const parsed = JSON.parse(raw);
+      return {
+        theme: parsed && typeof parsed.theme === "string" ? parsed.theme : "light",
+        openWindows: parsed && Array.isArray(parsed.openWindows) ? parsed.openWindows : [],
+        windowPositions:
+          parsed && parsed.windowPositions && typeof parsed.windowPositions === "object"
+            ? parsed.windowPositions
+            : {},
+        lastEditorFilePath:
+          parsed && typeof parsed.lastEditorFilePath === "string"
+            ? parsed.lastEditorFilePath
+            : "/home/about.txt",
+        fileSystem:
+          parsed && parsed.fileSystem && typeof parsed.fileSystem === "object"
+            ? parsed.fileSystem
+            : createDefaultFileSystem(),
+      };
+    } catch {
+      return {
+        theme: "light",
+        openWindows: [],
+        windowPositions: {},
+        lastEditorFilePath: "/home/about.txt",
+        fileSystem: createDefaultFileSystem(),
+      };
+    }
+  }
+
+  function writeSessionState(state) {
+    safeWriteLocalStorage(OS_SESSION_STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function applyTheme(name) {
+    const normalized = String(name || "")
+      .trim()
+      .toLowerCase();
+    if (!["cyberpunk", "matrix", "light", "dark"].includes(normalized)) {
+      return "Unknown theme. Use: theme cyberpunk|matrix|dark|light";
+    }
+    const applied = setBodyTheme(normalized);
+    const nextState = readSessionState();
+    nextState.theme = applied;
+    writeSessionState(nextState);
+    return "Theme changed: " + applied;
   }
 
   async function askAI(prompt) {
@@ -175,6 +249,170 @@
       "Try: ai build me a backend project",
       "Try: ai give me system design ideas",
     ].join("\n");
+  }
+
+  const AI_CONFIG_STORAGE_KEY = "portfolio_os_ai_config_v1";
+
+  function safeReadLocalStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeWriteLocalStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function createAIRuntime() {
+    const defaultConfig = {
+      provider: "mock",
+      model: "gpt-4o-mini",
+      apiKey: "",
+    };
+
+    function readConfig() {
+      const raw = safeReadLocalStorage(AI_CONFIG_STORAGE_KEY);
+      if (!raw) return { ...defaultConfig };
+      try {
+        const parsed = JSON.parse(raw);
+        return {
+          provider:
+            parsed && (parsed.provider === "openai" || parsed.provider === "openrouter")
+              ? parsed.provider
+              : "mock",
+          model:
+            parsed && typeof parsed.model === "string" && parsed.model.trim()
+              ? parsed.model.trim()
+              : defaultConfig.model,
+          apiKey: parsed && typeof parsed.apiKey === "string" ? parsed.apiKey : "",
+        };
+      } catch {
+        return { ...defaultConfig };
+      }
+    }
+
+    let config = readConfig();
+
+    function persistConfig() {
+      safeWriteLocalStorage(AI_CONFIG_STORAGE_KEY, JSON.stringify(config));
+    }
+
+    return {
+      getConfig() {
+        return { ...config };
+      },
+      setProvider(provider) {
+        config.provider = provider;
+        persistConfig();
+      },
+      setModel(model) {
+        config.model = model;
+        persistConfig();
+      },
+      setApiKey(apiKey) {
+        config.apiKey = apiKey;
+        persistConfig();
+      },
+      clearApiKey() {
+        config.apiKey = "";
+        persistConfig();
+      },
+    };
+  }
+
+  async function requestRemoteAI(prompt, config) {
+    const provider = config.provider;
+    const apiKey = String(config.apiKey || "").trim();
+    if (!apiKey) {
+      throw new Error("No API key set. Use: ai key <your-key>");
+    }
+
+    const endpoint =
+      provider === "openrouter"
+        ? "https://openrouter.ai/api/v1/chat/completions"
+        : "https://api.openai.com/v1/chat/completions";
+
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + apiKey,
+    };
+
+    if (provider === "openrouter") {
+      headers["HTTP-Referer"] = window.location.origin;
+      headers["X-Title"] = "Portfolio OS";
+    }
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 22000);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          model: config.model,
+          messages: [
+            {
+              role: "system",
+              content:
+                "You are an engineering mentor for a backend developer portfolio. Keep answers concise and practical.",
+            },
+            { role: "user", content: prompt },
+          ],
+          temperature: 0.7,
+        }),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error("AI request failed: HTTP " + String(response.status));
+      }
+
+      const payload = await response.json();
+      const output =
+        payload &&
+        payload.choices &&
+        payload.choices[0] &&
+        payload.choices[0].message &&
+        payload.choices[0].message.content
+          ? String(payload.choices[0].message.content).trim()
+          : "No response text returned.";
+
+      if (!output) {
+        throw new Error("AI response was empty.");
+      }
+
+      return output;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+  }
+
+  function createDefaultFileSystem() {
+    return {
+      "/home/about.txt":
+        "Vaibhav Kushwaha\nBackend-focused engineer with strong DSA practice, API design focus, and system thinking.",
+      "/home/projects.json": JSON.stringify(data.projects, null, 2),
+      "/home/skills.txt": [
+        "Java",
+        "Data Structures & Algorithms",
+        "Backend Architecture",
+        "System Design",
+        "Performance Optimization",
+      ].join("\n"),
+      "/home/contact.txt": [
+        "email: professorauggie@gmail.com",
+        "github: https://github.com/ProfessorAuggie",
+        "linkedin: https://www.linkedin.com/in/professorauggie/",
+      ].join("\n"),
+    };
   }
 
   function buildTerminalHandlers(pushLine, clearTerminal, extras) {
@@ -203,26 +441,14 @@
       "contact",
     ]);
 
-    const fileSystem = {
-      "/home/about.txt":
-        "Vaibhav Kushwaha\nBackend-focused engineer with strong DSA practice, API design focus, and system thinking.",
-      "/home/projects.json": JSON.stringify(data.projects, null, 2),
-      "/home/skills.txt": [
-        "Java",
-        "Data Structures & Algorithms",
-        "Backend Architecture",
-        "System Design",
-        "Performance Optimization",
-      ].join("\n"),
-      "/home/contact.txt": [
-        "email: professorauggie@gmail.com",
-        "github: https://github.com/ProfessorAuggie",
-        "linkedin: https://www.linkedin.com/in/professorauggie/",
-      ].join("\n"),
-    };
+    const fileSystem = extras && extras.fileSystem ? extras.fileSystem : createDefaultFileSystem();
+    const directories =
+      extras && extras.directories instanceof Set ? extras.directories : new Set(["/", "/home"]);
+    let cwd = extras && typeof extras.initialCwd === "string" ? extras.initialCwd : "/home";
 
-    const directories = new Set(["/", "/home"]);
-    let cwd = "/home";
+    function hasFile(path) {
+      return Object.prototype.hasOwnProperty.call(fileSystem, path);
+    }
 
     function normalizePath(rawPath) {
       const path = rawPath.trim();
@@ -247,7 +473,10 @@
         return ["home/"];
       }
       if (path === "/home") {
-        return ["about.txt", "projects.json", "skills.txt", "contact.txt"];
+        const prefix = "/home/";
+        return Object.keys(fileSystem)
+          .filter((filePath) => filePath.startsWith(prefix))
+          .map((filePath) => filePath.slice(prefix.length));
       }
       return [];
     }
@@ -295,6 +524,9 @@
       "cat about.txt",
       "cat projects.json",
       "cat /home/skills.txt",
+      "edit about.txt",
+      "edit /home/projects.json",
+      "write about.txt",
       "git status",
       "git log",
       "git commit -m 'hire me'",
@@ -306,6 +538,7 @@
       "deploy",
       "theme cyberpunk",
       "theme matrix",
+      "theme dark",
       "theme light",
       "open github",
       "open linkedin",
@@ -314,6 +547,11 @@
       "openapp editor",
       "openapp browser",
       "openapp typing",
+      "ai status",
+      "ai provider openrouter",
+      "ai model gpt-4o-mini",
+      "ai key <your-api-key>",
+      "ai clear-key",
       "ai build me a backend project",
       "cd about",
     ];
@@ -370,13 +608,16 @@
               "Commands:",
               "help, about, skills, projects, contact, clear",
               "ls, pwd, cd <path|section>, cat <file>",
+              "edit <file>, write <file>",
               "filesystem: /home/about.txt /home/projects.json /home/skills.txt /home/contact.txt",
               "git status, git log, git commit -m 'hire me'",
               "npm run hire, sudo hire vaibhav",
               "run portfolio, run api-demo, run dsa, deploy",
-              "theme cyberpunk|matrix|light",
+              "theme cyberpunk|matrix|dark|light",
               "open github, open linkedin",
               "openapp terminal|explorer|editor|browser|typing",
+              "ai status | ai provider <openai|openrouter|mock>",
+              "ai model <name> | ai key <key> | ai clear-key",
               "ai <prompt>",
             ].join("\n"),
             true
@@ -419,11 +660,47 @@
         if (lowerCmd.startsWith("cat ")) {
           const argRaw = command.slice(4).trim();
           const targetPath = normalizePath(argRaw);
-          if (!fileSystem[targetPath]) {
+          if (!hasFile(targetPath)) {
             await pushLine("error", "cat: no such file: " + argRaw, true);
             return;
           }
           await pushLine("output", fileSystem[targetPath], true);
+          return;
+        }
+
+        if (lowerCmd.startsWith("edit ")) {
+          const argRaw = command.slice(5).trim();
+          const targetPath = normalizePath(argRaw);
+          if (!hasFile(targetPath)) {
+            await pushLine("error", "edit: no such file: " + argRaw, true);
+            return;
+          }
+          if (!extras || typeof extras.onOpenFile !== "function") {
+            await pushLine("error", "edit: editor integration is not available here.", true);
+            return;
+          }
+          extras.onOpenFile(targetPath, String(fileSystem[targetPath]));
+          await pushLine("output", "Opened in editor: " + targetPath, true);
+          return;
+        }
+
+        if (lowerCmd.startsWith("write ")) {
+          const argRaw = command.slice(6).trim();
+          const targetPath = normalizePath(argRaw);
+          if (!hasFile(targetPath)) {
+            await pushLine("error", "write: no such file: " + argRaw, true);
+            return;
+          }
+          if (!extras || typeof extras.getEditorContent !== "function") {
+            await pushLine("error", "write: editor integration is not available here.", true);
+            return;
+          }
+          const updatedContent = extras.getEditorContent();
+          fileSystem[targetPath] = typeof updatedContent === "string" ? updatedContent : "";
+          if (typeof extras.onFileSaved === "function") {
+            extras.onFileSaved(targetPath, fileSystem[targetPath]);
+          }
+          await pushLine("output", "Saved " + targetPath, true);
           return;
         }
 
@@ -433,12 +710,113 @@
         }
 
         if (lowerCmd.startsWith("theme ")) {
-          await pushLine("output", applyTheme(lowerCmd.replace("theme ", "").trim()), true);
+          const chosenTheme = lowerCmd.replace("theme ", "").trim();
+          const result = applyTheme(chosenTheme);
+          if (extras && typeof extras.onThemeChange === "function") {
+            extras.onThemeChange(getBodyTheme());
+          }
+          await pushLine("output", result, true);
           return;
         }
 
         if (lowerCmd.startsWith("ai ")) {
-          const answer = await askAI(command.slice(3).trim());
+          const aiRaw = command.slice(3).trim();
+          const aiLower = aiRaw.toLowerCase();
+          const aiRuntime = extras && extras.aiRuntime ? extras.aiRuntime : null;
+
+          if (aiLower === "status") {
+            const cfg = aiRuntime
+              ? aiRuntime.getConfig()
+              : { provider: "mock", model: "gpt-4o-mini", apiKey: "" };
+            const hasKey = Boolean(String(cfg.apiKey || "").trim());
+            await pushLine(
+              "output",
+              [
+                "AI status:",
+                "provider: " + cfg.provider,
+                "model: " + cfg.model,
+                "apiKey: " + (hasKey ? "set" : "not set"),
+              ].join("\n"),
+              true
+            );
+            return;
+          }
+
+          if (aiLower.startsWith("provider ")) {
+            if (!aiRuntime) {
+              await pushLine("error", "ai provider: runtime not available.", true);
+              return;
+            }
+            const provider = aiRaw.slice(9).trim().toLowerCase();
+            if (!["openai", "openrouter", "mock"].includes(provider)) {
+              await pushLine("error", "Use provider: openai | openrouter | mock", true);
+              return;
+            }
+            aiRuntime.setProvider(provider);
+            await pushLine("output", "AI provider set to " + provider, true);
+            return;
+          }
+
+          if (aiLower.startsWith("model ")) {
+            if (!aiRuntime) {
+              await pushLine("error", "ai model: runtime not available.", true);
+              return;
+            }
+            const model = aiRaw.slice(6).trim();
+            if (!model) {
+              await pushLine("error", "Usage: ai model <model-name>", true);
+              return;
+            }
+            aiRuntime.setModel(model);
+            await pushLine("output", "AI model set to " + model, true);
+            return;
+          }
+
+          if (aiLower.startsWith("key ")) {
+            if (!aiRuntime) {
+              await pushLine("error", "ai key: runtime not available.", true);
+              return;
+            }
+            const key = aiRaw.slice(4).trim();
+            if (!key) {
+              await pushLine("error", "Usage: ai key <api-key>", true);
+              return;
+            }
+            aiRuntime.setApiKey(key);
+            await pushLine("output", "API key saved in local browser storage.", true);
+            return;
+          }
+
+          if (aiLower === "clear-key") {
+            if (!aiRuntime) {
+              await pushLine("error", "ai clear-key: runtime not available.", true);
+              return;
+            }
+            aiRuntime.clearApiKey();
+            await pushLine("output", "API key removed.", true);
+            return;
+          }
+
+          const answer = await (async () => {
+            if (!aiRuntime) return askAI(aiRaw);
+            const cfg = aiRuntime.getConfig();
+            if (cfg.provider === "mock") {
+              return askAI(aiRaw);
+            }
+
+            try {
+              return await requestRemoteAI(aiRaw, cfg);
+            } catch (error) {
+              const errText = String(error && error.message ? error.message : error);
+              return [
+                "Remote AI unavailable: " + errText,
+                "Falling back to local suggestion engine.",
+                "",
+                await askAI(aiRaw),
+              ].join("\n");
+            }
+          })();
+
           await pushLine("output", answer, true);
           return;
         }
@@ -588,7 +966,64 @@
     };
   }
 
-  function initDeveloperOS() {
+  function inferMonacoLanguage(filePath) {
+    const lowerPath = String(filePath || "").toLowerCase();
+    if (lowerPath.endsWith(".js")) return "javascript";
+    if (lowerPath.endsWith(".json")) return "json";
+    if (lowerPath.endsWith(".html")) return "html";
+    if (lowerPath.endsWith(".css")) return "css";
+    if (lowerPath.endsWith(".md")) return "markdown";
+    return "plaintext";
+  }
+
+  function loadMonaco() {
+    if (window.monaco && window.monaco.editor) {
+      return Promise.resolve(window.monaco);
+    }
+
+    if (window.__portfolioMonacoPromise) {
+      return window.__portfolioMonacoPromise;
+    }
+
+    window.__portfolioMonacoPromise = new Promise((resolve, reject) => {
+      function loadEditorMain() {
+        if (typeof window.require !== "function") {
+          reject(new Error("Monaco loader is unavailable."));
+          return;
+        }
+
+        window.require.config({
+          paths: {
+            vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs",
+          },
+        });
+
+        window.require(["vs/editor/editor.main"], () => {
+          if (window.monaco && window.monaco.editor) {
+            resolve(window.monaco);
+          } else {
+            reject(new Error("Monaco failed to initialize."));
+          }
+        });
+      }
+
+      if (typeof window.require === "function") {
+        loadEditorMain();
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js";
+      script.async = true;
+      script.onload = loadEditorMain;
+      script.onerror = () => reject(new Error("Failed to load Monaco loader."));
+      document.head.appendChild(script);
+    });
+
+    return window.__portfolioMonacoPromise;
+  }
+
+  function initDeveloperOS(aiRuntime) {
     const bootScreen = document.getElementById("boot-screen");
     const bootLog = document.getElementById("boot-log");
     const dock = document.getElementById("app-dock");
@@ -613,10 +1048,61 @@
       typing: "os-game-window",
     };
 
+    const sessionState = readSessionState();
+    const osFileSystem = {
+      ...createDefaultFileSystem(),
+      ...(sessionState.fileSystem && typeof sessionState.fileSystem === "object"
+        ? sessionState.fileSystem
+        : {}),
+    };
+    const osDirectories = new Set(["/", "/home"]);
+    const restoredOpenWindows = Array.isArray(sessionState.openWindows)
+      ? sessionState.openWindows
+      : [];
+    const restoredWindowPositions =
+      sessionState.windowPositions && typeof sessionState.windowPositions === "object"
+        ? sessionState.windowPositions
+        : {};
+
+    setBodyTheme(sessionState.theme || "light");
+
+    let persistTimer = null;
+
+    function schedulePersistSession() {
+      if (persistTimer) {
+        window.clearTimeout(persistTimer);
+      }
+      persistTimer = window.setTimeout(() => {
+        const openWindows = windows
+          .filter((win) => !win.classList.contains("hidden"))
+          .map((win) => win.id);
+        const windowPositions = {};
+        windows.forEach((win) => {
+          const left = win.style.left || "";
+          const top = win.style.top || "";
+          if (left || top) {
+            windowPositions[win.id] = {
+              left,
+              top,
+            };
+          }
+        });
+
+        writeSessionState({
+          theme: getBodyTheme(),
+          openWindows,
+          windowPositions,
+          lastEditorFilePath: activeEditorFilePath,
+          fileSystem: osFileSystem,
+        });
+      }, 120);
+    }
+
     function bringToFront(win) {
       zCounter += 1;
       win.style.zIndex = String(zCounter);
       focusedWindow = win;
+      schedulePersistSession();
     }
 
     function openWindowById(windowId) {
@@ -629,6 +1115,7 @@
       window.setTimeout(() => {
         win.classList.remove("is-open");
       }, 240);
+      schedulePersistSession();
       return true;
     }
 
@@ -640,6 +1127,7 @@
         if (focusedWindow === win) {
           focusedWindow = null;
         }
+        schedulePersistSession();
       }, 190);
     }
 
@@ -658,22 +1146,8 @@
       };
       const theme = mapping[action];
       if (!theme) return;
-      if (theme === "dark") {
-        document.body.classList.remove("theme-matrix", "theme-cyberpunk");
-        document.body.classList.add("theme-dark");
-      } else if (theme === "light") {
-        document.body.classList.remove("theme-matrix", "theme-cyberpunk", "theme-dark");
-      } else {
-        document.body.classList.remove("theme-dark");
-        if (theme === "matrix") {
-          document.body.classList.add("theme-matrix");
-          document.body.classList.remove("theme-cyberpunk");
-        }
-        if (theme === "cyberpunk") {
-          document.body.classList.add("theme-cyberpunk");
-          document.body.classList.remove("theme-matrix");
-        }
-      }
+      setBodyTheme(theme);
+      schedulePersistSession();
     }
 
     function hideContextMenu() {
@@ -756,6 +1230,7 @@
           win.classList.remove("drag-active");
           document.removeEventListener("mousemove", onMove);
           document.removeEventListener("mouseup", onUp);
+          schedulePersistSession();
         }
 
         document.addEventListener("mousemove", onMove);
@@ -850,17 +1325,116 @@
     }
 
     const editorInput = document.getElementById("os-editor-input");
+    const editorMonacoRoot = document.getElementById("os-editor-monaco");
+    const editorFile = document.getElementById("os-editor-file");
+    const editorStatus = document.getElementById("os-editor-status");
     const editorRun = document.getElementById("os-editor-run");
+    const editorSave = document.getElementById("os-editor-save");
     const editorOutput = document.getElementById("os-editor-output");
 
+    let monacoEditor = null;
+    const firstEditorFile =
+      typeof sessionState.lastEditorFilePath === "string" &&
+      Object.prototype.hasOwnProperty.call(osFileSystem, sessionState.lastEditorFilePath)
+        ? sessionState.lastEditorFilePath
+        : "/home/about.txt";
+    let activeEditorFilePath = firstEditorFile;
+
+    function setEditorStatus(text) {
+      if (!editorStatus) return;
+      editorStatus.textContent = text;
+    }
+
+    function setEditorFile(path) {
+      if (!editorFile) return;
+      editorFile.textContent = path;
+    }
+
+    function getEditorContent() {
+      if (monacoEditor && typeof monacoEditor.getValue === "function") {
+        return monacoEditor.getValue();
+      }
+      if (editorInput) {
+        return editorInput.value;
+      }
+      return "";
+    }
+
+    function setEditorContent(content, filePath) {
+      const path = filePath || activeEditorFilePath;
+      activeEditorFilePath = path;
+      setEditorFile(path);
+
+      if (monacoEditor && monacoEditor.getModel()) {
+        monacoEditor.setValue(content);
+        window.monaco.editor.setModelLanguage(monacoEditor.getModel(), inferMonacoLanguage(path));
+      }
+
+      if (editorInput) {
+        editorInput.value = content;
+      }
+
+      schedulePersistSession();
+    }
+
+    function openEditorFile(path, content) {
+      openWindowById("os-editor-window");
+      setEditorContent(content, path);
+      setEditorStatus("Opened from terminal");
+      schedulePersistSession();
+    }
+
     if (editorInput && editorRun && editorOutput) {
+      setEditorFile(activeEditorFilePath);
+      setEditorContent(String(osFileSystem[activeEditorFilePath] || ""), activeEditorFilePath);
+
+      if (editorMonacoRoot) {
+        loadMonaco()
+          .then((monaco) => {
+            monacoEditor = monaco.editor.create(editorMonacoRoot, {
+              value: getEditorContent(),
+              language: inferMonacoLanguage(activeEditorFilePath),
+              theme: "vs-dark",
+              automaticLayout: true,
+              minimap: { enabled: false },
+              fontSize: 13,
+              fontFamily: "'IBM Plex Mono', monospace",
+              lineNumbersMinChars: 3,
+              roundedSelection: false,
+              scrollBeyondLastLine: false,
+            });
+
+            if (editorInput) {
+              editorInput.classList.add("hidden");
+            }
+            setEditorStatus("Monaco ready");
+          })
+          .catch(() => {
+            if (editorInput) {
+              editorInput.classList.remove("hidden");
+            }
+            if (editorMonacoRoot) {
+              editorMonacoRoot.style.display = "none";
+            }
+            setEditorStatus("Fallback editor active");
+          });
+      }
+
+      if (editorSave) {
+        editorSave.addEventListener("click", () => {
+          osFileSystem[activeEditorFilePath] = getEditorContent();
+          setEditorStatus("Saved to virtual FS");
+          schedulePersistSession();
+        });
+      }
+
       editorRun.addEventListener("click", () => {
         try {
           const logs = [];
           const mockConsole = {
             log: (...args) => logs.push(args.join(" ")),
           };
-          const runner = new Function("console", editorInput.value);
+          const runner = new Function("console", getEditorContent());
           runner(mockConsole);
           editorOutput.textContent = logs.length > 0 ? logs.join("\n") : "Code ran without output.";
         } catch (error) {
@@ -948,6 +1522,17 @@
       document.getElementById("os-terminal-output"),
       {
         openApp: openAppByKey,
+        fileSystem: osFileSystem,
+        directories: osDirectories,
+        onOpenFile: openEditorFile,
+        getEditorContent,
+        onFileSaved: (path, content) => {
+          setEditorContent(content, path);
+          setEditorStatus("Saved from terminal");
+          schedulePersistSession();
+        },
+        onThemeChange: schedulePersistSession,
+        aiRuntime,
       }
     );
 
@@ -978,16 +1563,44 @@
 
       window.setTimeout(() => {
         bootScreen.classList.add("hidden");
-        openWindowById("os-terminal-window");
-        openWindowById("os-explorer-window");
+
+        const validRestoredWindows = restoredOpenWindows.filter((id) =>
+          Boolean(document.getElementById(id))
+        );
+
+        windows.forEach((win) => {
+          const savedPos = restoredWindowPositions[win.id];
+          if (savedPos && typeof savedPos === "object") {
+            if (typeof savedPos.left === "string") {
+              win.style.left = savedPos.left;
+            }
+            if (typeof savedPos.top === "string") {
+              win.style.top = savedPos.top;
+            }
+          }
+        });
+
+        if (validRestoredWindows.length > 0) {
+          validRestoredWindows.forEach((id) => {
+            openWindowById(id);
+          });
+        } else {
+          openWindowById("os-terminal-window");
+          openWindowById("os-explorer-window");
+        }
+
+        schedulePersistSession();
       }, 400);
     }
 
     stepBoot();
   }
 
-  initTerminal(terminalForm, terminalInput, terminalOutput, null);
-  initDeveloperOS();
+  const sharedAiRuntime = createAIRuntime();
+  initTerminal(terminalForm, terminalInput, terminalOutput, {
+    aiRuntime: sharedAiRuntime,
+  });
+  initDeveloperOS(sharedAiRuntime);
 
   function deepEqual(left, right) {
     if (Array.isArray(left) && Array.isArray(right)) {
