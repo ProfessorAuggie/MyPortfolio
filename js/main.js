@@ -85,7 +85,11 @@
     return JSON.stringify(value);
   }
 
-  function runBugGame(game, sourceCode) {
+  function deepClone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  async function runBugGame(game, sourceCode) {
     const results = [];
 
     try {
@@ -109,13 +113,23 @@
         };
       }
 
-      game.tests.forEach((testCase) => {
+      for (const testCase of game.tests) {
+        const originalArgs = deepClone(testCase.args);
         let actual;
         let pass = false;
+        let mutationSafe = true;
 
         try {
           actual = gameFunction(...testCase.args);
+          if (actual && typeof actual.then === "function") {
+            actual = await actual;
+          }
           pass = deepEqual(actual, testCase.expected);
+
+          if (testCase.noMutation) {
+            mutationSafe = deepEqual(testCase.args, originalArgs);
+            pass = pass && mutationSafe;
+          }
         } catch (error) {
           actual = String(error && error.message ? error.message : error);
           pass = false;
@@ -126,8 +140,10 @@
           expected: testCase.expected,
           actual,
           pass,
+          mutationSafe,
+          noMutation: Boolean(testCase.noMutation),
         });
-      });
+      }
 
       const passed = results.filter((result) => result.pass).length;
 
@@ -176,6 +192,8 @@
       bugTestResults.innerHTML = summary.results
         .map((result, index) => {
           const status = result.pass ? "pass" : "fail";
+          const mutationNote =
+            result.noMutation && !result.mutationSafe ? " (input was mutated)" : "";
           return (
             '<li class="bug-test-item ' +
             status +
@@ -186,6 +204,7 @@
             formatValue(result.expected) +
             ", got " +
             formatValue(result.actual) +
+            mutationNote +
             "</li>"
           );
         })
@@ -233,11 +252,11 @@
       renderGameList();
     }
 
-    bugRun.addEventListener("click", () => {
+    bugRun.addEventListener("click", async () => {
       const game = bugGames[activeIndex];
       if (!game) return;
 
-      const summary = runBugGame(game, bugCode.value);
+      const summary = await runBugGame(game, bugCode.value);
       renderTestResults(summary);
 
       if (summary.error) {

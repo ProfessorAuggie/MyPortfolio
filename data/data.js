@@ -108,5 +108,50 @@ window.PORTFOLIO_DATA = {
         { args: [[7]], expected: 7 },
       ],
     },
+    {
+      id: "async-label",
+      title: "Fix Async Label Resolver",
+      prompt:
+        "The function should resolve the label from an async source and return it in uppercase.",
+      functionName: "getServerLabel",
+      starterCode: [
+        "async function getServerLabel(record) {",
+        "  const label = Promise.resolve(record.label);",
+        "  // Bug: label is still a Promise here",
+        "  return label.toUpperCase();",
+        "}",
+      ].join("\n"),
+      tests: [
+        { args: [{ label: "ok" }], expected: "OK" },
+        { args: [{ label: "healthy" }], expected: "HEALTHY" },
+        { args: [{ label: "cache-hit" }], expected: "CACHE-HIT" },
+      ],
+    },
+    {
+      id: "immutable-update",
+      title: "Fix Immutable Update",
+      prompt:
+        "Return a new profile object with the new skill, without mutating the original input object.",
+      functionName: "addSkill",
+      starterCode: [
+        "function addSkill(profile, newSkill) {",
+        "  // Bug: mutates the input object",
+        "  profile.skills.push(newSkill);",
+        "  return profile;",
+        "}",
+      ].join("\n"),
+      tests: [
+        {
+          args: [{ name: "Vaibhav", skills: ["Java"] }, "Node.js"],
+          expected: { name: "Vaibhav", skills: ["Java", "Node.js"] },
+          noMutation: true,
+        },
+        {
+          args: [{ name: "Auggie", skills: ["DSA", "System Design"] }, "Docker"],
+          expected: { name: "Auggie", skills: ["DSA", "System Design", "Docker"] },
+          noMutation: true,
+        },
+      ],
+    },
   ],
 };
