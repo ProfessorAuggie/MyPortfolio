@@ -33,6 +33,13 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <div id="boot-screen" class="boot-screen" aria-live="polite">
+      <div class="boot-panel">
+        <p class="boot-title">Portfolio OS</p>
+        <pre id="boot-log" class="boot-log"></pre>
+      </div>
+    </div>
+
     <div class="orb orb-a" aria-hidden="true"></div>
     <div class="orb orb-b" aria-hidden="true"></div>
 
@@ -45,6 +52,7 @@
         <a href="#experience">Experience</a>
         <a href="#bug-hunt">Bug Hunt</a>
         <a href="#terminal">Terminal</a>
+        <a href="#dev-os">Dev OS</a>
         <a href="#hiring">Hiring</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -154,6 +162,118 @@
               placeholder="Type a command..."
             />
           </form>
+        </div>
+      </section>
+
+      <section id="dev-os" class="section reveal">
+        <h2>Developer OS</h2>
+        <p>
+          A browser-based mini OS with boot sequence, draggable windows, multi-app workflow, and
+          AI-capable terminal commands.
+        </p>
+        <div class="os-layout">
+          <aside class="app-dock" id="app-dock" aria-label="App launcher">
+            <button type="button" class="dock-app" data-app="os-terminal-window">Terminal</button>
+            <button type="button" class="dock-app" data-app="os-explorer-window">Explorer</button>
+            <button type="button" class="dock-app" data-app="os-editor-window">Editor</button>
+            <button type="button" class="dock-app" data-app="os-browser-window">Browser</button>
+            <button type="button" class="dock-app" data-app="os-game-window">Typing</button>
+          </aside>
+
+          <div id="desktop" class="desktop" aria-label="Desktop workspace">
+            <article class="os-window" id="os-terminal-window" data-window>
+              <header class="window-title-bar" data-handle>
+                <span>Terminal.app</span>
+                <button type="button" class="window-close" data-close aria-label="Close terminal">
+                  x
+                </button>
+              </header>
+              <div class="window-content">
+                <div id="os-terminal-output" class="terminal-output terminal-output-os"></div>
+                <form id="os-terminal-form" class="terminal-input-row terminal-input-row-os">
+                  <label for="os-terminal-input" class="terminal-prompt">$</label>
+                  <input
+                    id="os-terminal-input"
+                    class="terminal-input"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Type a command..."
+                  />
+                </form>
+              </div>
+            </article>
+
+            <article class="os-window" id="os-explorer-window" data-window>
+              <header class="window-title-bar" data-handle>
+                <span>Explorer.app</span>
+                <button type="button" class="window-close" data-close aria-label="Close explorer">
+                  x
+                </button>
+              </header>
+              <div class="window-content">
+                <p class="os-meta">Quick navigation</p>
+                <div id="explorer-list" class="explorer-list"></div>
+              </div>
+            </article>
+
+            <article class="os-window" id="os-editor-window" data-window>
+              <header class="window-title-bar" data-handle>
+                <span>Editor.app</span>
+                <button type="button" class="window-close" data-close aria-label="Close editor">
+                  x
+                </button>
+              </header>
+              <div class="window-content">
+                <textarea id="os-editor-input" class="os-editor-input" spellcheck="false">
+function greet(name) {
+  return "Hello " + name;
+}
+
+console.log(greet("Developer"));
+                </textarea>
+                <div class="os-editor-actions">
+                  <button type="button" id="os-editor-run" class="btn btn-primary">Run</button>
+                </div>
+                <pre id="os-editor-output" class="os-editor-output"></pre>
+              </div>
+            </article>
+
+            <article class="os-window" id="os-browser-window" data-window>
+              <header class="window-title-bar" data-handle>
+                <span>Browser.app</span>
+                <button type="button" class="window-close" data-close aria-label="Close browser">
+                  x
+                </button>
+              </header>
+              <div class="window-content">
+                <iframe
+                  id="os-browser-frame"
+                  class="os-browser-frame"
+                  title="Project Browser"
+                ></iframe>
+              </div>
+            </article>
+
+            <article class="os-window" id="os-game-window" data-window>
+              <header class="window-title-bar" data-handle>
+                <span>Typing.app</span>
+                <button type="button" class="window-close" data-close aria-label="Close typing app">
+                  x
+                </button>
+              </header>
+              <div class="window-content">
+                <p id="typing-target" class="typing-target"></p>
+                <input
+                  id="typing-input"
+                  class="typing-input"
+                  type="text"
+                  placeholder="Type the line above and press Enter"
+                />
+                <p id="typing-result" class="typing-result"></p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 

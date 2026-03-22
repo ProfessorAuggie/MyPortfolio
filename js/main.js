@@ -136,16 +136,58 @@
     return null;
   }
 
-  if (terminalOutput && terminalForm && terminalInput) {
+  function applyTheme(name) {
+    document.body.classList.remove("theme-cyberpunk", "theme-matrix");
+    if (name === "cyberpunk") {
+      document.body.classList.add("theme-cyberpunk");
+      return "Theme changed: cyberpunk";
+    }
+    if (name === "matrix") {
+      document.body.classList.add("theme-matrix");
+      return "Theme changed: matrix";
+    }
+    if (name === "light") {
+      return "Theme changed: light";
+    }
+    return "Unknown theme. Use: theme cyberpunk|matrix|light";
+  }
+
+  async function askAI(prompt) {
+    const lowerPrompt = prompt.toLowerCase();
+    if (lowerPrompt.includes("backend")) {
+      return [
+        "AI Suggestion:",
+        "Build a URL shortener with analytics.",
+        "Stack: Node.js, Redis, PostgreSQL.",
+        "Highlight: cache-first redirect path and expiry jobs.",
+      ].join("\n");
+    }
+    if (lowerPrompt.includes("project")) {
+      return [
+        "AI Suggestion:",
+        "1) Rate limiter service",
+        "2) Realtime chat backend",
+        "3) API gateway with auth and quota control",
+      ].join("\n");
+    }
+    return [
+      "AI Assistant:",
+      "Try: ai build me a backend project",
+      "Try: ai give me system design ideas",
+    ].join("\n");
+  }
+
+  function buildTerminalHandlers(pushLine, clearTerminal, extras) {
     const advancedCommands = {
-      ls: "about  projects  backend  experience  bug-hunt  terminal  hiring  contact",
+      ls: "about  projects  backend  experience  bug-hunt  terminal  dev-os  hiring  contact",
       pwd: "/home/vaibhav/portfolio",
       "cd about": "Opening About section...",
       "cd projects": "Opening Projects section...",
       "cd backend": "Opening Backend section...",
       "cd experience": "Opening Experience section...",
       "cd bug-hunt": "Opening Bug Hunt section...",
-      "cd terminal": "Already here.",
+      "cd terminal": "Opening Terminal section...",
+      "cd dev-os": "Opening Dev OS section...",
       "cd hiring": "Opening Hiring section...",
       "cd contact": "Opening Contact section...",
       "git status": "On branch main\nYour portfolio is up to date.",
@@ -160,14 +202,6 @@
       clear: "CLEAR_TERMINAL",
     };
 
-    function pushTerminalLine(kind, text) {
-      const line = document.createElement("p");
-      line.className = "terminal-line " + kind;
-      line.textContent = text;
-      terminalOutput.appendChild(line);
-      terminalOutput.scrollTop = terminalOutput.scrollHeight;
-    }
-
     function jumpToSectionFromCd(command) {
       const section = command.split(" ")[1];
       const target = section ? document.getElementById(section) : null;
@@ -181,7 +215,6 @@
         window.open("https://github.com/ProfessorAuggie", "_blank", "noopener,noreferrer");
         return "Opening GitHub...";
       }
-
       if (command === "open linkedin") {
         window.open(
           "https://www.linkedin.com/in/professorauggie/",
@@ -190,99 +223,381 @@
         );
         return "Opening LinkedIn...";
       }
-
       return null;
     }
 
-    function printBanner() {
-      const intro = [
-        "Developer Terminal v2.0",
-        "Type help to list commands.",
-        "Try run portfolio, run api-demo, run dsa, deploy, open github.",
-      ].join("\n");
-      pushTerminalLine("output", intro);
-    }
-
-    function handleCommand(rawCommand) {
-      const command = rawCommand.trim();
-      const lowerCmd = command.toLowerCase();
-
-      if (!command) return;
-
-      pushTerminalLine("input", "$ " + command);
-
-      if (lowerCmd === "help") {
-        pushTerminalLine(
+    return {
+      printBanner: function () {
+        pushLine(
           "output",
           [
-            "Commands:",
-            "help, clear, ls, pwd",
-            "cd about|projects|backend|experience|bug-hunt|terminal|hiring|contact",
-            "git status, git log, git commit -m 'hire me'",
-            "npm run hire, sudo hire vaibhav",
-            "run portfolio, run api-demo, run dsa, deploy",
-            "open github, open linkedin",
+            "Developer Terminal v3.0",
+            "Type help to list commands.",
+            "Try run portfolio, run api-demo, run dsa, deploy, theme cyberpunk, ai ...",
           ].join("\n")
         );
-        return;
-      }
+      },
+      handleCommand: async function (rawCommand) {
+        const command = rawCommand.trim();
+        const lowerCmd = command.toLowerCase();
 
-      const runOutput = runProject(lowerCmd);
-      if (runOutput) {
-        pushTerminalLine("output", runOutput);
-        return;
-      }
+        if (!command) return;
 
-      const openOutput = openExternal(lowerCmd);
-      if (openOutput) {
-        pushTerminalLine("output", openOutput);
-        return;
-      }
+        pushLine("input", "$ " + command);
 
-      if (lowerCmd === "deploy") {
-        pushTerminalLine(
-          "output",
-          [
-            "Deploying application...",
-            "█░░░░░░░░░ 10%",
-            "████░░░░░░ 40%",
-            "███████░░░ 70%",
-            "██████████ 100%",
-            "",
-            "Deployment successful!",
-            "Live at: https://professorauggie.github.io/MyPortfolio/",
-          ].join("\n")
-        );
-        return;
-      }
-
-      if (advancedCommands[lowerCmd]) {
-        if (advancedCommands[lowerCmd] === "CLEAR_TERMINAL") {
-          terminalOutput.innerHTML = "";
+        if (lowerCmd === "help") {
+          pushLine(
+            "output",
+            [
+              "Commands:",
+              "help, clear, ls, pwd",
+              "cd about|projects|backend|experience|bug-hunt|terminal|dev-os|hiring|contact",
+              "git status, git log, git commit -m 'hire me'",
+              "npm run hire, sudo hire vaibhav",
+              "run portfolio, run api-demo, run dsa, deploy",
+              "theme cyberpunk|matrix|light",
+              "open github, open linkedin",
+              "openapp terminal|explorer|editor|browser|typing",
+              "ai <prompt>",
+            ].join("\n")
+          );
           return;
         }
 
-        pushTerminalLine("output", advancedCommands[lowerCmd]);
-
-        if (lowerCmd.startsWith("cd ")) {
-          jumpToSectionFromCd(lowerCmd);
+        if (lowerCmd.startsWith("theme ")) {
+          pushLine("output", applyTheme(lowerCmd.replace("theme ", "").trim()));
+          return;
         }
 
+        if (lowerCmd.startsWith("ai ")) {
+          const answer = await askAI(command.slice(3).trim());
+          pushLine("output", answer);
+          return;
+        }
+
+        if (lowerCmd.startsWith("openapp ")) {
+          if (extras && typeof extras.openApp === "function") {
+            const key = lowerCmd.replace("openapp ", "").trim();
+            const ok = extras.openApp(key);
+            pushLine("output", ok ? "App opened." : "Unknown app name.");
+            return;
+          }
+        }
+
+        const runOutput = runProject(lowerCmd);
+        if (runOutput) {
+          pushLine("output", runOutput);
+          return;
+        }
+
+        const openOutput = openExternal(lowerCmd);
+        if (openOutput) {
+          pushLine("output", openOutput);
+          return;
+        }
+
+        if (lowerCmd === "deploy") {
+          pushLine(
+            "output",
+            [
+              "Deploying application...",
+              "█░░░░░░░░░ 10%",
+              "████░░░░░░ 40%",
+              "███████░░░ 70%",
+              "██████████ 100%",
+              "",
+              "Deployment successful!",
+              "Live at: https://professorauggie.github.io/MyPortfolio/",
+            ].join("\n")
+          );
+          return;
+        }
+
+        if (advancedCommands[lowerCmd]) {
+          if (advancedCommands[lowerCmd] === "CLEAR_TERMINAL") {
+            clearTerminal();
+            return;
+          }
+
+          pushLine("output", advancedCommands[lowerCmd]);
+          if (lowerCmd.startsWith("cd ")) {
+            jumpToSectionFromCd(lowerCmd);
+          }
+          return;
+        }
+
+        pushLine("error", "Command not found: " + command + ". Type help.");
+      },
+    };
+  }
+
+  function initTerminal(formEl, inputEl, outputEl, extras) {
+    if (!formEl || !inputEl || !outputEl) return null;
+
+    function pushLine(kind, text) {
+      const line = document.createElement("p");
+      line.className = "terminal-line " + kind;
+      line.textContent = text;
+      outputEl.appendChild(line);
+      outputEl.scrollTop = outputEl.scrollHeight;
+    }
+
+    const handlers = buildTerminalHandlers(
+      pushLine,
+      function () {
+        outputEl.innerHTML = "";
+      },
+      extras
+    );
+
+    formEl.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const command = inputEl.value;
+      inputEl.value = "";
+      await handlers.handleCommand(command);
+    });
+
+    handlers.printBanner();
+
+    return {
+      pushLine,
+    };
+  }
+
+  function initDeveloperOS() {
+    const bootScreen = document.getElementById("boot-screen");
+    const bootLog = document.getElementById("boot-log");
+    const dock = document.getElementById("app-dock");
+    const desktop = document.getElementById("desktop");
+
+    if (!bootScreen || !bootLog || !dock || !desktop) return;
+
+    const windows = Array.from(desktop.querySelectorAll("[data-window]"));
+    let zCounter = 20;
+
+    const appMap = {
+      terminal: "os-terminal-window",
+      explorer: "os-explorer-window",
+      editor: "os-editor-window",
+      browser: "os-browser-window",
+      typing: "os-game-window",
+    };
+
+    function bringToFront(win) {
+      zCounter += 1;
+      win.style.zIndex = String(zCounter);
+    }
+
+    function openWindowById(windowId) {
+      const win = document.getElementById(windowId);
+      if (!win) return false;
+      win.classList.remove("hidden");
+      bringToFront(win);
+      return true;
+    }
+
+    function openAppByKey(key) {
+      const id = appMap[key];
+      if (!id) return false;
+      return openWindowById(id);
+    }
+
+    windows.forEach((win) => {
+      const handle = win.querySelector("[data-handle]");
+      const closeBtn = win.querySelector("[data-close]");
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          win.classList.add("hidden");
+        });
+      }
+
+      win.addEventListener("mousedown", () => {
+        bringToFront(win);
+      });
+
+      if (!handle) return;
+
+      handle.addEventListener("mousedown", (downEvent) => {
+        if (downEvent.target instanceof HTMLElement && downEvent.target.closest("button")) {
+          return;
+        }
+
+        bringToFront(win);
+        const rect = win.getBoundingClientRect();
+        const desktopRect = desktop.getBoundingClientRect();
+        const offsetX = downEvent.clientX - rect.left;
+        const offsetY = downEvent.clientY - rect.top;
+
+        function onMove(moveEvent) {
+          const maxLeft = desktop.clientWidth - rect.width;
+          const maxTop = desktop.clientHeight - rect.height;
+          const left = Math.max(
+            0,
+            Math.min(moveEvent.clientX - desktopRect.left - offsetX, Math.max(maxLeft, 0))
+          );
+          const top = Math.max(
+            0,
+            Math.min(moveEvent.clientY - desktopRect.top - offsetY, Math.max(maxTop, 0))
+          );
+          win.style.left = left + "px";
+          win.style.top = top + "px";
+        }
+
+        function onUp() {
+          document.removeEventListener("mousemove", onMove);
+          document.removeEventListener("mouseup", onUp);
+        }
+
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
+      });
+    });
+
+    dock.querySelectorAll(".dock-app").forEach((button) => {
+      button.addEventListener("click", () => {
+        const windowId = button.getAttribute("data-app");
+        if (windowId) {
+          openWindowById(windowId);
+        }
+      });
+    });
+
+    const explorerList = document.getElementById("explorer-list");
+    if (explorerList) {
+      const sections = [
+        "home",
+        "about",
+        "projects",
+        "backend",
+        "experience",
+        "bug-hunt",
+        "terminal",
+        "dev-os",
+        "hiring",
+        "contact",
+      ];
+      explorerList.innerHTML = sections
+        .map(
+          (id) =>
+            '<button type="button" class="explorer-link" data-target="' +
+            id +
+            '">/' +
+            id +
+            "</button>"
+        )
+        .join("");
+
+      explorerList.querySelectorAll(".explorer-link").forEach((button) => {
+        button.addEventListener("click", () => {
+          const targetId = button.getAttribute("data-target");
+          const target = targetId ? document.getElementById(targetId) : null;
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
+
+    const editorInput = document.getElementById("os-editor-input");
+    const editorRun = document.getElementById("os-editor-run");
+    const editorOutput = document.getElementById("os-editor-output");
+
+    if (editorInput && editorRun && editorOutput) {
+      editorRun.addEventListener("click", () => {
+        try {
+          const logs = [];
+          const mockConsole = {
+            log: (...args) => logs.push(args.join(" ")),
+          };
+          const runner = new Function("console", editorInput.value);
+          runner(mockConsole);
+          editorOutput.textContent = logs.length > 0 ? logs.join("\n") : "Code ran without output.";
+        } catch (error) {
+          editorOutput.textContent =
+            "Runtime error: " + String(error && error.message ? error.message : error);
+        }
+      });
+    }
+
+    const browserFrame = document.getElementById("os-browser-frame");
+    if (browserFrame) {
+      browserFrame.srcdoc = [
+        "<!doctype html><html><head><meta charset='utf-8'><style>",
+        "body{font-family:system-ui;padding:16px;background:#f8fafc;color:#0f172a}",
+        "h1{font-size:20px;margin:0 0 10px}",
+        "a{display:block;margin:6px 0;color:#0f766e;text-decoration:none}",
+        "</style></head><body>",
+        "<h1>Project Browser</h1>",
+        "<a href='#projects'>Open Featured Projects</a>",
+        "<a href='#backend'>Open Backend Showcase</a>",
+        "<a href='https://github.com/ProfessorAuggie' target='_blank' rel='noopener noreferrer'>Open GitHub</a>",
+        "<p>Use the terminal command: open github</p>",
+        "</body></html>",
+      ].join("");
+    }
+
+    const typingTarget = document.getElementById("typing-target");
+    const typingInput = document.getElementById("typing-input");
+    const typingResult = document.getElementById("typing-result");
+
+    if (typingTarget && typingInput && typingResult) {
+      const phrase = "scale systems with clean interfaces";
+      typingTarget.textContent = phrase;
+      typingInput.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        const value = typingInput.value.trim();
+        if (value === phrase) {
+          typingResult.textContent = "Perfect. Accuracy 100%.";
+        } else {
+          typingResult.textContent = "Miss. Try again and match the phrase exactly.";
+        }
+      });
+    }
+
+    const osTerminal = initTerminal(
+      document.getElementById("os-terminal-form"),
+      document.getElementById("os-terminal-input"),
+      document.getElementById("os-terminal-output"),
+      {
+        openApp: openAppByKey,
+      }
+    );
+
+    if (osTerminal) {
+      osTerminal.pushLine("output", "Boot completed. Desktop ready.");
+    }
+
+    const bootMessages = [
+      "Initializing system...",
+      "Loading kernel...",
+      "Mounting file system...",
+      "Starting services...",
+      "Welcome, Developer",
+    ];
+
+    let bootIndex = 0;
+
+    function stepBoot() {
+      if (bootIndex < bootMessages.length) {
+        bootLog.textContent += (bootIndex === 0 ? "" : "\n") + bootMessages[bootIndex];
+        bootIndex += 1;
+        window.setTimeout(stepBoot, 450);
         return;
       }
 
-      pushTerminalLine("error", "Command not found: " + command + ". Type help.");
+      window.setTimeout(() => {
+        bootScreen.classList.add("hidden");
+        openWindowById("os-terminal-window");
+        openWindowById("os-explorer-window");
+      }, 400);
     }
 
-    terminalForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const command = terminalInput.value;
-      terminalInput.value = "";
-      handleCommand(command);
-    });
-
-    printBanner();
+    stepBoot();
   }
+
+  initTerminal(terminalForm, terminalInput, terminalOutput, null);
+  initDeveloperOS();
 
   function deepEqual(left, right) {
     if (Array.isArray(left) && Array.isArray(right)) {
