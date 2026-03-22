@@ -45,4 +45,68 @@ window.PORTFOLIO_DATA = {
       summary: "Built Solidity-based contract modules and explored Web3 engineering practices.",
     },
   ],
+  bugGames: [
+    {
+      id: "sum-two-numbers",
+      title: "Fix Sum Function",
+      prompt: "The function should return the sum of two numbers.",
+      functionName: "add",
+      starterCode: [
+        "function add(a, b) {",
+        "  // Bug: wrong operator",
+        "  return a - b;",
+        "}",
+      ].join("\n"),
+      tests: [
+        { args: [2, 3], expected: 5 },
+        { args: [-1, 4], expected: 3 },
+        { args: [0, 0], expected: 0 },
+      ],
+    },
+    {
+      id: "palindrome-check",
+      title: "Fix Palindrome Checker",
+      prompt:
+        "The function should return true only when the input reads the same forward and backward.",
+      functionName: "isPalindrome",
+      starterCode: [
+        "function isPalindrome(text) {",
+        "  const clean = text.toLowerCase();",
+        '  const reversed = clean.split("").reverse().join("");',
+        "  // Bug: strict mismatch with intended behavior",
+        "  return clean !== reversed;",
+        "}",
+      ].join("\n"),
+      tests: [
+        { args: ["level"], expected: true },
+        { args: ["backend"], expected: false },
+        { args: ["Racecar"], expected: true },
+      ],
+    },
+    {
+      id: "max-value",
+      title: "Fix Max Finder",
+      prompt: "The function should return the largest value in an array.",
+      functionName: "findMax",
+      starterCode: [
+        "function findMax(values) {",
+        "  let current = values[0];",
+        "",
+        "  for (let i = 1; i < values.length; i += 1) {",
+        "    // Bug: picks smaller values",
+        "    if (values[i] < current) {",
+        "      current = values[i];",
+        "    }",
+        "  }",
+        "",
+        "  return current;",
+        "}",
+      ].join("\n"),
+      tests: [
+        { args: [[3, 9, 1, 4]], expected: 9 },
+        { args: [[-3, -9, -1]], expected: -1 },
+        { args: [[7]], expected: 7 },
+      ],
+    },
+  ],
 };
