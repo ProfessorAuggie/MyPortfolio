@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://professauggie.github.io/MyPortfolio/sitemap.xml
