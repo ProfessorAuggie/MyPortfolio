@@ -17,10 +17,10 @@ This project showcases my skills, projects, and professional background in a cle
 
 This portfolio serves as my professional online presence. It highlights:
 
-- 👨‍💻 About Me  
-- 🛠️ Technical Skills  
-- 💼 Featured Projects  
-- 📬 Contact Information  
+- 👨‍💻 About Me
+- 🛠️ Technical Skills
+- 💼 Featured Projects
+- 📬 Contact Information
 
 The project is built as a lightweight, single-page website using a single `index.html` file, making it simple, fast, and easy to maintain.
 
@@ -46,7 +46,8 @@ To run this project locally:
 
 ```bash
 git clone https://github.com/ProfessorAuggie/MyPortfolio.git
-````
+```
+
 ### 2️⃣ Open the project
 
 Simply open the `index.html` file in your web browser.
@@ -57,11 +58,10 @@ No installation or additional dependencies required.
 
 Let’s connect:
 
-* 💼 **LinkedIn:** [https://www.linkedin.com/in/professorauggie/](https://www.linkedin.com/in/professorauggie/)
-* 🌐 **Portfolio:** [https://professor-auggie.vercel.app/](https://professor-auggie.vercel.app/)
-* 🐙 **GitHub:** [https://github.com/ProfessorAuggie](https://github.com/ProfessorAuggie)
+- 💼 **LinkedIn:** [https://www.linkedin.com/in/professorauggie/](https://www.linkedin.com/in/professorauggie/)
+- 🌐 **Portfolio:** [https://professor-auggie.vercel.app/](https://professor-auggie.vercel.app/)
+- 🐙 **GitHub:** [https://github.com/ProfessorAuggie](https://github.com/ProfessorAuggie)
 
 ## ⭐ Support
 
 If you like this project, consider giving it a ⭐ on GitHub!
-

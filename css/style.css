@@ -207,7 +207,8 @@
   scale: var(--tw-scale-x) var(--tw-scale-y);
 }
 .transform {
-  transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,)
+    var(--tw-skew-x,) var(--tw-skew-y,);
 }
 .cursor-grab {
   cursor: grab;
@@ -335,19 +336,29 @@
 }
 .from-transparent {
   --tw-gradient-from: transparent;
-  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  --tw-gradient-stops: var(
+    --tw-gradient-via-stops,
+    var(--tw-gradient-position),
+    var(--tw-gradient-from) var(--tw-gradient-from-position),
+    var(--tw-gradient-to) var(--tw-gradient-to-position)
+  );
 }
 .to-transparent {
   --tw-gradient-to: transparent;
-  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  --tw-gradient-stops: var(
+    --tw-gradient-via-stops,
+    var(--tw-gradient-position),
+    var(--tw-gradient-from) var(--tw-gradient-from-position),
+    var(--tw-gradient-to) var(--tw-gradient-to-position)
+  );
 }
 .bg-clip-text {
   -webkit-background-clip: text;
-          background-clip: text;
+  background-clip: text;
 }
 .object-cover {
   -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .text-center {
   text-align: center;
@@ -377,7 +388,7 @@
   color: #1f8acb;
 }
 .text-\[\#2f8D46\] {
-  color: #2f8D46;
+  color: #2f8d46;
 }
 .text-\[\#ffa116\] {
   color: #ffa116;
@@ -422,22 +433,35 @@
   mix-blend-mode: multiply;
 }
 .shadow-\[0_0_15px_rgba\(245\,158\,11\,0\.5\)\] {
-  --tw-shadow: 0 0 15px var(--tw-shadow-color, rgba(245,158,11,0.5));
-  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  --tw-shadow: 0 0 15px var(--tw-shadow-color, rgba(245, 158, 11, 0.5));
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 .ring-2 {
-  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0
+    calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 .blur-\[100px\] {
   --tw-blur: blur(100px);
-  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,)
+    var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,)
+    var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
 }
 .filter {
-  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,)
+    var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,)
+    var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
 }
 .transition {
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color,
+    fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to,
+    opacity, box-shadow, transform, translate, scale, rotate, filter,
+    backdrop-filter, display, content-visibility, overlay, pointer-events;
   transition-timing-function: var(--tw-ease, ease);
   transition-duration: var(--tw-duration, 0s);
 }
@@ -447,7 +471,9 @@
   transition-duration: var(--tw-duration, 0s);
 }
 .transition-colors {
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color,
+    fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
   transition-timing-function: var(--tw-ease, ease);
   transition-duration: var(--tw-duration, 0s);
 }
@@ -516,35 +542,35 @@
 .group-hover\:border-\[\#0A66C2\]\/30 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #0A66C2 30%, transparent);
+      border-color: color-mix(in oklab, #0a66c2 30%, transparent);
     }
   }
 }
 .group-hover\:border-\[\#00EA64\]\/30 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #00EA64 30%, transparent);
+      border-color: color-mix(in oklab, #00ea64 30%, transparent);
     }
   }
 }
 .group-hover\:border-\[\#2f8D46\]\/30 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #2f8D46 30%, transparent);
+      border-color: color-mix(in oklab, #2f8d46 30%, transparent);
     }
   }
 }
 .group-hover\:border-\[\#5B4638\]\/30 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #5B4638 30%, transparent);
+      border-color: color-mix(in oklab, #5b4638 30%, transparent);
     }
   }
 }
 .group-hover\:border-\[\#8B5CF6\]\/30 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #8B5CF6 30%, transparent);
+      border-color: color-mix(in oklab, #8b5cf6 30%, transparent);
     }
   }
 }
@@ -558,7 +584,7 @@
 .group-hover\:border-\[\#F05A28\]\/30 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #F05A28 30%, transparent);
+      border-color: color-mix(in oklab, #f05a28 30%, transparent);
     }
   }
 }
@@ -572,35 +598,35 @@
 .group-hover\:bg-\[\#0A66C2\]\/20 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #0A66C2 20%, transparent);
+      background-color: color-mix(in oklab, #0a66c2 20%, transparent);
     }
   }
 }
 .group-hover\:bg-\[\#00EA64\]\/20 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #00EA64 20%, transparent);
+      background-color: color-mix(in oklab, #00ea64 20%, transparent);
     }
   }
 }
 .group-hover\:bg-\[\#2f8D46\]\/20 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #2f8D46 20%, transparent);
+      background-color: color-mix(in oklab, #2f8d46 20%, transparent);
     }
   }
 }
 .group-hover\:bg-\[\#5B4638\]\/20 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #5B4638 20%, transparent);
+      background-color: color-mix(in oklab, #5b4638 20%, transparent);
     }
   }
 }
 .group-hover\:bg-\[\#8B5CF6\]\/20 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #8B5CF6 20%, transparent);
+      background-color: color-mix(in oklab, #8b5cf6 20%, transparent);
     }
   }
 }
@@ -614,7 +640,7 @@
 .group-hover\:bg-\[\#F05A28\]\/20 {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #F05A28 20%, transparent);
+      background-color: color-mix(in oklab, #f05a28 20%, transparent);
     }
   }
 }
@@ -628,35 +654,35 @@
 .group-hover\:text-\[\#0A66C2\] {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      color: #0A66C2;
+      color: #0a66c2;
     }
   }
 }
 .group-hover\:text-\[\#00EA64\] {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      color: #00EA64;
+      color: #00ea64;
     }
   }
 }
 .group-hover\:text-\[\#2f8D46\] {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      color: #2f8D46;
+      color: #2f8d46;
     }
   }
 }
 .group-hover\:text-\[\#5B4638\] {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      color: #5B4638;
+      color: #5b4638;
     }
   }
 }
 .group-hover\:text-\[\#8B5CF6\] {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      color: #8B5CF6;
+      color: #8b5cf6;
     }
   }
 }
@@ -670,7 +696,7 @@
 .group-hover\:text-\[\#F05A28\] {
   &:is(:where(.group):hover *) {
     @media (hover: hover) {
-      color: #F05A28;
+      color: #f05a28;
     }
   }
 }
@@ -731,14 +757,24 @@
   &::before {
     content: var(--tw-content);
     --tw-gradient-from: transparent;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    --tw-gradient-stops: var(
+      --tw-gradient-via-stops,
+      var(--tw-gradient-position),
+      var(--tw-gradient-from) var(--tw-gradient-from-position),
+      var(--tw-gradient-to) var(--tw-gradient-to-position)
+    );
   }
 }
 .before\:to-transparent {
   &::before {
     content: var(--tw-content);
     --tw-gradient-to: transparent;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    --tw-gradient-stops: var(
+      --tw-gradient-via-stops,
+      var(--tw-gradient-position),
+      var(--tw-gradient-from) var(--tw-gradient-from-position),
+      var(--tw-gradient-to) var(--tw-gradient-to-position)
+    );
   }
 }
 .empty\:hidden {
@@ -759,35 +795,35 @@
 .hover\:border-\[\#0A66C2\]\/50 {
   &:hover {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #0A66C2 50%, transparent);
+      border-color: color-mix(in oklab, #0a66c2 50%, transparent);
     }
   }
 }
 .hover\:border-\[\#00EA64\]\/50 {
   &:hover {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #00EA64 50%, transparent);
+      border-color: color-mix(in oklab, #00ea64 50%, transparent);
     }
   }
 }
 .hover\:border-\[\#2f8D46\]\/50 {
   &:hover {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #2f8D46 50%, transparent);
+      border-color: color-mix(in oklab, #2f8d46 50%, transparent);
     }
   }
 }
 .hover\:border-\[\#5B4638\]\/50 {
   &:hover {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #5B4638 50%, transparent);
+      border-color: color-mix(in oklab, #5b4638 50%, transparent);
     }
   }
 }
 .hover\:border-\[\#8B5CF6\]\/50 {
   &:hover {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #8B5CF6 50%, transparent);
+      border-color: color-mix(in oklab, #8b5cf6 50%, transparent);
     }
   }
 }
@@ -801,7 +837,7 @@
 .hover\:border-\[\#F05A28\]\/50 {
   &:hover {
     @media (hover: hover) {
-      border-color: color-mix(in oklab, #F05A28 50%, transparent);
+      border-color: color-mix(in oklab, #f05a28 50%, transparent);
     }
   }
 }
@@ -815,35 +851,35 @@
 .hover\:bg-\[\#0A66C2\]\/10 {
   &:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #0A66C2 10%, transparent);
+      background-color: color-mix(in oklab, #0a66c2 10%, transparent);
     }
   }
 }
 .hover\:bg-\[\#00EA64\]\/10 {
   &:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #00EA64 10%, transparent);
+      background-color: color-mix(in oklab, #00ea64 10%, transparent);
     }
   }
 }
 .hover\:bg-\[\#2f8D46\]\/10 {
   &:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #2f8D46 10%, transparent);
+      background-color: color-mix(in oklab, #2f8d46 10%, transparent);
     }
   }
 }
 .hover\:bg-\[\#5B4638\]\/10 {
   &:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #5B4638 10%, transparent);
+      background-color: color-mix(in oklab, #5b4638 10%, transparent);
     }
   }
 }
 .hover\:bg-\[\#8B5CF6\]\/10 {
   &:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #8B5CF6 10%, transparent);
+      background-color: color-mix(in oklab, #8b5cf6 10%, transparent);
     }
   }
 }
@@ -857,7 +893,7 @@
 .hover\:bg-\[\#F05A28\]\/10 {
   &:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, #F05A28 10%, transparent);
+      background-color: color-mix(in oklab, #f05a28 10%, transparent);
     }
   }
 }
@@ -877,8 +913,11 @@
 }
 .focus\:ring-0 {
   &:focus {
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0
+      calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 }
 .focus\:outline-none {
@@ -1147,8 +1186,12 @@
   inherits: false;
 }
 @layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
-    *, ::before, ::after, ::backdrop {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or
+    ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;

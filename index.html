@@ -1,910 +1,2088 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vaibhav Kushwaha | Java & DSA Expert</title>
-  <meta name="description" content="Vaibhav Kushwaha - Backend-focused Java Developer and DSA Specialist. 1000+ DSA problems solved.">
-  <meta property="og:title" content="Vaibhav Kushwaha | Backend Java Developer">
-  <meta property="og:description" content="Java Developer | DSA Specialist | System Design Enthusiast | Competitive Programmer">
-  <meta property="og:image" content="Vaibhav.jpeg">
-  <meta property="og:type" content="website">
-  <meta name="keywords" content="Vaibhav Kushwaha, Java Developer, Backend Developer, DSA Expert, Software Engineer Portfolio">
-  <meta name="author" content="Vaibhav Kushwaha">
-  <link rel="canonical" href="https://professauggie.github.io/MyPortfolio/" />
-  
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Vaibhav Kushwaha",
-    "url": "https://professauggie.github.io/MyPortfolio/",
-    "image": "https://professauggie.github.io/MyPortfolio/assets/images/optimized/Vaibhav.jpeg",
-    "sameAs": [
-      "https://www.linkedin.com/in/professorauggie/",
-      "https://github.com/ProfessorAuggie",
-      "https://leetcode.com/professorauggie/"
-    ],
-    "jobTitle": "Backend Java Developer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "GeeksforGeeks"
-    },
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Chandigarh University"
-    },
-    "knowsAbout": ["Java", "Data Structures", "Algorithms", "System Design", "Backend Development", "Competitive Programming"]
-  }
-  </script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaibhav Kushwaha | Java & DSA Expert</title>
+    <meta
+      name="description"
+      content="Vaibhav Kushwaha - Backend-focused Java Developer and DSA Specialist. 1000+ DSA problems solved."
+    />
+    <meta
+      property="og:title"
+      content="Vaibhav Kushwaha | Backend Java Developer"
+    />
+    <meta
+      property="og:description"
+      content="Java Developer | DSA Specialist | System Design Enthusiast | Competitive Programmer"
+    />
+    <meta property="og:image" content="Vaibhav.jpeg" />
+    <meta property="og:type" content="website" />
+    <meta
+      name="keywords"
+      content="Vaibhav Kushwaha, Java Developer, Backend Developer, DSA Expert, Software Engineer Portfolio"
+    />
+    <meta name="author" content="Vaibhav Kushwaha" />
+    <link rel="canonical" href="https://professauggie.github.io/MyPortfolio/" />
 
-  <!-- Sci-Fi Favicon -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z' fill='none' stroke='%236366f1' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%23a855f7'/%3E%3C/svg%3E" type="image/svg+xml">
-  
-  <!-- Fonts & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Three.js for 3D Galaxy & Chart.js for Analytics -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vaibhav Kushwaha",
+        "url": "https://professauggie.github.io/MyPortfolio/",
+        "image": "https://professauggie.github.io/MyPortfolio/assets/images/optimized/Vaibhav.jpeg",
+        "sameAs": [
+          "https://www.linkedin.com/in/professorauggie/",
+          "https://github.com/ProfessorAuggie",
+          "https://leetcode.com/professorauggie/"
+        ],
+        "jobTitle": "Backend Java Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "GeeksforGeeks"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Chandigarh University"
+        },
+        "knowsAbout": [
+          "Java",
+          "Data Structures",
+          "Algorithms",
+          "System Design",
+          "Backend Development",
+          "Competitive Programming"
+        ]
+      }
+    </script>
 
-  <link rel="stylesheet" href="css/style.css">
-  <script src="data/data.js" defer></script>
-  <script src="js/galaxy.js" type="module" defer></script>
-  <script src="js/chatbot.js" type="module" defer></script>
-  <script src="js/github.js" defer></script>
-  <script src="js/main.js" type="module" defer></script>
-  <style>
-    .recruiter-mode .animate-blob {
-      display: none;
-    }
-    .recruiter-mode #galaxy-container {
+    <!-- Sci-Fi Favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z' fill='none' stroke='%236366f1' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%23a855f7'/%3E%3C/svg%3E"
+      type="image/svg+xml"
+    />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Three.js for 3D Galaxy & Chart.js for Analytics -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+      defer
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="data/data.js" defer></script>
+    <script src="js/galaxy.js" type="module" defer></script>
+    <script src="js/chatbot.js" type="module" defer></script>
+    <script src="js/github.js" defer></script>
+    <script src="js/main.js" type="module" defer></script>
+    <style>
+      .recruiter-mode .animate-blob {
         display: none;
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white recruiter-mode">
+      }
+      .recruiter-mode #galaxy-container {
+        display: none;
+      }
+    </style>
+  </head>
+  <body
+    class="dark:bg-darkbg selection:bg-brand-500 recruiter-mode bg-slate-50 text-slate-800 transition-colors duration-300 selection:text-white dark:text-slate-200"
+  >
+    <!-- 3D Galaxy Background -->
+    <div
+      id="galaxy-container"
+      class="pointer-events-none fixed inset-0 z-[-3] opacity-50"
+    ></div>
 
-  <!-- 3D Galaxy Background -->
-  <div id="galaxy-container" class="fixed inset-0 z-[-3] pointer-events-none opacity-50"></div>
+    <!-- Scroll Progress Bar -->
+    <div
+      id="progressBar"
+      class="bg-brand-500 fixed top-0 left-0 z-[9999] h-1 transition-all duration-150"
+    ></div>
 
-  <!-- Scroll Progress Bar -->
-  <div id="progressBar" class="fixed top-0 left-0 h-1 bg-brand-500 z-[9999] transition-all duration-150"></div>
+    <!-- Dynamic Tech Grid & Blobs -->
+    <div
+      class="tech-grid pointer-events-none fixed inset-0 z-[-2] opacity-40 dark:opacity-60"
+    ></div>
+    <div
+      class="pointer-events-none fixed inset-0 z-[-1] overflow-hidden opacity-20 dark:opacity-10"
+    >
+      <div
+        class="bg-brand-400 animate-blob absolute top-0 left-1/4 h-[30rem] w-[30rem] rounded-full mix-blend-multiply blur-[100px] filter"
+      ></div>
+      <div
+        class="animate-blob animation-delay-2000 absolute top-0 right-1/4 h-[30rem] w-[30rem] rounded-full bg-purple-400 mix-blend-multiply blur-[100px] filter"
+      ></div>
+      <div
+        class="animate-blob animation-delay-4000 absolute -bottom-8 left-1/3 h-[30rem] w-[30rem] rounded-full bg-pink-400 mix-blend-multiply blur-[100px] filter"
+      ></div>
+    </div>
 
-  <!-- Dynamic Tech Grid & Blobs -->
-  <div class="fixed inset-0 z-[-2] tech-grid pointer-events-none opacity-40 dark:opacity-60"></div>
-  <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none opacity-20 dark:opacity-10">
-    <div class="absolute top-0 left-1/4 w-[30rem] h-[30rem] bg-brand-400 rounded-full mix-blend-multiply filter blur-[100px] animate-blob"></div>
-    <div class="absolute top-0 right-1/4 w-[30rem] h-[30rem] bg-purple-400 rounded-full mix-blend-multiply filter blur-[100px] animate-blob animation-delay-2000"></div>
-    <div class="absolute -bottom-8 left-1/3 w-[30rem] h-[30rem] bg-pink-400 rounded-full mix-blend-multiply filter blur-[100px] animate-blob animation-delay-4000"></div>
-  </div>
+    <!-- Header / Nav -->
+    <header
+      class="glass fixed top-0 z-50 w-full transition-all duration-300"
+      role="banner"
+    >
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5"
+      >
+        <a
+          href="#home"
+          aria-label="Home"
+          class="flex shrink-0 items-center gap-2 font-mono text-xl font-bold tracking-tight text-slate-900 transition-transform hover:scale-105 sm:text-2xl dark:text-white"
+        >
+          <i
+            class="fas fa-terminal text-brand-600 dark:text-brand-500 text-lg"
+            aria-hidden="true"
+          ></i>
+          <span class="truncate"
+            ><span class="text-brand-600 dark:text-brand-500">Professor</span>
+            Auggie</span
+          >
+        </a>
 
-  <!-- Header / Nav -->
-  <header class="fixed w-full top-0 z-50 glass transition-all duration-300" role="banner">
-    <div class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
-      <a href="#home" aria-label="Home" class="text-xl sm:text-2xl font-bold tracking-tight hover:scale-105 transition-transform flex items-center gap-2 font-mono text-slate-900 dark:text-white shrink-0">
-        <i class="fas fa-terminal text-brand-600 dark:text-brand-500 text-lg" aria-hidden="true"></i>
-        <span class="truncate"><span class="text-brand-600 dark:text-brand-500">Professor</span> Auggie</span>
-      </a>
-      
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-sm font-mono text-slate-600 dark:text-slate-300" role="navigation" aria-label="Main Navigation">
-        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./about</a>
-        <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./experience</a>
-        <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./projects</a>
-        <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./contact</a>
-        
-        <div class="flex items-center border-l border-slate-300 dark:border-slate-700 pl-6 space-x-4">
+        <!-- Desktop Nav -->
+        <nav
+          class="hidden items-center space-x-6 font-mono text-sm font-medium text-slate-600 md:flex lg:space-x-8 dark:text-slate-300"
+          role="navigation"
+          aria-label="Main Navigation"
+        >
+          <a
+            href="#about"
+            class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            >./about</a
+          >
+          <a
+            href="#experience"
+            class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            >./experience</a
+          >
+          <a
+            href="#projects"
+            class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            >./projects</a
+          >
+          <a
+            href="#contact"
+            class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            >./contact</a
+          >
+
+          <div
+            class="flex items-center space-x-4 border-l border-slate-300 pl-6 dark:border-slate-700"
+          >
             <!-- Recruiter Mode Toggle -->
-            <button id="recruiterToggleBtn" class="text-[10px] font-mono font-bold px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:border-brand-500 transition-colors flex items-center gap-1.5" aria-label="Toggle Recruiter Mode">
-                <i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode
+            <button
+              id="recruiterToggleBtn"
+              class="hover:border-brand-500 flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 font-mono text-[10px] font-bold transition-colors dark:border-slate-600 dark:bg-slate-800"
+              aria-label="Toggle Recruiter Mode"
+            >
+              <i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode
             </button>
 
             <!-- Techie Theme Toggle -->
-            <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden shrink-0" aria-label="Toggle Theme">
-            <div class="absolute inset-0 flex justify-between items-center px-1.5 text-[8px] font-mono font-bold pointer-events-none">
+            <button
+              class="theme-toggle relative inline-flex h-6 w-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-300 bg-slate-200 transition-colors focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+              aria-label="Toggle Theme"
+            >
+              <div
+                class="pointer-events-none absolute inset-0 flex items-center justify-between px-1.5 font-mono text-[8px] font-bold"
+              >
                 <span class="text-slate-500 dark:text-slate-500">01</span>
                 <span class="text-brand-600 dark:text-brand-500">10</span>
-            </div>
-            <span class="toggle-circle absolute left-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-darkbg transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
-                <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
-                <i class="fas fa-moon text-[10px] text-brand-400 hidden dark:block"></i>
-            </span>
+              </div>
+              <span
+                class="toggle-circle dark:bg-darkbg absolute left-0.5 flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-300 dark:translate-x-6"
+              >
+                <i
+                  class="fas fa-sun text-[10px] text-amber-500 dark:hidden"
+                ></i>
+                <i
+                  class="fas fa-moon text-brand-400 hidden text-[10px] dark:block"
+                ></i>
+              </span>
             </button>
-        </div>
-      </nav>
+          </div>
+        </nav>
 
-      <!-- Mobile Menu Button & Toggle -->
-      <div class="md:hidden flex items-center space-x-3">
-        <button class="text-[10px] font-mono font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 transition-colors flex items-center gap-1" aria-label="Toggle Recruiter Mode">
+        <!-- Mobile Menu Button & Toggle -->
+        <div class="flex items-center space-x-3 md:hidden">
+          <button
+            class="flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2 py-1 font-mono text-[10px] font-bold transition-colors dark:border-slate-600 dark:bg-slate-800"
+            aria-label="Toggle Recruiter Mode"
+          >
             <i class="fas fa-user-tie text-brand-500"></i>
-        </button>
-        <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden shrink-0" aria-label="Toggle Theme">
-          <span class="toggle-circle absolute left-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-darkbg transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
-             <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
-             <i class="fas fa-moon text-[8px] text-brand-400 hidden dark:block"></i>
-          </span>
-        </button>
-        <button id="mobileMenuBtn" class="text-xl focus:outline-none text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors shrink-0" aria-label="Open Menu" aria-expanded="false">
-          <i class="fas fa-bars"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Nav -->
-    <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-darkbg absolute w-full border-b border-slate-200 dark:border-slate-800 shadow-xl font-mono text-sm text-slate-700 dark:text-slate-300" role="menu">
-      <div class="flex flex-col px-6 py-4 space-y-4 font-medium text-center">
-        <a href="#home" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./home</a>
-        <a href="#about" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./about</a>
-        <a href="#experience" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./experience</a>
-        <a href="#projects" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./projects</a>
-        <a href="#contact" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./contact</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="w-full max-w-7xl mx-auto px-6">
-    
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex flex-col justify-center pt-24 pb-12">
-      <div class="reveal flex flex-col md:flex-row items-center gap-10 md:gap-16">
-        
-        <!-- Image Container -->
-        <div class="relative flex-shrink-0 group order-first md:order-last mt-10 md:mt-0">
-          <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 to-purple-500 rounded-full blur opacity-40 group-hover:opacity-70 transition duration-1000 animate-pulse-slow"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-brand-500 to-purple-500 rounded-full animate-spin-slow opacity-20"></div>
-          <div class="relative w-44 h-44 md:w-60 md:h-60 rounded-full border border-white dark:border-darkbg overflow-hidden shadow-2xl z-10 bg-slate-200 dark:bg-slate-800 p-1">
-             <img src="assets/images/optimized/Vaibhav.jpeg" alt="Vaibhav Kushwaha" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://ui-avatars.com/api/?name=Vaibhav+Kushwaha&background=6366f1&color=fff&size=256'" />
-          </div>
-        </div>
-
-        <!-- Text Content -->
-        <div class="max-w-3xl flex-grow text-center md:text-left">
-          <p class="text-brand-600 dark:text-brand-400 font-mono text-sm mb-3 tracking-wider uppercase flex items-center justify-center md:justify-start gap-2">
-            <i class="fas fa-circle-notch text-brand-600 dark:text-brand-400 animate-spin shrink-0" aria-hidden="true"></i> <span id="loadingMsg" class="break-words" aria-live="polite">Initializing Environment...</span>
-          </p>
-          <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 tracking-tight text-slate-900 dark:text-white break-words">
-            Hi, I'm <br class="hidden md:block"/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400">Vaibhav Kushwaha</span>
-          </h1>
-          <h2 class="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-2 h-8 font-mono flex items-center justify-center md:justify-start" aria-live="polite">
-            <span class="mr-2 text-brand-600 dark:text-brand-500 shrink-0">></span> <span id="typing" class="text-brand-600 dark:text-brand-500 font-semibold cursor break-words"></span>
-          </h2>
-          <!-- Random Developer Quote Element -->
-          <p id="devQuote" class="text-xs text-brand-500 dark:text-brand-400 font-mono italic mb-6 h-4 flex justify-center md:justify-start"></p>
-
-          <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl leading-relaxed mx-auto md:mx-0">
-            A backend-focused Java Developer who turns caffeine into code and algorithms into scalable systems. Passionate about architecting high-performance applications, organizing tech events, and squashing bugs before they reproduce.
-          </p>
-
-          <!-- Complete Experience One-Liner Box -->
-          <div class="mb-10 max-w-2xl mx-auto md:mx-0 bg-white/50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/50 rounded-xl p-4 md:p-5 backdrop-blur-sm shadow-sm">
-             <div class="flex items-start gap-3">
-               <i class="fas fa-compass text-brand-500 mt-1 shrink-0" aria-hidden="true"></i>
-               <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 font-mono leading-relaxed">
-                 <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">Experience Map //</span> 
-                 Technical Content Writer @ <strong class="text-slate-800 dark:text-slate-200">GeeksforGeeks</strong> • Secretary & Former President @ <strong class="text-slate-800 dark:text-slate-200">C Square Club</strong> • Blockchain Intern @ <strong class="text-slate-800 dark:text-slate-200">Metacrafters</strong> • Campus Lead @ <strong class="text-slate-800 dark:text-slate-200">Coding Ninjas</strong> • Campus Ambassador @ <strong class="text-slate-800 dark:text-slate-200">Agnirva Space</strong>
-               </p>
-             </div>
-          </div>
-
-          <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-            <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" aria-label="Download Resume"
-               class="px-6 py-3 bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white text-sm font-medium rounded-lg shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono">
-               <i class="fas fa-download text-base shrink-0" aria-hidden="true"></i> Download Resume
-            </a>
-             <button onclick="openModal('contactModal')" aria-label="Hire Me"
-               class="px-6 py-3 bg-white dark:bg-slate-800 border border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-slate-700 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono cursor-pointer shadow-sm">
-               <i class="fas fa-paper-plane shrink-0" aria-hidden="true"></i> Hire Me
-            </button>
-            <a href="#projects" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono" aria-label="View Projects">
-              View Projects <i class="fas fa-code-branch shrink-0" aria-hidden="true"></i>
-            </a>
-            <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono" aria-label="GitHub Profile">
-              <i class="fab fa-github text-base shrink-0" aria-hidden="true"></i> GitHub
-            </a>
-          </div>
-
-          <!-- Developer Motto -->
-          <p class="mt-6 text-[11px] text-slate-500 dark:text-slate-500 font-mono text-center md:text-left">
-            /* Good code is like a good joke — it needs no explanation. */
-          </p>
-
-          <!-- Hidden Terminal -->
-          <div class="mt-8 max-w-lg w-full bg-slate-900 rounded-lg p-3 shadow-inner border border-slate-700 hidden md:block mx-auto md:mx-0 text-left" aria-hidden="true">
-             <div class="flex items-center gap-2 mb-2 border-b border-slate-700 pb-2">
-               <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
-               <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
-               <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
-               <span class="text-[10px] text-slate-500 font-mono ml-2">guest@portfolio:~</span>
-             </div>
-             <div class="flex items-center text-sm font-mono">
-               <span class="text-green-400 mr-2">$</span>
-               <input type="text" id="miniTerminal" class="bg-transparent text-slate-200 outline-none w-full placeholder-slate-600 border-none focus:ring-0" placeholder="Type 'help'..." autocomplete="off" aria-label="Terminal Input">
-             </div>
-             <p id="terminalOutput" class="text-xs font-mono text-brand-400 mt-2 min-h-[16px] whitespace-pre-wrap empty:hidden" aria-live="polite"></p>
-          </div>
-
+          </button>
+          <button
+            class="theme-toggle relative inline-flex h-6 w-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-300 bg-slate-200 transition-colors focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+            aria-label="Toggle Theme"
+          >
+            <span
+              class="toggle-circle dark:bg-darkbg absolute left-0.5 flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-300 dark:translate-x-6"
+            >
+              <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
+              <i
+                class="fas fa-moon text-brand-400 hidden text-[8px] dark:block"
+              ></i>
+            </span>
+          </button>
+          <button
+            id="mobileMenuBtn"
+            class="hover:text-brand-600 dark:hover:text-brand-500 shrink-0 text-xl text-slate-700 transition-colors focus:outline-none dark:text-slate-300"
+            aria-label="Open Menu"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- About & Skills Section -->
-    <section id="about" class="py-24">
-      <div class="dynamic-header" data-title="About Me"></div>
-
-      <div class="reveal mb-12 max-w-3xl">
-        <p class="text-slate-600 dark:text-slate-400 text-base md:text-lg leading-relaxed mb-8">
-          I've conquered over 1000+ DSA problems and lived to tell the tale. When I'm not architecting scalable backend systems, I'm organizing tech events to build a vibrant coding community. I firmly believe in clean code, robust architecture, and that most software issues can be solved with a solid logic tree and a rubber duck.
-        </p>
-        <div class="bg-slate-900 rounded-xl p-5 font-mono text-sm text-slate-300 shadow-xl border border-slate-700 md:w-5/6">
-          <div class="flex items-center gap-2 mb-4 border-b border-slate-700/80 pb-3">
-            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            <span class="text-[10px] text-slate-500 ml-2 tracking-wider">vaibhav_bio.sh</span>
-          </div>
-          <div class="space-y-3 mt-2">
-            <p><span class="text-brand-400 font-bold">> whoami</span><br><span class="text-slate-200 mt-1 inline-block">Vaibhav Kushwaha</span></p>
-            <p><span class="text-brand-400 font-bold">> skills</span><br><span class="text-slate-200 mt-1 inline-block">Java | Data Structures | Algorithms | Backend Dev</span></p>
-            <p><span class="text-brand-400 font-bold">> status</span><br><span class="text-slate-200 mt-1 inline-block">Building scalable systems and solving algorithmic puzzles.</span></p>
-          </div>
+      <!-- Mobile Nav -->
+      <div
+        id="mobileMenu"
+        class="dark:bg-darkbg absolute hidden w-full border-b border-slate-200 bg-white font-mono text-sm text-slate-700 shadow-xl md:hidden dark:border-slate-800 dark:text-slate-300"
+        role="menu"
+      >
+        <div class="flex flex-col space-y-4 px-6 py-4 text-center font-medium">
+          <a
+            href="#home"
+            class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            role="menuitem"
+            >./home</a
+          >
+          <a
+            href="#about"
+            class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            role="menuitem"
+            >./about</a
+          >
+          <a
+            href="#experience"
+            class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            role="menuitem"
+            >./experience</a
+          >
+          <a
+            href="#projects"
+            class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            role="menuitem"
+            >./projects</a
+          >
+          <a
+            href="#contact"
+            class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors"
+            role="menuitem"
+            >./contact</a
+          >
         </div>
       </div>
-      
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <!-- Education, Achievements & Fun Facts Column -->
-        <div class="lg:col-span-5 flex flex-col gap-8">
-          <!-- Education Card -->
-          <div class="reveal base-card p-8 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-1 h-full bg-brand-500"></div>
-            <div class="w-10 h-10 bg-brand-50 dark:bg-brand-900/20 rounded-lg flex items-center justify-center mb-6 border border-brand-100 dark:border-brand-800/50">
-              <i class="fas fa-graduation-cap text-lg text-brand-600 dark:text-brand-500"></i>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl px-6">
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="flex min-h-screen flex-col justify-center pt-24 pb-12"
+      >
+        <div
+          class="reveal flex flex-col items-center gap-10 md:flex-row md:gap-16"
+        >
+          <!-- Image Container -->
+          <div
+            class="group relative order-first mt-10 flex-shrink-0 md:order-last md:mt-0"
+          >
+            <div
+              class="from-brand-500 animate-pulse-slow absolute -inset-1 rounded-full bg-gradient-to-r to-purple-500 opacity-40 blur transition duration-1000 group-hover:opacity-70"
+            ></div>
+            <div
+              class="from-brand-500 animate-spin-slow absolute inset-0 rounded-full bg-gradient-to-r to-purple-500 opacity-20"
+            ></div>
+            <div
+              class="dark:border-darkbg relative z-10 h-44 w-44 overflow-hidden rounded-full border border-white bg-slate-200 p-1 shadow-2xl md:h-60 md:w-60 dark:bg-slate-800"
+            >
+              <img
+                src="assets/images/optimized/Vaibhav.jpeg"
+                alt="Vaibhav Kushwaha"
+                class="h-full w-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="
+                  this.src =
+                    'https://ui-avatars.com/api/?name=Vaibhav+Kushwaha&background=6366f1&color=fff&size=256'
+                "
+              />
             </div>
-            <h3 class="text-xl font-bold mb-5 text-slate-900 dark:text-white font-mono">Education</h3>
-            
-            <!-- University -->
-            <div class="border-l-2 border-brand-200 dark:border-brand-800 pl-4 ml-1.5 relative mb-6">
-              <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white dark:bg-darkcard border-2 border-brand-500"></div>
-              <h4 class="text-base font-semibold text-slate-800 dark:text-slate-100 leading-tight">B.E. Computer Science & Engineering</h4>
-              <p class="text-brand-600 dark:text-brand-400 font-medium mt-1 mb-2 text-sm">Chandigarh University, Mohali</p>
-              <div class="flex justify-between items-center">
-                <p class="text-slate-600 dark:text-slate-400 text-xs font-mono">Aug 2022 — Present</p>
-              </div>
-            </div>
+          </div>
 
-            <!-- School (12th & 10th) -->
-            <div class="border-l-2 border-slate-300 dark:border-slate-600 pl-4 ml-1.5 relative">
-              <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white dark:bg-darkcard border-2 border-slate-300 dark:border-slate-600"></div>
-              <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-tight">High School (CISCE)</h4>
-              <p class="text-slate-600 dark:text-slate-400 font-medium mt-1 mb-2 text-xs">B.P.S. Public School, Etah</p>
-              <div class="space-y-1.5">
-                <p class="text-slate-500 dark:text-slate-500 text-xs font-mono flex items-center justify-between">
-                  <span>Class XII</span> <span>Apr 2019 — Jul 2020</span>
+          <!-- Text Content -->
+          <div class="max-w-3xl flex-grow text-center md:text-left">
+            <p
+              class="text-brand-600 dark:text-brand-400 mb-3 flex items-center justify-center gap-2 font-mono text-sm tracking-wider uppercase md:justify-start"
+            >
+              <i
+                class="fas fa-circle-notch text-brand-600 dark:text-brand-400 shrink-0 animate-spin"
+                aria-hidden="true"
+              ></i>
+              <span id="loadingMsg" class="break-words" aria-live="polite"
+                >Initializing Environment...</span
+              >
+            </p>
+            <h1
+              class="mb-4 text-4xl leading-tight font-bold tracking-tight break-words text-slate-900 md:text-6xl dark:text-white"
+            >
+              Hi, I'm <br class="hidden md:block" />
+              <span
+                class="from-brand-600 dark:from-brand-400 bg-gradient-to-r to-purple-600 bg-clip-text text-transparent dark:to-purple-400"
+                >Vaibhav Kushwaha</span
+              >
+            </h1>
+            <h2
+              class="mb-2 flex h-8 items-center justify-center font-mono text-xl font-medium text-slate-700 md:justify-start md:text-2xl dark:text-slate-300"
+              aria-live="polite"
+            >
+              <span class="text-brand-600 dark:text-brand-500 mr-2 shrink-0"
+                >></span
+              >
+              <span
+                id="typing"
+                class="text-brand-600 dark:text-brand-500 cursor font-semibold break-words"
+              ></span>
+            </h2>
+            <!-- Random Developer Quote Element -->
+            <p
+              id="devQuote"
+              class="text-brand-500 dark:text-brand-400 mb-6 flex h-4 justify-center font-mono text-xs italic md:justify-start"
+            ></p>
+
+            <p
+              class="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-slate-600 md:mx-0 md:text-lg dark:text-slate-400"
+            >
+              A backend-focused Java Developer who turns caffeine into code and
+              algorithms into scalable systems. Passionate about architecting
+              high-performance applications, organizing tech events, and
+              squashing bugs before they reproduce.
+            </p>
+
+            <!-- Complete Experience One-Liner Box -->
+            <div
+              class="mx-auto mb-10 max-w-2xl rounded-xl border border-slate-200 bg-white/50 p-4 shadow-sm backdrop-blur-sm md:mx-0 md:p-5 dark:border-slate-700/50 dark:bg-slate-800/30"
+            >
+              <div class="flex items-start gap-3">
+                <i
+                  class="fas fa-compass text-brand-500 mt-1 shrink-0"
+                  aria-hidden="true"
+                ></i>
+                <p
+                  class="font-mono text-xs leading-relaxed text-slate-600 md:text-sm dark:text-slate-400"
+                >
+                  <span
+                    class="mb-1 block font-bold text-slate-800 dark:text-slate-200"
+                    >Experience Map //</span
+                  >
+                  Technical Content Writer @
+                  <strong class="text-slate-800 dark:text-slate-200"
+                    >GeeksforGeeks</strong
+                  >
+                  • Secretary & Former President @
+                  <strong class="text-slate-800 dark:text-slate-200"
+                    >C Square Club</strong
+                  >
+                  • Blockchain Intern @
+                  <strong class="text-slate-800 dark:text-slate-200"
+                    >Metacrafters</strong
+                  >
+                  • Campus Lead @
+                  <strong class="text-slate-800 dark:text-slate-200"
+                    >Coding Ninjas</strong
+                  >
+                  • Campus Ambassador @
+                  <strong class="text-slate-800 dark:text-slate-200"
+                    >Agnirva Space</strong
+                  >
                 </p>
-                <p class="text-slate-500 dark:text-slate-500 text-xs font-mono flex items-center justify-between">
-                  <span>Class X</span> <span>Apr 2017 — May 2018</span>
-                </p>
               </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 md:justify-start">
+              <a
+                href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
+                aria-label="Download Resume"
+                class="bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 flex items-center gap-2 rounded-lg px-6 py-3 font-mono text-sm font-medium text-white shadow-md transition-all hover:-translate-y-0.5"
+              >
+                <i
+                  class="fas fa-download shrink-0 text-base"
+                  aria-hidden="true"
+                ></i>
+                Download Resume
+              </a>
+              <button
+                onclick="openModal('contactModal')"
+                aria-label="Hire Me"
+                class="border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-50 flex cursor-pointer items-center gap-2 rounded-lg border bg-white px-6 py-3 font-mono text-sm font-medium shadow-sm transition-all hover:-translate-y-0.5 dark:bg-slate-800 dark:hover:bg-slate-700"
+              >
+                <i class="fas fa-paper-plane shrink-0" aria-hidden="true"></i>
+                Hire Me
+              </button>
+              <a
+                href="#projects"
+                class="hover:border-brand-600 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 rounded-lg border border-slate-300 bg-white/50 px-6 py-3 font-mono text-sm font-medium text-slate-700 backdrop-blur-sm transition-all hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-800/30 dark:text-slate-200"
+                aria-label="View Projects"
+              >
+                View Projects
+                <i class="fas fa-code-branch shrink-0" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://github.com/ProfessorAuggie"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:border-brand-600 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 rounded-lg border border-slate-300 bg-white/50 px-6 py-3 font-mono text-sm font-medium text-slate-700 backdrop-blur-sm transition-all hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-800/30 dark:text-slate-200"
+                aria-label="GitHub Profile"
+              >
+                <i
+                  class="fab fa-github shrink-0 text-base"
+                  aria-hidden="true"
+                ></i>
+                GitHub
+              </a>
+            </div>
+
+            <!-- Developer Motto -->
+            <p
+              class="mt-6 text-center font-mono text-[11px] text-slate-500 md:text-left dark:text-slate-500"
+            >
+              /* Good code is like a good joke — it needs no explanation. */
+            </p>
+
+            <!-- Hidden Terminal -->
+            <div
+              class="mx-auto mt-8 hidden w-full max-w-lg rounded-lg border border-slate-700 bg-slate-900 p-3 text-left shadow-inner md:mx-0 md:block"
+              aria-hidden="true"
+            >
+              <div
+                class="mb-2 flex items-center gap-2 border-b border-slate-700 pb-2"
+              >
+                <div class="h-2.5 w-2.5 rounded-full bg-red-500"></div>
+                <div class="h-2.5 w-2.5 rounded-full bg-yellow-500"></div>
+                <div class="h-2.5 w-2.5 rounded-full bg-green-500"></div>
+                <span class="ml-2 font-mono text-[10px] text-slate-500"
+                  >guest@portfolio:~</span
+                >
+              </div>
+              <div class="flex items-center font-mono text-sm">
+                <span class="mr-2 text-green-400">$</span>
+                <input
+                  type="text"
+                  id="miniTerminal"
+                  class="w-full border-none bg-transparent text-slate-200 placeholder-slate-600 outline-none focus:ring-0"
+                  placeholder="Type 'help'..."
+                  autocomplete="off"
+                  aria-label="Terminal Input"
+                />
+              </div>
+              <p
+                id="terminalOutput"
+                class="text-brand-400 mt-2 min-h-[16px] font-mono text-xs whitespace-pre-wrap empty:hidden"
+                aria-live="polite"
+              ></p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Achievements Card -->
-          <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 100ms;">
-            <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
-            <div class="w-12 h-12 bg-purple-50 dark:bg-purple-900/20 rounded-xl flex items-center justify-center mb-6 border border-purple-200 dark:border-purple-800">
-              <i class="fas fa-trophy text-2xl text-purple-600 dark:text-purple-400"></i>
-            </div>
-            <h3 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white">Achievements</h3>
-            <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-              <li class="flex items-start gap-3">
-                <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Solved <strong>1000+ Data Structures and Algorithms</strong> problems across competitive programming platforms.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Organized <strong>10+ coding contests</strong> impacting <strong>1000+ students</strong> as a tech event organizer.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Led a <strong>4000+ member</strong> technical community as Secretary of C Square Club.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-chevron-right text-brand-500 mt-1 text-[10px] shrink-0"></i>
-                <span class="break-words">Actively building a strong <strong>coding culture and community</strong> among peers.</span>
-              </li>
-            </ul>
-          </div>
+      <!-- About & Skills Section -->
+      <section id="about" class="py-24">
+        <div class="dynamic-header" data-title="About Me"></div>
 
-          <!-- Hobbies Card -->
-          <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 150ms;">
-            <div class="absolute top-0 left-0 w-1 h-full bg-pink-500"></div>
-            <div class="w-10 h-10 bg-pink-50 dark:bg-pink-900/20 rounded-lg flex items-center justify-center mb-6 border border-pink-100 dark:border-pink-800/50">
-              <i class="fas fa-gamepad text-lg text-pink-600 dark:text-pink-400"></i>
+        <div class="reveal mb-12 max-w-3xl">
+          <p
+            class="mb-8 text-base leading-relaxed text-slate-600 md:text-lg dark:text-slate-400"
+          >
+            I've conquered over 1000+ DSA problems and lived to tell the tale.
+            When I'm not architecting scalable backend systems, I'm organizing
+            tech events to build a vibrant coding community. I firmly believe in
+            clean code, robust architecture, and that most software issues can
+            be solved with a solid logic tree and a rubber duck.
+          </p>
+          <div
+            class="rounded-xl border border-slate-700 bg-slate-900 p-5 font-mono text-sm text-slate-300 shadow-xl md:w-5/6"
+          >
+            <div
+              class="mb-4 flex items-center gap-2 border-b border-slate-700/80 pb-3"
+            >
+              <div class="h-3 w-3 rounded-full bg-red-500"></div>
+              <div class="h-3 w-3 rounded-full bg-yellow-500"></div>
+              <div class="h-3 w-3 rounded-full bg-green-500"></div>
+              <span class="ml-2 text-[10px] tracking-wider text-slate-500"
+                >vaibhav_bio.sh</span
+              >
             </div>
-            <h3 class="text-xl font-bold mb-5 text-slate-900 dark:text-white font-mono">Hobbies & Interests</h3>
-            <div class="grid grid-cols-2 gap-4 text-slate-600 dark:text-slate-300 text-sm font-medium">
-              <div class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
-                <i class="fas fa-chess-knight text-brand-500 text-base w-5 text-center shrink-0"></i>
-                <span class="break-words">Chess</span>
-              </div>
-              <div class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
-                <i class="fas fa-plane-departure text-purple-600 dark:text-purple-400 text-base w-5 text-center shrink-0"></i>
-                <span class="break-words">Traveling</span>
-              </div>
-              <div class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
-                <i class="fas fa-headset text-pink-600 dark:text-pink-400 text-lg w-5 text-center shrink-0"></i>
-                <span class="break-words">Video Games</span>
-              </div>
-              <div class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
-                <i class="fas fa-person-snowboarding text-blue-500 text-base w-5 text-center shrink-0"></i>
-                <span class="break-words">Adventure</span>
-              </div>
+            <div class="mt-2 space-y-3">
+              <p>
+                <span class="text-brand-400 font-bold">> whoami</span
+                ><br /><span class="mt-1 inline-block text-slate-200"
+                  >Vaibhav Kushwaha</span
+                >
+              </p>
+              <p>
+                <span class="text-brand-400 font-bold">> skills</span
+                ><br /><span class="mt-1 inline-block text-slate-200"
+                  >Java | Data Structures | Algorithms | Backend Dev</span
+                >
+              </p>
+              <p>
+                <span class="text-brand-400 font-bold">> status</span
+                ><br /><span class="mt-1 inline-block text-slate-200"
+                  >Building scalable systems and solving algorithmic
+                  puzzles.</span
+                >
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- Skills Card -->
-        <div class="lg:col-span-7 h-max relative">
-          
-          <!-- DSA Journey Section -->
-          <div class="reveal base-card p-8 glow-hover mb-8 relative overflow-hidden" style="transition-delay: 150ms;">
-             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-400 to-red-500"></div>
-             <h3 class="text-xl font-bold mb-6 font-mono border-b border-slate-100 dark:border-slate-700/50 pb-4 text-slate-900 dark:text-white flex items-center gap-2">
-                 <i class="fas fa-route text-orange-500"></i> DSA Journey
-             </h3>
-             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 text-center">
-                 <div class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                     <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-1">Total</p>
-                     <p class="text-xl font-bold text-slate-800 dark:text-slate-200 font-mono count-up" data-target="1045">0</p>
-                 </div>
-                 <div class="bg-emerald-50 dark:bg-emerald-900/10 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800/30 text-emerald-700 dark:text-emerald-400">
-                     <p class="text-[10px] uppercase tracking-wider font-mono font-bold mb-1">Easy</p>
-                     <p class="text-xl font-bold font-mono count-up" data-target="350">0</p>
-                 </div>
-                 <div class="bg-amber-50 dark:bg-amber-900/10 p-3 rounded-lg border border-amber-200 dark:border-amber-800/30 text-amber-700 dark:text-amber-400">
-                     <p class="text-[10px] uppercase tracking-wider font-mono font-bold mb-1">Medium</p>
-                     <p class="text-xl font-bold font-mono count-up" data-target="500">0</p>
-                 </div>
-                 <div class="bg-red-50 dark:bg-red-900/10 p-3 rounded-lg border border-red-200 dark:border-red-800/30 text-red-700 dark:text-red-400">
-                     <p class="text-[10px] uppercase tracking-wider font-mono font-bold mb-1">Hard</p>
-                     <p class="text-xl font-bold font-mono count-up" data-target="195">0</p>
-                 </div>
-             </div>
-             
-             <!-- Progress Bar -->
-             <div class="mb-4">
-                 <div class="flex justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-1.5">
-                     <span>Easy (33%)</span>
-                     <span>Medium (48%)</span>
-                     <span>Hard (19%)</span>
-                 </div>
-                 <div class="w-full h-2 flex rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700">
-                     <div class="bg-emerald-500 h-full" style="width: 33%"></div>
-                     <div class="bg-amber-500 h-full" style="width: 48%"></div>
-                     <div class="bg-red-500 h-full" style="width: 19%"></div>
-                 </div>
-             </div>
+        <div class="grid items-start gap-8 lg:grid-cols-12">
+          <!-- Education, Achievements & Fun Facts Column -->
+          <div class="flex flex-col gap-8 lg:col-span-5">
+            <!-- Education Card -->
+            <div class="reveal base-card relative overflow-hidden p-8">
+              <div class="bg-brand-500 absolute top-0 left-0 h-full w-1"></div>
+              <div
+                class="bg-brand-50 dark:bg-brand-900/20 border-brand-100 dark:border-brand-800/50 mb-6 flex h-10 w-10 items-center justify-center rounded-lg border"
+              >
+                <i
+                  class="fas fa-graduation-cap text-brand-600 dark:text-brand-500 text-lg"
+                ></i>
+              </div>
+              <h3
+                class="mb-5 font-mono text-xl font-bold text-slate-900 dark:text-white"
+              >
+                Education
+              </h3>
 
-             <div class="flex flex-wrap gap-2 mt-4">
-                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Graphs</span>
-                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Dynamic Programming</span>
-                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Trees</span>
-                 <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 font-mono rounded border border-slate-200 dark:border-slate-700">Sliding Window</span>
-             </div>
+              <!-- University -->
+              <div
+                class="border-brand-200 dark:border-brand-800 relative mb-6 ml-1.5 border-l-2 pl-4"
+              >
+                <div
+                  class="dark:bg-darkcard border-brand-500 absolute top-1 -left-[9px] h-4 w-4 rounded-full border-2 bg-white"
+                ></div>
+                <h4
+                  class="text-base leading-tight font-semibold text-slate-800 dark:text-slate-100"
+                >
+                  B.E. Computer Science & Engineering
+                </h4>
+                <p
+                  class="text-brand-600 dark:text-brand-400 mt-1 mb-2 text-sm font-medium"
+                >
+                  Chandigarh University, Mohali
+                </p>
+                <div class="flex items-center justify-between">
+                  <p
+                    class="font-mono text-xs text-slate-600 dark:text-slate-400"
+                  >
+                    Aug 2022 — Present
+                  </p>
+                </div>
+              </div>
+
+              <!-- School (12th & 10th) -->
+              <div
+                class="relative ml-1.5 border-l-2 border-slate-300 pl-4 dark:border-slate-600"
+              >
+                <div
+                  class="dark:bg-darkcard absolute top-1 -left-[9px] h-4 w-4 rounded-full border-2 border-slate-300 bg-white dark:border-slate-600"
+                ></div>
+                <h4
+                  class="text-sm leading-tight font-semibold text-slate-800 dark:text-slate-100"
+                >
+                  High School (CISCE)
+                </h4>
+                <p
+                  class="mt-1 mb-2 text-xs font-medium text-slate-600 dark:text-slate-400"
+                >
+                  B.P.S. Public School, Etah
+                </p>
+                <div class="space-y-1.5">
+                  <p
+                    class="flex items-center justify-between font-mono text-xs text-slate-500 dark:text-slate-500"
+                  >
+                    <span>Class XII</span> <span>Apr 2019 — Jul 2020</span>
+                  </p>
+                  <p
+                    class="flex items-center justify-between font-mono text-xs text-slate-500 dark:text-slate-500"
+                  >
+                    <span>Class X</span> <span>Apr 2017 — May 2018</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Achievements Card -->
+            <div
+              class="reveal base-card glow-hover relative overflow-hidden p-8"
+              style="transition-delay: 100ms"
+            >
+              <div class="absolute top-0 left-0 h-full w-1 bg-purple-500"></div>
+              <div
+                class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-purple-200 bg-purple-50 dark:border-purple-800 dark:bg-purple-900/20"
+              >
+                <i
+                  class="fas fa-trophy text-2xl text-purple-600 dark:text-purple-400"
+                ></i>
+              </div>
+              <h3
+                class="mb-4 text-2xl font-bold text-slate-900 dark:text-white"
+              >
+                Achievements
+              </h3>
+              <ul
+                class="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+              >
+                <li class="flex items-start gap-3">
+                  <i
+                    class="fas fa-chevron-right text-brand-500 mt-1 shrink-0 text-[10px]"
+                  ></i>
+                  <span class="break-words"
+                    >Solved
+                    <strong>1000+ Data Structures and Algorithms</strong>
+                    problems across competitive programming platforms.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    class="fas fa-chevron-right text-brand-500 mt-1 shrink-0 text-[10px]"
+                  ></i>
+                  <span class="break-words"
+                    >Organized <strong>10+ coding contests</strong> impacting
+                    <strong>1000+ students</strong> as a tech event
+                    organizer.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    class="fas fa-chevron-right text-brand-500 mt-1 shrink-0 text-[10px]"
+                  ></i>
+                  <span class="break-words"
+                    >Led a <strong>4000+ member</strong> technical community as
+                    Secretary of C Square Club.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    class="fas fa-chevron-right text-brand-500 mt-1 shrink-0 text-[10px]"
+                  ></i>
+                  <span class="break-words"
+                    >Actively building a strong
+                    <strong>coding culture and community</strong> among
+                    peers.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Hobbies Card -->
+            <div
+              class="reveal base-card glow-hover relative overflow-hidden p-8"
+              style="transition-delay: 150ms"
+            >
+              <div class="absolute top-0 left-0 h-full w-1 bg-pink-500"></div>
+              <div
+                class="mb-6 flex h-10 w-10 items-center justify-center rounded-lg border border-pink-100 bg-pink-50 dark:border-pink-800/50 dark:bg-pink-900/20"
+              >
+                <i
+                  class="fas fa-gamepad text-lg text-pink-600 dark:text-pink-400"
+                ></i>
+              </div>
+              <h3
+                class="mb-5 font-mono text-xl font-bold text-slate-900 dark:text-white"
+              >
+                Hobbies & Interests
+              </h3>
+              <div
+                class="grid grid-cols-2 gap-4 text-sm font-medium text-slate-600 dark:text-slate-300"
+              >
+                <div
+                  class="flex items-center gap-3 rounded-lg border border-transparent p-2.5 transition-colors hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-800/50"
+                >
+                  <i
+                    class="fas fa-chess-knight text-brand-500 w-5 shrink-0 text-center text-base"
+                  ></i>
+                  <span class="break-words">Chess</span>
+                </div>
+                <div
+                  class="flex items-center gap-3 rounded-lg border border-transparent p-2.5 transition-colors hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-800/50"
+                >
+                  <i
+                    class="fas fa-plane-departure w-5 shrink-0 text-center text-base text-purple-600 dark:text-purple-400"
+                  ></i>
+                  <span class="break-words">Traveling</span>
+                </div>
+                <div
+                  class="flex items-center gap-3 rounded-lg border border-transparent p-2.5 transition-colors hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-800/50"
+                >
+                  <i
+                    class="fas fa-headset w-5 shrink-0 text-center text-lg text-pink-600 dark:text-pink-400"
+                  ></i>
+                  <span class="break-words">Video Games</span>
+                </div>
+                <div
+                  class="flex items-center gap-3 rounded-lg border border-transparent p-2.5 transition-colors hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-800/50"
+                >
+                  <i
+                    class="fas fa-person-snowboarding w-5 shrink-0 text-center text-base text-blue-500"
+                  ></i>
+                  <span class="break-words">Adventure</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 200ms;">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500"></div>
-            
-            <!-- 3D Tech Galaxy Section -->
-            <div class="mb-10 pb-8 border-b border-slate-100 dark:border-slate-700/50">
-               <div class="flex items-center justify-between mb-4">
-                   <div>
-                      <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-white flex items-center gap-2">
-                         <i class="fas fa-globe-asia text-brand-500"></i> Tech Galaxy
-                      </h3>
-                      <p class="text-slate-500 dark:text-slate-400 text-xs font-mono mt-1">My technology universe. Click a node to inspect.</p>
-                   </div>
-               </div>
-               
-               <!-- 3D Canvas Container -->
-               <div id="galaxy-container" class="w-full h-[300px] md:h-[400px] bg-slate-900 rounded-xl border border-slate-700/50 overflow-hidden relative cursor-grab active:cursor-grabbing shadow-inner">
+          <!-- Skills Card -->
+          <div class="relative h-max lg:col-span-7">
+            <!-- DSA Journey Section -->
+            <div
+              class="reveal base-card glow-hover relative mb-8 overflow-hidden p-8"
+              style="transition-delay: 150ms"
+            >
+              <div
+                class="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-orange-400 to-red-500"
+              ></div>
+              <h3
+                class="mb-6 flex items-center gap-2 border-b border-slate-100 pb-4 font-mono text-xl font-bold text-slate-900 dark:border-slate-700/50 dark:text-white"
+              >
+                <i class="fas fa-route text-orange-500"></i> DSA Journey
+              </h3>
+              <div
+                class="mb-6 grid grid-cols-2 gap-4 text-center md:grid-cols-4"
+              >
+                <div
+                  class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-900/50"
+                >
+                  <p
+                    class="mb-1 font-mono text-[10px] font-bold tracking-wider text-slate-500 uppercase"
+                  >
+                    Total
+                  </p>
+                  <p
+                    class="count-up font-mono text-xl font-bold text-slate-800 dark:text-slate-200"
+                    data-target="1045"
+                  >
+                    0
+                  </p>
+                </div>
+                <div
+                  class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-emerald-700 dark:border-emerald-800/30 dark:bg-emerald-900/10 dark:text-emerald-400"
+                >
+                  <p
+                    class="mb-1 font-mono text-[10px] font-bold tracking-wider uppercase"
+                  >
+                    Easy
+                  </p>
+                  <p
+                    class="count-up font-mono text-xl font-bold"
+                    data-target="350"
+                  >
+                    0
+                  </p>
+                </div>
+                <div
+                  class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-700 dark:border-amber-800/30 dark:bg-amber-900/10 dark:text-amber-400"
+                >
+                  <p
+                    class="mb-1 font-mono text-[10px] font-bold tracking-wider uppercase"
+                  >
+                    Medium
+                  </p>
+                  <p
+                    class="count-up font-mono text-xl font-bold"
+                    data-target="500"
+                  >
+                    0
+                  </p>
+                </div>
+                <div
+                  class="rounded-lg border border-red-200 bg-red-50 p-3 text-red-700 dark:border-red-800/30 dark:bg-red-900/10 dark:text-red-400"
+                >
+                  <p
+                    class="mb-1 font-mono text-[10px] font-bold tracking-wider uppercase"
+                  >
+                    Hard
+                  </p>
+                  <p
+                    class="count-up font-mono text-xl font-bold"
+                    data-target="195"
+                  >
+                    0
+                  </p>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="mb-4">
+                <div
+                  class="mb-1.5 flex justify-between font-mono text-xs text-slate-500 dark:text-slate-400"
+                >
+                  <span>Easy (33%)</span>
+                  <span>Medium (48%)</span>
+                  <span>Hard (19%)</span>
+                </div>
+                <div
+                  class="flex h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+                >
+                  <div class="h-full bg-emerald-500" style="width: 33%"></div>
+                  <div class="h-full bg-amber-500" style="width: 48%"></div>
+                  <div class="h-full bg-red-500" style="width: 19%"></div>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span
+                  class="rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                  >Graphs</span
+                >
+                <span
+                  class="rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                  >Dynamic Programming</span
+                >
+                <span
+                  class="rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                  >Trees</span
+                >
+                <span
+                  class="rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                  >Sliding Window</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="reveal base-card glow-hover relative overflow-hidden p-8"
+              style="transition-delay: 200ms"
+            >
+              <div
+                class="from-brand-500 absolute top-0 left-0 h-1 w-full bg-gradient-to-r to-purple-500"
+              ></div>
+
+              <!-- 3D Tech Galaxy Section -->
+              <div
+                class="mb-10 border-b border-slate-100 pb-8 dark:border-slate-700/50"
+              >
+                <div class="mb-4 flex items-center justify-between">
+                  <div>
+                    <h3
+                      class="flex items-center gap-2 font-mono text-xl font-bold text-slate-900 dark:text-white"
+                    >
+                      <i class="fas fa-globe-asia text-brand-500"></i> Tech
+                      Galaxy
+                    </h3>
+                    <p
+                      class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400"
+                    >
+                      My technology universe. Click a node to inspect.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 3D Canvas Container -->
+                <div
+                  id="galaxy-container"
+                  class="relative h-[300px] w-full cursor-grab overflow-hidden rounded-xl border border-slate-700/50 bg-slate-900 shadow-inner active:cursor-grabbing md:h-[400px]"
+                >
                   <!-- 3D Tooltip (Hover) -->
-                  <div id="galaxy3DTooltip" class="absolute z-10 px-3 py-1.5 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-mono font-bold text-xs rounded border border-brand-500 shadow-lg pointer-events-none opacity-0 transition-opacity duration-200 transform -translate-x-1/2 -translate-y-full mt-[-10px]"></div>
-               </div>
-            </div>
+                  <div
+                    id="galaxy3DTooltip"
+                    class="text-brand-600 dark:text-brand-400 border-brand-500 pointer-events-none absolute z-10 mt-[-10px] -translate-x-1/2 -translate-y-full transform rounded border bg-white px-3 py-1.5 font-mono text-xs font-bold opacity-0 shadow-lg transition-opacity duration-200 dark:bg-slate-800"
+                  ></div>
+                </div>
+              </div>
 
-            <h3 class="text-xl font-bold mb-6 font-mono border-b border-slate-100 dark:border-slate-700/50 pb-4 text-slate-900 dark:text-white flex items-center gap-2"><i class="fas fa-microchip text-slate-500"></i> Technical Architecture</h3>
-            
-            <div id="dynamic-skills-container" class="space-y-8">
-              <!-- Dynamic Skills Inserted Here -->
+              <h3
+                class="mb-6 flex items-center gap-2 border-b border-slate-100 pb-4 font-mono text-xl font-bold text-slate-900 dark:border-slate-700/50 dark:text-white"
+              >
+                <i class="fas fa-microchip text-slate-500"></i> Technical
+                Architecture
+              </h3>
+
+              <div id="dynamic-skills-container" class="space-y-8">
+                <!-- Dynamic Skills Inserted Here -->
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Things I'm Currently Nerding Out About -->
-    <section id="building" class="py-24">
-       <div class="dynamic-header" data-title="Things I'm Currently Nerding Out About"></div>
-       <div id="dynamic-building-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          <!-- Dynamic Content Inserted Here -->
-       </div>
-    </section>
-
-    <!-- Professional Experience Section -->
-    <section id="experience" class="py-24">
-      <div class="dynamic-header" data-title="Experience & Leadership"></div>
-
-      <!-- Internships Subheading -->
-      <div class="reveal mb-10 mt-8 text-left md:text-center">
-        <h3 class="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-100 font-mono inline-flex items-center justify-start md:justify-center flex-wrap gap-2 border-b-2 border-brand-500 pb-2 break-words whitespace-normal">
-          <i class="fas fa-briefcase text-brand-500 shrink-0"></i> <span>Internships & Experience</span>
-        </h3>
-      </div>
-
-      <div class="relative max-w-4xl mx-auto mt-10">
-        <!-- Vertical Line for Internships -->
-        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2 hidden md:block lg:block"></div>
-        <div id="dynamic-internships-container">
-           <!-- Dynamic Internships Inserted Here -->
-        </div>
-      </div>
-
-      <!-- Leadership Subheading -->
-      <div class="reveal mb-10 mt-24 text-left md:text-center">
-        <h3 class="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-100 font-mono inline-flex items-center justify-start md:justify-center flex-wrap gap-2 border-b-2 border-purple-500 pb-2 break-words whitespace-normal">
-          <i class="fas fa-users text-purple-500 shrink-0"></i> <span>Leadership Roles</span>
-        </h3>
-      </div>
-
-      <div class="relative max-w-4xl mx-auto mt-10">
-        <!-- Vertical Line for Leadership -->
-        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform md:-translate-x-1/2 hidden md:block lg:block"></div>
-        <div id="dynamic-leadership-container">
-           <!-- Dynamic Leadership Inserted Here -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-24">
-      <div class="dynamic-header" data-title="Featured Projects"></div>
-
-      <div class="grid md:grid-cols-1 max-w-4xl mx-auto gap-8" id="dynamic-projects-container">
-        <!-- Dynamic Projects Inserted Here -->
-      </div>
-    </section>
-
-    <!-- Coding Activity Heatmaps Section -->
-    <section id="coding-heatmaps" class="py-24 border-t border-slate-200 dark:border-slate-800">
-       <div class="dynamic-header" data-title="Coding Activity Heatmaps" data-subtitle="My daily contributions and problem-solving streaks across platforms." data-live="true"></div>
-       <div id="dynamic-heatmaps-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto">
-           <!-- Dynamic Content Inserted Here -->
-       </div>
-    </section>
-
-    <!-- GitHub Activity & Open Source Section -->
-    <section id="github-activity" class="py-24 border-t border-slate-200 dark:border-slate-800">
-      <div class="dynamic-header" data-title="GitHub Activity" data-subtitle="My open-source contributions and repository activity." data-live="true"></div>
-
-      <div class="max-w-7xl mx-auto">
-        <!-- Stats Widgets Grid -->
-        <div id="github-stats-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <!-- Things I'm Currently Nerding Out About -->
+      <section id="building" class="py-24">
+        <div
+          class="dynamic-header"
+          data-title="Things I'm Currently Nerding Out About"
+        ></div>
+        <div
+          id="dynamic-building-container"
+          class="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
+        >
           <!-- Dynamic Content Inserted Here -->
         </div>
+      </section>
 
-        <!-- Full Width Widget -->
-        <div class="grid grid-cols-1 gap-6">
+      <!-- Professional Experience Section -->
+      <section id="experience" class="py-24">
+        <div class="dynamic-header" data-title="Experience & Leadership"></div>
+
+        <!-- Internships Subheading -->
+        <div class="reveal mt-8 mb-10 text-left md:text-center">
+          <h3
+            class="border-brand-500 inline-flex flex-wrap items-center justify-start gap-2 border-b-2 pb-2 font-mono text-xl font-bold break-words whitespace-normal text-slate-800 md:justify-center md:text-2xl dark:text-slate-100"
+          >
+            <i class="fas fa-briefcase text-brand-500 shrink-0"></i>
+            <span>Internships & Experience</span>
+          </h3>
+        </div>
+
+        <div class="relative mx-auto mt-10 max-w-4xl">
+          <!-- Vertical Line for Internships -->
+          <div
+            class="absolute top-0 bottom-0 left-4 hidden w-px transform bg-slate-200 md:left-1/2 md:block md:-translate-x-1/2 lg:block dark:bg-slate-800"
+          ></div>
+          <div id="dynamic-internships-container">
+            <!-- Dynamic Internships Inserted Here -->
+          </div>
+        </div>
+
+        <!-- Leadership Subheading -->
+        <div class="reveal mt-24 mb-10 text-left md:text-center">
+          <h3
+            class="inline-flex flex-wrap items-center justify-start gap-2 border-b-2 border-purple-500 pb-2 font-mono text-xl font-bold break-words whitespace-normal text-slate-800 md:justify-center md:text-2xl dark:text-slate-100"
+          >
+            <i class="fas fa-users shrink-0 text-purple-500"></i>
+            <span>Leadership Roles</span>
+          </h3>
+        </div>
+
+        <div class="relative mx-auto mt-10 max-w-4xl">
+          <!-- Vertical Line for Leadership -->
+          <div
+            class="absolute top-0 bottom-0 left-4 hidden w-px transform bg-slate-200 md:left-1/2 md:block md:-translate-x-1/2 lg:block dark:bg-slate-800"
+          ></div>
+          <div id="dynamic-leadership-container">
+            <!-- Dynamic Leadership Inserted Here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="py-24">
+        <div class="dynamic-header" data-title="Featured Projects"></div>
+
+        <div
+          class="mx-auto grid max-w-4xl gap-8 md:grid-cols-1"
+          id="dynamic-projects-container"
+        >
+          <!-- Dynamic Projects Inserted Here -->
+        </div>
+      </section>
+
+      <!-- Coding Activity Heatmaps Section -->
+      <section
+        id="coding-heatmaps"
+        class="border-t border-slate-200 py-24 dark:border-slate-800"
+      >
+        <div
+          class="dynamic-header"
+          data-title="Coding Activity Heatmaps"
+          data-subtitle="My daily contributions and problem-solving streaks across platforms."
+          data-live="true"
+        ></div>
+        <div
+          id="dynamic-heatmaps-container"
+          class="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2"
+        >
+          <!-- Dynamic Content Inserted Here -->
+        </div>
+      </section>
+
+      <!-- GitHub Activity & Open Source Section -->
+      <section
+        id="github-activity"
+        class="border-t border-slate-200 py-24 dark:border-slate-800"
+      >
+        <div
+          class="dynamic-header"
+          data-title="GitHub Activity"
+          data-subtitle="My open-source contributions and repository activity."
+          data-live="true"
+        ></div>
+
+        <div class="mx-auto max-w-7xl">
+          <!-- Stats Widgets Grid -->
+          <div
+            id="github-stats-container"
+            class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2"
+          >
+            <!-- Dynamic Content Inserted Here -->
+          </div>
+
+          <!-- Full Width Widget -->
+          <div class="grid grid-cols-1 gap-6">
             <!-- GitHub Activity Graph -->
-            <div class="reveal base-card p-5 glow-hover flex flex-col h-full relative overflow-hidden">
-                <div class="flex justify-between items-center mb-4">
+            <div
+              class="reveal base-card glow-hover relative flex h-full flex-col overflow-hidden p-5"
+            >
+              <div class="mb-4 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <i class="fas fa-chart-line text-lg text-brand-500"></i>
-                    <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Activity Graph</h4>
+                  <i class="fas fa-chart-line text-brand-500 text-lg"></i>
+                  <h4
+                    class="font-mono text-sm font-bold text-slate-900 dark:text-white"
+                  >
+                    Activity Graph
+                  </h4>
                 </div>
-                <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:text-brand-500 transition-colors">View Profile <i class="fas fa-external-link-alt ml-1"></i></a>
-                </div>
-                <div class="flex-grow flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 dark:border-slate-700/50 overflow-x-auto">
-                <img id="githubActivityGraph" data-src="https://github-readme-activity-graph.vercel.app/graph?username=ProfessorAuggie" alt="GitHub Activity Graph" class="lazy-heatmap max-w-full h-auto opacity-0 transition-opacity duration-500 min-w-[600px]">
-                </div>
+                <a
+                  href="https://github.com/ProfessorAuggie"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-brand-500 rounded border border-slate-200 bg-slate-100 px-2 py-1 text-[10px] text-slate-600 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  >View Profile <i class="fas fa-external-link-alt ml-1"></i
+                ></a>
+              </div>
+              <div
+                class="flex flex-grow items-center justify-center overflow-x-auto rounded-lg border border-slate-100 bg-white p-2 dark:border-slate-700/50"
+              >
+                <img
+                  id="githubActivityGraph"
+                  data-src="https://github-readme-activity-graph.vercel.app/graph?username=ProfessorAuggie"
+                  alt="GitHub Activity Graph"
+                  class="lazy-heatmap h-auto max-w-full min-w-[600px] opacity-0 transition-opacity duration-500"
+                />
+              </div>
             </div>
+          </div>
         </div>
+      </section>
 
-      </div>
-    </section>
+      <!-- Interactive GitHub Analytics Section -->
+      <section id="github-analytics" class="py-24">
+        <div
+          class="dynamic-header"
+          data-title="GitHub Analytics"
+          data-subtitle="Visualization of my repository stats and languages."
+        ></div>
+        <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
+          <div class="reveal base-card p-6">
+            <h3
+              class="mb-4 font-mono text-sm font-bold text-slate-900 dark:text-white"
+            >
+              <i class="fas fa-code-branch text-brand-500 mr-2"></i> Languages
+              Used
+            </h3>
+            <div class="relative flex h-64 w-full items-center justify-center">
+              <canvas id="language-chart"></canvas>
+            </div>
+          </div>
+          <div class="reveal base-card p-6">
+            <h3
+              class="mb-4 font-mono text-sm font-bold text-slate-900 dark:text-white"
+            >
+              <i class="fas fa-chart-bar mr-2 text-purple-500"></i> Commits
+              (Past 6 Months)
+            </h3>
+            <div class="relative flex h-64 w-full items-center justify-center">
+              <canvas id="commit-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- Interactive GitHub Analytics Section -->
-    <section id="github-analytics" class="py-24">
-       <div class="dynamic-header" data-title="GitHub Analytics" data-subtitle="Visualization of my repository stats and languages."></div>
-       <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
-           <div class="reveal base-card p-6">
-               <h3 class="font-bold text-slate-900 dark:text-white font-mono mb-4 text-sm"><i class="fas fa-code-branch text-brand-500 mr-2"></i> Languages Used</h3>
-               <div class="relative h-64 w-full flex items-center justify-center">
-                   <canvas id="language-chart"></canvas>
-               </div>
-           </div>
-           <div class="reveal base-card p-6">
-               <h3 class="font-bold text-slate-900 dark:text-white font-mono mb-4 text-sm"><i class="fas fa-chart-bar text-purple-500 mr-2"></i> Commits (Past 6 Months)</h3>
-               <div class="relative h-64 w-full flex items-center justify-center">
-                   <canvas id="commit-chart"></canvas>
-               </div>
-           </div>
-       </div>
-    </section>
+      <!-- Bug Hunt Mini Game -->
+      <section id="bug-hunt" class="py-24">
+        <div
+          class="dynamic-header"
+          data-title="Bug Hunt Mini-Game"
+          data-subtitle="Can you fix the code? Edit the text below."
+        ></div>
+        <div class="reveal base-card mx-auto max-w-3xl p-6 lg:p-8">
+          <div class="mb-4 flex items-center gap-3">
+            <i class="fas fa-bug text-xl text-red-500"></i>
+            <h3
+              class="font-mono text-lg font-bold text-slate-900 dark:text-white"
+            >
+              Challenge: Fix the Addition
+            </h3>
+            <span
+              class="ml-auto rounded bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-500 dark:bg-slate-800"
+              >JavaScript</span
+            >
+          </div>
+          <p class="mb-4 text-sm text-slate-600 dark:text-slate-400">
+            This function is supposed to return the sum of two numbers, but it
+            has a bug. Find it and fix it!
+          </p>
 
-    <!-- Bug Hunt Mini Game -->
-    <section id="bug-hunt" class="py-24">
-       <div class="dynamic-header" data-title="Bug Hunt Mini-Game" data-subtitle="Can you fix the code? Edit the text below."></div>
-       <div class="max-w-3xl mx-auto reveal base-card p-6 lg:p-8">
-           <div class="flex items-center gap-3 mb-4">
-               <i class="fas fa-bug text-red-500 text-xl"></i>
-               <h3 class="font-bold text-slate-900 dark:text-white font-mono text-lg">Challenge: Fix the Addition</h3>
-               <span class="ml-auto text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-1 rounded">JavaScript</span>
-           </div>
-           <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This function is supposed to return the sum of two numbers, but it has a bug. Find it and fix it!</p>
-           
-           <div class="relative rounded-lg overflow-hidden border border-slate-700/50 bg-[#0d1117] mb-4">
-               <div class="flex items-center gap-1.5 px-4 py-2 bg-slate-900/50 border-b border-slate-700/50">
-                   <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div><div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div><div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
-                   <span class="text-[10px] font-mono text-slate-500 ml-2">math.js</span>
-               </div>
-               <textarea id="bugCode" spellcheck="false" class="w-full h-32 bg-transparent text-green-400 font-mono text-sm p-4 outline-none resize-none">function add(a, b) {
+          <div
+            class="relative mb-4 overflow-hidden rounded-lg border border-slate-700/50 bg-[#0d1117]"
+          >
+            <div
+              class="flex items-center gap-1.5 border-b border-slate-700/50 bg-slate-900/50 px-4 py-2"
+            >
+              <div class="h-2.5 w-2.5 rounded-full bg-red-500"></div>
+              <div class="h-2.5 w-2.5 rounded-full bg-yellow-500"></div>
+              <div class="h-2.5 w-2.5 rounded-full bg-green-500"></div>
+              <span class="ml-2 font-mono text-[10px] text-slate-500"
+                >math.js</span
+              >
+            </div>
+            <textarea
+              id="bugCode"
+              spellcheck="false"
+              class="h-32 w-full resize-none bg-transparent p-4 font-mono text-sm text-green-400 outline-none"
+            >
+function add(a, b) {
     // There is a bug here!
     return a - b;
-}</textarea>
-           </div>
-           <div class="flex items-center justify-between">
-               <button onclick="checkBugHunt()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-sm font-mono font-bold rounded-lg transition-colors flex items-center gap-2">
-                   Run Tests <i class="fas fa-play text-xs"></i>
-               </button>
-               <div id="bugHuntResult" class="text-sm font-mono font-bold hidden"></div>
-           </div>
-       </div>
-    </section>
-
-    <!-- AI Recruiter Chatbot Section -->
-    <section id="ai-recruiter" class="py-12 pb-24">
-        <div class="dynamic-header" data-title="AI Recruiter Assistant" data-subtitle="Ask the AI about my skills, projects, and experience."></div>
-        <div class="max-w-2xl mx-auto base-card overflow-hidden flex flex-col h-[500px]">
-            <div class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 p-4 flex items-center gap-3 shrink-0">
-                <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center text-white shrink-0 shadow-md">
-                    <i class="fas fa-robot text-lg"></i>
-                </div>
-                <div>
-                    <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Portfolio Assistant AI</h4>
-                    <p class="text-[10px] text-green-500 font-mono flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 block"></span> Online</p>
-                </div>
-            </div>
-            <div id="chatMessages" class="flex-grow p-6 overflow-y-auto bg-slate-50 dark:bg-[#0f172a]/50 flex flex-col gap-4">
-                <div class="flex items-end gap-2">
-                    <div class="w-6 h-6 rounded-full bg-brand-500 flex items-center justify-center text-white text-[10px] shrink-0"><i class="fas fa-robot"></i></div>
-                    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-2xl rounded-bl-sm shadow-sm max-w-[80%]">
-                        <p class="text-sm text-slate-700 dark:text-slate-300 font-mono">Hi! I'm the AI assistant for Vaibhav's portfolio. Ask me about his <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='skills'; handleChat();">skills</span>, <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='experience'; handleChat();">experience</span>, or <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='projects'; handleChat();">projects</span>.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="p-4 bg-white dark:bg-darkcard border-t border-slate-200 dark:border-slate-700 shrink-0 flex gap-2">
-                <input type="text" id="chatInput" class="flex-grow bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full px-4 py-2 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 transition-colors" placeholder="Type a message..." onkeypress="if(event.key === 'Enter') handleChat()">
-                <button onclick="handleChat()" class="w-10 h-10 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center transition-colors shrink-0 shadow-md">
-                    <i class="fas fa-paper-plane text-xs translate-x-[-1px] translate-y-[1px]"></i>
-                </button>
-            </div>
+}</textarea
+            >
+          </div>
+          <div class="flex items-center justify-between">
+            <button
+              onclick="checkBugHunt()"
+              class="bg-brand-600 hover:bg-brand-500 flex items-center gap-2 rounded-lg px-6 py-2.5 font-mono text-sm font-bold text-white transition-colors"
+            >
+              Run Tests <i class="fas fa-play text-xs"></i>
+            </button>
+            <div
+              id="bugHuntResult"
+              class="hidden font-mono text-sm font-bold"
+            ></div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Contact & Profiles Section -->
-    <section id="contact" class="py-24 pb-32 border-t border-slate-200 dark:border-slate-800">
-      <div class="reveal bg-white dark:bg-darkcard rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700/50">
-        <!-- Decorative tech elements -->
-        <div class="absolute top-0 right-0 w-full h-full tech-grid opacity-30 dark:opacity-10 pointer-events-none"></div>
-        <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-500 opacity-10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-500 to-transparent opacity-50"></div>
-        
-        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start gap-12">
-          
-          <div class="text-slate-900 dark:text-slate-100 md:w-5/12">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4 font-mono tracking-tight dark:text-white break-words whitespace-normal">&lt;Let's Connect /&gt;</h2>
-            <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed font-mono text-sm break-words">
-              Open for discussions on system architecture, software roles, or new projects. Initiate a connection protocol below.
-            </p>
-            
-            <div class="space-y-4 relative z-20">
-              
-              <!-- Simple Contact Box -->
-              <div class="bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/50 rounded-2xl p-6 md:p-8 text-center shadow-sm relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500"></div>
-                <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 border border-brand-200 dark:border-brand-800/50 shadow-sm">
-                  👋
-                </div>
-                <h4 class="text-xl font-bold text-slate-900 dark:text-white font-mono mb-2">Drop a Quick Hi!</h4>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">Whether you have a question, a project idea, or just want to connect, my inbox is open.</p>
-                
-                <div class="flex flex-col gap-3 relative">
-                  <button onclick="openModal('contactModal')" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group">
-                    <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Send "Hi" via Email
-                  </button>
-                  <button onclick="copyEmailToClipboard()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-sm flex items-center justify-center gap-2 hover:border-brand-500 dark:hover:border-brand-500 transition-colors">
-                    <i class="fas fa-copy"></i> Copy Email Address
-                  </button>
-                  <p id="copyStatus" class="text-[10px] font-mono text-brand-600 dark:text-brand-400 text-center opacity-0 transition-opacity duration-300 mt-2 absolute -bottom-5 w-full">Email copied to clipboard!</p>
-                </div>
+      <!-- AI Recruiter Chatbot Section -->
+      <section id="ai-recruiter" class="py-12 pb-24">
+        <div
+          class="dynamic-header"
+          data-title="AI Recruiter Assistant"
+          data-subtitle="Ask the AI about my skills, projects, and experience."
+        ></div>
+        <div
+          class="base-card mx-auto flex h-[500px] max-w-2xl flex-col overflow-hidden"
+        >
+          <div
+            class="flex shrink-0 items-center gap-3 border-b border-slate-200 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-800"
+          >
+            <div
+              class="bg-brand-500 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-md"
+            >
+              <i class="fas fa-robot text-lg"></i>
+            </div>
+            <div>
+              <h4
+                class="font-mono text-sm font-bold text-slate-900 dark:text-white"
+              >
+                Portfolio Assistant AI
+              </h4>
+              <p
+                class="flex items-center gap-1 font-mono text-[10px] text-green-500"
+              >
+                <span class="block h-2 w-2 rounded-full bg-green-500"></span>
+                Online
+              </p>
+            </div>
+          </div>
+          <div
+            id="chatMessages"
+            class="flex flex-grow flex-col gap-4 overflow-y-auto bg-slate-50 p-6 dark:bg-[#0f172a]/50"
+          >
+            <div class="flex items-end gap-2">
+              <div
+                class="bg-brand-500 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] text-white"
+              >
+                <i class="fas fa-robot"></i>
               </div>
-
-              <!-- Location -->
-              <div class="flex items-center p-4 bg-slate-50 dark:bg-slate-900/40 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm mt-6">
-                <i class="fas fa-location-dot text-brand-600 dark:text-brand-500 text-lg mr-4 ml-2 shrink-0"></i>
-                <p class="font-mono text-sm tracking-wide break-words">Etah, Uttar Pradesh, India <br/><span class="text-[10px] text-slate-500 break-words">[LAT: 27.5625, LONG: 78.6654]</span></p>
+              <div
+                class="max-w-[80%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+              >
+                <p class="font-mono text-sm text-slate-700 dark:text-slate-300">
+                  Hi! I'm the AI assistant for Vaibhav's portfolio. Ask me about
+                  his
+                  <span
+                    class="text-brand-500 cursor-pointer hover:underline"
+                    onclick="
+                      document.getElementById('chatInput').value = 'skills';
+                      handleChat();
+                    "
+                    >skills</span
+                  >,
+                  <span
+                    class="text-brand-500 cursor-pointer hover:underline"
+                    onclick="
+                      document.getElementById('chatInput').value = 'experience';
+                      handleChat();
+                    "
+                    >experience</span
+                  >, or
+                  <span
+                    class="text-brand-500 cursor-pointer hover:underline"
+                    onclick="
+                      document.getElementById('chatInput').value = 'projects';
+                      handleChat();
+                    "
+                    >projects</span
+                  >.
+                </p>
               </div>
             </div>
           </div>
-          
-          <div class="w-full md:w-7/12 mt-12 md:mt-0">
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-200 dark:border-slate-700 pb-2 inline-block font-mono tracking-tight"><i class="fas fa-link text-brand-600 dark:text-brand-500 mr-2 text-sm shrink-0"></i> Profiles & Networks</h3>
-            <div id="dynamic-social-profiles" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-               <!-- Dynamic Social Profiles Inserted Here -->
+          <div
+            class="dark:bg-darkcard flex shrink-0 gap-2 border-t border-slate-200 bg-white p-4 dark:border-slate-700"
+          >
+            <input
+              type="text"
+              id="chatInput"
+              class="focus:border-brand-500 flex-grow rounded-full border border-slate-300 bg-slate-100 px-4 py-2 font-mono text-sm text-slate-800 transition-colors focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              placeholder="Type a message..."
+              onkeypress="if (event.key === 'Enter') handleChat();"
+            />
+            <button
+              onclick="handleChat()"
+              class="bg-brand-500 hover:bg-brand-600 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-md transition-colors"
+            >
+              <i
+                class="fas fa-paper-plane translate-x-[-1px] translate-y-[1px] text-xs"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Profiles Section -->
+      <section
+        id="contact"
+        class="border-t border-slate-200 py-24 pb-32 dark:border-slate-800"
+      >
+        <div
+          class="reveal dark:bg-darkcard relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-xl md:p-12 dark:border-slate-700/50"
+        >
+          <!-- Decorative tech elements -->
+          <div
+            class="tech-grid pointer-events-none absolute top-0 right-0 h-full w-full opacity-30 dark:opacity-10"
+          ></div>
+          <div
+            class="bg-brand-500 pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full opacity-10 blur-3xl"
+          ></div>
+          <div
+            class="via-brand-500 absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent to-transparent opacity-50"
+          ></div>
+
+          <div
+            class="relative z-10 flex flex-col items-start justify-between gap-12 md:flex-row"
+          >
+            <div class="text-slate-900 md:w-5/12 dark:text-slate-100">
+              <h2
+                class="mb-4 font-mono text-3xl font-bold tracking-tight break-words whitespace-normal md:text-4xl dark:text-white"
+              >
+                &lt;Let's Connect /&gt;
+              </h2>
+              <p
+                class="mb-8 font-mono text-lg text-sm leading-relaxed break-words text-slate-600 dark:text-slate-400"
+              >
+                Open for discussions on system architecture, software roles, or
+                new projects. Initiate a connection protocol below.
+              </p>
+
+              <div class="relative z-20 space-y-4">
+                <!-- Simple Contact Box -->
+                <div
+                  class="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm md:p-8 dark:border-slate-700/50 dark:bg-slate-800/30"
+                >
+                  <div
+                    class="from-brand-500 absolute top-0 left-0 h-1 w-full bg-gradient-to-r to-purple-500"
+                  ></div>
+                  <div
+                    class="bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 border-brand-200 dark:border-brand-800/50 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border text-2xl shadow-sm"
+                  >
+                    👋
+                  </div>
+                  <h4
+                    class="mb-2 font-mono text-xl font-bold text-slate-900 dark:text-white"
+                  >
+                    Drop a Quick Hi!
+                  </h4>
+                  <p
+                    class="mb-6 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
+                    Whether you have a question, a project idea, or just want to
+                    connect, my inbox is open.
+                  </p>
+
+                  <div class="relative flex flex-col gap-3">
+                    <button
+                      onclick="openModal('contactModal')"
+                      class="bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 group flex w-full items-center justify-center gap-2 rounded-lg py-3 font-mono text-sm font-medium text-white shadow-md transition-all hover:-translate-y-0.5"
+                    >
+                      <i
+                        class="fas fa-paper-plane transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                      ></i>
+                      Send "Hi" via Email
+                    </button>
+                    <button
+                      onclick="copyEmailToClipboard()"
+                      class="hover:border-brand-500 dark:hover:border-brand-500 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white py-3 font-mono text-sm font-medium text-slate-700 shadow-sm transition-all transition-colors hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    >
+                      <i class="fas fa-copy"></i> Copy Email Address
+                    </button>
+                    <p
+                      id="copyStatus"
+                      class="text-brand-600 dark:text-brand-400 absolute -bottom-5 mt-2 w-full text-center font-mono text-[10px] opacity-0 transition-opacity duration-300"
+                    >
+                      Email copied to clipboard!
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div
+                  class="mt-6 flex items-center rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-300"
+                >
+                  <i
+                    class="fas fa-location-dot text-brand-600 dark:text-brand-500 mr-4 ml-2 shrink-0 text-lg"
+                  ></i>
+                  <p class="font-mono text-sm tracking-wide break-words">
+                    Etah, Uttar Pradesh, India <br /><span
+                      class="text-[10px] break-words text-slate-500"
+                      >[LAT: 27.5625, LONG: 78.6654]</span
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-12 w-full md:mt-0 md:w-7/12">
+              <h3
+                class="mb-6 inline-block border-b border-slate-200 pb-2 font-mono text-xl font-bold tracking-tight text-slate-900 dark:border-slate-700 dark:text-white"
+              >
+                <i
+                  class="fas fa-link text-brand-600 dark:text-brand-500 mr-2 shrink-0 text-sm"
+                ></i>
+                Profiles & Networks
+              </h3>
+              <div
+                id="dynamic-social-profiles"
+                class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+              >
+                <!-- Dynamic Social Profiles Inserted Here -->
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-darkbg py-8 text-center text-slate-500 dark:text-slate-400">
-    <p class="font-medium">&copy; <span id="year"></span> Vaibhav Kushwaha. All rights reserved.</p>
-    <p class="text-sm mt-2 font-mono flex items-center justify-center gap-2 text-slate-400">
-      <i class="fas fa-terminal shrink-0"></i> <span class="break-words">Built with passion by a Java & DSA Expert.</span>
-    </p>
-  </footer>
-  
-  <!-- Global Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-[10000] flex flex-col gap-3 pointer-events-none"></div>
+    <footer
+      class="dark:bg-darkbg border-t border-slate-200 bg-white py-8 text-center text-slate-500 dark:border-slate-800 dark:text-slate-400"
+    >
+      <p class="font-medium">
+        &copy; <span id="year"></span> Vaibhav Kushwaha. All rights reserved.
+      </p>
+      <p
+        class="mt-2 flex items-center justify-center gap-2 font-mono text-sm text-slate-400"
+      >
+        <i class="fas fa-terminal shrink-0"></i>
+        <span class="break-words"
+          >Built with passion by a Java & DSA Expert.</span
+        >
+      </p>
+    </footer>
 
-  <!-- Resume Modal -->
-  <div id="resumeModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog" aria-labelledby="resumeTitle">
-    <div class="w-full max-w-5xl bg-white dark:bg-darkcard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col scale-95 transition-transform duration-300" id="resumeContent" onclick="event.stopPropagation()" style="height: 85vh;">
-      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 shrink-0">
-        <h3 id="resumeTitle" class="text-xl font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-file-alt text-brand-500" aria-hidden="true"></i> Resume</h3>
-        <div class="flex items-center gap-4">
-           <a href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" title="Download Resume" aria-label="Download Resume">
+    <!-- Global Toast Notification Container -->
+    <div
+      id="toastContainer"
+      class="pointer-events-none fixed right-5 bottom-5 z-[10000] flex flex-col gap-3"
+    ></div>
+
+    <!-- Resume Modal -->
+    <div
+      id="resumeModal"
+      class="fixed inset-0 z-[100] flex hidden items-center justify-center bg-slate-900/80 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:p-8"
+      aria-modal="true"
+      role="dialog"
+      aria-labelledby="resumeTitle"
+    >
+      <div
+        class="dark:bg-darkcard flex w-full max-w-5xl scale-95 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-transform duration-300 dark:border-slate-700"
+        id="resumeContent"
+        onclick="event.stopPropagation()"
+        style="height: 85vh"
+      >
+        <div
+          class="flex shrink-0 items-center justify-between border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50"
+        >
+          <h3
+            id="resumeTitle"
+            class="flex items-center gap-2 font-mono text-xl font-bold text-slate-800 dark:text-slate-100"
+          >
+            <i class="fas fa-file-alt text-brand-500" aria-hidden="true"></i>
+            Resume
+          </h3>
+          <div class="flex items-center gap-4">
+            <a
+              href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
+              class="hover:text-brand-600 dark:hover:text-brand-500 flex h-8 w-8 items-center justify-center rounded-full text-xl text-slate-500 transition-colors hover:bg-slate-200 focus:outline-none dark:hover:bg-slate-700"
+              title="Download Resume"
+              aria-label="Download Resume"
+            >
               <i class="fas fa-download"></i>
-           </a>
-           <button onclick="closeModal('resumeModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-2xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close Modal">
-             <i class="fas fa-times"></i>
-           </button>
+            </a>
+            <button
+              onclick="closeModal('resumeModal')"
+              class="hover:text-brand-600 dark:hover:text-brand-500 flex h-8 w-8 items-center justify-center rounded-full text-2xl text-slate-500 transition-colors hover:bg-slate-200 focus:outline-none dark:hover:bg-slate-700"
+              aria-label="Close Modal"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div
+          class="relative w-full flex-1 bg-slate-100 dark:bg-slate-900"
+          style="min-height: 50vh"
+        >
+          <iframe
+            src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
+            class="absolute inset-0 h-full w-full border-none"
+            allow="autoplay"
+            title="Resume Preview"
+          ></iframe>
         </div>
       </div>
-      <div class="flex-1 w-full bg-slate-100 dark:bg-slate-900 relative" style="min-height: 50vh;">
-        <iframe src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview" class="absolute inset-0 w-full h-full border-none" allow="autoplay" title="Resume Preview"></iframe>
-      </div>
     </div>
-  </div>
 
-  <!-- C Square Journey Modal -->
-  <div id="cSquareModal" class="fixed inset-0 z-[100] hidden bg-slate-50 dark:bg-darkbg overflow-y-auto transition-opacity duration-300 opacity-0 backdrop-blur-sm" aria-modal="true" role="dialog">
-    <div class="max-w-5xl mx-auto px-6 py-20 relative transition-transform duration-300 scale-95" id="cSquareContent" onclick="event.stopPropagation()">
-      <button onclick="closeModal('cSquareModal')" class="fixed top-6 right-6 text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-4xl focus:outline-none transition-colors z-50 bg-white dark:bg-darkcard w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-slate-200 dark:border-slate-700 shrink-0" aria-label="Close Modal">
-        <i class="fas fa-times"></i>
-      </button>
-      
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4 font-mono text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400 inline-block break-words whitespace-normal leading-tight">C Square Club Journey</h2>
-        <p class="text-slate-600 dark:text-slate-400 text-lg break-words">Detailed timeline of roles, responsibilities, and flagship events organized.</p>
-      </div>
-      
-      <div class="space-y-16 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-px before:bg-gradient-to-b before:from-transparent before:via-slate-300 dark:before:via-slate-700 before:to-transparent">
-         
-         <!-- Role: Secretary -->
-         <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-50 dark:border-darkbg bg-brand-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-               <i class="fas fa-star text-sm"></i>
-            </div>
-            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] base-card p-6 transition-all">
-               <div class="flex flex-col mb-4">
-                  <h3 class="text-xl font-bold text-slate-900 dark:text-white break-words">Secretary</h3>
-                  <p class="text-brand-600 dark:text-brand-400 font-mono text-sm break-words">July 2024 – Present</p>
-               </div>
-               <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-2 text-sm marker:text-brand-500">
-                  <li class="break-words">Organizing and managing technical workshops, seminars, and large-scale events for 4000+ members.</li>
-                  <li class="break-words">Leading cross-functional teams to ensure seamless execution of technical initiatives.</li>
-                  <li class="break-words">Strengthening student engagement through collaborative, skill-driven programs.</li>
-               </ul>
-            </div>
-         </div>
+    <!-- C Square Journey Modal -->
+    <div
+      id="cSquareModal"
+      class="dark:bg-darkbg fixed inset-0 z-[100] hidden overflow-y-auto bg-slate-50 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+      aria-modal="true"
+      role="dialog"
+    >
+      <div
+        class="relative mx-auto max-w-5xl scale-95 px-6 py-20 transition-transform duration-300"
+        id="cSquareContent"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          onclick="closeModal('cSquareModal')"
+          class="hover:text-brand-600 dark:hover:text-brand-500 dark:bg-darkcard fixed top-6 right-6 z-50 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-4xl text-slate-500 shadow-lg transition-colors focus:outline-none dark:border-slate-700"
+          aria-label="Close Modal"
+        >
+          <i class="fas fa-times"></i>
+        </button>
 
-         <!-- Role: President -->
-         <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-darkbg bg-purple-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-               <i class="fas fa-crown text-sm"></i>
+        <div class="mb-16 text-center">
+          <h2
+            class="from-brand-600 dark:from-brand-400 mb-4 inline-block bg-gradient-to-r to-purple-600 bg-clip-text font-mono text-3xl leading-tight font-bold break-words whitespace-normal text-transparent md:text-4xl dark:to-purple-400"
+          >
+            C Square Club Journey
+          </h2>
+          <p class="text-lg break-words text-slate-600 dark:text-slate-400">
+            Detailed timeline of roles, responsibilities, and flagship events
+            organized.
+          </p>
+        </div>
+
+        <div
+          class="relative space-y-16 before:absolute before:inset-0 before:ml-5 before:h-full before:w-px before:-translate-x-px before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent md:before:mx-auto md:before:translate-x-0 dark:before:via-slate-700"
+        >
+          <!-- Role: Secretary -->
+          <div
+            class="group is-active relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse"
+          >
+            <div
+              class="dark:border-darkbg bg-brand-500 z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-slate-50 text-white shadow md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2"
+            >
+              <i class="fas fa-star text-sm"></i>
             </div>
-            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] base-card p-6 shadow-xl transition-all">
-               <div class="flex flex-col mb-4">
-                  <h3 class="text-xl font-bold text-slate-900 dark:text-white break-words">President</h3>
-                  <p class="text-purple-600 dark:text-purple-400 font-mono text-sm break-words">July 2023 – June 2024</p>
-               </div>
-               <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-2 text-sm mb-6 marker:text-purple-500">
-                  <li class="break-words">Guided the club's strategic vision and expanded membership significantly.</li>
-                  <li class="break-words">Fostered relationships with university faculty and external tech sponsors.</li>
-                  <li class="break-words">Oversaw all administrative and event-planning committees.</li>
-               </ul>
-               
-               <h4 class="font-bold text-base mb-4 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2 font-mono break-words">Flagship Events Organized</h4>
-               
-               <div class="grid grid-cols-1 gap-6">
-                  
-                  <!-- Coding Geeks Event -->
-                  <div class="p-5 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-4 shadow-sm">
-                     <img src="coding-geeks.jpg" onerror="this.src='https://placehold.co/800x400/8b5cf6/ffffff?text=Coding+Geeks+Event'" class="w-full h-40 object-cover rounded-lg border border-slate-200 dark:border-slate-700" alt="Coding Geeks Event">
-                     <div>
-                        <h5 class="text-lg font-bold text-slate-900 dark:text-white flex items-start gap-2 break-words"><i class="fas fa-gamepad text-brand-600 dark:text-brand-500 shrink-0 mt-1"></i> <span>Coding Geeks</span></h5>
-                        <p class="text-xs font-mono text-brand-600 dark:text-brand-400 mb-2 break-words">Theme: Squid Game</p>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4 break-words">An exciting and innovative coding competition for second-year CSE students. Inspired by the popular survival-themed format, it transforms traditional rounds into engaging, game-based challenges testing technical knowledge, creativity, logical reasoning, and strategy.</p>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                           <div class="p-3 bg-white dark:bg-darkcard rounded border border-slate-200 dark:border-slate-700/50">
-                              <h6 class="font-bold text-xs text-slate-800 dark:text-slate-200 mb-1 break-words">1. Hopscotch Challenge</h6>
-                              <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">A fast-paced elimination quiz testing participants' fundamental programming knowledge and aptitude skills.</p>
-                           </div>
-                           <div class="p-3 bg-white dark:bg-darkcard rounded border border-slate-200 dark:border-slate-700/50">
-                              <h6 class="font-bold text-xs text-slate-800 dark:text-slate-200 mb-1 break-words">2. Sugar Honeycombs</h6>
-                              <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Participants demonstrate accuracy and logic by solving pattern-based programming problems within a given time frame.</p>
-                           </div>
-                           <div class="p-3 bg-white dark:bg-darkcard rounded border border-slate-200 dark:border-slate-700/50">
-                              <h6 class="font-bold text-xs text-slate-800 dark:text-slate-200 mb-1 break-words">3. Red Light – Green Light</h6>
-                              <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">A dynamic coding challenge requiring careful strategization and optimized solutions under strict time constraints.</p>
-                           </div>
-                           <div class="p-3 bg-white dark:bg-darkcard rounded border border-slate-200 dark:border-slate-700/50">
-                              <h6 class="font-bold text-xs text-slate-800 dark:text-slate-200 mb-1 break-words">4. Marble Game (Final)</h6>
-                              <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">The ultimate showdown where finalists compete in advanced problem-solving tasks to determine the Champion.</p>
-                           </div>
-                        </div>
-                     </div>
+            <div
+              class="base-card w-[calc(100%-4rem)] p-6 transition-all md:w-[calc(50%-2.5rem)]"
+            >
+              <div class="mb-4 flex flex-col">
+                <h3
+                  class="text-xl font-bold break-words text-slate-900 dark:text-white"
+                >
+                  Secretary
+                </h3>
+                <p
+                  class="text-brand-600 dark:text-brand-400 font-mono text-sm break-words"
+                >
+                  July 2024 – Present
+                </p>
+              </div>
+              <ul
+                class="marker:text-brand-500 list-disc space-y-2 pl-5 text-sm text-slate-600 dark:text-slate-300"
+              >
+                <li class="break-words">
+                  Organizing and managing technical workshops, seminars, and
+                  large-scale events for 4000+ members.
+                </li>
+                <li class="break-words">
+                  Leading cross-functional teams to ensure seamless execution of
+                  technical initiatives.
+                </li>
+                <li class="break-words">
+                  Strengthening student engagement through collaborative,
+                  skill-driven programs.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role: President -->
+          <div
+            class="group is-active relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse"
+          >
+            <div
+              class="dark:border-darkbg z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-white bg-purple-500 text-white shadow md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2"
+            >
+              <i class="fas fa-crown text-sm"></i>
+            </div>
+            <div
+              class="base-card w-[calc(100%-4rem)] p-6 shadow-xl transition-all md:w-[calc(50%-2.5rem)]"
+            >
+              <div class="mb-4 flex flex-col">
+                <h3
+                  class="text-xl font-bold break-words text-slate-900 dark:text-white"
+                >
+                  President
+                </h3>
+                <p
+                  class="font-mono text-sm break-words text-purple-600 dark:text-purple-400"
+                >
+                  July 2023 – June 2024
+                </p>
+              </div>
+              <ul
+                class="mb-6 list-disc space-y-2 pl-5 text-sm text-slate-600 marker:text-purple-500 dark:text-slate-300"
+              >
+                <li class="break-words">
+                  Guided the club's strategic vision and expanded membership
+                  significantly.
+                </li>
+                <li class="break-words">
+                  Fostered relationships with university faculty and external
+                  tech sponsors.
+                </li>
+                <li class="break-words">
+                  Oversaw all administrative and event-planning committees.
+                </li>
+              </ul>
+
+              <h4
+                class="mb-4 border-b border-slate-200 pb-2 font-mono text-base font-bold break-words text-slate-900 dark:border-slate-700 dark:text-white"
+              >
+                Flagship Events Organized
+              </h4>
+
+              <div class="grid grid-cols-1 gap-6">
+                <!-- Coding Geeks Event -->
+                <div
+                  class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-800/30"
+                >
+                  <img
+                    src="coding-geeks.jpg"
+                    onerror="
+                      this.src =
+                        'https://placehold.co/800x400/8b5cf6/ffffff?text=Coding+Geeks+Event'
+                    "
+                    class="h-40 w-full rounded-lg border border-slate-200 object-cover dark:border-slate-700"
+                    alt="Coding Geeks Event"
+                  />
+                  <div>
+                    <h5
+                      class="flex items-start gap-2 text-lg font-bold break-words text-slate-900 dark:text-white"
+                    >
+                      <i
+                        class="fas fa-gamepad text-brand-600 dark:text-brand-500 mt-1 shrink-0"
+                      ></i>
+                      <span>Coding Geeks</span>
+                    </h5>
+                    <p
+                      class="text-brand-600 dark:text-brand-400 mb-2 font-mono text-xs break-words"
+                    >
+                      Theme: Squid Game
+                    </p>
+                    <p
+                      class="mb-4 text-xs leading-relaxed break-words text-slate-600 dark:text-slate-400"
+                    >
+                      An exciting and innovative coding competition for
+                      second-year CSE students. Inspired by the popular
+                      survival-themed format, it transforms traditional rounds
+                      into engaging, game-based challenges testing technical
+                      knowledge, creativity, logical reasoning, and strategy.
+                    </p>
+
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div
+                        class="dark:bg-darkcard rounded border border-slate-200 bg-white p-3 dark:border-slate-700/50"
+                      >
+                        <h6
+                          class="mb-1 text-xs font-bold break-words text-slate-800 dark:text-slate-200"
+                        >
+                          1. Hopscotch Challenge
+                        </h6>
+                        <p
+                          class="text-[10px] break-words text-slate-500 dark:text-slate-400"
+                        >
+                          A fast-paced elimination quiz testing participants'
+                          fundamental programming knowledge and aptitude skills.
+                        </p>
+                      </div>
+                      <div
+                        class="dark:bg-darkcard rounded border border-slate-200 bg-white p-3 dark:border-slate-700/50"
+                      >
+                        <h6
+                          class="mb-1 text-xs font-bold break-words text-slate-800 dark:text-slate-200"
+                        >
+                          2. Sugar Honeycombs
+                        </h6>
+                        <p
+                          class="text-[10px] break-words text-slate-500 dark:text-slate-400"
+                        >
+                          Participants demonstrate accuracy and logic by solving
+                          pattern-based programming problems within a given time
+                          frame.
+                        </p>
+                      </div>
+                      <div
+                        class="dark:bg-darkcard rounded border border-slate-200 bg-white p-3 dark:border-slate-700/50"
+                      >
+                        <h6
+                          class="mb-1 text-xs font-bold break-words text-slate-800 dark:text-slate-200"
+                        >
+                          3. Red Light – Green Light
+                        </h6>
+                        <p
+                          class="text-[10px] break-words text-slate-500 dark:text-slate-400"
+                        >
+                          A dynamic coding challenge requiring careful
+                          strategization and optimized solutions under strict
+                          time constraints.
+                        </p>
+                      </div>
+                      <div
+                        class="dark:bg-darkcard rounded border border-slate-200 bg-white p-3 dark:border-slate-700/50"
+                      >
+                        <h6
+                          class="mb-1 text-xs font-bold break-words text-slate-800 dark:text-slate-200"
+                        >
+                          4. Marble Game (Final)
+                        </h6>
+                        <p
+                          class="text-[10px] break-words text-slate-500 dark:text-slate-400"
+                        >
+                          The ultimate showdown where finalists compete in
+                          advanced problem-solving tasks to determine the
+                          Champion.
+                        </p>
+                      </div>
+                    </div>
                   </div>
+                </div>
 
-                  <!-- CUNIFz Event -->
-                  <div class="p-5 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-200 dark:border-slate-700/50 flex flex-col gap-4 shadow-sm">
-                     <img src="cunifz.jpg" onerror="this.src='https://placehold.co/800x400/a855f7/ffffff?text=CUNIFz+Conference'" class="w-full h-40 object-cover rounded-lg border border-slate-200 dark:border-slate-700" alt="CUNIFz Conference">
-                     <div>
-                        <h5 class="text-lg font-bold text-slate-900 dark:text-white flex items-start gap-2 break-words"><i class="fas fa-network-wired text-purple-600 dark:text-purple-400 shrink-0 mt-1"></i> <span>CUNIFz Conference</span></h5>
-                        <p class="text-xs font-mono text-purple-600 dark:text-purple-400 mb-2 break-words">Educational & Networking</p>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4 break-words">Successfully organized with the objective of exploring emerging tech like Blockchain and Generative AI. Hosted 200+ enthusiastic participants, providing a platform for knowledge sharing and industry networking.</p>
-                        
-                        <div class="space-y-3">
-                           <div class="p-3 bg-white dark:bg-darkcard rounded border border-slate-200 dark:border-slate-700/50 flex gap-3">
-                              <div class="text-purple-500 font-bold mt-0.5 shrink-0">1️⃣</div>
-                              <div>
-                                 <h6 class="font-bold text-xs text-slate-800 dark:text-slate-200 mb-1 break-words">Opening Session: Blockchain</h6>
-                                 <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Speaker: <strong>Mr. Simarpreet Singh (Tezos)</strong>. Explored decentralization, security, and the transformation of finance, healthcare, and supply chains.</p>
-                              </div>
-                           </div>
-                           <div class="p-3 bg-white dark:bg-darkcard rounded border border-slate-200 dark:border-slate-700/50 flex gap-3">
-                              <div class="text-purple-500 font-bold mt-0.5 shrink-0">2️⃣</div>
-                              <div>
-                                 <h6 class="font-bold text-xs text-slate-800 dark:text-slate-200 mb-1 break-words">Panel Discussion: Industry Insights</h6>
-                                 <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Panelists: Mr. Rajnish Narayan Singh, Mr. Karan Chopra, Mr. Simarpreet Singh. Emphasized the growing demand for developers, use cases, and continuous upskilling.</p>
-                              </div>
-                           </div>
-                           <div class="p-3 bg-white dark:bg-darkcard rounded border border-slate-200 dark:border-slate-700/50 flex gap-3">
-                              <div class="text-purple-500 font-bold mt-0.5 shrink-0">3️⃣</div>
-                              <div>
-                                 <h6 class="font-bold text-xs text-slate-800 dark:text-slate-200 mb-1 break-words">Session on Generative AI</h6>
-                                 <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Speakers: Sarika Grover, Chanchal Kuntal, Harsh Dhariwal (Women in Tech® India). Demonstrated real-world NLP, Computer Vision, and AI content generation applications.</p>
-                              </div>
-                           </div>
+                <!-- CUNIFz Event -->
+                <div
+                  class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 shadow-sm dark:border-slate-700/50 dark:bg-slate-800/30"
+                >
+                  <img
+                    src="cunifz.jpg"
+                    onerror="
+                      this.src =
+                        'https://placehold.co/800x400/a855f7/ffffff?text=CUNIFz+Conference'
+                    "
+                    class="h-40 w-full rounded-lg border border-slate-200 object-cover dark:border-slate-700"
+                    alt="CUNIFz Conference"
+                  />
+                  <div>
+                    <h5
+                      class="flex items-start gap-2 text-lg font-bold break-words text-slate-900 dark:text-white"
+                    >
+                      <i
+                        class="fas fa-network-wired mt-1 shrink-0 text-purple-600 dark:text-purple-400"
+                      ></i>
+                      <span>CUNIFz Conference</span>
+                    </h5>
+                    <p
+                      class="mb-2 font-mono text-xs break-words text-purple-600 dark:text-purple-400"
+                    >
+                      Educational & Networking
+                    </p>
+                    <p
+                      class="mb-4 text-xs leading-relaxed break-words text-slate-600 dark:text-slate-400"
+                    >
+                      Successfully organized with the objective of exploring
+                      emerging tech like Blockchain and Generative AI. Hosted
+                      200+ enthusiastic participants, providing a platform for
+                      knowledge sharing and industry networking.
+                    </p>
+
+                    <div class="space-y-3">
+                      <div
+                        class="dark:bg-darkcard flex gap-3 rounded border border-slate-200 bg-white p-3 dark:border-slate-700/50"
+                      >
+                        <div class="mt-0.5 shrink-0 font-bold text-purple-500">
+                          1️⃣
                         </div>
-                     </div>
+                        <div>
+                          <h6
+                            class="mb-1 text-xs font-bold break-words text-slate-800 dark:text-slate-200"
+                          >
+                            Opening Session: Blockchain
+                          </h6>
+                          <p
+                            class="text-[10px] break-words text-slate-500 dark:text-slate-400"
+                          >
+                            Speaker:
+                            <strong>Mr. Simarpreet Singh (Tezos)</strong>.
+                            Explored decentralization, security, and the
+                            transformation of finance, healthcare, and supply
+                            chains.
+                          </p>
+                        </div>
+                      </div>
+                      <div
+                        class="dark:bg-darkcard flex gap-3 rounded border border-slate-200 bg-white p-3 dark:border-slate-700/50"
+                      >
+                        <div class="mt-0.5 shrink-0 font-bold text-purple-500">
+                          2️⃣
+                        </div>
+                        <div>
+                          <h6
+                            class="mb-1 text-xs font-bold break-words text-slate-800 dark:text-slate-200"
+                          >
+                            Panel Discussion: Industry Insights
+                          </h6>
+                          <p
+                            class="text-[10px] break-words text-slate-500 dark:text-slate-400"
+                          >
+                            Panelists: Mr. Rajnish Narayan Singh, Mr. Karan
+                            Chopra, Mr. Simarpreet Singh. Emphasized the growing
+                            demand for developers, use cases, and continuous
+                            upskilling.
+                          </p>
+                        </div>
+                      </div>
+                      <div
+                        class="dark:bg-darkcard flex gap-3 rounded border border-slate-200 bg-white p-3 dark:border-slate-700/50"
+                      >
+                        <div class="mt-0.5 shrink-0 font-bold text-purple-500">
+                          3️⃣
+                        </div>
+                        <div>
+                          <h6
+                            class="mb-1 text-xs font-bold break-words text-slate-800 dark:text-slate-200"
+                          >
+                            Session on Generative AI
+                          </h6>
+                          <p
+                            class="text-[10px] break-words text-slate-500 dark:text-slate-400"
+                          >
+                            Speakers: Sarika Grover, Chanchal Kuntal, Harsh
+                            Dhariwal (Women in Tech® India). Demonstrated
+                            real-world NLP, Computer Vision, and AI content
+                            generation applications.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-
-               </div>
+                </div>
+              </div>
             </div>
-         </div>
+          </div>
+        </div>
 
-      </div>
-      
-      <!-- Team Leadership Section -->
-      <div class="mt-20 pt-12 border-t border-slate-200 dark:border-slate-800">
-         <div class="text-center mb-10 flex flex-col items-center">
-            <h3 class="text-2xl md:text-3xl font-bold mb-4 font-mono text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-500 dark:from-brand-400 dark:to-purple-400 inline-block break-words whitespace-normal text-center">Club Leadership Team</h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm max-w-2xl mx-auto break-words">A successful journey is never a solo effort. I had the privilege of working with a highly dedicated core team who helped execute these massive events flawlessly.</p>
-         </div>
-         
-         <div id="dynamic-team-container" class="flex flex-wrap justify-center gap-6">
+        <!-- Team Leadership Section -->
+        <div
+          class="mt-20 border-t border-slate-200 pt-12 dark:border-slate-800"
+        >
+          <div class="mb-10 flex flex-col items-center text-center">
+            <h3
+              class="from-brand-600 dark:from-brand-400 mb-4 inline-block bg-gradient-to-r to-purple-500 bg-clip-text text-center font-mono text-2xl font-bold break-words whitespace-normal text-transparent md:text-3xl dark:to-purple-400"
+            >
+              Club Leadership Team
+            </h3>
+            <p
+              class="mx-auto max-w-2xl text-sm break-words text-slate-600 dark:text-slate-400"
+            >
+              A successful journey is never a solo effort. I had the privilege
+              of working with a highly dedicated core team who helped execute
+              these massive events flawlessly.
+            </p>
+          </div>
+
+          <div
+            id="dynamic-team-container"
+            class="flex flex-wrap justify-center gap-6"
+          >
             <!-- Dynamic Content Inserted Here -->
-         </div>
-      </div>
-      
-    </div>
-  </div>
-
-  <!-- Contact Modal -->
-  <div id="contactModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
-    <div class="modal-content w-full max-w-md base-card flex flex-col scale-95 transition-transform duration-300" id="contactContent" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-        <h3 class="text-lg font-bold font-mono text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fas fa-envelope text-brand-500"></i> Send Message</h3>
-        <button onclick="closeModal('contactModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close Modal">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="p-6">
-        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Type your message below. It will open in your default email client ready to send!</p>
-        <div class="space-y-4">
-          <div>
-            <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Subject</label>
-            <input type="text" id="modalSubject" oninput="updateMailtoLink()" value="Hello from your Portfolio!" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors">
           </div>
-          <div>
-            <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Message</label>
-            <textarea id="modalBody" rows="5" oninput="updateMailtoLink()" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors resize-none">Hi Vaibhav,&#10;&#10;I was looking at your portfolio and wanted to connect!&#10;&#10;</textarea>
-          </div>
-          <a id="mailtoLink" href="mailto:professorauggie@gmail.com?subject=Hello%20from%20your%20Portfolio!&body=Hi%20Vaibhav,%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20wanted%20to%20connect!%0A%0A" target="_blank" rel="noopener noreferrer" onclick="setTimeout(()=>closeModal('contactModal'), 300)" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group mt-2 cursor-pointer">
-            <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Open Email Client
-          </a>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Tech Details Modal (Galaxy Click) -->
-  <div id="techModal" class="fixed inset-0 z-[10004] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
-    <div class="modal-content w-full max-w-md base-card flex flex-col scale-95 transition-transform duration-300 border-brand-500" id="techContent" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-        <h3 id="techModalTitle" class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-microchip"></i> Technology</h3>
-        <button onclick="closeModal('techModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close Modal">
-          <i class="fas fa-times"></i>
-        </button>
+    <!-- Contact Modal -->
+    <div
+      id="contactModal"
+      class="fixed inset-0 z-[100] flex hidden items-center justify-center bg-slate-900/80 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:p-8"
+      aria-modal="true"
+      role="dialog"
+    >
+      <div
+        class="modal-content base-card flex w-full max-w-md scale-95 flex-col transition-transform duration-300"
+        id="contactContent"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50"
+        >
+          <h3
+            class="flex items-center gap-2 font-mono text-lg font-bold text-slate-800 dark:text-slate-100"
+          >
+            <i class="fas fa-envelope text-brand-500"></i> Send Message
+          </h3>
+          <button
+            onclick="closeModal('contactModal')"
+            class="hover:text-brand-600 dark:hover:text-brand-500 flex h-8 w-8 items-center justify-center rounded-full text-xl text-slate-500 transition-colors hover:bg-slate-200 focus:outline-none dark:hover:bg-slate-700"
+            aria-label="Close Modal"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="p-6">
+          <p class="mb-6 text-sm text-slate-600 dark:text-slate-400">
+            Type your message below. It will open in your default email client
+            ready to send!
+          </p>
+          <div class="space-y-4">
+            <div>
+              <label
+                class="mb-1.5 block font-mono text-[10px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-500"
+                >Subject</label
+              >
+              <input
+                type="text"
+                id="modalSubject"
+                oninput="updateMailtoLink()"
+                value="Hello from your Portfolio!"
+                class="focus:border-brand-500 dark:focus:border-brand-400 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 transition-colors focus:outline-none dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200"
+              />
+            </div>
+            <div>
+              <label
+                class="mb-1.5 block font-mono text-[10px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-500"
+                >Message</label
+              >
+              <textarea
+                id="modalBody"
+                rows="5"
+                oninput="updateMailtoLink()"
+                class="focus:border-brand-500 dark:focus:border-brand-400 w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 transition-colors focus:outline-none dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200"
+              >
+Hi Vaibhav,&#10;&#10;I was looking at your portfolio and wanted to connect!&#10;&#10;</textarea
+              >
+            </div>
+            <a
+              id="mailtoLink"
+              href="mailto:professorauggie@gmail.com?subject=Hello%20from%20your%20Portfolio!&body=Hi%20Vaibhav,%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20wanted%20to%20connect!%0A%0A"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="setTimeout(() => closeModal('contactModal'), 300)"
+              class="bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 group mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg py-3 font-mono text-sm font-medium text-white shadow-md transition-all hover:-translate-y-0.5"
+            >
+              <i
+                class="fas fa-paper-plane transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              ></i>
+              Open Email Client
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="p-6">
-        <p class="text-sm text-slate-800 dark:text-slate-200 mb-4 font-mono">Exploring relationships in the tech galaxy.</p>
-        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2 uppercase tracking-wider font-mono">Related Nodes:</p>
-        <ul id="techModalList" class="text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-4 list-none font-mono flex flex-wrap gap-2">
+    </div>
+
+    <!-- Tech Details Modal (Galaxy Click) -->
+    <div
+      id="techModal"
+      class="fixed inset-0 z-[10004] flex hidden items-center justify-center bg-slate-900/80 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:p-8"
+      aria-modal="true"
+      role="dialog"
+    >
+      <div
+        class="modal-content base-card border-brand-500 flex w-full max-w-md scale-95 flex-col transition-transform duration-300"
+        id="techContent"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50"
+        >
+          <h3
+            id="techModalTitle"
+            class="text-brand-600 dark:text-brand-400 flex items-center gap-2 font-mono text-lg font-bold"
+          >
+            <i class="fas fa-microchip"></i> Technology
+          </h3>
+          <button
+            onclick="closeModal('techModal')"
+            class="hover:text-brand-600 dark:hover:text-brand-500 flex h-8 w-8 items-center justify-center rounded-full text-xl text-slate-500 transition-colors hover:bg-slate-200 focus:outline-none dark:hover:bg-slate-700"
+            aria-label="Close Modal"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="p-6">
+          <p class="mb-4 font-mono text-sm text-slate-800 dark:text-slate-200">
+            Exploring relationships in the tech galaxy.
+          </p>
+          <p
+            class="mb-2 font-mono text-xs tracking-wider text-slate-600 uppercase dark:text-slate-400"
+          >
+            Related Nodes:
+          </p>
+          <ul
+            id="techModalList"
+            class="mb-4 flex list-none flex-wrap gap-2 space-y-2 font-mono text-sm text-slate-700 dark:text-slate-300"
+          >
             <!-- Dynamic items populated by JS -->
-        </ul>
-        <p class="text-xs italic text-slate-500 dark:text-slate-500 mt-4 font-mono">* Found in my tech stack</p>
+          </ul>
+          <p
+            class="mt-4 font-mono text-xs text-slate-500 italic dark:text-slate-500"
+          >
+            * Found in my tech stack
+          </p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Global Hidden Terminal Overlay (Centered Modal) -->
-  <div id="globalTerminal" class="fixed inset-0 z-[10003] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8 font-mono" onclick="if(event.target === this) toggleGlobalTerminal()">
-    <div id="globalTerminalContent" class="relative w-full max-w-2xl h-[60vh] min-h-[400px] bg-[#0f172a] rounded-xl shadow-2xl border border-brand-500 overflow-hidden flex flex-col scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center bg-slate-800/80 border-b border-slate-700 p-3 shrink-0">
-        <span class="text-brand-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2"><i class="fas fa-terminal"></i> Developer Terminal <span class="text-slate-500 text-[10px] normal-case">(ESC to close)</span></span>
-        <button onclick="toggleGlobalTerminal()" class="text-slate-400 hover:text-brand-400 transition-colors focus:outline-none" aria-label="Close Terminal"><i class="fas fa-times"></i></button>
-      </div>
-      <div id="globalTerminalOutput" class="flex-grow overflow-y-auto text-sm text-slate-300 p-4 space-y-2 custom-scrollbar">
-        <div class="text-slate-400">Welcome to the hidden terminal. Type 'help' to see available commands.</div>
-      </div>
-      <div class="flex items-center shrink-0 text-sm bg-slate-950 p-4 border-t border-slate-800">
-        <span class="text-green-400 mr-3 font-bold">_</span>
-        <input type="text" id="globalTerminalInput" class="bg-transparent text-slate-200 outline-none w-full border-none focus:ring-0 placeholder-slate-600 font-mono" placeholder="Type a command..." autocomplete="off" spellcheck="false" aria-label="Terminal Input">
+    <!-- Global Hidden Terminal Overlay (Centered Modal) -->
+    <div
+      id="globalTerminal"
+      class="fixed inset-0 z-[10003] flex hidden items-center justify-center bg-slate-900/80 p-4 font-mono opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:p-8"
+      onclick="if (event.target === this) toggleGlobalTerminal();"
+    >
+      <div
+        id="globalTerminalContent"
+        class="border-brand-500 relative flex h-[60vh] min-h-[400px] w-full max-w-2xl scale-95 flex-col overflow-hidden rounded-xl border bg-[#0f172a] shadow-2xl transition-transform duration-300"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="flex shrink-0 items-center justify-between border-b border-slate-700 bg-slate-800/80 p-3"
+        >
+          <span
+            class="text-brand-400 flex items-center gap-2 text-xs font-bold tracking-widest uppercase"
+            ><i class="fas fa-terminal"></i> Developer Terminal
+            <span class="text-[10px] text-slate-500 normal-case"
+              >(ESC to close)</span
+            ></span
+          >
+          <button
+            onclick="toggleGlobalTerminal()"
+            class="hover:text-brand-400 text-slate-400 transition-colors focus:outline-none"
+            aria-label="Close Terminal"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div
+          id="globalTerminalOutput"
+          class="custom-scrollbar flex-grow space-y-2 overflow-y-auto p-4 text-sm text-slate-300"
+        >
+          <div class="text-slate-400">
+            Welcome to the hidden terminal. Type 'help' to see available
+            commands.
+          </div>
+        </div>
+        <div
+          class="flex shrink-0 items-center border-t border-slate-800 bg-slate-950 p-4 text-sm"
+        >
+          <span class="mr-3 font-bold text-green-400">_</span>
+          <input
+            type="text"
+            id="globalTerminalInput"
+            class="w-full border-none bg-transparent font-mono text-slate-200 placeholder-slate-600 outline-none focus:ring-0"
+            placeholder="Type a command..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Terminal Input"
+          />
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Konami Code Modal -->
-  <div id="konamiModal" class="fixed inset-0 z-[10002] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
-    <div class="modal-content w-full max-w-md base-card border-brand-500 flex flex-col scale-95 transition-transform duration-300" id="konamiContent">
-      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-        <h3 class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-rocket"></i> Developer Mode Enabled</h3>
-      </div>
-      <div class="p-6">
-        <p class="text-sm text-slate-800 dark:text-slate-200 mb-4 font-mono font-bold">Welcome, fellow engineer 👨‍💻</p>
-        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2 uppercase tracking-wider font-mono">Unlocked abilities:</p>
-        <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-6 list-none font-mono">
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> ☕ Unlimited Coffee Mode</li>
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> ⚡ +200% Debugging Speed</li>
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🧠 Algorithmic Thinking Boost</li>
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🐛 Bugs fear you now</li>
-        </ul>
-        <button onclick="closeModal('konamiModal')" class="w-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-mono font-medium text-sm py-2.5 rounded-lg transition-colors cursor-pointer">
-          Return to Reality
-        </button>
+    <!-- Konami Code Modal -->
+    <div
+      id="konamiModal"
+      class="fixed inset-0 z-[10002] flex hidden items-center justify-center bg-slate-900/80 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:p-8"
+      aria-modal="true"
+      role="dialog"
+    >
+      <div
+        class="modal-content base-card border-brand-500 flex w-full max-w-md scale-95 flex-col transition-transform duration-300"
+        id="konamiContent"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50"
+        >
+          <h3
+            class="text-brand-600 dark:text-brand-400 flex items-center gap-2 font-mono text-lg font-bold"
+          >
+            <i class="fas fa-rocket"></i> Developer Mode Enabled
+          </h3>
+        </div>
+        <div class="p-6">
+          <p
+            class="mb-4 font-mono text-sm font-bold text-slate-800 dark:text-slate-200"
+          >
+            Welcome, fellow engineer 👨‍💻
+          </p>
+          <p
+            class="mb-2 font-mono text-xs tracking-wider text-slate-600 uppercase dark:text-slate-400"
+          >
+            Unlocked abilities:
+          </p>
+          <ul
+            class="mb-6 list-none space-y-2 font-mono text-sm text-slate-700 dark:text-slate-300"
+          >
+            <li class="flex items-center gap-2">
+              <i class="fas fa-check text-xs text-green-500"></i> ☕ Unlimited
+              Coffee Mode
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fas fa-check text-xs text-green-500"></i> ⚡ +200%
+              Debugging Speed
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fas fa-check text-xs text-green-500"></i> 🧠 Algorithmic
+              Thinking Boost
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fas fa-check text-xs text-green-500"></i> 🐛 Bugs fear
+              you now
+            </li>
+          </ul>
+          <button
+            onclick="closeModal('konamiModal')"
+            class="w-full cursor-pointer rounded-lg bg-slate-200 py-2.5 font-mono text-sm font-medium text-slate-800 transition-colors hover:bg-slate-300 dark:bg-slate-700 dark:text-white dark:hover:bg-slate-600"
+          >
+            Return to Reality
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-
-</body>
+  </body>
 </html>

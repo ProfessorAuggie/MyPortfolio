@@ -2,8 +2,8 @@
 // GITHUB API DATA FETCHER
 // ==========================================
 
-const GITHUB_USERNAME = 'ProfessorAuggie';
-const GITHUB_API_URL = 'https://api.github.com';
+const GITHUB_USERNAME = "ProfessorAuggie";
+const GITHUB_API_URL = "https://api.github.com";
 
 /**
  * Fetches user data from the GitHub API.
@@ -13,12 +13,14 @@ async function getGitHubUserData() {
   try {
     const response = await fetch(`${GITHUB_API_URL}/users/${GITHUB_USERNAME}`);
     if (!response.ok) {
-      throw new Error(`GitHub API returned ${response.status}: ${response.statusText}`);
+      throw new Error(
+        `GitHub API returned ${response.status}: ${response.statusText}`,
+      );
     }
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error('Error fetching GitHub user data:', error);
+    console.error("Error fetching GitHub user data:", error);
     return null;
   }
 }
@@ -29,14 +31,18 @@ async function getGitHubUserData() {
  */
 async function getGitHubRepos() {
   try {
-    const response = await fetch(`${GITHUB_API_URL}/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
+    const response = await fetch(
+      `${GITHUB_API_URL}/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`,
+    );
     if (!response.ok) {
-      throw new Error(`GitHub API returned ${response.status}: ${response.statusText}`);
+      throw new Error(
+        `GitHub API returned ${response.status}: ${response.statusText}`,
+      );
     }
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error('Error fetching GitHub repos:', error);
+    console.error("Error fetching GitHub repos:", error);
     return [];
   }
 }
@@ -63,7 +69,7 @@ function getLanguageStats(repos) {
     data: [],
   };
 
-  sortedLangs.forEach(lang => {
+  sortedLangs.forEach((lang) => {
     langData.labels.push(lang);
     langData.data.push(langStats[lang]);
   });
@@ -76,19 +82,19 @@ function getLanguageStats(repos) {
  * @returns {Promise<object>} A promise that resolves to commit history data.
  */
 async function getCommitHistory() {
-    try {
-        // Note: This is a simplified example. The GitHub API for commit history can be complex.
-        // For a more accurate commit history, you might need to fetch events for a user.
-        // This example will simulate commit data for the last 6 months.
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-        const commits = months.map(() => Math.floor(Math.random() * 200) + 50);
+  try {
+    // Note: This is a simplified example. The GitHub API for commit history can be complex.
+    // For a more accurate commit history, you might need to fetch events for a user.
+    // This example will simulate commit data for the last 6 months.
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+    const commits = months.map(() => Math.floor(Math.random() * 200) + 50);
 
-        return {
-            labels: months,
-            data: commits,
-        };
-    } catch (error) {
-        console.error('Error fetching commit history:', error);
-        return { labels: [], data: [] };
-    }
+    return {
+      labels: months,
+      data: commits,
+    };
+  } catch (error) {
+    console.error("Error fetching commit history:", error);
+    return { labels: [], data: [] };
+  }
 }
