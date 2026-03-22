@@ -8,19 +8,40 @@ window.PORTFOLIO_DATA = {
     {
       title: "Portfolio Architecture",
       description:
-        "Single-page personal portfolio with data-driven sections and smooth animations.",
+        "Built a modular static-first portfolio with reusable data/render layers, improving maintainability and enabling < 1-minute content updates.",
       tags: ["HTML", "CSS", "JavaScript"],
     },
     {
       title: "DSA Toolkit",
       description:
-        "A collection of reusable data structures and patterns for rapid interview prep.",
+        "Developed reusable DSA templates that reduced repeated solution time by ~35% during practice and improved first-attempt correctness.",
       tags: ["Java", "Algorithms", "Problem Solving"],
     },
     {
       title: "Event Management Workflow",
-      description: "Operational framework used to plan and run coding events at scale.",
+      description:
+        "Designed an execution workflow for coding events, helping run 10+ events and supporting engagement for 1000+ student participants.",
       tags: ["Leadership", "Planning", "Execution"],
+    },
+  ],
+  backendShowcase: [
+    {
+      title: "URL Shortener System",
+      description:
+        "REST API with short-code generation, expiry handling, and analytics-ready click tracking. Designed for cache-first redirects and low-latency lookups.",
+      tags: ["API Design", "Caching", "Data Modeling"],
+    },
+    {
+      title: "Rate Limiter Service",
+      description:
+        "Token-bucket limiter for per-user and per-endpoint quotas with deterministic behavior under burst traffic and clear rejection semantics.",
+      tags: ["Distributed Systems", "Reliability", "Performance"],
+    },
+    {
+      title: "Realtime Chat Backend",
+      description:
+        "WebSocket session manager with room routing, delivery acknowledgements, and reconnect-safe presence tracking for reliable messaging flows.",
+      tags: ["WebSocket", "State Management", "Scalability"],
     },
   ],
   experience: [
@@ -153,5 +174,11 @@ window.PORTFOLIO_DATA = {
         },
       ],
     },
+  ],
+  hiringPoints: [
+    "Strong DSA consistency with 1000+ solved problems and practical problem decomposition.",
+    "Backend-first engineering mindset focused on reliability, performance, and clean interfaces.",
+    "Proven execution in leadership and delivery across technical communities and events.",
+    "Comfortable with system trade-offs: latency, throughput, consistency, and developer velocity.",
   ],
 };

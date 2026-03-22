@@ -3,7 +3,9 @@
 
   const statsRoot = document.getElementById("stats");
   const projectsRoot = document.getElementById("projects-grid");
+  const backendRoot = document.getElementById("backend-grid");
   const timelineRoot = document.getElementById("timeline");
+  const hiringList = document.getElementById("hiring-list");
   const bugGames = Array.isArray(data.bugGames) ? data.bugGames : [];
 
   const bugGameList = document.getElementById("bug-game-list");
@@ -69,6 +71,32 @@
           "</p>" +
           "</article>"
       )
+      .join("");
+  }
+
+  if (backendRoot && Array.isArray(data.backendShowcase)) {
+    backendRoot.innerHTML = data.backendShowcase
+      .map((project) => {
+        const tags = project.tags.map((tag) => '<span class="tag">' + tag + "</span>").join("");
+
+        return (
+          '<article class="card">' +
+          "<h3>" +
+          project.title +
+          "</h3>" +
+          "<p>" +
+          project.description +
+          "</p>" +
+          tags +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  if (hiringList && Array.isArray(data.hiringPoints)) {
+    hiringList.innerHTML = data.hiringPoints
+      .map((point) => '<li class="signal-item">' + point + "</li>")
       .join("");
   }
 
