@@ -86,6 +86,28 @@ Optional production build:
 npm run build
 ```
 
+## Vercel Deployment
+
+This repo is configured for Vercel with [vercel.json](vercel.json):
+
+- buildCommand: npm run build
+- outputDirectory: dist
+
+If Vercel shows No Output Directory named public:
+
+1. Open Project Settings -> Build & Output Settings.
+2. Set Framework Preset to Other.
+3. Set Build Command to npm run build.
+4. Set Output Directory to dist.
+5. Ensure Root Directory is the repository root (where vercel.json exists).
+6. Save and Redeploy.
+
+Verification command:
+
+```bash
+npm run build && ls dist
+```
+
 ## Purpose
 
 This project demonstrates:
