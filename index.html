@@ -44,98 +44,14 @@
     <div class="orb orb-b" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="logo" href="#home">Vaibhav</a>
+      <a class="logo" href="#terminal">Vaibhav</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#backend">Backend</a>
-        <a href="#experience">Experience</a>
-        <a href="#bug-hunt">Bug Hunt</a>
         <a href="#terminal">Terminal</a>
         <a href="#dev-os">Dev OS</a>
-        <a href="#hiring">Hiring</a>
-        <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main>
-      <section id="home" class="hero section reveal">
-        <div class="hero-copy">
-          <p class="eyebrow">Backend Developer / Problem Solver</p>
-          <h1>Building systems that stay fast under pressure.</h1>
-          <p class="lead">
-            I am Vaibhav Kushwaha, a Java-focused engineer who enjoys designing reliable backend
-            systems, solving algorithmic challenges, and shipping products with measurable impact.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">See Projects</a>
-            <a
-              class="btn btn-primary"
-              href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
-              >Download Resume</a
-            >
-            <a class="btn btn-ghost" href="#contact">Hire Me</a>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img src="assets/images/Vaibhav.jpeg" alt="Portrait of Vaibhav Kushwaha" />
-        </div>
-      </section>
-
-      <section id="about" class="section reveal">
-        <h2>About</h2>
-        <p>
-          I blend deep DSA practice with practical backend engineering. My focus is clear APIs,
-          robust architecture, and code that remains readable as products scale.
-        </p>
-        <div id="stats" class="stat-grid"></div>
-      </section>
-
-      <section id="projects" class="section reveal">
-        <h2>Featured Projects</h2>
-        <div id="projects-grid" class="card-grid"></div>
-      </section>
-
-      <section id="backend" class="section reveal">
-        <h2>Backend Showcase</h2>
-        <p>
-          Focused system snapshots that highlight API design, data modeling, and scaling trade-offs.
-        </p>
-        <div id="backend-grid" class="card-grid"></div>
-      </section>
-
-      <section id="experience" class="section reveal">
-        <h2>Experience Highlights</h2>
-        <div id="timeline" class="timeline"></div>
-      </section>
-
-      <section id="bug-hunt" class="section reveal">
-        <h2>Bug Hunt Mini-Game</h2>
-        <p>
-          Pick a challenge, fix the code, and run tests. Each game represents a common debugging
-          pattern from interviews and backend workflows.
-        </p>
-        <div class="bug-hunt-layout">
-          <aside id="bug-game-list" class="bug-game-list" aria-label="Bug challenge list"></aside>
-          <div class="bug-game-panel">
-            <h3 id="bug-game-title"></h3>
-            <p id="bug-game-prompt" class="bug-game-prompt"></p>
-            <textarea
-              id="bug-code"
-              class="bug-code"
-              spellcheck="false"
-              aria-label="Bug hunt editor"
-            ></textarea>
-            <div class="bug-actions">
-              <button id="bug-run" class="btn btn-primary" type="button">Run Tests</button>
-              <button id="bug-reset" class="btn btn-ghost" type="button">Reset</button>
-              <p id="bug-result" class="bug-result" aria-live="polite"></p>
-            </div>
-            <ul id="bug-test-results" class="bug-test-results"></ul>
-          </div>
-        </div>
-      </section>
-
       <section id="terminal" class="section reveal">
         <h2>Developer Terminal</h2>
         <p>
@@ -163,21 +79,6 @@
             />
           </form>
         </div>
-        <div class="terminal-cheatsheet" aria-label="Terminal command reference">
-          <p class="terminal-cheatsheet-title">Quick Commands</p>
-          <div class="terminal-chip-row">
-            <span class="terminal-chip">help</span>
-            <span class="terminal-chip">ls</span>
-            <span class="terminal-chip">cat about.txt</span>
-            <span class="terminal-chip">edit projects.json</span>
-            <span class="terminal-chip">write projects.json</span>
-            <span class="terminal-chip">openapp editor</span>
-            <span class="terminal-chip">theme matrix</span>
-            <span class="terminal-chip">ai status</span>
-            <span class="terminal-chip">ai provider openrouter</span>
-            <span class="terminal-chip">deploy</span>
-          </div>
-        </div>
       </section>
 
       <section id="dev-os" class="section reveal">
@@ -191,41 +92,30 @@
             <button type="button" class="dock-app" data-app="os-terminal-window">
               <i class="fa-solid fa-terminal" aria-hidden="true"></i>
               <span>Terminal</span>
-              <span class="app-badge">CLI</span>
             </button>
             <button type="button" class="dock-app" data-app="os-explorer-window">
               <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
               <span>Explorer</span>
-              <span class="app-badge">FS</span>
             </button>
             <button type="button" class="dock-app" data-app="os-editor-window">
               <i class="fa-solid fa-code" aria-hidden="true"></i>
               <span>Editor</span>
-              <span class="app-badge">JS</span>
             </button>
             <button type="button" class="dock-app" data-app="os-browser-window">
               <i class="fa-solid fa-globe" aria-hidden="true"></i>
               <span>Browser</span>
-              <span class="app-badge">WEB</span>
             </button>
             <button type="button" class="dock-app" data-app="os-projects-window">
               <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
               <span>Projects</span>
-              <span class="app-badge">NEW</span>
             </button>
             <button type="button" class="dock-app" data-app="os-game-window">
               <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
               <span>Typing</span>
-              <span class="app-badge">FUN</span>
             </button>
           </aside>
 
           <div id="desktop" class="desktop" aria-label="Desktop workspace">
-            <div class="desktop-wallpaper" aria-hidden="true">
-              <div class="wallpaper-ring ring-a"></div>
-              <div class="wallpaper-ring ring-b"></div>
-              <div class="wallpaper-grid"></div>
-            </div>
             <div id="desktop-icons" class="desktop-icons" aria-label="Desktop icons">
               <button type="button" class="desktop-icon" data-app="os-terminal-window">
                 <i class="fa-solid fa-terminal" aria-hidden="true"></i>
@@ -365,26 +255,8 @@
             </article>
 
             <div class="os-taskbar" id="os-taskbar" aria-label="System taskbar">
-              <button type="button" id="taskbar-start" class="taskbar-start">Start</button>
-              <div id="taskbar-apps" class="taskbar-apps" aria-label="Open apps"></div>
               <span id="taskbar-system" class="taskbar-system"></span>
               <span id="taskbar-clock" class="taskbar-clock"></span>
-            </div>
-
-            <div id="start-menu" class="start-menu hidden" aria-label="Start menu">
-              <p class="start-menu-title">Launch Apps</p>
-              <button type="button" class="start-item" data-app="os-terminal-window">
-                Terminal
-              </button>
-              <button type="button" class="start-item" data-app="os-explorer-window">
-                Explorer
-              </button>
-              <button type="button" class="start-item" data-app="os-editor-window">Editor</button>
-              <button type="button" class="start-item" data-app="os-browser-window">Browser</button>
-              <button type="button" class="start-item" data-app="os-projects-window">
-                Projects
-              </button>
-              <button type="button" class="start-item" data-app="os-game-window">Typing</button>
             </div>
           </div>
 
@@ -402,32 +274,6 @@
             </button>
             <button type="button" data-action="theme-dark" role="menuitem">Theme: Dark</button>
           </div>
-        </div>
-      </section>
-
-      <section id="hiring" class="section reveal">
-        <h2>Why Hire Me</h2>
-        <ul id="hiring-list" class="signal-list"></ul>
-      </section>
-
-      <section id="contact" class="section reveal">
-        <h2>Contact</h2>
-        <p>
-          Open to backend engineering roles, internships, and collaboration on meaningful products.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:professorauggie@gmail.com"
-            ><i class="fa-solid fa-envelope"></i> professorauggie@gmail.com</a
-          >
-          <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer"
-            ><i class="fa-brands fa-github"></i> GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/professorauggie/"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="fa-brands fa-linkedin"></i> LinkedIn</a
-          >
         </div>
       </section>
     </main>
