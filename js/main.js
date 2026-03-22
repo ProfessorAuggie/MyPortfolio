@@ -1044,6 +1044,7 @@
     const contextMenu = document.getElementById("desktop-context-menu");
     const startMenu = document.getElementById("start-menu");
     const startButton = document.getElementById("taskbar-start");
+    const taskbarApps = document.getElementById("taskbar-apps");
     const taskbarClock = document.getElementById("taskbar-clock");
     const taskbarSystem = document.getElementById("taskbar-system");
 
@@ -1117,7 +1118,49 @@
       zCounter += 1;
       win.style.zIndex = String(zCounter);
       focusedWindow = win;
+      syncTaskbarApps();
       schedulePersistSession();
+    }
+
+    function clearSnapState(win) {
+      win.classList.remove("is-maximized", "is-snapped-left", "is-snapped-right");
+    }
+
+    function getWindowLabel(win) {
+      const title = win.querySelector("[data-handle] span");
+      if (!title) return "App";
+      return title.textContent.replace(/\.app$/i, "").trim();
+    }
+
+    function syncTaskbarApps() {
+      if (!taskbarApps) return;
+
+      const openWindows = windows.filter((win) => !win.classList.contains("hidden"));
+      taskbarApps.innerHTML = openWindows
+        .map((win) => {
+          const isActive = focusedWindow === win ? " active" : "";
+          return (
+            '<button type="button" class="taskbar-app-btn' +
+            isActive +
+            '" data-window-id="' +
+            win.id +
+            '">' +
+            getWindowLabel(win) +
+            "</button>"
+          );
+        })
+        .join("");
+
+      taskbarApps.querySelectorAll(".taskbar-app-btn").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const id = button.getAttribute("data-window-id");
+          if (!id) return;
+          openWindowById(id);
+          hideStartMenu();
+          hideContextMenu();
+        });
+      });
     }
 
     function openWindowById(windowId) {
@@ -1135,6 +1178,7 @@
       window.setTimeout(() => {
         win.classList.remove("is-open");
       }, 240);
+      syncTaskbarApps();
       schedulePersistSession();
       return true;
     }
@@ -1147,6 +1191,7 @@
         if (focusedWindow === win) {
           focusedWindow = null;
         }
+        syncTaskbarApps();
         schedulePersistSession();
       }, 190);
     }
@@ -1235,6 +1280,7 @@
         }
 
         bringToFront(win);
+        clearSnapState(win);
         const rect = win.getBoundingClientRect();
         const desktopRect = desktop.getBoundingClientRect();
         const offsetX = downEvent.clientX - rect.left;
@@ -1273,14 +1319,52 @@
             window.cancelAnimationFrame(frame);
             frame = null;
           }
+
+          const leftEdge = latestX - desktopRect.left;
+          const rightEdge = desktopRect.right - latestX;
+          const topEdge = latestY - desktopRect.top;
+          const snapThreshold = 24;
+
+          if (topEdge <= snapThreshold) {
+            clearSnapState(win);
+            win.classList.add("is-maximized");
+            win.style.left = "";
+            win.style.top = "";
+          } else if (leftEdge <= snapThreshold) {
+            clearSnapState(win);
+            win.classList.add("is-snapped-left");
+            win.style.left = "";
+            win.style.top = "";
+          } else if (rightEdge <= snapThreshold) {
+            clearSnapState(win);
+            win.classList.add("is-snapped-right");
+            win.style.left = "";
+            win.style.top = "";
+          }
+
           win.classList.remove("drag-active");
           document.removeEventListener("mousemove", onMove);
           document.removeEventListener("mouseup", onUp);
+          syncTaskbarApps();
           schedulePersistSession();
         }
 
         document.addEventListener("mousemove", onMove);
         document.addEventListener("mouseup", onUp);
+      });
+
+      handle.addEventListener("dblclick", () => {
+        if (window.matchMedia("(max-width: 900px)").matches) return;
+        if (win.classList.contains("is-maximized")) {
+          win.classList.remove("is-maximized");
+        } else {
+          clearSnapState(win);
+          win.classList.add("is-maximized");
+          win.style.left = "";
+          win.style.top = "";
+        }
+        syncTaskbarApps();
+        schedulePersistSession();
       });
     });
 
@@ -1668,6 +1752,7 @@
           openWindowById("os-explorer-window");
         }
 
+        syncTaskbarApps();
         schedulePersistSession();
       }, 400);
     }
