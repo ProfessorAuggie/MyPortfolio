@@ -1,38 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vaibhav Kushwaha | Portfolio</title>
+    <title>Vaibhav Kushwaha | Java & DSA Expert</title>
     <meta
       name="description"
-      content="Backend-focused developer portfolio for Vaibhav Kushwaha. Java, DSA, systems thinking, and high-impact projects."
+      content="Vaibhav Kushwaha - Backend-focused Java Developer and DSA Specialist. 1000+ DSA problems solved."
     />
-    <meta property="og:title" content="Vaibhav Kushwaha | Portfolio" />
+    <meta property="og:title" content="Vaibhav Kushwaha | Backend Java Developer" />
     <meta
       property="og:description"
-      content="Backend Developer | DSA Specialist | System Design Enthusiast"
+      content="Java Developer | DSA Specialist | System Design Enthusiast | Competitive Programmer"
     />
     <meta property="og:image" content="assets/images/Vaibhav.jpeg" />
-    <meta property="og:url" content="https://professorauggie.github.io/MyPortfolio/" />
     <meta property="og:type" content="website" />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="Vaibhav Kushwaha, Java Developer, Backend Developer, DSA Expert, Software Engineer Portfolio"
+    />
     <meta name="author" content="Vaibhav Kushwaha" />
-    <link rel="canonical" href="https://professorauggie.github.io/MyPortfolio/" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z' fill='none' stroke='%236366f1' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%23a855f7'/%3E%3C/svg%3E"
+      type="image/svg+xml"
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
+
+    <script src="js/tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/legacy-ui.css" />
   </head>
-  <body>
+  <body
+    class="bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-darkbg dark:text-slate-200"
+  >
+    <div id="progressBar" class="fixed left-0 top-0 z-[9999] h-1 bg-brand-500"></div>
+
     <div id="boot-screen" class="boot-screen" aria-live="polite">
       <div class="boot-panel">
         <p class="boot-title">Portfolio OS</p>
@@ -40,92 +56,191 @@
       </div>
     </div>
 
-    <div class="orb orb-a" aria-hidden="true"></div>
-    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="fixed inset-0 z-[-2] tech-grid pointer-events-none opacity-50"></div>
 
-    <header class="site-header">
-      <a class="logo" href="#terminal">Vaibhav</a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#terminal">Terminal</a>
-        <a href="#dev-os">Dev OS</a>
-      </nav>
+    <header class="glass fixed top-0 z-50 w-full" role="banner">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+        <a
+          href="#home"
+          aria-label="Home"
+          class="flex shrink-0 items-center gap-2 truncate font-mono text-xl font-bold text-slate-900 transition-transform hover:scale-105 dark:text-white sm:text-2xl"
+        >
+          <i class="fas fa-terminal text-brand-600" aria-hidden="true"></i>
+          <span><span class="text-brand-600">Professor</span> Auggie</span>
+        </a>
+
+        <nav
+          class="hidden items-center space-x-6 font-mono text-sm font-medium text-slate-600 dark:text-slate-300 md:flex"
+          aria-label="Main Navigation"
+        >
+          <a href="#about" class="transition-colors hover:text-brand-600">./about</a>
+          <a href="#experience" class="transition-colors hover:text-brand-600">./experience</a>
+          <a href="#projects" class="transition-colors hover:text-brand-600">./projects</a>
+          <a href="#terminal" class="transition-colors hover:text-brand-600">./labs</a>
+          <a href="#contact" class="transition-colors hover:text-brand-600">./contact</a>
+          <button
+            id="recruiterToggleBtn"
+            onclick="toggleRecruiterMode()"
+            class="rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-[10px] font-bold dark:border-slate-600 dark:bg-slate-800"
+          >
+            Recruiter Mode
+          </button>
+          <button
+            class="theme-toggle rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-mono dark:border-slate-700 dark:bg-slate-800"
+          >
+            Theme
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-3 md:hidden">
+          <button
+            onclick="toggleRecruiterMode()"
+            class="rounded border border-slate-300 bg-slate-100 px-2 py-1 text-[10px] font-mono font-bold"
+          >
+            R
+          </button>
+          <button
+            class="theme-toggle rounded border border-slate-300 bg-slate-100 px-2 py-1 text-[10px]"
+          >
+            T
+          </button>
+          <button id="mobileMenuBtn" class="text-xl" aria-label="Open Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobileMenu"
+        class="absolute hidden w-full border-b border-slate-200 bg-white font-mono text-sm dark:border-slate-800 dark:bg-darkbg md:hidden"
+      >
+        <div class="flex flex-col space-y-4 px-6 py-4 text-center font-medium">
+          <a href="#home" class="mobile-link">./home</a>
+          <a href="#about" class="mobile-link">./about</a>
+          <a href="#experience" class="mobile-link">./experience</a>
+          <a href="#projects" class="mobile-link">./projects</a>
+          <a href="#terminal" class="mobile-link">./labs</a>
+          <a href="#contact" class="mobile-link">./contact</a>
+        </div>
+      </div>
     </header>
 
-    <main>
-      <section id="about" class="section hero reveal">
-        <div>
-          <p class="eyebrow">Backend Developer</p>
-          <h1>Vaibhav Kushwaha</h1>
-          <p class="lead">
-            I build backend-first systems with a strong focus on DSA, clean API design, and
-            reliability under scale. I enjoy converting complex problems into simple, maintainable
-            engineering solutions.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">View Projects</a>
-            <a class="btn btn-ghost" href="#contact">Contact Me</a>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img src="assets/images/Vaibhav.jpeg" alt="Portrait of Vaibhav Kushwaha" />
-        </div>
-      </section>
-
-      <section class="section reveal" aria-label="Portfolio stats">
-        <h2>Impact Snapshot</h2>
-        <div id="stats" class="stat-grid"></div>
-      </section>
-
-      <section id="projects" class="section reveal">
-        <h2>Featured Projects</h2>
-        <div id="projects-grid" class="card-grid"></div>
-      </section>
-
-      <section id="backend" class="section reveal">
-        <h2>Backend Showcase</h2>
-        <div id="backend-grid" class="card-grid"></div>
-      </section>
-
-      <section id="experience" class="section reveal">
-        <h2>Experience</h2>
-        <div id="timeline" class="timeline"></div>
-      </section>
-
-      <section id="bug-hunt" class="section reveal">
-        <h2>Bug Hunt Arena</h2>
-        <p class="lead">
-          Solve short debugging challenges to see how I approach logic, edge cases, and clean fixes.
-        </p>
-        <div class="bug-hunt-layout">
-          <div id="bug-game-list" class="bug-game-list" aria-label="Bug challenges"></div>
-          <div class="bug-game-panel">
-            <h3 id="bug-game-title"></h3>
-            <p id="bug-game-prompt" class="bug-game-prompt"></p>
-            <textarea id="bug-code" class="bug-code" spellcheck="false"></textarea>
-            <div class="bug-actions">
-              <button id="bug-run" type="button" class="btn btn-primary">Run Tests</button>
-              <button id="bug-reset" type="button" class="btn btn-ghost">Reset</button>
-              <p id="bug-result" class="bug-result"></p>
+    <main class="mx-auto w-full max-w-7xl px-6">
+      <section id="home" class="flex min-h-screen flex-col justify-center pb-12 pt-24">
+        <div class="reveal flex flex-col items-center gap-10 md:flex-row md:gap-16">
+          <div class="order-first mt-10 flex-shrink-0 md:order-last md:mt-0">
+            <div
+              class="relative h-44 w-44 overflow-hidden rounded-full border border-white bg-slate-200 p-1 shadow-2xl md:h-60 md:w-60 dark:border-darkbg dark:bg-slate-800"
+            >
+              <img
+                src="assets/images/Vaibhav.jpeg"
+                alt="Vaibhav Kushwaha"
+                class="h-full w-full rounded-full object-cover"
+              />
             </div>
-            <ul id="bug-test-results" class="bug-test-results"></ul>
+          </div>
+
+          <div class="max-w-3xl flex-grow text-center md:text-left">
+            <p
+              class="mb-3 flex items-center justify-center gap-2 font-mono text-sm uppercase tracking-wider text-brand-600 md:justify-start"
+            >
+              <i class="fas fa-circle-notch animate-spin" aria-hidden="true"></i>
+              Initializing Environment...
+            </p>
+            <h1
+              class="mb-4 text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white md:text-6xl"
+            >
+              Hi, I'm<br class="hidden md:block" />
+              <span
+                class="bg-gradient-to-r from-brand-600 to-purple-600 bg-clip-text text-transparent"
+                >Vaibhav Kushwaha</span
+              >
+            </h1>
+            <h2
+              class="mb-2 flex h-8 items-center justify-center font-mono text-xl font-medium text-brand-600 md:justify-start md:text-2xl"
+            >
+              <span class="mr-2">&gt;</span><span id="typing" class="cursor"></span>
+            </h2>
+            <p
+              class="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 md:mx-0 md:text-lg"
+            >
+              A backend-focused Java Developer who turns algorithms into scalable systems and leads
+              impactful technical communities.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 md:justify-start">
+              <a
+                href="#projects"
+                class="rounded-lg bg-brand-600 px-6 py-3 font-mono text-sm font-medium text-white"
+                >View Architecture</a
+              >
+              <a
+                href="https://github.com/ProfessorAuggie"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg border border-slate-300 bg-white/60 px-6 py-3 font-mono text-sm font-medium"
+                >GitHub Profile</a
+              >
+              <a
+                href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
+                class="rounded-lg border border-slate-300 bg-white/60 px-6 py-3 font-mono text-sm font-medium"
+                >Download Resume</a
+              >
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="hiring" class="section reveal">
-        <h2>Why Hire Me</h2>
-        <ul id="hiring-list" class="signal-list"></ul>
+      <section id="about" class="py-24">
+        <h2 class="legacy-section-title">About Me</h2>
+        <div class="legacy-divider"></div>
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="space-y-8 lg:col-span-5">
+            <article class="base-card p-8 reveal">
+              <h3 class="mb-4 font-mono text-xl font-bold">Education</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                B.E. Computer Science & Engineering, Chandigarh University (Aug 2022 - Present)
+              </p>
+            </article>
+            <article class="base-card p-8 reveal">
+              <h3 class="mb-4 font-mono text-xl font-bold">Achievements</h3>
+              <ul class="list-disc space-y-2 pl-5 text-sm text-slate-600 dark:text-slate-300">
+                <li>1000+ DSA problems solved</li>
+                <li>Organized 10+ coding contests</li>
+                <li>Led 4000+ member technical community</li>
+              </ul>
+            </article>
+          </div>
+          <div class="lg:col-span-7">
+            <article class="base-card p-8 reveal">
+              <h3 class="mb-6 font-mono text-xl font-bold">Technical Architecture</h3>
+              <div id="dynamic-skills-container" class="space-y-8"></div>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="terminal" class="section reveal">
-        <h2>Developer Terminal</h2>
-        <p>
-          Explore this portfolio like a shell. Try: <strong>help</strong>, <strong>ls</strong>,
-          <strong>git status</strong>, <strong>run api-demo</strong>, <strong>deploy</strong>,
-          <strong>open github</strong>.
+      <section id="experience" class="py-24">
+        <h2 class="legacy-section-title">Experience & Leadership</h2>
+        <div class="legacy-divider"></div>
+        <h3 class="mb-6 mt-8 font-mono text-xl font-bold">Internships & Experience</h3>
+        <div id="dynamic-internships-container"></div>
+        <h3 class="mb-6 mt-12 font-mono text-xl font-bold">Leadership Roles</h3>
+        <div id="dynamic-leadership-container"></div>
+      </section>
+
+      <section id="projects" class="py-24">
+        <h2 class="legacy-section-title">Featured Projects</h2>
+        <div class="legacy-divider"></div>
+        <div id="dynamic-projects-container" class="grid max-w-4xl gap-8 md:grid-cols-1"></div>
+      </section>
+
+      <section id="terminal" class="section reveal py-24">
+        <h2 class="legacy-section-title">Developer Labs</h2>
+        <div class="legacy-divider"></div>
+        <p class="mb-6 text-slate-600 dark:text-slate-400">
+          Keeping your current interactive stack: terminal + full browser-based Developer OS.
         </p>
+
         <div class="terminal-shell" role="region" aria-label="Interactive developer terminal">
           <div class="terminal-bar">
             <span class="dot red"></span>
@@ -146,226 +261,253 @@
             />
           </form>
         </div>
-      </section>
 
-      <section id="dev-os" class="section reveal">
-        <h2>Developer OS</h2>
-        <p>
-          A browser-based mini OS with boot sequence, draggable windows, multi-app workflow, and
-          AI-capable terminal commands.
-        </p>
-        <div class="os-layout">
-          <aside class="app-dock" id="app-dock" aria-label="App launcher">
-            <button type="button" class="dock-app" data-app="os-terminal-window">
-              <i class="fa-solid fa-terminal" aria-hidden="true"></i>
-              <span>Terminal</span>
-            </button>
-            <button type="button" class="dock-app" data-app="os-explorer-window">
-              <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
-              <span>Explorer</span>
-            </button>
-            <button type="button" class="dock-app" data-app="os-editor-window">
-              <i class="fa-solid fa-code" aria-hidden="true"></i>
-              <span>Editor</span>
-            </button>
-            <button type="button" class="dock-app" data-app="os-browser-window">
-              <i class="fa-solid fa-globe" aria-hidden="true"></i>
-              <span>Browser</span>
-            </button>
-            <button type="button" class="dock-app" data-app="os-projects-window">
-              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
-              <span>Projects</span>
-            </button>
-            <button type="button" class="dock-app" data-app="os-game-window">
-              <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
-              <span>Typing</span>
-            </button>
-          </aside>
-
-          <div id="desktop" class="desktop" aria-label="Desktop workspace">
-            <div id="desktop-icons" class="desktop-icons" aria-label="Desktop icons">
-              <button type="button" class="desktop-icon" data-app="os-terminal-window">
+        <section id="dev-os" class="section reveal">
+          <h3 class="mb-2 mt-8 font-mono text-2xl font-bold">Developer OS</h3>
+          <div class="os-layout">
+            <aside class="app-dock" id="app-dock" aria-label="App launcher">
+              <button type="button" class="dock-app" data-app="os-terminal-window">
                 <i class="fa-solid fa-terminal" aria-hidden="true"></i>
                 <span>Terminal</span>
               </button>
-              <button type="button" class="desktop-icon" data-app="os-explorer-window">
+              <button type="button" class="dock-app" data-app="os-explorer-window">
                 <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
                 <span>Explorer</span>
               </button>
-              <button type="button" class="desktop-icon" data-app="os-editor-window">
+              <button type="button" class="dock-app" data-app="os-editor-window">
                 <i class="fa-solid fa-code" aria-hidden="true"></i>
                 <span>Editor</span>
               </button>
-              <button type="button" class="desktop-icon" data-app="os-browser-window">
+              <button type="button" class="dock-app" data-app="os-browser-window">
                 <i class="fa-solid fa-globe" aria-hidden="true"></i>
                 <span>Browser</span>
               </button>
-              <button type="button" class="desktop-icon" data-app="os-projects-window">
+              <button type="button" class="dock-app" data-app="os-projects-window">
                 <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
                 <span>Projects</span>
               </button>
-              <button type="button" class="desktop-icon" data-app="os-game-window">
+              <button type="button" class="dock-app" data-app="os-game-window">
                 <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
                 <span>Typing</span>
               </button>
-            </div>
+            </aside>
 
-            <article class="os-window hidden" id="os-terminal-window" data-window>
-              <header class="window-title-bar" data-handle>
-                <span><i class="fa-solid fa-terminal" aria-hidden="true"></i> Terminal.app</span>
-                <button type="button" class="window-close" data-close aria-label="Close terminal">
-                  x
+            <div id="desktop" class="desktop" aria-label="Desktop workspace">
+              <div id="desktop-icons" class="desktop-icons" aria-label="Desktop icons">
+                <button type="button" class="desktop-icon" data-app="os-terminal-window">
+                  <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                  <span>Terminal</span>
                 </button>
-              </header>
-              <div class="window-content">
-                <div id="os-terminal-output" class="terminal-output terminal-output-os"></div>
-                <form id="os-terminal-form" class="terminal-input-row terminal-input-row-os">
-                  <label for="os-terminal-input" class="terminal-prompt">$</label>
-                  <input
-                    id="os-terminal-input"
-                    class="terminal-input"
-                    type="text"
-                    autocomplete="off"
+                <button type="button" class="desktop-icon" data-app="os-explorer-window">
+                  <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
+                  <span>Explorer</span>
+                </button>
+                <button type="button" class="desktop-icon" data-app="os-editor-window">
+                  <i class="fa-solid fa-code" aria-hidden="true"></i>
+                  <span>Editor</span>
+                </button>
+                <button type="button" class="desktop-icon" data-app="os-browser-window">
+                  <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                  <span>Browser</span>
+                </button>
+                <button type="button" class="desktop-icon" data-app="os-projects-window">
+                  <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                  <span>Projects</span>
+                </button>
+                <button type="button" class="desktop-icon" data-app="os-game-window">
+                  <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                  <span>Typing</span>
+                </button>
+              </div>
+
+              <article class="os-window hidden" id="os-terminal-window" data-window>
+                <header class="window-title-bar" data-handle>
+                  <span><i class="fa-solid fa-terminal" aria-hidden="true"></i> Terminal.app</span>
+                  <button type="button" class="window-close" data-close aria-label="Close terminal">
+                    x
+                  </button>
+                </header>
+                <div class="window-content">
+                  <div id="os-terminal-output" class="terminal-output terminal-output-os"></div>
+                  <form id="os-terminal-form" class="terminal-input-row terminal-input-row-os">
+                    <label for="os-terminal-input" class="terminal-prompt">$</label>
+                    <input
+                      id="os-terminal-input"
+                      class="terminal-input"
+                      type="text"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="Type a command..."
+                    />
+                  </form>
+                </div>
+              </article>
+
+              <article class="os-window hidden" id="os-explorer-window" data-window>
+                <header class="window-title-bar" data-handle>
+                  <span
+                    ><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Explorer.app</span
+                  >
+                  <button type="button" class="window-close" data-close aria-label="Close explorer">
+                    x
+                  </button>
+                </header>
+                <div class="window-content">
+                  <p class="os-meta">Quick navigation</p>
+                  <div id="explorer-list" class="explorer-list"></div>
+                </div>
+              </article>
+
+              <article class="os-window hidden" id="os-editor-window" data-window>
+                <header class="window-title-bar" data-handle>
+                  <span><i class="fa-solid fa-code" aria-hidden="true"></i> Editor.app</span>
+                  <button type="button" class="window-close" data-close aria-label="Close editor">
+                    x
+                  </button>
+                </header>
+                <div class="window-content">
+                  <div class="os-editor-meta">
+                    <span id="os-editor-file" class="os-editor-file">/home/about.txt</span>
+                    <span id="os-editor-status" class="os-editor-status">Loading editor...</span>
+                  </div>
+                  <div
+                    id="os-editor-monaco"
+                    class="os-editor-monaco"
+                    aria-label="Code editor"
+                  ></div>
+                  <textarea
+                    id="os-editor-input"
+                    class="os-editor-input hidden"
                     spellcheck="false"
-                    placeholder="Type a command..."
+                  ></textarea>
+                  <div class="os-editor-actions">
+                    <button type="button" id="os-editor-save" class="btn btn-ghost">Save</button>
+                    <button type="button" id="os-editor-run" class="btn btn-primary">Run</button>
+                  </div>
+                  <pre id="os-editor-output" class="os-editor-output"></pre>
+                </div>
+              </article>
+
+              <article class="os-window hidden" id="os-browser-window" data-window>
+                <header class="window-title-bar" data-handle>
+                  <span><i class="fa-solid fa-globe" aria-hidden="true"></i> Browser.app</span>
+                  <button type="button" class="window-close" data-close aria-label="Close browser">
+                    x
+                  </button>
+                </header>
+                <div class="window-content">
+                  <iframe
+                    id="os-browser-frame"
+                    class="os-browser-frame"
+                    title="Project Browser"
+                  ></iframe>
+                </div>
+              </article>
+
+              <article class="os-window hidden" id="os-game-window" data-window>
+                <header class="window-title-bar" data-handle>
+                  <span><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Typing.app</span>
+                  <button
+                    type="button"
+                    class="window-close"
+                    data-close
+                    aria-label="Close typing app"
+                  >
+                    x
+                  </button>
+                </header>
+                <div class="window-content">
+                  <p id="typing-target" class="typing-target"></p>
+                  <input
+                    id="typing-input"
+                    class="typing-input"
+                    type="text"
+                    placeholder="Type the line above and press Enter"
                   />
-                </form>
-              </div>
-            </article>
-
-            <article class="os-window hidden" id="os-explorer-window" data-window>
-              <header class="window-title-bar" data-handle>
-                <span><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Explorer.app</span>
-                <button type="button" class="window-close" data-close aria-label="Close explorer">
-                  x
-                </button>
-              </header>
-              <div class="window-content">
-                <p class="os-meta">Quick navigation</p>
-                <div id="explorer-list" class="explorer-list"></div>
-              </div>
-            </article>
-
-            <article class="os-window hidden" id="os-editor-window" data-window>
-              <header class="window-title-bar" data-handle>
-                <span><i class="fa-solid fa-code" aria-hidden="true"></i> Editor.app</span>
-                <button type="button" class="window-close" data-close aria-label="Close editor">
-                  x
-                </button>
-              </header>
-              <div class="window-content">
-                <div class="os-editor-meta">
-                  <span id="os-editor-file" class="os-editor-file">/home/about.txt</span>
-                  <span id="os-editor-status" class="os-editor-status">Loading editor...</span>
+                  <p id="typing-result" class="typing-result"></p>
                 </div>
-                <div id="os-editor-monaco" class="os-editor-monaco" aria-label="Code editor"></div>
-                <textarea
-                  id="os-editor-input"
-                  class="os-editor-input hidden"
-                  spellcheck="false"
-                ></textarea>
-                <div class="os-editor-actions">
-                  <button type="button" id="os-editor-save" class="btn btn-ghost">Save</button>
-                  <button type="button" id="os-editor-run" class="btn btn-primary">Run</button>
+              </article>
+
+              <article class="os-window hidden" id="os-projects-window" data-window>
+                <header class="window-title-bar" data-handle>
+                  <span
+                    ><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                    Projects.app</span
+                  >
+                  <button type="button" class="window-close" data-close aria-label="Close projects">
+                    x
+                  </button>
+                </header>
+                <div class="window-content">
+                  <div id="os-projects-grid" class="os-projects-grid"></div>
                 </div>
-                <pre id="os-editor-output" class="os-editor-output"></pre>
-              </div>
-            </article>
+              </article>
 
-            <article class="os-window hidden" id="os-browser-window" data-window>
-              <header class="window-title-bar" data-handle>
-                <span><i class="fa-solid fa-globe" aria-hidden="true"></i> Browser.app</span>
-                <button type="button" class="window-close" data-close aria-label="Close browser">
-                  x
-                </button>
-              </header>
-              <div class="window-content">
-                <iframe
-                  id="os-browser-frame"
-                  class="os-browser-frame"
-                  title="Project Browser"
-                ></iframe>
+              <div class="os-taskbar" id="os-taskbar" aria-label="System taskbar">
+                <span id="taskbar-system" class="taskbar-system"></span>
+                <span id="taskbar-clock" class="taskbar-clock"></span>
               </div>
-            </article>
+            </div>
 
-            <article class="os-window hidden" id="os-game-window" data-window>
-              <header class="window-title-bar" data-handle>
-                <span><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Typing.app</span>
-                <button type="button" class="window-close" data-close aria-label="Close typing app">
-                  x
-                </button>
-              </header>
-              <div class="window-content">
-                <p id="typing-target" class="typing-target"></p>
-                <input
-                  id="typing-input"
-                  class="typing-input"
-                  type="text"
-                  placeholder="Type the line above and press Enter"
-                />
-                <p id="typing-result" class="typing-result"></p>
-              </div>
-            </article>
-
-            <article class="os-window hidden" id="os-projects-window" data-window>
-              <header class="window-title-bar" data-handle>
-                <span>
-                  <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Projects.app
-                </span>
-                <button type="button" class="window-close" data-close aria-label="Close projects">
-                  x
-                </button>
-              </header>
-              <div class="window-content">
-                <div id="os-projects-grid" class="os-projects-grid"></div>
-              </div>
-            </article>
-
-            <div class="os-taskbar" id="os-taskbar" aria-label="System taskbar">
-              <span id="taskbar-system" class="taskbar-system"></span>
-              <span id="taskbar-clock" class="taskbar-clock"></span>
+            <div id="desktop-context-menu" class="desktop-context-menu hidden" role="menu">
+              <button type="button" data-action="open-terminal" role="menuitem">
+                Open Terminal
+              </button>
+              <button type="button" data-action="open-explorer" role="menuitem">
+                Open Explorer
+              </button>
+              <button type="button" data-action="open-projects" role="menuitem">
+                Open Projects
+              </button>
+              <button type="button" data-action="close-focused" role="menuitem">
+                Close Focused Window
+              </button>
+              <button type="button" data-action="theme-light" role="menuitem">Theme: Light</button>
+              <button type="button" data-action="theme-matrix" role="menuitem">
+                Theme: Matrix
+              </button>
+              <button type="button" data-action="theme-cyberpunk" role="menuitem">
+                Theme: Cyberpunk
+              </button>
+              <button type="button" data-action="theme-dark" role="menuitem">Theme: Dark</button>
             </div>
           </div>
-
-          <div id="desktop-context-menu" class="desktop-context-menu hidden" role="menu">
-            <button type="button" data-action="open-terminal" role="menuitem">Open Terminal</button>
-            <button type="button" data-action="open-explorer" role="menuitem">Open Explorer</button>
-            <button type="button" data-action="open-projects" role="menuitem">Open Projects</button>
-            <button type="button" data-action="close-focused" role="menuitem">
-              Close Focused Window
-            </button>
-            <button type="button" data-action="theme-light" role="menuitem">Theme: Light</button>
-            <button type="button" data-action="theme-matrix" role="menuitem">Theme: Matrix</button>
-            <button type="button" data-action="theme-cyberpunk" role="menuitem">
-              Theme: Cyberpunk
-            </button>
-            <button type="button" data-action="theme-dark" role="menuitem">Theme: Dark</button>
-          </div>
-        </div>
+        </section>
       </section>
 
-      <section id="contact" class="section reveal">
-        <h2>Contact</h2>
-        <div class="contact-links">
-          <a href="mailto:professorauggie@gmail.com">professorauggie@gmail.com</a>
-          <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/professorauggie/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
+      <section id="contact" class="py-24 pb-32">
+        <h2 class="legacy-section-title">Contact</h2>
+        <div class="legacy-divider"></div>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="base-card p-8 reveal">
+            <h3 class="mb-3 font-mono text-xl font-bold">Drop a Quick Hi</h3>
+            <p class="mb-4 text-sm text-slate-600 dark:text-slate-300">
+              Open for discussions on system architecture, software roles, and interesting projects.
+            </p>
+            <p class="font-mono text-sm">professorauggie@gmail.com</p>
+          </article>
+          <div id="dynamic-social-profiles" class="grid grid-cols-1 gap-4"></div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>© <span id="year"></span> Vaibhav Kushwaha</p>
+    <footer
+      class="border-t border-slate-200 bg-white py-8 text-center text-slate-500 dark:border-slate-800 dark:bg-darkbg dark:text-slate-400"
+    >
+      <p class="font-medium">
+        &copy; <span id="year"></span> Vaibhav Kushwaha. All rights reserved.
+      </p>
+      <p class="mt-2 flex items-center justify-center gap-2 font-mono text-sm text-slate-400">
+        <i class="fas fa-terminal" aria-hidden="true"></i>
+        Built with passion by a Java & DSA Expert.
+      </p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="data/data.js"></script>
+    <script src="data/legacy-ui-data.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/legacy-ui.js"></script>
   </body>
 </html>
