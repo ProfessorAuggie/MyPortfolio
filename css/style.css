@@ -923,6 +923,67 @@ h2 {
   color: #a7c3ea;
 }
 
+.os-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.os-project-card {
+  border: 1px solid #334761;
+  border-radius: 0.65rem;
+  background: #121c2a;
+  padding: 0.65rem;
+}
+
+.os-project-card h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.86rem;
+  color: #e8f3ff;
+}
+
+.os-project-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #aec2df;
+}
+
+.os-project-tags {
+  margin-top: 0.55rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.os-project-tags span {
+  border: 1px solid #3b4f6a;
+  border-radius: 999px;
+  padding: 0.13rem 0.4rem;
+  font-size: 0.66rem;
+  color: #c5d8f2;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.os-project-links {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.os-project-links a {
+  border: 1px solid #45658c;
+  border-radius: 0.43rem;
+  padding: 0.22rem 0.42rem;
+  color: #d6e8ff;
+  text-decoration: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+}
+
+.os-project-links a:hover {
+  border-color: #73a9ee;
+}
+
 .contact-links a {
   color: var(--text);
   text-decoration: none;
@@ -1059,6 +1120,10 @@ h2 {
 
   .desktop-context-menu {
     display: none !important;
+  }
+
+  .os-projects-grid {
+    grid-template-columns: 1fr;
   }
 
   .window-title-bar {

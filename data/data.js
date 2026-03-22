@@ -24,6 +24,32 @@ window.PORTFOLIO_DATA = {
       tags: ["Leadership", "Planning", "Execution"],
     },
   ],
+  osProjects: [
+    {
+      title: "Portfolio OS",
+      description:
+        "A browser-based developer OS with boot sequence, draggable windows, terminal, and multi-app workflow.",
+      stack: ["HTML", "CSS", "JavaScript"],
+      github: "https://github.com/ProfessorAuggie/MyPortfolio",
+      live: "https://professorauggie.github.io/MyPortfolio/",
+    },
+    {
+      title: "Rate Limiter Service",
+      description:
+        "Token-bucket strategy for user and route-level request control with deterministic burst handling.",
+      stack: ["Node.js", "Redis", "System Design"],
+      github: "https://github.com/ProfessorAuggie",
+      live: "https://example.com/rate-limiter-demo",
+    },
+    {
+      title: "Realtime Chat Backend",
+      description:
+        "WebSocket-based messaging architecture with room routing and reconnect-aware presence updates.",
+      stack: ["WebSocket", "Node.js", "Scalability"],
+      github: "https://github.com/ProfessorAuggie",
+      live: "https://example.com/chat-backend-demo",
+    },
+  ],
   backendShowcase: [
     {
       title: "URL Shortener System",

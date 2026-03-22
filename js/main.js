@@ -609,6 +609,7 @@
       explorer: "os-explorer-window",
       editor: "os-editor-window",
       browser: "os-browser-window",
+      projects: "os-projects-window",
       typing: "os-game-window",
     };
 
@@ -804,6 +805,7 @@
 
         if (action === "open-terminal") openWindowById("os-terminal-window");
         if (action === "open-explorer") openWindowById("os-explorer-window");
+        if (action === "open-projects") openWindowById("os-projects-window");
         if (action === "close-focused" && focusedWindow) closeWindow(focusedWindow);
         if (action.startsWith("theme-")) setThemeByAction(action);
 
@@ -883,6 +885,43 @@
         "<p>Use the terminal command: open github</p>",
         "</body></html>",
       ].join("");
+    }
+
+    const osProjectsGrid = document.getElementById("os-projects-grid");
+    if (osProjectsGrid) {
+      const projects = Array.isArray(data.osProjects) ? data.osProjects : [];
+      osProjectsGrid.innerHTML = projects
+        .map((project) => {
+          const tags = Array.isArray(project.stack)
+            ? project.stack.map((item) => "<span>" + item + "</span>").join("")
+            : "";
+
+          const github = project.github || "#";
+          const live = project.live || "#";
+
+          return (
+            '<article class="os-project-card">' +
+            "<h4>" +
+            project.title +
+            "</h4>" +
+            "<p>" +
+            project.description +
+            "</p>" +
+            '<div class="os-project-tags">' +
+            tags +
+            "</div>" +
+            '<div class="os-project-links">' +
+            '<a href="' +
+            github +
+            '" target="_blank" rel="noopener noreferrer">GitHub</a>' +
+            '<a href="' +
+            live +
+            '" target="_blank" rel="noopener noreferrer">Live</a>' +
+            "</div>" +
+            "</article>"
+          );
+        })
+        .join("");
     }
 
     const typingTarget = document.getElementById("typing-target");
