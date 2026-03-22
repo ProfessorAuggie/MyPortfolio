@@ -1042,6 +1042,8 @@
     const desktop = document.getElementById("desktop");
     const desktopIcons = document.getElementById("desktop-icons");
     const contextMenu = document.getElementById("desktop-context-menu");
+    const startMenu = document.getElementById("start-menu");
+    const startButton = document.getElementById("taskbar-start");
     const taskbarClock = document.getElementById("taskbar-clock");
     const taskbarSystem = document.getElementById("taskbar-system");
 
@@ -1173,6 +1175,16 @@
       contextMenu.classList.add("hidden");
     }
 
+    function hideStartMenu() {
+      if (!startMenu) return;
+      startMenu.classList.add("hidden");
+    }
+
+    function toggleStartMenu() {
+      if (!startMenu) return;
+      startMenu.classList.toggle("hidden");
+    }
+
     function showContextMenu(x, y) {
       if (!contextMenu) return;
       const menuWidth = 200;
@@ -1279,6 +1291,7 @@
           openWindowById(windowId);
         }
         hideContextMenu();
+        hideStartMenu();
       });
     });
 
@@ -1303,7 +1316,27 @@
 
     document.addEventListener("click", () => {
       hideContextMenu();
+      hideStartMenu();
     });
+
+    if (startButton) {
+      startButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleStartMenu();
+      });
+    }
+
+    if (startMenu) {
+      startMenu.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        const windowId = target.getAttribute("data-app");
+        if (!windowId) return;
+        openWindowById(windowId);
+        hideStartMenu();
+      });
+    }
 
     if (contextMenu) {
       contextMenu.addEventListener("click", (event) => {
@@ -1319,6 +1352,7 @@
         if (action.startsWith("theme-")) setThemeByAction(action);
 
         hideContextMenu();
+        hideStartMenu();
       });
     }
 

@@ -610,6 +610,7 @@ h2 {
 }
 
 .dock-app {
+  position: relative;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--paper) 72%, transparent);
   border-radius: 0.6rem;
@@ -633,6 +634,17 @@ h2 {
   transform: translateY(-2px);
 }
 
+.app-badge {
+  margin-left: auto;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--line));
+  border-radius: 999px;
+  padding: 0.08rem 0.36rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--paper) 92%, var(--accent) 8%);
+}
+
 .desktop {
   position: relative;
   min-height: 560px;
@@ -652,6 +664,48 @@ h2 {
     ),
     color-mix(in srgb, var(--paper) 70%, #000 30%);
   box-shadow: 0 20px 46px rgba(0, 0, 0, 0.2);
+}
+
+.desktop-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wallpaper-ring {
+  position: absolute;
+  border: 1px solid rgba(214, 233, 255, 0.2);
+  border-radius: 999px;
+  filter: drop-shadow(0 0 16px rgba(148, 196, 255, 0.2));
+}
+
+.ring-a {
+  width: 300px;
+  height: 300px;
+  top: -80px;
+  right: -40px;
+  animation: wallpaper-float-a 12s ease-in-out infinite;
+}
+
+.ring-b {
+  width: 220px;
+  height: 220px;
+  bottom: 30px;
+  left: 18%;
+  animation: wallpaper-float-b 14s ease-in-out infinite;
+}
+
+.wallpaper-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.23;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 60%, rgba(0, 0, 0, 0.85), transparent 85%);
 }
 
 .desktop-icons {
@@ -828,9 +882,70 @@ h2 {
   font-size: 0.72rem;
 }
 
+.taskbar-start {
+  border: 1px solid #6c88b0;
+  border-radius: 0.45rem;
+  background: linear-gradient(145deg, #2c4f79, #213c5c);
+  color: #e6f1ff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+.taskbar-start:hover {
+  filter: brightness(1.08);
+}
+
 .taskbar-system,
 .taskbar-clock {
   white-space: nowrap;
+}
+
+.start-menu {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 3.05rem;
+  z-index: 85;
+  width: 210px;
+  border: 1px solid #49658b;
+  border-radius: 0.7rem;
+  background: rgba(19, 31, 49, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  padding: 0.45rem;
+}
+
+.start-menu.hidden {
+  display: none;
+}
+
+.start-menu-title {
+  margin: 0.15rem 0 0.45rem;
+  padding: 0 0.35rem;
+  color: #a8c6ea;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.start-item {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: #dce9ff;
+  text-align: left;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.38rem 0.45rem;
+  cursor: pointer;
+}
+
+.start-item:hover {
+  border-color: #5f85b7;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .desktop-context-menu {
@@ -1105,6 +1220,34 @@ body.theme-cyberpunk .os-editor-monaco {
   }
 }
 
+@keyframes wallpaper-float-a {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(8px) translateX(-6px) rotate(3deg);
+  }
+
+  100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+}
+
+@keyframes wallpaper-float-b {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) translateX(10px) rotate(-4deg);
+  }
+
+  100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+}
+
 @media (max-width: 1200px) {
   .hero {
     grid-template-columns: 1fr;
@@ -1166,6 +1309,10 @@ body.theme-cyberpunk .os-editor-monaco {
     padding: 0.4rem;
   }
 
+  .app-badge {
+    margin-left: 0;
+  }
+
   .desktop-icons {
     position: relative;
     top: 0;
@@ -1194,6 +1341,12 @@ body.theme-cyberpunk .os-editor-monaco {
     right: 0;
     bottom: 0;
     margin-top: 0.4rem;
+  }
+
+  .start-menu {
+    left: 0.4rem;
+    right: 0.4rem;
+    width: auto;
   }
 
   .desktop-context-menu {
