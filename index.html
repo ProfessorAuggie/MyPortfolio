@@ -1453,15 +1453,28 @@ function add(a, b) {
           </div>
         </div>
         <div
-          class="relative w-full flex-1 bg-slate-100 dark:bg-slate-900"
+          class="relative flex w-full flex-1 items-center justify-center bg-slate-100 p-8 text-center dark:bg-slate-900"
           style="min-height: 50vh"
         >
-          <iframe
-            src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
-            class="absolute inset-0 h-full w-full border-none"
-            allow="autoplay"
-            title="Resume Preview"
-          ></iframe>
+          <div>
+            <h4 class="mb-4 text-2xl font-bold text-slate-800 dark:text-slate-100">
+              Resume Preview
+            </h4>
+            <p class="mb-8 text-slate-600 dark:text-slate-400">
+              The resume preview is not available here due to security policies.
+              <br />
+              Please open it in a new tab to view or download.
+            </p>
+            <a
+              href="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-6 py-3 font-mono text-lg font-bold text-white transition-colors hover:bg-brand-700"
+            >
+              <i class="fas fa-external-link-alt"></i>
+              Open Resume
+            </a>
+          </div>
         </div>
       </div>
     </div>

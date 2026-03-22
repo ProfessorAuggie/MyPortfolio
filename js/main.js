@@ -280,7 +280,6 @@ function showToast(message) {
 
 // GITHUB ANALYTICS
 async function initializeGitHubAnalytics() {
-  const username = "ProfessorAuggie";
   const statsContainer = document.getElementById("github-stats-container");
   const langChartCanvas = document.getElementById("language-chart");
   const commitChartCanvas = document.getElementById("commit-chart");
@@ -294,8 +293,8 @@ async function initializeGitHubAnalytics() {
 
   try {
     const [userData, repos] = await Promise.all([
-      getGitHubUserData(username),
-      getGitHubRepos(username),
+      getGitHubUserData(),
+      getGitHubRepos(),
     ]);
 
     updateGitHubStats(userData, repos.length);
@@ -357,32 +356,35 @@ function updateGitHubStats(userData, repoCount) {
   runCountUp();
 }
 
-function createLanguageChart(languageData, canvas) {
-  if (!languageData || !canvas) return;
+function createLanguageChart(langData, canvas) {
+  if (!langData || !canvas) return;
+  const langChartCtx = canvas.getContext('2d');
 
-  const labels = Object.keys(languageData);
-  const data = Object.values(languageData);
+  const total = Object.values(langData).reduce((a, b) => a + b, 0);
+  if (total === 0) return;
 
-  new Chart(canvas, {
-    type: "doughnut",
+  const percentages = {};
+  for (const lang in langData) {
+    percentages[lang] = ((langData[lang] / total) * 100);
+  }
+
+  const sortedLangs = Object.keys(percentages)
+    .sort((a, b) => percentages[b] - percentages[a])
+    .slice(0, 10); // Top 10 languages
+
+  new Chart(langChartCtx, {
+    type: 'doughnut',
     data: {
-      labels: labels,
+      labels: sortedLangs,
       datasets: [
         {
-          data: data,
+          data: sortedLangs.map((lang) => percentages[lang]),
           backgroundColor: [
-            "#3178c6",
-            "#f1e05a",
-            "#e34c26",
-            "#563d7c",
-            "#438eff",
-            "#b07219",
-            "#2b7489",
-            "#c6538c",
-            "#6e4a7e",
-            "#89e051",
+            '#3178c6', '#f1e05a', '#4F5D95', '#e34c26', '#563d7c',
+            '#b07219', '#2b7489', '#c6538c', '#6e4a7e', '#89e051'
           ],
-          borderColor: "#ffffff20",
+           borderColor: document.body.classList.contains('dark') ? '#1e293b' : '#ffffff',
+           borderWidth: 2,
         },
       ],
     },
@@ -391,8 +393,8 @@ function createLanguageChart(languageData, canvas) {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          position: "bottom",
-          labels: {
+          position: 'right',
+           labels: {
             color: document.body.classList.contains("dark")
               ? "#cbd5e1"
               : "#475569",
@@ -403,8 +405,8 @@ function createLanguageChart(languageData, canvas) {
         },
         title: {
           display: true,
-          text: "Top Languages by Code Volume",
-          color: document.body.classList.contains("dark")
+          text: 'Top Languages by Code Volume',
+           color: document.body.classList.contains("dark")
             ? "#f1f5f9"
             : "#1e293b",
           font: {
@@ -418,69 +420,68 @@ function createLanguageChart(languageData, canvas) {
   });
 }
 
-function createCommitChart(commitData, canvas) {
-  if (!commitData || !canvas) return;
 
-  const labels = commitData.map((d) => d.date);
-  const data = commitData.map((d) => d.count);
+function createCommitChart(commitHistory, canvas) {
+    if (!commitHistory || !canvas) return;
+    const commitChartCtx = canvas.getContext('2d');
 
-  new Chart(canvas, {
-    type: "line",
-    data: {
-      labels: labels,
-      datasets: [
-        {
-          label: "Commits per Day (Last 90 Days)",
-          data: data,
-          fill: true,
-          backgroundColor: "rgba(79, 70, 229, 0.2)",
-          borderColor: "rgba(79, 70, 229, 1)",
-          tension: 0.3,
-          pointBackgroundColor: "rgba(79, 70, 229, 1)",
+    new Chart(commitChartCtx, {
+        type: 'line',
+        data: {
+            labels: commitHistory.map(item => item.date),
+            datasets: [{
+                label: 'Commits in Last 90 Days',
+                data: commitHistory.map(item => item.count),
+                fill: true,
+                backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                borderColor: 'rgba(79, 70, 229, 1)',
+                tension: 0.3,
+                pointBackgroundColor: 'rgba(79, 70, 229, 1)',
+            }]
         },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: {
-            color: document.body.classList.contains("dark")
-              ? "#94a3b8"
-              : "#64748b",
-          },
-        },
-        x: {
-          ticks: {
-            color: document.body.classList.contains("dark")
-              ? "#94a3b8"
-              : "#64748b",
-            maxRotation: 45,
-            minRotation: 45,
-          },
-        },
-      },
-      plugins: {
-        legend: {
-          display: false,
-        },
-        title: {
-          display: true,
-          text: "Commit Activity",
-          color: document.body.classList.contains("dark")
-            ? "#f1f5f9"
-            : "#1e293b",
-          font: {
-            size: 16,
-            family: "'Fira Code', monospace",
-            weight: "bold",
-          },
-        },
-      },
-    },
-  });
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    type: 'time',
+                    time: {
+                        unit: 'week'
+                    },
+                    ticks: {
+                        color: document.body.classList.contains("dark")
+                          ? "#94a3b8"
+                          : "#64748b",
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: document.body.classList.contains("dark")
+                          ? "#94a3b8"
+                          : "#64748b",
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Commit Activity (Last 90 Days)',
+                    color: document.body.classList.contains("dark")
+                        ? "#f1f5f9"
+                        : "#1e293b",
+                    font: {
+                        size: 16,
+                        family: "'Fira Code', monospace",
+                        weight: "bold",
+                    },
+                },
+            }
+        }
+    });
 }
 
 // DOMContentLoaded
