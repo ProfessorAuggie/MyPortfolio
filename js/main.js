@@ -16,6 +16,9 @@
   const bugReset = document.getElementById("bug-reset");
   const bugResult = document.getElementById("bug-result");
   const bugTestResults = document.getElementById("bug-test-results");
+  const terminalOutput = document.getElementById("terminal-output");
+  const terminalForm = document.getElementById("terminal-form");
+  const terminalInput = document.getElementById("terminal-input");
 
   if (statsRoot) {
     statsRoot.innerHTML = data.stats
@@ -98,6 +101,187 @@
     hiringList.innerHTML = data.hiringPoints
       .map((point) => '<li class="signal-item">' + point + "</li>")
       .join("");
+  }
+
+  function runProject(command) {
+    if (command === "run portfolio") {
+      return [
+        "Loading portfolio architecture...",
+        "Frontend: HTML + CSS + Vanilla JS",
+        "Data Layer: data/data.js",
+        "Status: Running OK",
+      ].join("\n");
+    }
+
+    if (command === "run api-demo") {
+      return [
+        "Sending request to /api/user...",
+        "Processing...",
+        'Response: { name: "Vaibhav", role: "Backend Developer" }',
+      ].join("\n");
+    }
+
+    if (command === "run dsa") {
+      return [
+        "Running Binary Search...",
+        "Array: [1, 3, 5, 7, 9]",
+        "Target: 7",
+        "Steps:",
+        "-> mid = 5 miss",
+        "-> mid = 7 found",
+        "Time Complexity: O(log n)",
+      ].join("\n");
+    }
+
+    return null;
+  }
+
+  if (terminalOutput && terminalForm && terminalInput) {
+    const advancedCommands = {
+      ls: "about  projects  backend  experience  bug-hunt  terminal  hiring  contact",
+      pwd: "/home/vaibhav/portfolio",
+      "cd about": "Opening About section...",
+      "cd projects": "Opening Projects section...",
+      "cd backend": "Opening Backend section...",
+      "cd experience": "Opening Experience section...",
+      "cd bug-hunt": "Opening Bug Hunt section...",
+      "cd terminal": "Already here.",
+      "cd hiring": "Opening Hiring section...",
+      "cd contact": "Opening Contact section...",
+      "git status": "On branch main\nYour portfolio is up to date.",
+      "git log": [
+        "commit 3f2a1d - Added AI chatbot",
+        "commit 7a9c21 - Implemented Tech Galaxy",
+        "commit 1b8f44 - Solved 1000+ DSA problems",
+      ].join("\n"),
+      "git commit -m 'hire me'": "Changes accepted. Recruiter impressed.",
+      "npm run hire": "Starting hiring process... Good choice.",
+      "sudo hire vaibhav": "Permission granted. Welcome aboard.",
+      clear: "CLEAR_TERMINAL",
+    };
+
+    function pushTerminalLine(kind, text) {
+      const line = document.createElement("p");
+      line.className = "terminal-line " + kind;
+      line.textContent = text;
+      terminalOutput.appendChild(line);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function jumpToSectionFromCd(command) {
+      const section = command.split(" ")[1];
+      const target = section ? document.getElementById(section) : null;
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openExternal(command) {
+      if (command === "open github") {
+        window.open("https://github.com/ProfessorAuggie", "_blank", "noopener,noreferrer");
+        return "Opening GitHub...";
+      }
+
+      if (command === "open linkedin") {
+        window.open(
+          "https://www.linkedin.com/in/professorauggie/",
+          "_blank",
+          "noopener,noreferrer"
+        );
+        return "Opening LinkedIn...";
+      }
+
+      return null;
+    }
+
+    function printBanner() {
+      const intro = [
+        "Developer Terminal v2.0",
+        "Type help to list commands.",
+        "Try run portfolio, run api-demo, run dsa, deploy, open github.",
+      ].join("\n");
+      pushTerminalLine("output", intro);
+    }
+
+    function handleCommand(rawCommand) {
+      const command = rawCommand.trim();
+      const lowerCmd = command.toLowerCase();
+
+      if (!command) return;
+
+      pushTerminalLine("input", "$ " + command);
+
+      if (lowerCmd === "help") {
+        pushTerminalLine(
+          "output",
+          [
+            "Commands:",
+            "help, clear, ls, pwd",
+            "cd about|projects|backend|experience|bug-hunt|terminal|hiring|contact",
+            "git status, git log, git commit -m 'hire me'",
+            "npm run hire, sudo hire vaibhav",
+            "run portfolio, run api-demo, run dsa, deploy",
+            "open github, open linkedin",
+          ].join("\n")
+        );
+        return;
+      }
+
+      const runOutput = runProject(lowerCmd);
+      if (runOutput) {
+        pushTerminalLine("output", runOutput);
+        return;
+      }
+
+      const openOutput = openExternal(lowerCmd);
+      if (openOutput) {
+        pushTerminalLine("output", openOutput);
+        return;
+      }
+
+      if (lowerCmd === "deploy") {
+        pushTerminalLine(
+          "output",
+          [
+            "Deploying application...",
+            "█░░░░░░░░░ 10%",
+            "████░░░░░░ 40%",
+            "███████░░░ 70%",
+            "██████████ 100%",
+            "",
+            "Deployment successful!",
+            "Live at: https://professorauggie.github.io/MyPortfolio/",
+          ].join("\n")
+        );
+        return;
+      }
+
+      if (advancedCommands[lowerCmd]) {
+        if (advancedCommands[lowerCmd] === "CLEAR_TERMINAL") {
+          terminalOutput.innerHTML = "";
+          return;
+        }
+
+        pushTerminalLine("output", advancedCommands[lowerCmd]);
+
+        if (lowerCmd.startsWith("cd ")) {
+          jumpToSectionFromCd(lowerCmd);
+        }
+
+        return;
+      }
+
+      pushTerminalLine("error", "Command not found: " + command + ". Type help.");
+    }
+
+    terminalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const command = terminalInput.value;
+      terminalInput.value = "";
+      handleCommand(command);
+    });
+
+    printBanner();
   }
 
   function deepEqual(left, right) {

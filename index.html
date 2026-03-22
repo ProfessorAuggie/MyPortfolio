@@ -44,6 +44,7 @@
         <a href="#backend">Backend</a>
         <a href="#experience">Experience</a>
         <a href="#bug-hunt">Bug Hunt</a>
+        <a href="#terminal">Terminal</a>
         <a href="#hiring">Hiring</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -124,6 +125,35 @@
             </div>
             <ul id="bug-test-results" class="bug-test-results"></ul>
           </div>
+        </div>
+      </section>
+
+      <section id="terminal" class="section reveal">
+        <h2>Developer Terminal</h2>
+        <p>
+          Explore this portfolio like a shell. Try: <strong>help</strong>, <strong>ls</strong>,
+          <strong>git status</strong>, <strong>run api-demo</strong>, <strong>deploy</strong>,
+          <strong>open github</strong>.
+        </p>
+        <div class="terminal-shell" role="region" aria-label="Interactive developer terminal">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">vaibhav@portfolio:~</span>
+          </div>
+          <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+          <form id="terminal-form" class="terminal-input-row">
+            <label for="terminal-input" class="terminal-prompt">$</label>
+            <input
+              id="terminal-input"
+              class="terminal-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Type a command..."
+            />
+          </form>
         </div>
       </section>
 
