@@ -878,6 +878,12 @@
   function initTerminal(formEl, inputEl, outputEl, extras) {
     if (!formEl || !inputEl || !outputEl) return null;
 
+    const maxTerminalLines =
+      extras && Number.isInteger(extras.maxTerminalLines) ? extras.maxTerminalLines : 220;
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     function wait(ms) {
       return new Promise((resolve) => window.setTimeout(resolve, ms));
     }
@@ -887,7 +893,9 @@
       line.className = "terminal-line " + kind;
       outputEl.appendChild(line);
 
-      if (animated) {
+      const canAnimate = animated && !prefersReducedMotion && String(text).length <= 500;
+
+      if (canAnimate) {
         const chars = String(text).split("");
         let buffer = "";
         for (const char of chars) {
@@ -899,6 +907,10 @@
         }
       } else {
         line.textContent = text;
+      }
+
+      while (outputEl.children.length > maxTerminalLines) {
+        outputEl.removeChild(outputEl.firstElementChild);
       }
 
       outputEl.scrollTop = outputEl.scrollHeight;
@@ -1038,6 +1050,7 @@
     const windows = Array.from(desktop.querySelectorAll("[data-window]"));
     let zCounter = 20;
     let focusedWindow = null;
+    let editorBootstrapped = false;
 
     const appMap = {
       terminal: "os-terminal-window",
@@ -1110,6 +1123,11 @@
       if (!win) return false;
       win.classList.remove("is-closing");
       win.classList.remove("hidden");
+
+      if (windowId === "os-editor-window") {
+        ensureEditorMonaco();
+      }
+
       bringToFront(win);
       win.classList.add("is-open");
       window.setTimeout(() => {
@@ -1209,24 +1227,40 @@
         const desktopRect = desktop.getBoundingClientRect();
         const offsetX = downEvent.clientX - rect.left;
         const offsetY = downEvent.clientY - rect.top;
+        let latestX = downEvent.clientX;
+        let latestY = downEvent.clientY;
+        let frame = null;
 
-        function onMove(moveEvent) {
+        function paintPosition() {
+          frame = null;
           win.classList.add("drag-active");
           const maxLeft = desktop.clientWidth - rect.width;
           const maxTop = desktop.clientHeight - rect.height;
           const left = Math.max(
             0,
-            Math.min(moveEvent.clientX - desktopRect.left - offsetX, Math.max(maxLeft, 0))
+            Math.min(latestX - desktopRect.left - offsetX, Math.max(maxLeft, 0))
           );
           const top = Math.max(
             0,
-            Math.min(moveEvent.clientY - desktopRect.top - offsetY, Math.max(maxTop, 0))
+            Math.min(latestY - desktopRect.top - offsetY, Math.max(maxTop, 0))
           );
           win.style.left = left + "px";
           win.style.top = top + "px";
         }
 
+        function onMove(moveEvent) {
+          latestX = moveEvent.clientX;
+          latestY = moveEvent.clientY;
+          if (frame == null) {
+            frame = window.requestAnimationFrame(paintPosition);
+          }
+        }
+
         function onUp() {
+          if (frame != null) {
+            window.cancelAnimationFrame(frame);
+            frame = null;
+          }
           win.classList.remove("drag-active");
           document.removeEventListener("mousemove", onMove);
           document.removeEventListener("mouseup", onUp);
@@ -1377,6 +1411,43 @@
       schedulePersistSession();
     }
 
+    function ensureEditorMonaco() {
+      if (editorBootstrapped || !editorMonacoRoot) {
+        return;
+      }
+      editorBootstrapped = true;
+
+      loadMonaco()
+        .then((monaco) => {
+          monacoEditor = monaco.editor.create(editorMonacoRoot, {
+            value: getEditorContent(),
+            language: inferMonacoLanguage(activeEditorFilePath),
+            theme: "vs-dark",
+            automaticLayout: true,
+            minimap: { enabled: false },
+            fontSize: 13,
+            fontFamily: "'IBM Plex Mono', monospace",
+            lineNumbersMinChars: 3,
+            roundedSelection: false,
+            scrollBeyondLastLine: false,
+          });
+
+          if (editorInput) {
+            editorInput.classList.add("hidden");
+          }
+          setEditorStatus("Monaco ready");
+        })
+        .catch(() => {
+          if (editorInput) {
+            editorInput.classList.remove("hidden");
+          }
+          if (editorMonacoRoot) {
+            editorMonacoRoot.style.display = "none";
+          }
+          setEditorStatus("Fallback editor active");
+        });
+    }
+
     function openEditorFile(path, content) {
       openWindowById("os-editor-window");
       setEditorContent(content, path);
@@ -1387,38 +1458,7 @@
     if (editorInput && editorRun && editorOutput) {
       setEditorFile(activeEditorFilePath);
       setEditorContent(String(osFileSystem[activeEditorFilePath] || ""), activeEditorFilePath);
-
-      if (editorMonacoRoot) {
-        loadMonaco()
-          .then((monaco) => {
-            monacoEditor = monaco.editor.create(editorMonacoRoot, {
-              value: getEditorContent(),
-              language: inferMonacoLanguage(activeEditorFilePath),
-              theme: "vs-dark",
-              automaticLayout: true,
-              minimap: { enabled: false },
-              fontSize: 13,
-              fontFamily: "'IBM Plex Mono', monospace",
-              lineNumbersMinChars: 3,
-              roundedSelection: false,
-              scrollBeyondLastLine: false,
-            });
-
-            if (editorInput) {
-              editorInput.classList.add("hidden");
-            }
-            setEditorStatus("Monaco ready");
-          })
-          .catch(() => {
-            if (editorInput) {
-              editorInput.classList.remove("hidden");
-            }
-            if (editorMonacoRoot) {
-              editorMonacoRoot.style.display = "none";
-            }
-            setEditorStatus("Fallback editor active");
-          });
-      }
+      setEditorStatus("Editor ready");
 
       if (editorSave) {
         editorSave.addEventListener("click", () => {
@@ -1541,7 +1581,12 @@
     }
 
     refreshTaskbarInfo();
-    window.setInterval(refreshTaskbarInfo, 1000);
+    window.setInterval(refreshTaskbarInfo, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        refreshTaskbarInfo();
+      }
+    });
 
     const bootMessages = [
       "Initializing system...",
