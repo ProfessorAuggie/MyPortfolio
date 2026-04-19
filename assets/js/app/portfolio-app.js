@@ -117,13 +117,22 @@
           <div class="reveal base-card p-8 glow-hover group relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
             
-            <div class="flex justify-between items-start mb-6">
+            <div class="flex justify-between items-start gap-4 mb-6">
               <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center group-hover:bg-brand-600 dark:group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300 border border-slate-200 dark:border-slate-700 group-hover:border-brand-500 text-slate-600 dark:text-slate-400">
                 <i class="${proj.icon} text-lg"></i>
               </div>
-              <a href="${proj.demoLink}" class="text-xs font-mono font-bold px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 tracking-wider break-words text-center" aria-label="Live Demo for ${proj.title}">
-                Live Demo <i class="fas fa-external-link-alt shrink-0"></i>
-              </a>
+              <div class="flex flex-wrap gap-2 justify-end">
+                ${proj.demoLink && proj.demoLink !== '#' ? `
+                  <a href="${proj.demoLink}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800 rounded hover:bg-brand-600 dark:hover:bg-brand-500 hover:text-white transition-colors flex items-center gap-2 tracking-wider break-words text-center" aria-label="Live Demo for ${proj.title}">
+                    Live Demo <i class="fas fa-external-link-alt shrink-0"></i>
+                  </a>
+                ` : ''}
+                ${proj.sourceLink ? `
+                  <a href="${proj.sourceLink}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-2 tracking-wider break-words text-center" aria-label="Source Code for ${proj.title}">
+                    Source Code <i class="fab fa-github shrink-0"></i>
+                  </a>
+                ` : ''}
+              </div>
             </div>
             
             <h3 class="text-2xl font-bold mb-5 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors font-mono tracking-tight text-slate-900 dark:text-white break-words">${proj.title}</h3>
