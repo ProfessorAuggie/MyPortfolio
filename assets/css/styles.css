@@ -91,14 +91,6 @@ html, body {
   background: #94a3b8;
 }
 
-body.dev-mode-active {
-    animation: hue-rotate 3s linear infinite;
-}
-@keyframes hue-rotate {
-    from { filter: hue-rotate(0deg); }
-    to { filter: hue-rotate(360deg); }
-}
-
 /* Recruiter Mode Overrides */
 body.recruiter-mode .animate-blob,
 body.recruiter-mode .tech-grid,
@@ -109,13 +101,4 @@ body.recruiter-mode .reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-}
-
-/* OS specific utilities */
-.os-window-active {
-    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.5), 0 20px 25px -5px rgba(0, 0, 0, 0.5) !important;
-}
-.os-window-inactive {
-    filter: brightness(0.85);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
 }

@@ -266,35 +266,25 @@
             content.classList.add('scale-95');
         }
         
-        if (modalId === 'konamiModal') {
-            document.body.classList.remove('dev-mode-active');
-        }
-
         setTimeout(() => {
             modal.classList.add('hidden');
-            const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10002\\], .fixed.inset-0.z-\\[10004\\]')).some(m => !m.classList.contains('hidden'));
-            if (!anyOpen && (typeof isGlobalTerminalOpen === 'undefined' || !isGlobalTerminalOpen)) {
+          const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10004\\]')).some(m => !m.classList.contains('hidden'));
+          if (!anyOpen) {
                 document.body.style.overflow = 'auto';
             }
         }, 300);
     }
 
     document.querySelectorAll('.fixed.inset-0').forEach(modal => {
-        if(modal.id !== 'globalTerminal') {
-            modal.addEventListener('click', function(e) {
-                if (e.target === this) closeModal(this.id);
-            });
-        }
+      modal.addEventListener('click', function(e) {
+        if (e.target === this) closeModal(this.id);
+      });
     });
 
     document.addEventListener('keydown', function(event) {
       if (event.key === "Escape") {
         document.querySelectorAll('.fixed.inset-0:not(.hidden)').forEach(modal => {
-            if(modal.id === 'globalTerminal') {
-               if(typeof toggleGlobalTerminal === 'function') toggleGlobalTerminal();
-            } else {
-               closeModal(modal.id);
-            }
+            closeModal(modal.id);
         });
       }
     });
@@ -629,301 +619,6 @@
     }
 
     // ==========================================
-    // DEVELOPER LABS (TERMINAL)
-    // ==========================================
-    const labsTerminalInput = document.getElementById('labsTerminalInput');
-    const labsTerminalOutput = document.getElementById('labsTerminalOutput');
-    const labsTerminalContainer = document.getElementById('labsTerminalContainer');
-    const labsCommandHistory = [];
-    let labsHistoryIndex = -1;
-
-    if (labsTerminalInput) {
-      labsTerminalInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-          const cmd = this.value.trim();
-          const lowerCmd = cmd.toLowerCase();
-          this.value = '';
-          if (!lowerCmd) return;
-
-          labsCommandHistory.push(cmd);
-          labsHistoryIndex = labsCommandHistory.length;
-
-          const cmdElement = document.createElement('div');
-          cmdElement.innerHTML = `<span class="text-green-400 font-bold">guest@labs:~$</span> <span class="text-slate-100">${cmd}</span>`;
-          labsTerminalOutput.appendChild(cmdElement);
-
-          const responseElement = document.createElement('div');
-          responseElement.className = 'text-brand-300 mb-4 mt-1 border-l-2 border-slate-700 pl-3 py-1';
-          
-          let response = '';
-
-          switch(lowerCmd) {
-            case 'help': response = 'Available commands:<br>  <span class="text-slate-200 font-bold">about</span> - About Vaibhav<br>  <span class="text-slate-200 font-bold">projects</span> - View projects<br>  <span class="text-slate-200 font-bold">contact</span> - Contact info<br>  <span class="text-slate-200 font-bold">clear</span> - Clear terminal'; break;
-            case 'about': response = 'Vaibhav Kushwaha — Backend Developer, Java & DSA Specialist. Solved 1000+ problems.'; break;
-            case 'projects': document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); response = 'Scrolling to projects...'; break;
-            case 'contact': document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); response = 'Scrolling to contact...'; break;
-            case 'clear': labsTerminalOutput.innerHTML = ''; return;
-            default: responseElement.className = 'text-red-400 mb-4 mt-1 border-l-2 border-red-900/50 pl-3 py-1'; response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
-          }
-
-          responseElement.innerHTML = response;
-          labsTerminalOutput.appendChild(responseElement);
-          labsTerminalContainer.scrollTop = labsTerminalContainer.scrollHeight;
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            if (labsHistoryIndex > 0) { labsHistoryIndex--; this.value = labsCommandHistory[labsHistoryIndex]; }
-        } else if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            if (labsHistoryIndex < labsCommandHistory.length - 1) { labsHistoryIndex++; this.value = labsCommandHistory[labsHistoryIndex]; } 
-            else { labsHistoryIndex = labsCommandHistory.length; this.value = ''; }
-        }
-      });
-    }
-
-    // ==========================================
-    // DEVELOPER OS LOGIC
-    // ==========================================
-    let osZIndexCounter = 10;
-    
-    // Make windows draggable
-    function makeDraggable(elmnt, handle) {
-      let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-      const osContainer = document.getElementById('os-container');
-
-      if (handle) {
-          handle.onmousedown = dragMouseDown;
-          handle.ontouchstart = dragMouseDown;
-      } else {
-          elmnt.onmousedown = dragMouseDown;
-          elmnt.ontouchstart = dragMouseDown;
-      }
-
-      function dragMouseDown(e) {
-        e = e || window.event;
-        // Don't prevent default on touchstart to allow scrolling if needed elsewhere, 
-        // but for app headers we might want it. Let's keep it simple.
-        if(e.type === "mousedown") e.preventDefault();
-        
-        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
-        const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-        
-        pos3 = clientX;
-        pos4 = clientY;
-        
-        document.onmouseup = closeDragElement;
-        document.onmousemove = elementDrag;
-        document.ontouchend = closeDragElement;
-        document.ontouchmove = elementDrag;
-        
-        bringToFront(elmnt);
-      }
-
-      function elementDrag(e) {
-        e = e || window.event;
-        if(e.type === "mousemove") e.preventDefault();
-        
-        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
-        const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-
-        pos1 = pos3 - clientX;
-        pos2 = pos4 - clientY;
-        pos3 = clientX;
-        pos4 = clientY;
-        
-        // Calculate new positions
-        let newTop = elmnt.offsetTop - pos2;
-        let newLeft = elmnt.offsetLeft - pos1;
-        
-        // Basic bounds checking (keep header grabbable)
-        if (newTop < 0) newTop = 0;
-        if (newTop > osContainer.offsetHeight - 30) newTop = osContainer.offsetHeight - 30;
-        
-        elmnt.style.top = newTop + "px";
-        elmnt.style.left = newLeft + "px";
-      }
-
-      function closeDragElement() {
-        document.onmouseup = null;
-        document.onmousemove = null;
-        document.ontouchend = null;
-        document.ontouchmove = null;
-        saveOSState(); // Save state when drag ends
-      }
-    }
-
-    function bringToFront(elmnt) {
-        osZIndexCounter++;
-        elmnt.style.zIndex = osZIndexCounter;
-        
-        // Update active styling
-        document.querySelectorAll('.os-window').forEach(win => {
-            win.classList.remove('os-window-active');
-            win.classList.add('os-window-inactive');
-        });
-        elmnt.classList.remove('os-window-inactive');
-        elmnt.classList.add('os-window-active');
-        saveOSState();
-    }
-
-    function toggleApp(appId) {
-        const win = document.getElementById(`os-window-${appId}`);
-        const iconIndicator = document.querySelector(`.os-dock-icon[data-app="${appId}"] .indicator`);
-        
-        if (!win) return;
-
-        if (win.classList.contains('hidden')) {
-            win.classList.remove('hidden');
-            win.classList.add('flex');
-            if(iconIndicator) {
-                iconIndicator.classList.remove('opacity-0');
-                iconIndicator.classList.add('opacity-100');
-            }
-            bringToFront(win);
-        } else {
-            // If it's already open, if it's not the active window, bring it to front.
-            // If it is the active window, minimize it (hide it).
-            const isTop = parseInt(win.style.zIndex) === osZIndexCounter;
-            if (isTop) {
-                win.classList.add('hidden');
-                win.classList.remove('flex');
-                if(iconIndicator) {
-                    iconIndicator.classList.remove('opacity-100');
-                    iconIndicator.classList.add('opacity-0');
-                }
-            } else {
-                bringToFront(win);
-            }
-        }
-        saveOSState();
-    }
-
-    function closeApp(appId) {
-        const win = document.getElementById(`os-window-${appId}`);
-        const iconIndicator = document.querySelector(`.os-dock-icon[data-app="${appId}"] .indicator`);
-        if (win) {
-            win.classList.add('hidden');
-            win.classList.remove('flex');
-        }
-        if (iconIndicator) {
-            iconIndicator.classList.remove('opacity-100');
-            iconIndicator.classList.add('opacity-0');
-        }
-        saveOSState();
-    }
-
-    function saveOSState() {
-        const state = {
-            openApps: [],
-            positions: {},
-            zIndexes: {}
-        };
-
-        document.querySelectorAll('.os-window').forEach(win => {
-            const appId = win.id.replace('os-window-', '');
-            if (!win.classList.contains('hidden')) {
-                state.openApps.push(appId);
-            }
-            state.positions[appId] = { top: win.style.top, left: win.style.left };
-            state.zIndexes[appId] = win.style.zIndex;
-        });
-
-        localStorage.setItem('portfolioOSState', JSON.stringify(state));
-    }
-
-    function loadOSState() {
-        const savedStateStr = localStorage.getItem('portfolioOSState');
-        if (savedStateStr) {
-            try {
-                const state = JSON.parse(savedStateStr);
-                
-                // Restore open apps and indicators
-                state.openApps.forEach(appId => {
-                    const win = document.getElementById(`os-window-${appId}`);
-                    const iconIndicator = document.querySelector(`.os-dock-icon[data-app="${appId}"] .indicator`);
-                    if (win) {
-                        win.classList.remove('hidden');
-                        win.classList.add('flex');
-                    }
-                    if(iconIndicator) {
-                        iconIndicator.classList.remove('opacity-0');
-                        iconIndicator.classList.add('opacity-100');
-                    }
-                });
-
-                // Restore positions and zIndexes
-                let maxZ = 10;
-                let topApp = null;
-
-                document.querySelectorAll('.os-window').forEach(win => {
-                    const appId = win.id.replace('os-window-', '');
-                    
-                    if (state.positions[appId] && state.positions[appId].top && state.positions[appId].left) {
-                        win.style.top = state.positions[appId].top;
-                        win.style.left = state.positions[appId].left;
-                    }
-                    
-                    if (state.zIndexes[appId]) {
-                        const z = parseInt(state.zIndexes[appId]);
-                        win.style.zIndex = z;
-                        if(z > maxZ && !win.classList.contains('hidden')) {
-                            maxZ = z;
-                            topApp = win;
-                        }
-                    }
-                });
-                
-                osZIndexCounter = maxZ;
-                if(topApp) bringToFront(topApp);
-
-            } catch (e) {
-                console.error("Could not load OS state", e);
-            }
-        } else {
-            // Default state: Open Terminal
-            toggleApp('terminal');
-        }
-    }
-
-    function clearOSState() {
-        localStorage.removeItem('portfolioOSState');
-        showToast("OS Reset. Reloading environment...");
-        setTimeout(() => location.reload(), 1000);
-    }
-
-    function initDeveloperOS() {
-        // Initialize draggability
-        document.querySelectorAll('.os-window').forEach(win => {
-            const header = win.querySelector('.os-window-header');
-            makeDraggable(win, header);
-            
-            // Clicking window brings it to front
-            win.addEventListener('mousedown', () => bringToFront(win));
-            win.addEventListener('touchstart', () => bringToFront(win), {passive: true});
-        });
-
-        // Initialize dock buttons
-        document.querySelectorAll('.os-dock-icon').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const appId = btn.getAttribute('data-app');
-                toggleApp(appId);
-            });
-        });
-
-        // Initialize close buttons
-        document.querySelectorAll('.os-close-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation(); // prevent drag/focus triggers
-                const appId = btn.getAttribute('data-app');
-                closeApp(appId);
-            });
-        });
-
-        loadOSState();
-    }
-
-
-    // ==========================================
     // CODING ACTIVITY HEATMAP LOGIC
     // ==========================================
     async function initActivityHeatmap() {
@@ -1078,129 +773,12 @@
     }
 
     // ==========================================
-    // GITHUB ANALYTICS (CHART.JS)
-    // ==========================================
-    function initGitHubCharts() {
-        const langCtx = document.getElementById('ghLangChart');
-        const commitCtx = document.getElementById('ghCommitChart');
-        if (!langCtx || !commitCtx) return;
-
-        const chartColors = ['#6366f1', '#a855f7', '#ec4899', '#10b981', '#f59e0b'];
-        Chart.defaults.color = '#94a3b8';
-        Chart.defaults.font.family = "'JetBrains Mono', monospace";
-
-        new Chart(langCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Java', 'C++', 'Python', 'JavaScript', 'Other'],
-                datasets: [{
-                    data: [45, 25, 15, 10, 5],
-                    backgroundColor: chartColors,
-                    borderWidth: 0,
-                    hoverOffset: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { position: 'right', labels: { boxWidth: 12 } } }
-            }
-        });
-
-        new Chart(commitCtx, {
-            type: 'bar',
-            data: {
-                labels: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
-                datasets: [{
-                    label: 'Commits',
-                    data: [120, 150, 90, 200, 180, 250],
-                    backgroundColor: '#6366f1',
-                    borderRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: { beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.1)' } },
-                    x: { grid: { display: false } }
-                },
-                plugins: { legend: { display: false } }
-            }
-        });
-    }
-
-    // ==========================================
-    // BUG HUNT MINI GAME
-    // ==========================================
-    function checkBugHunt() {
-        const code = document.getElementById('bugCode').value;
-        const resDiv = document.getElementById('bugHuntResult');
-        if(!resDiv) return;
-        
-        resDiv.classList.remove('hidden', 'text-green-500', 'text-red-500');
-        
-        if(code.includes('return a + b') || code.includes('return a+b')) {
-            resDiv.textContent = "✅ Tests Passed! Bug Fixed.";
-            resDiv.classList.add('text-green-500');
-            showToast("Bug Hunt Complete! +50 XP");
-        } else {
-            resDiv.textContent = "❌ Tests Failed. Expected addition.";
-            resDiv.classList.add('text-red-500');
-        }
-    }
-
-    // ==========================================
-    // AI RECRUITER CHATBOT LOGIC
-    // ==========================================
-    function handleChat() {
-        const input = document.getElementById('chatInput');
-        const msgs = document.getElementById('chatMessages');
-        if(!input || !msgs) return;
-
-        const val = input.value.trim();
-        if(!val) return;
-
-        msgs.innerHTML += `
-            <div class="flex items-end justify-end gap-2 animation-slide-up">
-                <div class="bg-brand-600 text-white p-3 rounded-2xl rounded-br-sm shadow-sm max-w-[80%]">
-                    <p class="text-sm font-mono">${val}</p>
-                </div>
-            </div>`;
-        
-        input.value = '';
-        msgs.scrollTop = msgs.scrollHeight;
-
-        setTimeout(() => {
-            const lowerVal = val.toLowerCase();
-            let reply = "I'm the AI assistant for Vaibhav's portfolio. Ask me about <strong>skills</strong>, <strong>projects</strong>, <strong>experience</strong>, <strong>achievements</strong>, <strong>resume</strong>, or <strong>contact</strong>.";
-            
-            if(lowerVal.includes('skill')) reply = "Vaibhav specializes in Backend Development, Java, C++, Python, Data Structures & Algorithms, Node.js, and System Design. He has solved 1000+ DSA problems!";
-            else if(lowerVal.includes('project')) reply = "He has built various scalable systems and this responsive portfolio. Check out the <a href='#projects' class='text-brand-500 underline'>Projects Section</a> for details.";
-            else if(lowerVal.includes('experience') || lowerVal.includes('work')) reply = "Vaibhav worked as a Technical Content Writer at GeeksforGeeks, a Blockchain Intern at Metacrafters, and held leadership roles like President of C Square Club.";
-            else if(lowerVal.includes('achieve')) reply = "Key achievements: 1000+ DSA problems solved, organized 10+ coding contests impacting 1000+ students, and led a 4000+ member technical community.";
-            else if(lowerVal.includes('resume')) reply = "You can view his full resume by clicking the 'View Resume' button in the hero section, or <span class='text-brand-500 cursor-pointer underline' onclick='openModal(\"resumeModal\")'>click right here</span>.";
-            else if(lowerVal.includes('contact') || lowerVal.includes('hire')) reply = "You can reach Vaibhav at his email. Scroll down to the <a href='#contact' class='text-brand-500 underline'>Contact Section</a> to drop a quick hi!";
-
-            msgs.innerHTML += `
-                <div class="flex items-end gap-2 animation-slide-up">
-                    <div class="w-6 h-6 rounded-full bg-brand-500 flex items-center justify-center text-white text-[10px] shrink-0"><i class="fas fa-robot"></i></div>
-                    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-2xl rounded-bl-sm shadow-sm max-w-[80%]">
-                        <p class="text-sm text-slate-700 dark:text-slate-300 font-mono">${reply}</p>
-                    </div>
-                </div>`;
-            msgs.scrollTop = msgs.scrollHeight;
-        }, 600);
-    }
-
-    // ==========================================
     // CENTRALIZED INITIALIZATION
     // ==========================================
     function init() {
       renderSectionHeaders();
       renderDynamicContent();
       renderSocialProfiles();
-      initDeveloperOS(); // Initialize the OS Desktop environment
       
       setTimeout(type, 1000); 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
@@ -1214,15 +792,6 @@
           }, { threshold: 0.1 });
           const galaxyContainer = document.getElementById('galaxy-container');
           if(galaxyContainer) galaxyObserver.observe(galaxyContainer);
-          
-          const chartsObserver = new IntersectionObserver((entries, obs) => {
-              if(entries[0].isIntersecting) {
-                  initGitHubCharts();
-                  obs.disconnect();
-              }
-          }, { threshold: 0.1 });
-          const chartsContainer = document.getElementById('github-analytics');
-          if(chartsContainer) chartsObserver.observe(chartsContainer);
       }, 500);
       
       initActivityHeatmap();

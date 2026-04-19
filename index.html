@@ -19,9 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <!-- Three.js for 3D Galaxy & Chart.js for Analytics -->
+  <!-- Three.js for 3D Galaxy -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -54,7 +53,6 @@
         <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./about</a>
         <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./experience</a>
         <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./projects</a>
-        <a href="#labs" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./labs</a>
         <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./contact</a>
         
         <div class="flex items-center border-l border-slate-300 dark:border-slate-700 pl-6 space-x-4">
@@ -101,7 +99,6 @@
         <a href="#about" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./about</a>
         <a href="#experience" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./experience</a>
         <a href="#projects" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./projects</a>
-        <a href="#labs" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./labs</a>
         <a href="#contact" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./contact</a>
       </div>
     </div>
@@ -638,294 +635,6 @@
       </div>
     </section>
 
-    <!-- Developer Labs Section -->
-    <section id="labs" class="py-24 border-t border-slate-200 dark:border-slate-800">
-      <div class="dynamic-header" data-title="Developer Labs" data-subtitle="Interactive terminal simulator. Execute commands to navigate."></div>
-      
-      <div class="reveal max-w-4xl mx-auto base-card overflow-hidden shadow-2xl relative" style="height: 450px;">
-        <!-- Terminal Header -->
-        <div class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between z-10 relative">
-          <div class="flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-red-500 shadow-inner"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500 shadow-inner"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500 shadow-inner"></div>
-          </div>
-          <div class="text-xs font-mono text-slate-500 dark:text-slate-400 select-none">
-            <i class="fas fa-terminal mr-1"></i> guest@vaibhav-labs:~
-          </div>
-          <div class="w-12"></div><!-- Spacer for centering -->
-        </div>
-
-        <!-- Terminal Content -->
-        <div id="labsTerminalContainer" class="absolute inset-0 top-[45px] bg-[#0a0a0a] p-4 font-mono text-sm overflow-y-auto custom-scrollbar flex flex-col cursor-text" onclick="document.getElementById('labsTerminalInput').focus()">
-          
-          <div class="text-slate-400 mb-4 select-none">
-            <pre class="text-brand-500 text-[10px] sm:text-xs leading-none mb-2">
- __   __     _ _    _                 _          _         
- \ \ / /_ _ (_) |__| |_  __ ___ __   | |   __ _ | |__  ___ 
-  \ V / _` || | '_ \ ' \/ _` \ V /   | |__/ _` || '_ \(_-< 
-   \_/\__,_||_|_.__/_||_\__,_|\_/    |____\__,_||_.__//__/ 
-            </pre>
-            Welcome to Developer Labs v1.0.0.<br>
-            Type <span class="text-green-400">'help'</span> to see available commands.
-          </div>
-
-          <div id="labsTerminalOutput" class="flex-grow flex flex-col gap-1 pb-2"></div>
-          
-          <!-- Input Line -->
-          <div class="flex items-center gap-2 mt-2 shrink-0">
-            <span class="text-green-400 font-bold select-none">guest@labs:~$</span>
-            <input type="text" id="labsTerminalInput" class="bg-transparent text-slate-200 outline-none flex-grow border-none focus:ring-0 shadow-none p-0" autocomplete="off" spellcheck="false" autofocus>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Developer OS Section -->
-    <section id="developer-os" class="py-24 border-t border-slate-200 dark:border-slate-800">
-      <div class="dynamic-header" data-title="Developer OS" data-subtitle="A desktop environment built with the DOM. Drag windows, open apps, explore."></div>
-      
-      <!-- OS Container -->
-      <div id="os-container" class="relative w-full max-w-6xl mx-auto h-[600px] md:h-[750px] bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700 select-none">
-        
-        <!-- OS Desktop Background -->
-        <div class="absolute inset-0 tech-grid opacity-30 pointer-events-none"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-slate-800/50 text-9xl pointer-events-none">
-            <i class="fas fa-code"></i>
-        </div>
-
-        <!-- Windows Container -->
-        <div id="os-windows" class="absolute inset-0 pointer-events-none">
-            <!-- Terminal App Window -->
-            <div id="os-window-terminal" class="os-window absolute hidden flex-col bg-slate-800 border border-slate-600 rounded-lg shadow-2xl overflow-hidden w-[90%] md:w-[500px] h-[350px] pointer-events-auto" style="top: 50px; left: 50px;">
-                <div class="os-window-header h-8 bg-slate-900 border-b border-slate-700 flex items-center justify-between px-3 cursor-move active:cursor-grabbing">
-                    <div class="flex items-center gap-2">
-                        <i class="fas fa-terminal text-brand-400 text-xs"></i>
-                        <span class="text-xs text-slate-300 font-mono">Terminal</span>
-                    </div>
-                    <button class="os-close-btn text-slate-500 hover:text-red-400 transition-colors focus:outline-none" data-app="terminal"><i class="fas fa-circle text-[10px]"></i></button>
-                </div>
-                <div class="os-window-content flex-1 overflow-auto bg-[#0a0a0a] p-3 text-green-400 font-mono text-xs custom-scrollbar">
-                    <p>OS Terminal initialized.</p>
-                    <p class="text-slate-500">System is running optimally...</p>
-                    <p class="mt-2 text-brand-300">Run commands in the Developer Labs section above for full interaction.</p>
-                </div>
-            </div>
-
-            <!-- Explorer App Window -->
-            <div id="os-window-explorer" class="os-window absolute hidden flex-col bg-slate-800 border border-slate-600 rounded-lg shadow-2xl overflow-hidden w-[90%] md:w-[600px] h-[400px] pointer-events-auto" style="top: 80px; left: 80px;">
-                <div class="os-window-header h-8 bg-slate-900 border-b border-slate-700 flex items-center justify-between px-3 cursor-move active:cursor-grabbing">
-                    <div class="flex items-center gap-2">
-                        <i class="fas fa-folder-open text-yellow-400 text-xs"></i>
-                        <span class="text-xs text-slate-300 font-mono">File Explorer</span>
-                    </div>
-                    <button class="os-close-btn text-slate-500 hover:text-red-400 transition-colors focus:outline-none" data-app="explorer"><i class="fas fa-circle text-[10px]"></i></button>
-                </div>
-                <div class="os-window-content flex-1 flex bg-slate-800 text-sm">
-                    <div class="w-1/3 border-r border-slate-700 p-2 bg-slate-900/50">
-                        <ul class="text-slate-300 space-y-1 font-mono text-xs">
-                            <li class="cursor-pointer hover:bg-brand-500/20 p-1 rounded text-brand-300"><i class="fas fa-folder text-yellow-500 mr-2"></i>src</li>
-                            <li class="cursor-pointer hover:bg-brand-500/20 p-1 rounded"><i class="fas fa-folder text-slate-500 mr-2"></i>public</li>
-                            <li class="cursor-pointer hover:bg-brand-500/20 p-1 rounded"><i class="fas fa-folder text-slate-500 mr-2"></i>assets</li>
-                        </ul>
-                    </div>
-                    <div class="w-2/3 p-4 flex gap-4 content-start flex-wrap bg-slate-800">
-                        <div class="flex flex-col items-center gap-1 cursor-pointer hover:bg-slate-700 p-2 rounded">
-                            <i class="fab fa-js text-yellow-400 text-2xl"></i>
-                            <span class="text-[10px] text-slate-300 font-mono">main.js</span>
-                        </div>
-                        <div class="flex flex-col items-center gap-1 cursor-pointer hover:bg-slate-700 p-2 rounded">
-                            <i class="fab fa-css3-alt text-blue-400 text-2xl"></i>
-                            <span class="text-[10px] text-slate-300 font-mono">style.css</span>
-                        </div>
-                        <div class="flex flex-col items-center gap-1 cursor-pointer hover:bg-slate-700 p-2 rounded">
-                            <i class="fab fa-html5 text-orange-400 text-2xl"></i>
-                            <span class="text-[10px] text-slate-300 font-mono">index.html</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Editor App Window -->
-            <div id="os-window-editor" class="os-window absolute hidden flex-col bg-slate-800 border border-slate-600 rounded-lg shadow-2xl overflow-hidden w-[90%] md:w-[650px] h-[450px] pointer-events-auto" style="top: 110px; left: 110px;">
-                <div class="os-window-header h-8 bg-slate-900 border-b border-slate-700 flex items-center justify-between px-3 cursor-move active:cursor-grabbing">
-                    <div class="flex items-center gap-2">
-                        <i class="fas fa-code text-blue-400 text-xs"></i>
-                        <span class="text-xs text-slate-300 font-mono">Code Editor - App.java</span>
-                    </div>
-                    <button class="os-close-btn text-slate-500 hover:text-red-400 transition-colors focus:outline-none" data-app="editor"><i class="fas fa-circle text-[10px]"></i></button>
-                </div>
-                <div class="os-window-content flex-1 bg-[#1e1e1e] p-4">
-                    <pre class="text-xs font-mono text-slate-300 overflow-auto h-full custom-scrollbar"><code class="language-java"><span class="text-purple-400">public class</span> <span class="text-yellow-200">VaibhavPortfolio</span> {
-    <span class="text-purple-400">public static void</span> <span class="text-blue-300">main</span>(String[] args) {
-        System.out.println(<span class="text-green-300">"Welcome to my OS!"</span>);
-        
-        Developer vaibhav = <span class="text-purple-400">new</span> Developer(<span class="text-green-300">"Java"</span>, <span class="text-green-300">"DSA"</span>);
-        vaibhav.solveProblems(<span class="text-orange-300">1000</span>);
-        vaibhav.buildScalableSystems();
-        
-        <span class="text-slate-500">// Keep coding, keep building.</span>
-    }
-}</code></pre>
-                </div>
-            </div>
-            
-            <!-- Browser App Window -->
-            <div id="os-window-browser" class="os-window absolute hidden flex-col bg-slate-800 border border-slate-600 rounded-lg shadow-2xl overflow-hidden w-[90%] md:w-[700px] h-[400px] pointer-events-auto" style="top: 40px; left: 150px;">
-                <div class="os-window-header h-8 bg-slate-900 border-b border-slate-700 flex items-center justify-between px-3 cursor-move active:cursor-grabbing">
-                    <div class="flex items-center gap-2">
-                        <i class="fas fa-globe text-emerald-400 text-xs"></i>
-                        <span class="text-xs text-slate-300 font-mono">Browser</span>
-                    </div>
-                    <button class="os-close-btn text-slate-500 hover:text-red-400 transition-colors focus:outline-none" data-app="browser"><i class="fas fa-circle text-[10px]"></i></button>
-                </div>
-                <div class="bg-slate-700 p-2 flex items-center gap-2 shrink-0 border-b border-slate-600">
-                    <div class="flex gap-2 text-slate-400 px-2">
-                        <i class="fas fa-arrow-left cursor-not-allowed"></i>
-                        <i class="fas fa-arrow-right cursor-not-allowed"></i>
-                        <i class="fas fa-redo cursor-pointer hover:text-white"></i>
-                    </div>
-                    <div class="flex-1 bg-slate-900 rounded px-3 py-1 text-xs font-mono text-slate-300 flex items-center">
-                        <i class="fas fa-lock text-green-400 mr-2 text-[10px]"></i> https://vaibhav.dev
-                    </div>
-                </div>
-                <div class="os-window-content flex-1 bg-white p-8 overflow-auto custom-scrollbar flex flex-col items-center justify-center text-center">
-                    <i class="fas fa-rocket text-6xl text-brand-500 mb-4"></i>
-                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Browser App is Working</h2>
-                    <p class="text-slate-600">You successfully launched the browser inside the Developer OS.</p>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- OS Dock -->
-        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-slate-800/80 backdrop-blur-md border border-slate-600/50 px-4 py-2.5 rounded-2xl flex gap-3 sm:gap-5 z-[50] shadow-lg overflow-x-auto max-w-[95%] custom-scrollbar pointer-events-auto" id="os-dock">
-            
-            <!-- Dock Icons -->
-            <button class="os-dock-icon flex flex-col items-center gap-1 group relative focus:outline-none min-w-[40px]" data-app="terminal" aria-label="Launch Terminal">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 border border-slate-600 flex items-center justify-center text-brand-400 shadow-md group-hover:-translate-y-2 transition-transform duration-200 group-hover:shadow-brand-500/20">
-                    <i class="fas fa-terminal text-lg"></i>
-                </div>
-                <div class="w-1 h-1 rounded-full bg-slate-500 indicator opacity-0 transition-opacity"></div>
-                <span class="absolute -top-8 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700">Terminal</span>
-            </button>
-
-            <button class="os-dock-icon flex flex-col items-center gap-1 group relative focus:outline-none min-w-[40px]" data-app="explorer" aria-label="Launch Explorer">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-600 to-yellow-800 border border-yellow-500/50 flex items-center justify-center text-white shadow-md group-hover:-translate-y-2 transition-transform duration-200 group-hover:shadow-yellow-500/20">
-                    <i class="fas fa-folder-open text-lg"></i>
-                </div>
-                <div class="w-1 h-1 rounded-full bg-slate-500 indicator opacity-0 transition-opacity"></div>
-                <span class="absolute -top-8 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700">Explorer</span>
-            </button>
-
-            <button class="os-dock-icon flex flex-col items-center gap-1 group relative focus:outline-none min-w-[40px]" data-app="editor" aria-label="Launch Code Editor">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 border border-blue-500/50 flex items-center justify-center text-white shadow-md group-hover:-translate-y-2 transition-transform duration-200 group-hover:shadow-blue-500/20">
-                    <i class="fas fa-code text-lg"></i>
-                </div>
-                <div class="w-1 h-1 rounded-full bg-slate-500 indicator opacity-0 transition-opacity"></div>
-                <span class="absolute -top-8 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700">Editor</span>
-            </button>
-
-            <button class="os-dock-icon flex flex-col items-center gap-1 group relative focus:outline-none min-w-[40px]" data-app="browser" aria-label="Launch Browser">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 border border-emerald-500/50 flex items-center justify-center text-white shadow-md group-hover:-translate-y-2 transition-transform duration-200 group-hover:shadow-emerald-500/20">
-                    <i class="fas fa-globe text-lg"></i>
-                </div>
-                <div class="w-1 h-1 rounded-full bg-slate-500 indicator opacity-0 transition-opacity"></div>
-                <span class="absolute -top-8 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700">Browser</span>
-            </button>
-
-            <div class="w-px h-10 bg-slate-600/50 mx-1"></div> <!-- Separator -->
-
-            <button onclick="clearOSState()" class="flex flex-col items-center justify-center gap-1 group relative focus:outline-none min-w-[40px]" aria-label="Reset OS">
-                <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-400 shadow-md hover:text-red-400 transition-colors">
-                    <i class="fas fa-sync-alt text-sm"></i>
-                </div>
-                <div class="w-1 h-1 rounded-full bg-transparent"></div>
-                <span class="absolute -top-8 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700">Reset OS</span>
-            </button>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive GitHub Analytics Section -->
-    <section id="github-analytics" class="py-24">
-       <div class="dynamic-header" data-title="GitHub Analytics" data-subtitle="Visualization of my repository stats and languages."></div>
-       <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
-           <div class="reveal base-card p-6">
-               <h3 class="font-bold text-slate-900 dark:text-white font-mono mb-4 text-sm"><i class="fas fa-code-branch text-brand-500 mr-2"></i> Languages Used</h3>
-               <div class="relative h-64 w-full flex items-center justify-center">
-                   <canvas id="ghLangChart"></canvas>
-               </div>
-           </div>
-           <div class="reveal base-card p-6">
-               <h3 class="font-bold text-slate-900 dark:text-white font-mono mb-4 text-sm"><i class="fas fa-chart-bar text-purple-500 mr-2"></i> Commits (Past 6 Months)</h3>
-               <div class="relative h-64 w-full flex items-center justify-center">
-                   <canvas id="ghCommitChart"></canvas>
-               </div>
-           </div>
-       </div>
-    </section>
-
-    <!-- Bug Hunt Mini Game -->
-    <section id="bug-hunt" class="py-24">
-       <div class="dynamic-header" data-title="Bug Hunt Mini-Game" data-subtitle="Can you fix the code? Edit the text below."></div>
-       <div class="max-w-3xl mx-auto reveal base-card p-6 lg:p-8">
-           <div class="flex items-center gap-3 mb-4">
-               <i class="fas fa-bug text-red-500 text-xl"></i>
-               <h3 class="font-bold text-slate-900 dark:text-white font-mono text-lg">Challenge: Fix the Addition</h3>
-               <span class="ml-auto text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-1 rounded">JavaScript</span>
-           </div>
-           <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This function is supposed to return the sum of two numbers, but it has a bug. Find it and fix it!</p>
-           
-           <div class="relative rounded-lg overflow-hidden border border-slate-700/50 bg-[#0d1117] mb-4">
-               <div class="flex items-center gap-1.5 px-4 py-2 bg-slate-900/50 border-b border-slate-700/50">
-                   <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div><div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div><div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
-                   <span class="text-[10px] font-mono text-slate-500 ml-2">math.js</span>
-               </div>
-               <textarea id="bugCode" spellcheck="false" class="w-full h-32 bg-transparent text-green-400 font-mono text-sm p-4 outline-none resize-none">function add(a, b) {
-    // There is a bug here!
-    return a - b;
-}</textarea>
-           </div>
-           <div class="flex items-center justify-between">
-               <button onclick="checkBugHunt()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-sm font-mono font-bold rounded-lg transition-colors flex items-center gap-2">
-                   Run Tests <i class="fas fa-play text-xs"></i>
-               </button>
-               <div id="bugHuntResult" class="text-sm font-mono font-bold hidden"></div>
-           </div>
-       </div>
-    </section>
-
-    <!-- AI Recruiter Chatbot Section -->
-    <section id="ai-recruiter" class="py-12 pb-24">
-        <div class="dynamic-header" data-title="AI Recruiter Assistant" data-subtitle="Ask the AI about my skills, projects, and experience."></div>
-        <div class="max-w-2xl mx-auto base-card overflow-hidden flex flex-col h-[500px]">
-            <div class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 p-4 flex items-center gap-3 shrink-0">
-                <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center text-white shrink-0 shadow-md">
-                    <i class="fas fa-robot text-lg"></i>
-                </div>
-                <div>
-                    <h4 class="font-bold text-slate-900 dark:text-white font-mono text-sm">Portfolio Assistant AI</h4>
-                    <p class="text-[10px] text-green-500 font-mono flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 block"></span> Online</p>
-                </div>
-            </div>
-            <div id="chatMessages" class="flex-grow p-6 overflow-y-auto bg-slate-50 dark:bg-[#0f172a]/50 flex flex-col gap-4">
-                <div class="flex items-end gap-2">
-                    <div class="w-6 h-6 rounded-full bg-brand-500 flex items-center justify-center text-white text-[10px] shrink-0"><i class="fas fa-robot"></i></div>
-                    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-2xl rounded-bl-sm shadow-sm max-w-[80%]">
-                        <p class="text-sm text-slate-700 dark:text-slate-300 font-mono">Hi! I'm the AI assistant for Vaibhav's portfolio. Ask me about his <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='skills'; handleChat();">skills</span>, <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='experience'; handleChat();">experience</span>, or <span class="text-brand-500 cursor-pointer hover:underline" onclick="document.getElementById('chatInput').value='projects'; handleChat();">projects</span>.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="p-4 bg-white dark:bg-darkcard border-t border-slate-200 dark:border-slate-700 shrink-0 flex gap-2">
-                <input type="text" id="chatInput" class="flex-grow bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full px-4 py-2 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 transition-colors" placeholder="Type a message..." onkeypress="if(event.key === 'Enter') handleChat()">
-                <button onclick="handleChat()" class="w-10 h-10 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center transition-colors shrink-0 shadow-md">
-                    <i class="fas fa-paper-plane text-xs translate-x-[-1px] translate-y-[1px]"></i>
-                </button>
-            </div>
-        </div>
-    </section>
 
     <!-- Contact & Profiles Section -->
     <section id="contact" class="py-24 pb-32 border-t border-slate-200 dark:border-slate-800">
@@ -1194,45 +903,6 @@
             <!-- Dynamic items populated by JS -->
         </ul>
         <p class="text-xs italic text-slate-500 dark:text-slate-500 mt-4 font-mono">* Found in my tech stack</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Global Hidden Terminal Overlay (Centered Modal) -->
-  <div id="globalTerminal" class="fixed inset-0 z-[10003] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8 font-mono" onclick="if(event.target === this) toggleGlobalTerminal()">
-    <div id="globalTerminalContent" class="relative w-full max-w-2xl h-[60vh] min-h-[400px] bg-[#0f172a] rounded-xl shadow-2xl border border-brand-500 overflow-hidden flex flex-col scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center bg-slate-800/80 border-b border-slate-700 p-3 shrink-0">
-        <span class="text-brand-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2"><i class="fas fa-terminal"></i> Developer Terminal <span class="text-slate-500 text-[10px] normal-case">(ESC to close)</span></span>
-        <button onclick="toggleGlobalTerminal()" class="text-slate-400 hover:text-brand-400 transition-colors focus:outline-none" aria-label="Close Terminal"><i class="fas fa-times"></i></button>
-      </div>
-      <div id="globalTerminalOutput" class="flex-grow overflow-y-auto text-sm text-slate-300 p-4 space-y-2 custom-scrollbar">
-        <div class="text-slate-400">Welcome to the hidden terminal. Type 'help' to see available commands.</div>
-      </div>
-      <div class="flex items-center shrink-0 text-sm bg-slate-950 p-4 border-t border-slate-800">
-        <span class="text-green-400 mr-3 font-bold">_</span>
-        <input type="text" id="globalTerminalInput" class="bg-transparent text-slate-200 outline-none w-full border-none focus:ring-0 placeholder-slate-600 font-mono" placeholder="Type a command..." autocomplete="off" spellcheck="false" aria-label="Terminal Input">
-      </div>
-    </div>
-  </div>
-
-  <!-- Konami Code Modal -->
-  <div id="konamiModal" class="fixed inset-0 z-[10002] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
-    <div class="modal-content w-full max-w-md base-card border-brand-500 flex flex-col scale-95 transition-transform duration-300" id="konamiContent">
-      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-        <h3 class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-rocket"></i> Developer Mode Enabled</h3>
-      </div>
-      <div class="p-6">
-        <p class="text-sm text-slate-800 dark:text-slate-200 mb-4 font-mono font-bold">Welcome, fellow engineer 👨‍💻</p>
-        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2 uppercase tracking-wider font-mono">Unlocked abilities:</p>
-        <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-6 list-none font-mono">
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> ☕ Unlimited Coffee Mode</li>
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> ⚡ +200% Debugging Speed</li>
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🧠 Algorithmic Thinking Boost</li>
-            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500 text-xs"></i> 🐛 Bugs fear you now</li>
-        </ul>
-        <button onclick="closeModal('konamiModal')" class="w-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-mono font-medium text-sm py-2.5 rounded-lg transition-colors cursor-pointer">
-          Return to Reality
-        </button>
       </div>
     </div>
   </div>
