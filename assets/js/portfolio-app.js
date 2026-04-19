@@ -533,6 +533,16 @@
       let hoveredNode = null, isDragging = false, previousMousePosition = { x: 0, y: 0 };
       let dragDistance = 0;
 
+        const getNodeAtPoint = (clientX, clientY) => {
+          const rect = container.getBoundingClientRect();
+          if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+          mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          const intersects = raycaster.intersectObjects([centerMesh, ...techMeshes]);
+          return intersects.length > 0 ? intersects[0].object : null;
+        };
+
       const handleDragStart = (x, y) => { isDragging = true; dragDistance = 0; previousMousePosition = { x, y }; if(hoveredNode){ hoveredNode.scale.set(1,1,1); hoveredNode=null; tooltip.style.opacity = '0'; }};
       const handleDragMove = (x, y) => {
           if(isDragging) {
@@ -548,22 +558,22 @@
       container.addEventListener('mousedown', (e) => handleDragStart(e.clientX, e.clientY));
       window.addEventListener('mouseup', (e) => { 
           isDragging = false; 
-          if(dragDistance < 5 && hoveredNode && hoveredNode.userData.type === 'tech') {
-              showTechModal(hoveredNode.userData.name);
+          if(dragDistance < 5) {
+            const clickedNode = getNodeAtPoint(e.clientX, e.clientY);
+            if (clickedNode && clickedNode.userData.type === 'tech') {
+              showTechModal(clickedNode.userData.name);
+            }
           }
       });
       container.addEventListener('mousemove', (e) => {
           handleDragMove(e.clientX, e.clientY);
           const rect = container.getBoundingClientRect();
-          mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-          raycaster.setFromCamera(mouse, camera);
-          const intersects = raycaster.intersectObjects([centerMesh, ...techMeshes]);
+          const intersectedNode = getNodeAtPoint(e.clientX, e.clientY);
 
-          if (intersects.length > 0) {
-              if (hoveredNode !== intersects[0].object) {
+          if (intersectedNode) {
+            if (hoveredNode !== intersectedNode) {
                   if (hoveredNode) hoveredNode.scale.set(1, 1, 1);
-                  hoveredNode = intersects[0].object;
+              hoveredNode = intersectedNode;
                   hoveredNode.scale.set(1.5, 1.5, 1.5);
                   container.style.cursor = 'pointer';
                   tooltip.textContent = hoveredNode.userData.name + (hoveredNode.userData.type === 'tech' ? ' (Click for details)' : '');
@@ -580,7 +590,16 @@
       });
       
       container.addEventListener('touchstart', (e) => handleDragStart(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
-      window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchend', (e) => {
+          isDragging = false;
+          if (dragDistance < 8 && e.changedTouches && e.changedTouches.length > 0) {
+            const touch = e.changedTouches[0];
+            const tappedNode = getNodeAtPoint(touch.clientX, touch.clientY);
+            if (tappedNode && tappedNode.userData.type === 'tech') {
+              showTechModal(tappedNode.userData.name);
+            }
+          }
+        });
       container.addEventListener('touchmove', (e) => handleDragMove(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
 
       window.addEventListener('resize', () => {
