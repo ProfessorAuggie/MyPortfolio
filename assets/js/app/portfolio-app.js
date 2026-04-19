@@ -38,9 +38,9 @@
     }
 
     function renderSocialProfiles() {
-      const container = document.getElementById('dynamic-social-profiles');
-      if (!container) return;
-      container.innerHTML = SOCIAL_LINKS.map(s => `
+      const containers = document.querySelectorAll('[data-social-profiles]');
+      if (!containers.length) return;
+      const profileHTML = SOCIAL_LINKS.map(s => `
         <a href="${s.link}" target="_blank" rel="noopener noreferrer" aria-label="${s.name} Profile" class="group flex items-center p-3 bg-slate-50 dark:bg-slate-800/5 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm ${s.wrapperHover}">
           <div class="w-10 h-10 bg-white dark:bg-slate-900 rounded-lg flex items-center justify-center mr-3 transition-colors border border-slate-200 dark:border-slate-800 shrink-0 text-slate-400 ${s.iconBgHover} ${s.iconTextHover}" aria-hidden="true">
             ${s.icon}
@@ -51,6 +51,10 @@
           </div>
         </a>
       `).join('');
+
+      containers.forEach(container => {
+        container.innerHTML = profileHTML;
+      });
     }
 
     function renderDynamicContent() {
@@ -403,8 +407,8 @@
 
     // Typing Animation
     const roles = [
-      "Backend Developer", "Java & DSA Specialist", "System Design Enthusiast", "Competitive Programmer",
-      "Tech Event Organizer", "Turning coffee into scalable backend systems", "Solving algorithmic puzzles one bug at a time",
+      "Java Developer", "Java & DSA Specialist", "System Design Enthusiast", "Competitive Programmer",
+      "Tech Event Organizer", "Turning coffee into clean software", "Solving algorithmic puzzles one bug at a time",
       "Debugging code and occasionally life", "Powered by Java and caffeine"
     ];
     let roleIndex = 0, charIndex = 0, isDeleting = false;
@@ -636,9 +640,9 @@
         title.innerHTML = `<i class="fas fa-microchip"></i> ${techName}`;
         
         let relations = [];
-        if(['Java', 'C++', 'Python'].includes(techName)) relations = ['Algorithms', 'Data Structures', 'Competitive Programming', 'Backend Dev'];
-        else if(['Node.js', 'Express.js', 'FastAPI'].includes(techName)) relations = ['REST APIs', 'Backend Dev', 'Microservices'];
-        else if(['MongoDB', 'PostgreSQL', 'MySQL', 'SQL'].includes(techName)) relations = ['Database Design', 'Backend Dev', 'Data Modeling'];
+        if(['Java', 'C++', 'Python'].includes(techName)) relations = ['Algorithms', 'Data Structures', 'Competitive Programming', 'Software Dev'];
+        else if(['Node.js', 'Express.js', 'FastAPI'].includes(techName)) relations = ['REST APIs', 'Software Dev', 'Microservices'];
+        else if(['MongoDB', 'PostgreSQL', 'MySQL', 'SQL'].includes(techName)) relations = ['Database Design', 'Software Dev', 'Data Modeling'];
         else if(['JavaScript', 'React.js'].includes(techName)) relations = ['Frontend Dev', 'UI/UX', 'Web Applications'];
         else relations = ['Software Engineering', 'System Tools', 'Development Environment'];
 
