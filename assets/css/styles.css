@@ -58,6 +58,116 @@ html, body {
   transform: translateY(0);
 }
 
+/* Enhanced Glow Effects */
+.glow-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-hover::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-hover:hover::before {
+  opacity: 1;
+}
+
+.glow-hover > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Card Elevation on Hover */
+.glow-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Timeline Dot Animation */
+.timeline-dot {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.1);
+  }
+}
+
+/* Shimmer Effect for Cards */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer-loading {
+  background: linear-gradient(90deg, rgba(226,232,240,0.5) 0%, rgba(226,232,240,1) 50%, rgba(226,232,240,0.5) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Enhanced Section Headers */
+h2[class*="text-3xl"] {
+  letter-spacing: -0.02em;
+}
+
+/* Button Hover Effects */
+button, a[class*="btn"] {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before, a[class*="btn"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+button:hover::before, a[class*="btn"]:hover::before {
+  left: 100%;
+}
+
+/* Highlight Active Skills */
+.skill-badge {
+  transition: all 0.3s ease;
+  border-color: rgba(99, 102, 241, 0);
+}
+
+.skill-badge:hover {
+  background-color: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
+}
+
 .glow-hover:hover {
   box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.15);
   border-color: rgba(99, 102, 241, 0.3);

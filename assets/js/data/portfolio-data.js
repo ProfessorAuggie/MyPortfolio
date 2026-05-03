@@ -2,11 +2,11 @@
     // ==========================================
     const PORTFOLIO_DATA = {
       skills: [
-        { title: "Languages", icon: "fas fa-code text-brand-500", items: ["C++", "Python", "Java", "SQL", "JavaScript"] },
-        { title: "Frameworks & Libraries", icon: "fas fa-layer-group text-purple-500", items: ["Node.js", "Express.js", "React.js", "FastAPI"] },
-        { title: "Databases", icon: "fas fa-database text-pink-500", items: ["PostgreSQL", "MySQL", "MongoDB"] },
-        { title: "Tools & Platforms", icon: "fas fa-toolbox text-blue-500", items: ["Git", "Linux", "VS Code", "IntelliJ IDEA"] },
-        { title: "Core Concepts", icon: "fas fa-brain text-brand-500", items: ["Data Structures & Algorithms", "OOP", "REST APIs", "Distributed Systems"] }
+        { title: "Languages", icon: "fas fa-code text-brand-500", items: ["Java", "C++", "Python", "JavaScript", "SQL", "Solidity"] },
+        { title: "Frameworks & Libraries", icon: "fas fa-layer-group text-purple-500", items: ["Spring Boot", "Spring Data JPA", "Node.js", "Express.js", "React.js", "FastAPI"] },
+        { title: "Databases", icon: "fas fa-database text-pink-500", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis"] },
+        { title: "Tools & Platforms", icon: "fas fa-toolbox text-blue-500", items: ["Git", "Docker", "AWS", "Linux", "IntelliJ IDEA", "Postman"] },
+        { title: "Expertise", icon: "fas fa-brain text-brand-500", items: ["System Design", "DSA & Algorithms", "OOP Design Patterns", "RESTful APIs", "Distributed Systems", "Blockchain (Web3)"] }
       ],
       internships: [
         { title: "Technical Content Writer", company: "GeeksforGeeks", date: "Oct 2024 – Feb 2026", location: "Remote", isActive: true, points: ["Authored 50+ in-depth technical articles on DSA, OOP, DBMS, OS, and programming concepts, reaching 100K+ readers monthly.", "Simplifying complex algorithms into beginner-friendly explanations.", "Creating structured, SEO-optimized technical content and ensuring accuracy through code testing.", "Collaborating with editorial teams for content refinement."], tags: ["Technical Writing", "Algorithms", "Content Strategy"] },
@@ -18,7 +18,7 @@
         { title: "Campus Lead", company: "Coding Ninjas", date: "Dec 2023 – Sep 2024", location: "Remote", isActive: false, points: ["Led campus-level initiatives to promote coding education and structured learning programs.", "Organized workshops and mentorship sessions, driving a 30% increase in student enrollment in programs.", "Promoted DSA-focused learning and built technical community engagement."], tags: ["Student Engagement", "Technical Mentorship"] }
       ],
       projects: [
-        { title: "Personal Portfolio Website", icon: "fas fa-laptop-code", demoLink: "#", sourceLink: "https://github.com/ProfessorAuggie/MyPortfolio", points: ["Designed and developed a responsive personal portfolio website to showcase projects, coding profiles, and achievements.", "Implemented structured sections for skills, certifications, and contact information with a clean and intuitive UI.", "Ensured cross-device responsiveness and optimized performance for faster load times."], tags: [{ name: "HTML", icon: "fab fa-html5 text-orange-500" }, { name: "CSS", icon: "fab fa-css3-alt text-blue-500" }, { name: "JavaScript", icon: "fab fa-js text-yellow-400" }] }
+        { title: "Personal Portfolio Website", icon: "fas fa-laptop-code", demoLink: "https://professorauggie.com", sourceLink: "https://github.com/ProfessorAuggie/MyPortfolio", points: ["Architected a high-performance, fully responsive portfolio with dynamic content rendering and real-time coding statistics integration.", "Implemented dark/light theme system with smooth transitions, interactive animations, and recruiter-focused optimization.", "Integrated GitHub, LeetCode, Codeforces, and GeeksforGeeks heatmaps with lazy-loading for optimal performance on all devices."], tags: [{ name: "HTML5", icon: "fab fa-html5 text-orange-500" }, { name: "CSS3", icon: "fab fa-css3-alt text-blue-500" }, { name: "Vanilla JS", icon: "fab fa-js text-yellow-400" }, { name: "Tailwind CSS", icon: "fas fa-palette text-cyan-500" }] }
       ]
     };
 
