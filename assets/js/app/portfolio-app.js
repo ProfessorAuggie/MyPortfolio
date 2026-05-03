@@ -407,9 +407,9 @@
 
     // Typing Animation
     const roles = [
-      "Java Developer", "Java & DSA Specialist", "System Design Enthusiast", "Competitive Programmer",
-      "Tech Event Organizer", "Turning coffee into clean software", "Solving algorithmic puzzles one bug at a time",
-      "Debugging code and occasionally life", "Powered by Java and caffeine"
+      "Java Developer | Spring Boot Expert", "DSA Problem Solver (1000+)", "System Design Architect", "Technical Content Writer",
+      "Community Builder (4000+ members)", "Competitive Programmer", "Distributed Systems Enthusiast",
+      "Building code that scales and lasts"
     ];
     let roleIndex = 0, charIndex = 0, isDeleting = false;
     const typingEl = document.getElementById('typing');
@@ -812,7 +812,23 @@
       renderDynamicContent();
       renderSocialProfiles();
       
-      setTimeout(type, 1000); 
+      setTimeout(type, 1000);
+      
+      // Display random developer quote
+      const quotes = [
+        "Code is poetry written for machines and humans alike.",
+        "The best code is code that others can understand.",
+        "Make it work, make it right, make it fast.",
+        "A distributed system is a system where I can't even talk to my neighbor without sending a message.",
+        "Premature optimization is the root of all evil.",
+        "Clean code always looks like it was written by someone who cares.",
+        "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+        "Testing leads to failure, and failure leads to understanding."
+      ];
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      const quoteEl = document.getElementById('devQuote');
+      if(quoteEl) quoteEl.textContent = `"${randomQuote}"`;
+      
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
       setTimeout(() => {
