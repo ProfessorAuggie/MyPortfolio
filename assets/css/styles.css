@@ -212,3 +212,73 @@ body.recruiter-mode .reveal {
     transform: none !important;
     transition: none !important;
 }
+
+/* Skip link visible when focused */
+.sr-only-focusable {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 10px;
+  padding: 8px 12px;
+  background: #111827;
+  color: #fff;
+  border-radius: 6px;
+  z-index: 99999;
+}
+
+/* Accessible focus outline for keyboard users */
+:focus {
+  outline: 3px solid rgba(99,102,241,0.9);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Mobile avatar and hero action tweaks */
+.hero-avatar { width: 11rem; height: 11rem; }
+.hero-avatar-wrapper { display: inline-block; }
+
+@media (max-width: 640px) {
+  .hero-avatar { width: 9rem !important; height: 9rem !important; }
+  .hero-actions > * { width: 100%; }
+  .max-w-3xl { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+
+/* About section readability improvements */
+.about-content {
+  padding: 0.25rem 0.5rem;
+}
+.about-text {
+  max-width: 68ch;
+  line-height: 1.8;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.9rem;
+}
+
+@media (min-width: 1024px) {
+  .about-content { background: linear-gradient(90deg, rgba(255,255,255,0.35), rgba(255,255,255,0.2)); padding: 1rem 1.25rem; border-radius: 0.75rem; }
+  .about-text { font-size: 1.0625rem; }
+}
+
+/* Subtle drop cap for first paragraph on large screens */
+.about-text:first-of-type::first-letter {
+  float: left;
+  font-size: 3.25rem;
+  line-height: 1;
+  padding-right: 0.5rem;
+  padding-top: 0.12rem;
+  color: rgba(99,102,241,0.95);
+  font-weight: 700;
+}
