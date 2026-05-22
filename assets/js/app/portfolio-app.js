@@ -439,9 +439,8 @@
     function handleTalkTechClick(btn) {
       showToast("Open to discussing tech, academics, innovative projects, events, and meaningful ideas with curious and elite minds. 🚀 Let's connect and build something impactful.");
       
-      const contactSection = document.getElementById('contact');
-      if(contactSection) {
-          contactSection.scrollIntoView({ behavior: 'smooth' });
+      if (window.location.hash !== '#/contact') {
+        window.location.hash = '#/contact';
       }
       
       btn.classList.add('scale-95', 'ring-2', 'ring-amber-500', 'shadow-[0_0_15px_rgba(245,158,11,0.5)]');
@@ -452,28 +451,51 @@
 
     // Typing Animation
     const roles = HOME_SECTION_DATA.roles;
-    let roleIndex = 0, charIndex = 0, isDeleting = false;
-    const typingEl = document.getElementById('typing');
+    let typingTimer = null;
 
-    function type() {
-      const currentRole = roles[roleIndex];
-      if (isDeleting) {
-        typingEl.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        typingEl.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
+    function stopTypingAnimation() {
+      if (typingTimer) {
+        clearTimeout(typingTimer);
+        typingTimer = null;
       }
-      let typeSpeed = isDeleting ? 40 : 100;
-      if (!isDeleting && charIndex === currentRole.length) {
-        typeSpeed = 2000;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typeSpeed = 500;
-      }
-      setTimeout(type, typeSpeed);
+    }
+
+    function startTypingAnimation() {
+      const typingEl = document.getElementById('typing');
+      if (!typingEl) return;
+      stopTypingAnimation();
+
+      let roleIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      const type = () => {
+        const activeTypingEl = document.getElementById('typing');
+        if (!activeTypingEl) return;
+
+        const currentRole = roles[roleIndex];
+        if (isDeleting) {
+          activeTypingEl.textContent = currentRole.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          activeTypingEl.textContent = currentRole.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let typeSpeed = isDeleting ? 40 : 100;
+        if (!isDeleting && charIndex === currentRole.length) {
+          typeSpeed = 2000;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          typeSpeed = 500;
+        }
+
+        typingTimer = setTimeout(type, typeSpeed);
+      };
+
+      type();
     }
 
     // Scroll Reveal
@@ -485,6 +507,35 @@
         }
       });
     }, { root: null, rootMargin: '0px', threshold: 0.15 });
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function getCurrentRouteKey() {
+      const routeKey = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+      return routeKey || 'home';
+    }
+
+    function updateHomeQuote() {
+      const randomQuote = HOME_SECTION_DATA.quotes[Math.floor(Math.random() * HOME_SECTION_DATA.quotes.length)];
+      const quoteEl = document.getElementById('devQuote');
+      if (quoteEl) quoteEl.textContent = `"${randomQuote}"`;
+    }
+
+    function syncRouteContent() {
+      renderSectionHeaders();
+      renderSocialProfiles();
+      renderDynamicContent();
+      observeReveals();
+
+      if (getCurrentRouteKey() === 'home') {
+        updateHomeQuote();
+        startTypingAnimation();
+      } else {
+        stopTypingAnimation();
+      }
+    }
 
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
@@ -516,18 +567,11 @@
     // CENTRALIZED INITIALIZATION
     // ==========================================
     function init() {
-      renderSectionHeaders();
-      renderDynamicContent();
-      renderSocialProfiles();
-      
-      setTimeout(type, 1000);
-      
-      // Display random developer quote
-      const randomQuote = HOME_SECTION_DATA.quotes[Math.floor(Math.random() * HOME_SECTION_DATA.quotes.length)];
-      const quoteEl = document.getElementById('devQuote');
-      if(quoteEl) quoteEl.textContent = `"${randomQuote}"`;
-      
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      syncRouteContent();
+
+      window.addEventListener('route:change', (event) => {
+        syncRouteContent();
+      });
 
         // Tech Galaxy initialization removed
 

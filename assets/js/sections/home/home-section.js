@@ -38,7 +38,7 @@ const HOME_SECTION_HTML = `
           </div>
         </div>
         <div class="flex flex-wrap gap-3 justify-center md:justify-start hero-actions">
-          <a href="#projects" class="px-6 py-3 cta-primary bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white text-sm font-medium rounded-lg shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono" aria-label="View Projects">
+          <a href="#/projects" class="px-6 py-3 cta-primary bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white text-sm font-medium rounded-lg shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2 font-mono" aria-label="View Projects">
             View Projects <i class="fas fa-th-large shrink-0" aria-hidden="true"></i>
           </a>
           <a href="https://github.com/ProfessorAuggie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-medium rounded-lg transition-all hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-500 flex items-center gap-2 bg-white/50 dark:bg-slate-800/30 backdrop-blur-sm font-mono" aria-label="GitHub Profile">

@@ -58,7 +58,7 @@ A static portfolio website built with HTML, Tailwind (CDN), and vanilla JavaScri
 - `assets/js/sections/*/*-data.js`: Section-owned content split by portfolio area.
 - `assets/js/sections/*/*-section.js`: Section markup partials that hydrate placeholders in `index.html`.
 - `assets/js/sections/modals/*-modal.js`: Modal markup partials kept separate from the page shell.
-- `assets/js/sections/section-loader.js`: Small bootstrap that renders the section partials before the app initializes.
+- `assets/js/sections/section-loader.js`: Hash router that swaps the visible page section based on the current route.
 - `assets/js/sections/modals/modals-loader.js`: Boots modal partials before the app initializes.
 - `assets/js/data/portfolio-data.js`: Portfolio content/data source.
 - `assets/js/app/portfolio-app.js`: UI behavior and interactive features.

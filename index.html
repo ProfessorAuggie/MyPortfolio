@@ -46,7 +46,7 @@
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
 
   <!-- Skip link for keyboard users -->
-  <a class="skip-link sr-only-focusable" href="#main-content">Skip to content</a>
+  <a class="skip-link sr-only-focusable" href="#route-view">Skip to content</a>
 
   <!-- Scroll Progress Bar -->
   <div id="progressBar" class="fixed top-0 left-0 h-1 bg-brand-500 z-[9999] transition-all duration-150"></div>
@@ -62,17 +62,17 @@
   <!-- Header / Nav -->
   <header class="fixed w-full top-0 z-50 glass transition-all duration-300" role="banner">
     <div class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
-      <a href="#home" aria-label="Home" class="text-xl sm:text-2xl font-bold tracking-tight hover:scale-105 transition-transform flex items-center gap-2 font-mono text-slate-900 dark:text-white shrink-0">
+      <a href="#/home" aria-label="Home" class="text-xl sm:text-2xl font-bold tracking-tight hover:scale-105 transition-transform flex items-center gap-2 font-mono text-slate-900 dark:text-white shrink-0">
         <i class="fas fa-terminal text-brand-600 dark:text-brand-500 text-lg" aria-hidden="true"></i>
         <span class="truncate"><span class="text-brand-600 dark:text-brand-500">Professor</span> Auggie</span>
       </a>
       
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-sm font-mono text-slate-600 dark:text-slate-300" role="navigation" aria-label="Main Navigation">
-        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./about</a>
-        <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./experience</a>
-        <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./projects</a>
-        <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./contact</a>
+        <a href="#/about" data-route-link="about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./about</a>
+        <a href="#/experience" data-route-link="experience" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./experience</a>
+        <a href="#/projects" data-route-link="projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./projects</a>
+        <a href="#/contact" data-route-link="contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./contact</a>
         
         <div class="flex items-center border-l border-slate-300 dark:border-slate-700 pl-6 space-x-4">
             <!-- Recruiter Mode Toggle -->
@@ -114,25 +114,17 @@
     <!-- Mobile Nav -->
     <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-darkbg absolute w-full border-b border-slate-200 dark:border-slate-800 shadow-xl font-mono text-sm text-slate-700 dark:text-slate-300" role="menu">
       <div class="flex flex-col px-6 py-4 space-y-4 font-medium text-center">
-        <a href="#home" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./home</a>
-        <a href="#about" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./about</a>
-        <a href="#experience" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./experience</a>
-        <a href="#projects" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./projects</a>
-        <a href="#contact" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./contact</a>
+        <a href="#/home" data-route-link="home" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./home</a>
+        <a href="#/about" data-route-link="about" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./about</a>
+        <a href="#/experience" data-route-link="experience" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./experience</a>
+        <a href="#/projects" data-route-link="projects" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./projects</a>
+        <a href="#/contact" data-route-link="contact" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./contact</a>
       </div>
     </div>
   </header>
 
   <main role="main" class="w-full max-w-7xl mx-auto px-6">
-    <div id="main-content" tabindex="-1"></div>
-    <div id="home-section"></div>
-    <div id="about-section"></div>
-    <div id="building-section"></div>
-    <div id="coding-profiles-section"></div>
-    <div id="experience-section"></div>
-    <div id="projects-section"></div>
-    <div id="testimonials-section"></div>
-    <div id="contact-section"></div>
+    <div id="route-view" tabindex="-1"></div>
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-darkbg py-8 text-center text-slate-500 dark:text-slate-400">
@@ -144,16 +136,16 @@
   
   <!-- Global Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[10000] flex flex-col gap-3 pointer-events-none"></div>
-    <div id="resume-modal"></div>
-    <div id="cSquare-modal"></div>
-    <div id="contact-modal"></div>
-    <div id="project-modal"></div>
+  <div id="resume-modal"></div>
+  <div id="cSquare-modal"></div>
+  <div id="contact-modal"></div>
+  <div id="project-modal"></div>
 
-    <script src="assets/js/sections/modals/resume-modal.js" defer></script>
-    <script src="assets/js/sections/modals/c-square-modal.js" defer></script>
-    <script src="assets/js/sections/modals/contact-modal.js" defer></script>
-    <script src="assets/js/sections/modals/project-modal.js" defer></script>
-    <script src="assets/js/sections/modals/modals-loader.js" defer></script>
+  <script src="assets/js/sections/modals/resume-modal.js" defer></script>
+  <script src="assets/js/sections/modals/c-square-modal.js" defer></script>
+  <script src="assets/js/sections/modals/contact-modal.js" defer></script>
+  <script src="assets/js/sections/modals/project-modal.js" defer></script>
+  <script src="assets/js/sections/modals/modals-loader.js" defer></script>
   <script src="assets/js/sections/home/home-data.js" defer></script>
   <script src="assets/js/sections/about/about-data.js" defer></script>
   <script src="assets/js/sections/experience/experience-data.js" defer></script>
