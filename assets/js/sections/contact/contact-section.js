@@ -20,7 +20,14 @@ const CONTACT_SECTION_HTML = `
             <div class="flex items-center p-4 bg-slate-50 dark:bg-slate-900/40 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm mt-6"><i class="fas fa-location-dot text-brand-600 dark:text-brand-500 text-lg mr-4 ml-2 shrink-0"></i><p class="font-mono text-sm tracking-wide break-words">Etah, Uttar Pradesh, India <br/><span class="text-[10px] text-slate-500 break-words">[LAT: 27.5625, LONG: 78.6654]</span></p></div>
           </div>
         </div>
-        <div class="w-full md:w-7/12 mt-12 md:mt-0"><h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-200 dark:border-slate-700 pb-2 inline-block font-mono tracking-tight"><i class="fas fa-link text-brand-600 dark:text-brand-500 mr-2 text-sm shrink-0"></i> Profiles & Networks</h3></div>
+        <div class="w-full md:w-7/12 mt-12 md:mt-0">
+          <div class="bg-slate-50 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-700/50 rounded-2xl p-6 md:p-8 shadow-sm">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+              A compact view of the places I keep active online, from coding platforms to professional networks.
+            </p>
+            <div data-social-profiles class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
