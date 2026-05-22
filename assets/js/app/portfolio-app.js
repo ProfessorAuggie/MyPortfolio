@@ -467,9 +467,188 @@
         }
     }
 
-    
+    // ==========================================
+    // 3D TECH GALAXY VISUALIZATION
+    // ==========================================
+    function initTechGalaxy() {
+      const container = document.getElementById('galaxy-container');
+      const tooltip = document.getElementById('galaxy3DTooltip');
+      if (!container || typeof THREE === 'undefined') return;
 
-    
+      const scene = new THREE.Scene();
+      const width = container.clientWidth, height = container.clientHeight;
+      const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
+      camera.position.z = 45;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+      const pointLight = new THREE.PointLight(0xffffff, 0.8);
+      pointLight.position.set(10, 20, 30);
+      scene.add(pointLight);
+
+      const galaxyGroup = new THREE.Group();
+      if (window.innerWidth < 768) galaxyGroup.scale.set(0.6, 0.6, 0.6);
+      scene.add(galaxyGroup);
+
+      const centerMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(3.5, 32, 32), 
+          new THREE.MeshPhongMaterial({ color: 0x4338ca, emissive: 0x312e81, shininess: 100 })
+      );
+      centerMesh.userData = { name: "Vaibhav Kushwaha", type: "center" };
+      galaxyGroup.add(centerMesh);
+
+      galaxyGroup.add(new THREE.Mesh(
+          new THREE.SphereGeometry(4.5, 32, 32),
+          new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.2 })
+      ));
+
+      const technologies = ["Java", "C++", "Python", "JavaScript", "SQL", "Node.js", "Express.js", "React.js", "FastAPI", "MongoDB", "PostgreSQL", "MySQL", "Git", "Linux", "VS Code", "IntelliJ IDEA", "DSA"];
+      const techMeshes = [], nodePositions = {};
+      
+      technologies.forEach((tech, index) => {
+          let radius, yOffset;
+          if (index < 5) { radius = 12; yOffset = (Math.random() - 0.5) * 4; }
+          else if (index < 11) { radius = 22; yOffset = (Math.random() - 0.5) * 8; }
+          else { radius = 32; yOffset = (Math.random() - 0.5) * 12; }
+          
+          const angle = (index / technologies.length) * Math.PI * 2 + (Math.random() * 0.5);
+          const mesh = new THREE.Mesh(
+              new THREE.SphereGeometry(1.2, 16, 16), 
+              new THREE.MeshPhongMaterial({ color: 0xa855f7, emissive: 0x4c1d95, shininess: 50 })
+          );
+          mesh.position.set(Math.cos(angle) * radius, yOffset, Math.sin(angle) * radius);
+          mesh.userData = { name: tech, type: "tech" };
+          
+          galaxyGroup.add(mesh);
+          techMeshes.push(mesh);
+          nodePositions[tech] = mesh.position;
+      });
+
+      const connections = [["Java", "DSA"], ["Node.js", "Express.js"], ["JavaScript", "React.js"], ["MongoDB", "Node.js"], ["Python", "FastAPI"]];
+      const lineMaterial = new THREE.LineBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.4 });
+
+      connections.forEach(conn => {
+          if (nodePositions[conn[0]] && nodePositions[conn[1]]) {
+              galaxyGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([nodePositions[conn[0]], nodePositions[conn[1]]]), lineMaterial));
+          }
+      });
+
+      const starGeo = new THREE.BufferGeometry(), starVerts = [];
+      for(let i=0; i<1000; i++) starVerts.push((Math.random() - 0.5) * 200, (Math.random() - 0.5) * 200, (Math.random() - 0.5) * 200);
+      starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
+      scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.1 })));
+
+      const raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
+      let hoveredNode = null, isDragging = false, previousMousePosition = { x: 0, y: 0 };
+      let dragDistance = 0;
+
+        const getNodeAtPoint = (clientX, clientY) => {
+          const rect = container.getBoundingClientRect();
+          if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+          mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          const intersects = raycaster.intersectObjects([centerMesh, ...techMeshes]);
+          return intersects.length > 0 ? intersects[0].object : null;
+        };
+
+      const handleDragStart = (x, y) => { isDragging = true; dragDistance = 0; previousMousePosition = { x, y }; if(hoveredNode){ hoveredNode.scale.set(1,1,1); hoveredNode=null; tooltip.style.opacity = '0'; }};
+      const handleDragMove = (x, y) => {
+          if(isDragging) {
+              const dx = x - previousMousePosition.x;
+              const dy = y - previousMousePosition.y;
+              dragDistance += Math.abs(dx) + Math.abs(dy);
+              galaxyGroup.rotation.y += dx * 0.005;
+              galaxyGroup.rotation.x += dy * 0.005;
+              previousMousePosition = { x, y };
+          }
+      };
+
+      container.addEventListener('mousedown', (e) => handleDragStart(e.clientX, e.clientY));
+      window.addEventListener('mouseup', (e) => { 
+          isDragging = false; 
+          if(dragDistance < 5) {
+            const clickedNode = getNodeAtPoint(e.clientX, e.clientY);
+            if (clickedNode && clickedNode.userData.type === 'tech') {
+              showTechModal(clickedNode.userData.name);
+            }
+          }
+      });
+      container.addEventListener('mousemove', (e) => {
+          handleDragMove(e.clientX, e.clientY);
+          const rect = container.getBoundingClientRect();
+          const intersectedNode = getNodeAtPoint(e.clientX, e.clientY);
+
+          if (intersectedNode) {
+            if (hoveredNode !== intersectedNode) {
+                  if (hoveredNode) hoveredNode.scale.set(1, 1, 1);
+              hoveredNode = intersectedNode;
+                  hoveredNode.scale.set(1.5, 1.5, 1.5);
+                  container.style.cursor = 'pointer';
+                  tooltip.textContent = hoveredNode.userData.name + (hoveredNode.userData.type === 'tech' ? ' (Click for details)' : '');
+                  tooltip.style.opacity = '1';
+              }
+              tooltip.style.left = `${e.clientX - rect.left}px`;
+              tooltip.style.top = `${e.clientY - rect.top - 20}px`;
+          } else if (hoveredNode) {
+              hoveredNode.scale.set(1, 1, 1);
+              hoveredNode = null;
+              container.style.cursor = 'grab';
+              tooltip.style.opacity = '0';
+          }
+      });
+      
+      container.addEventListener('touchstart', (e) => handleDragStart(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
+        window.addEventListener('touchend', (e) => {
+          isDragging = false;
+          if (dragDistance < 8 && e.changedTouches && e.changedTouches.length > 0) {
+            const touch = e.changedTouches[0];
+            const tappedNode = getNodeAtPoint(touch.clientX, touch.clientY);
+            if (tappedNode && tappedNode.userData.type === 'tech') {
+              showTechModal(tappedNode.userData.name);
+            }
+          }
+        });
+      container.addEventListener('touchmove', (e) => handleDragMove(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
+
+      window.addEventListener('resize', () => {
+          const w = container.clientWidth, h = container.clientHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+          galaxyGroup.scale.setScalar(window.innerWidth < 768 ? 0.6 : 1);
+      });
+
+      const animate = function () {
+          requestAnimationFrame(animate);
+          if (!isDragging) { galaxyGroup.rotation.y += 0.002; galaxyGroup.rotation.x += 0.0005; }
+          renderer.render(scene, camera);
+      };
+      animate();
+    }
+
+    function showTechModal(techName) {
+        const modal = document.getElementById('techModal');
+        const title = document.getElementById('techModalTitle');
+        const list = document.getElementById('techModalList');
+        if(!modal || !title || !list) return;
+
+        title.innerHTML = `<i class="fas fa-microchip"></i> ${techName}`;
+        
+        let relations = [];
+        if(['Java', 'C++', 'Python'].includes(techName)) relations = ['Algorithms', 'Data Structures', 'Competitive Programming', 'Software Dev'];
+        else if(['Node.js', 'Express.js', 'FastAPI'].includes(techName)) relations = ['REST APIs', 'Software Dev', 'Microservices'];
+        else if(['MongoDB', 'PostgreSQL', 'MySQL', 'SQL'].includes(techName)) relations = ['Database Design', 'Software Dev', 'Data Modeling'];
+        else if(['JavaScript', 'React.js'].includes(techName)) relations = ['Frontend Dev', 'UI/UX', 'Web Applications'];
+        else relations = ['Software Engineering', 'System Tools', 'Development Environment'];
+
+        list.innerHTML = relations.map(r => `<li class="px-2 py-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs">${r}</li>`).join('');
+        openModal('techModal');
+    }
 
     // ==========================================
     // CODING ACTIVITY HEATMAP LOGIC
@@ -652,7 +831,18 @@
       
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        initActivityHeatmap();
+      setTimeout(() => {
+          const galaxyObserver = new IntersectionObserver((entries, obs) => {
+              if (entries[0].isIntersecting) {
+                  initTechGalaxy();
+                  obs.disconnect();
+              }
+          }, { threshold: 0.1 });
+          const galaxyContainer = document.getElementById('galaxy-container');
+          if(galaxyContainer) galaxyObserver.observe(galaxyContainer);
+      }, 500);
+      
+      initActivityHeatmap();
 
       const heatmapObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach(entry => {
@@ -679,5 +869,27 @@
                   if (entry.isIntersecting) {
                       const target = parseInt(entry.target.getAttribute('data-target'));
                       const duration = 2000;
+                      const step = Math.max(1, Math.floor(target / (duration / 16)));
+                      let current = 0;
+                      const updateCounter = () => {
+                          current += step;
+                          if (current >= target) {
+                              entry.target.textContent = target;
+                          } else {
+                              entry.target.textContent = current;
+                              requestAnimationFrame(updateCounter);
+                          }
+                      };
+                      requestAnimationFrame(updateCounter);
+                      observer.unobserve(entry.target);
+                  }
+              });
+          }, { threshold: 0.5 });
           
+          animatedCounters.forEach(el => observerCounters.observe(el));
+        }
+      }, 1000);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
 
