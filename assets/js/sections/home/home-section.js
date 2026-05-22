@@ -54,6 +54,12 @@ const HOME_SECTION_HTML = `
             <i class="fas fa-comments shrink-0" aria-hidden="true"></i> Let's Talk Tech
           </button>
         </div>
+        <div class="mt-4 flex flex-wrap gap-2 justify-center md:justify-start hero-sections" aria-label="Sections">
+          <a href="#/about" class="text-sm px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition" aria-label="About">About</a>
+          <a href="#/experience" class="text-sm px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition" aria-label="Experience">Experience</a>
+          <a href="#/projects" class="text-sm px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition" aria-label="Projects">Projects</a>
+          <a href="#/contact" class="text-sm px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition" aria-label="Contact">Contact</a>
+        </div>
         <p class="mt-6 text-[11px] text-slate-500 dark:text-slate-500 font-mono text-center md:text-left">
           /* Good code is like a good joke - it needs no explanation. */
         </p>
