@@ -32,12 +32,7 @@
       { title: "Technical Writing", icon: "fas fa-pen-fancy text-3xl text-emerald-500 mb-4 block", borderClass: "border-t-emerald-500", tagClasses: "bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50", desc: "Translating complex engineering and algorithmic concepts into plain English.", tags: ["GeeksforGeeks", "Articles"] }
     ];
 
-    const CODING_HEATMAPS = [
-      { name: "GitHub", handle: "@ProfessorAuggie", icon: "fab fa-github", iconColor: "text-slate-800 dark:text-white", link: "https://github.com/ProfessorAuggie", img: "https://ghchart.rshah.org/6366f1/ProfessorAuggie", minW: "min-w-[500px]", fallback: "" },
-      { name: "LeetCode", handle: "@professorauggie", icon: "fas fa-code", iconColor: "text-[#ffa116]", link: "https://leetcode.com/professorauggie/", img: "https://leetcard.jacoblin.cool/professorauggie?ext=heatmap", minW: "min-w-[500px]", fallback: "" },
-      { name: "Codeforces", handle: "@profauggie", icon: "fas fa-chart-bar", iconColor: "text-[#1f8acb] dark:text-[#3b82f6]", link: "https://codeforces.com/profile/profauggie", img: "https://codeforces-readme-stats.vercel.app/api/graph?username=profauggie&theme=transparent", minW: "min-w-[500px]", fallback: "onerror=\"this.src='https://placehold.co/600x200/1e293b/3b82f6?text=Codeforces+Activity'\"" },
-      { name: "GeeksforGeeks", handle: "@professorauggie", icon: "fas fa-laptop-code", iconColor: "text-[#2f8D46]", link: "https://auth.geeksforgeeks.org/user/professorauggie/", img: "https://gfgstatscard.vercel.app/professorauggie", minW: "min-w-[400px]", fallback: "" }
-    ];
+    // Coding heatmaps removed by user request
 
     const GITHUB_WIDGETS = [
       { title: "GitHub Stats", link: "https://github.com/ProfessorAuggie", img: "https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=default" },
