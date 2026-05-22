@@ -39,104 +39,7 @@
   <style>
     #home{min-height:65vh;padding-top:4.5rem;padding-bottom:3rem}
     .hero-avatar{width:11rem;height:11rem;border-radius:9999px;overflow:hidden}
-    .hero-actions > *{display:inline-block}
-    header .max-w-7xl{padding-top:.6rem;padding-bottom:.6rem}
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
-
-  <!-- Skip link for keyboard users -->
-  <a class="skip-link sr-only-focusable" href="#main-content">Skip to content</a>
-
-  <!-- Scroll Progress Bar -->
-  <div id="progressBar" class="fixed top-0 left-0 h-1 bg-brand-500 z-[9999] transition-all duration-150"></div>
-
-  <!-- Dynamic Tech Grid & Blobs -->
-  <div class="fixed inset-0 z-[-2] tech-grid pointer-events-none opacity-40 dark:opacity-60" aria-hidden="true"></div>
-  <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none opacity-20 dark:opacity-10" aria-hidden="true">
-    <div class="absolute top-0 left-1/4 w-[30rem] h-[30rem] bg-brand-400 rounded-full mix-blend-multiply filter blur-[100px] animate-blob"></div>
-    <div class="absolute top-0 right-1/4 w-[30rem] h-[30rem] bg-purple-400 rounded-full mix-blend-multiply filter blur-[100px] animate-blob animation-delay-2000"></div>
-    <div class="absolute -bottom-8 left-1/3 w-[30rem] h-[30rem] bg-pink-400 rounded-full mix-blend-multiply filter blur-[100px] animate-blob animation-delay-4000"></div>
-  </div>
-
-  <!-- Header / Nav -->
-  <header class="fixed w-full top-0 z-50 glass transition-all duration-300" role="banner">
-    <div class="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
-      <a href="#home" aria-label="Home" class="text-xl sm:text-2xl font-bold tracking-tight hover:scale-105 transition-transform flex items-center gap-2 font-mono text-slate-900 dark:text-white shrink-0">
-        <i class="fas fa-terminal text-brand-600 dark:text-brand-500 text-lg" aria-hidden="true"></i>
-        <span class="truncate"><span class="text-brand-600 dark:text-brand-500">Professor</span> Auggie</span>
-      </a>
-      
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 font-medium text-sm font-mono text-slate-600 dark:text-slate-300" role="navigation" aria-label="Main Navigation">
-        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./about</a>
-        <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./experience</a>
-        <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./projects</a>
-        <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">./contact</a>
-        
-        <div class="flex items-center border-l border-slate-300 dark:border-slate-700 pl-6 space-x-4">
-            <!-- Recruiter Mode Toggle -->
-            <button onclick="toggleRecruiterMode()" id="recruiterToggleBtn" class="text-[10px] font-mono font-bold px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:border-brand-500 transition-colors flex items-center gap-1.5" aria-label="Toggle Recruiter Mode">
-                <i class="fas fa-user-tie text-brand-500"></i> Recruiter Mode
-            </button>
-
-            <!-- Techie Theme Toggle -->
-            <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden shrink-0" aria-label="Toggle Theme">
-            <div class="absolute inset-0 flex justify-between items-center px-1.5 text-[8px] font-mono font-bold pointer-events-none">
-                <span class="text-slate-500 dark:text-slate-500">01</span>
-                <span class="text-brand-600 dark:text-brand-500">10</span>
-            </div>
-            <span class="toggle-circle absolute left-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-darkbg transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
-                <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
-                <i class="fas fa-moon text-[10px] text-brand-400 hidden dark:block"></i>
-            </span>
-            </button>
-        </div>
-      </nav>
-
-      <!-- Mobile Menu Button & Toggle -->
-      <div class="md:hidden flex items-center space-x-3">
-        <button onclick="toggleRecruiterMode()" class="text-[10px] font-mono font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 transition-colors flex items-center gap-1" aria-label="Toggle Recruiter Mode">
-            <i class="fas fa-user-tie text-brand-500"></i>
-        </button>
-        <button class="theme-toggle relative inline-flex h-6 w-12 items-center rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors focus:outline-none overflow-hidden shrink-0" aria-label="Toggle Theme">
-          <span class="toggle-circle absolute left-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-darkbg transition-transform duration-300 transform dark:translate-x-6 shadow-sm">
-             <i class="fas fa-sun text-[10px] text-amber-500 dark:hidden"></i>
-             <i class="fas fa-moon text-[8px] text-brand-400 hidden dark:block"></i>
-          </span>
-        </button>
-        <button id="mobileMenuBtn" class="text-xl focus:outline-none text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors shrink-0" aria-label="Open Menu" aria-expanded="false">
-          <i class="fas fa-bars"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Nav -->
-    <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-darkbg absolute w-full border-b border-slate-200 dark:border-slate-800 shadow-xl font-mono text-sm text-slate-700 dark:text-slate-300" role="menu">
-      <div class="flex flex-col px-6 py-4 space-y-4 font-medium text-center">
-        <a href="#home" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./home</a>
-        <a href="#about" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./about</a>
-        <a href="#experience" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./experience</a>
-        <a href="#projects" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./projects</a>
-        <a href="#contact" class="mobile-link hover:text-brand-600 dark:hover:text-brand-500 transition-colors" role="menuitem">./contact</a>
-      </div>
-    </div>
-  </header>
-
-  <main role="main" class="w-full max-w-7xl mx-auto px-6">
-    <div id="main-content" tabindex="-1"></div>
     
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex flex-col justify-center pt-24 pb-12">
-      <div class="reveal flex flex-col md:flex-row items-center gap-10 md:gap-16">
-        
-        <!-- Image Container -->
-        <div class="relative flex-shrink-0 group hero-avatar-wrapper order-first md:order-last mt-10 md:mt-0">
-          <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 to-purple-500 rounded-full blur opacity-40 group-hover:opacity-70 transition duration-1000 animate-pulse-slow"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-brand-500 to-purple-500 rounded-full animate-spin-slow opacity-20"></div>
-          <div class="relative w-44 h-44 md:w-60 md:h-60 rounded-full border border-white dark:border-darkbg overflow-hidden shadow-2xl z-10 bg-slate-200 dark:bg-slate-800 p-1 hero-avatar">
-             <picture>
-               <!-- Prefer WebP when available, provide multiple sizes for responsive loading -->
                <source type="image/webp" srcset="assets/images/Vaibhav-320.webp 320w, assets/images/Vaibhav-640.webp 640w, assets/images/Vaibhav-1280.webp 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px">
                <source type="image/jpeg" srcset="assets/images/Vaibhav-320.jpg 320w, assets/images/Vaibhav-640.jpg 640w, assets/images/Vaibhav-1280.jpg 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px">
                <img src="assets/images/Vaibhav.jpeg" alt="Vaibhav Kushwaha" width="800" height="800" loading="eager" decoding="async" fetchpriority="high" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://ui-avatars.com/api/?name=Vaibhav+Kushwaha&background=6366f1&color=fff&size=256'">
@@ -487,12 +390,7 @@
           </div>
 
           <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-8">
-          <div class="reveal base-card p-8 glow-hover relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-1 h-full bg-brand-500"></div>
-            <div data-social-profiles class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-              <!-- Dynamic Social Profiles Inserted Here -->
-            </div>
-          </div>
+          
           <div class="reveal base-card p-8 glow-hover relative overflow-hidden">
             <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
             <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white font-mono">Why It Matters</h3>
@@ -671,12 +569,7 @@
             </div>
           </div>
           
-          <div class="w-full md:w-7/12 mt-12 md:mt-0">
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-200 dark:border-slate-700 pb-2 inline-block font-mono tracking-tight"><i class="fas fa-link text-brand-600 dark:text-brand-500 mr-2 text-sm shrink-0"></i> Profiles & Networks</h3>
-            <div data-social-profiles class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-               <!-- Dynamic Social Profiles Inserted Here -->
-            </div>
-          </div>
+          
         </div>
       </div>
     </section>
