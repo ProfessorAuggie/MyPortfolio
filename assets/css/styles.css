@@ -281,3 +281,33 @@ body.recruiter-mode .reveal {
   color: rgba(99,102,241,0.95);
   font-weight: 700;
 }
+
+/* Reduce overall vertical whitespace for a tighter layout */
+section {
+  padding-top: 2rem !important;
+  padding-bottom: 2rem !important;
+}
+
+/* Make hero less tall */
+#home {
+  min-height: 65vh !important;
+  padding-top: 4.5rem !important;
+  padding-bottom: 3rem !important;
+}
+
+/* Reduce header and card padding for denser layout */
+header .max-w-7xl {
+  padding-top: 0.6rem !important;
+  padding-bottom: 0.6rem !important;
+}
+.base-card {
+  padding: 1rem !important;
+}
+
+/* Tighter spacing for long lists and grids */
+.grid, .flex { gap: 0.75rem !important; }
+
+@media (max-width: 640px) {
+  section { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  #home { min-height: 58vh !important; padding-top: 3.25rem !important; padding-bottom: 2rem !important; }
+}
