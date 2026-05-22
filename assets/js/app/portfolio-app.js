@@ -831,16 +831,7 @@
       
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      setTimeout(() => {
-          const galaxyObserver = new IntersectionObserver((entries, obs) => {
-              if (entries[0].isIntersecting) {
-                  initTechGalaxy();
-                  obs.disconnect();
-              }
-          }, { threshold: 0.1 });
-          const galaxyContainer = document.getElementById('galaxy-container');
-          if(galaxyContainer) galaxyObserver.observe(galaxyContainer);
-      }, 500);
+        // Tech Galaxy initialization removed
       
       initActivityHeatmap();
 
@@ -869,27 +860,7 @@
                   if (entry.isIntersecting) {
                       const target = parseInt(entry.target.getAttribute('data-target'));
                       const duration = 2000;
-                      const step = Math.max(1, Math.floor(target / (duration / 16)));
-                      let current = 0;
-                      const updateCounter = () => {
-                          current += step;
-                          if (current >= target) {
-                              entry.target.textContent = target;
-                          } else {
-                              entry.target.textContent = current;
-                              requestAnimationFrame(updateCounter);
-                          }
-                      };
-                      requestAnimationFrame(updateCounter);
-                      observer.unobserve(entry.target);
-                  }
-              });
-          }, { threshold: 0.5 });
-          
-          animatedCounters.forEach(el => observerCounters.observe(el));
-        }
-      }, 1000);
-    }
+                      // Tech Galaxy visualization removed
+      setTimeout(() => {
 
-    document.addEventListener('DOMContentLoaded', init);
-
+        const animatedCounters = document.querySelectorAll('.count-up');

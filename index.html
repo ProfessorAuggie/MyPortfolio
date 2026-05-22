@@ -387,26 +387,8 @@
              </div>
           </div>
 
-          <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 200ms;">
+           <div class="reveal base-card p-8 glow-hover relative overflow-hidden" style="transition-delay: 200ms;">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500"></div>
-            
-            <!-- 3D Tech Galaxy Section -->
-            <div class="mb-10 pb-8 border-b border-slate-100 dark:border-slate-700/50">
-               <div class="flex items-center justify-between mb-4">
-                   <div>
-                      <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-white flex items-center gap-2">
-                         <i class="fas fa-globe-asia text-brand-500"></i> Tech Galaxy
-                      </h3>
-                      <p class="text-slate-500 dark:text-slate-400 text-xs font-mono mt-1">My technology universe. Click a node to inspect.</p>
-                   </div>
-               </div>
-               
-               <!-- 3D Canvas Container -->
-               <div id="galaxy-container" class="w-full h-[300px] md:h-[400px] bg-slate-900 rounded-xl border border-slate-700/50 overflow-hidden relative cursor-grab active:cursor-grabbing shadow-inner">
-                  <!-- 3D Tooltip (Hover) -->
-                  <div id="galaxy3DTooltip" class="absolute z-10 px-3 py-1.5 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-mono font-bold text-xs rounded border border-brand-500 shadow-lg pointer-events-none opacity-0 transition-opacity duration-200 transform -translate-x-1/2 -translate-y-full mt-[-10px]"></div>
-               </div>
-            </div>
 
             <h3 class="text-xl font-bold mb-6 font-mono border-b border-slate-100 dark:border-slate-700/50 pb-4 text-slate-900 dark:text-white flex items-center gap-2"><i class="fas fa-microchip text-slate-500"></i> Technical Architecture</h3>
             
@@ -1108,25 +1090,7 @@
     </div>
   </div>
 
-  <!-- Tech Details Modal (Galaxy Click) -->
-  <div id="techModal" class="fixed inset-0 z-[10004] hidden bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4 sm:p-8" aria-modal="true" role="dialog">
-    <div class="modal-content w-full max-w-md base-card flex flex-col scale-95 transition-transform duration-300 border-brand-500" id="techContent" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-        <h3 id="techModalTitle" class="text-lg font-bold font-mono text-brand-600 dark:text-brand-400 flex items-center gap-2"><i class="fas fa-microchip"></i> Technology</h3>
-        <button onclick="closeModal('techModal')" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-500 text-xl focus:outline-none transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close Modal">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="p-6">
-        <p class="text-sm text-slate-800 dark:text-slate-200 mb-4 font-mono">Exploring relationships in the tech galaxy.</p>
-        <p class="text-xs text-slate-600 dark:text-slate-400 mb-2 uppercase tracking-wider font-mono">Related Nodes:</p>
-        <ul id="techModalList" class="text-sm text-slate-700 dark:text-slate-300 space-y-2 mb-4 list-none font-mono flex flex-wrap gap-2">
-            <!-- Dynamic items populated by JS -->
-        </ul>
-        <p class="text-xs italic text-slate-500 dark:text-slate-500 mt-4 font-mono">* Found in my tech stack</p>
-      </div>
-    </div>
-  </div>
+    
 
   <script src="assets/js/data/portfolio-data.js" defer></script>
   <script src="assets/js/app/portfolio-app.js" defer></script>

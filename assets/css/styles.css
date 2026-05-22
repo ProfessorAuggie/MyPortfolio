@@ -203,9 +203,8 @@ button:hover::before, a[class*="btn"]:hover::before {
 
 /* Recruiter Mode Overrides */
 body.recruiter-mode .animate-blob,
-body.recruiter-mode .tech-grid,
-body.recruiter-mode #galaxy-container {
-    display: none !important;
+body.recruiter-mode .tech-grid {
+  display: none !important;
 }
 body.recruiter-mode .reveal {
     opacity: 1 !important;
