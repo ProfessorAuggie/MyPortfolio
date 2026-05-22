@@ -282,6 +282,11 @@
         const modal = document.getElementById(modalId);
         const content = document.getElementById(modalId.replace('Modal', 'Content')); 
         if (!modal) return;
+      // Save last focused element for restoring focus on close
+      modal._lastFocused = document.activeElement;
+      // Hide main content from screen readers
+      const main = document.querySelector('main');
+      if (main) main.setAttribute('aria-hidden', 'true');
         modal.classList.remove('hidden');
         setTimeout(() => {
             modal.classList.remove('opacity-0');
@@ -289,6 +294,8 @@
             if (content) {
                 content.classList.remove('scale-95');
                 content.classList.add('scale-100');
+          content.setAttribute('tabindex', '-1');
+          content.focus();
             }
         }, 10);
         document.body.style.overflow = 'hidden'; 
@@ -307,10 +314,15 @@
         
         setTimeout(() => {
             modal.classList.add('hidden');
-          const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\\[100\\], .fixed.inset-0.z-\\[10004\\]')).some(m => !m.classList.contains('hidden'));
+        // Restore main content visibility to assistive tech
+        const main = document.querySelector('main');
+        if (main) main.removeAttribute('aria-hidden');
+        const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-\[100\], .fixed.inset-0.z-\[10004\]')).some(m => !m.classList.contains('hidden'));
           if (!anyOpen) {
                 document.body.style.overflow = 'auto';
             }
+        // Restore focus
+        if (modal && modal._lastFocused) try { modal._lastFocused.focus(); } catch (e) {}
         }, 300);
     }
 
@@ -392,16 +404,16 @@
 
     function copyEmailToClipboard() {
       const email = 'professorauggie@gmail.com';
-      if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(email).then(() => showCopyStatus());
-      } else {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(email).then(() => { showCopyStatus(); showToast('Email copied to clipboard', {variant: 'success'}); });
+        } else {
           const el = document.createElement('textarea');
           el.value = email;
           el.style.position = 'absolute';
           el.style.left = '-9999px';
           document.body.appendChild(el);
           el.select();
-          try { document.execCommand('copy'); showCopyStatus(); } catch (err) {}
+          try { document.execCommand('copy'); showCopyStatus(); showToast('Email copied to clipboard', {variant: 'success'}); } catch (err) {}
           document.body.removeChild(el);
       }
     }
@@ -414,6 +426,32 @@
         status.classList.remove('opacity-100');
         status.classList.add('opacity-0');
       }, 2000);
+    }
+
+    // Simple toast notification utility
+    function showToast(message, options = {}) {
+      try {
+        const duration = options.duration || 3500;
+        const variant = options.variant || '';
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        if (variant === 'success') toast.classList.add('toast-success');
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toast.innerHTML = `<div class="flex-1">${message}</div><button class="toast-close" aria-label="Dismiss">&times;</button>`;
+        container.appendChild(toast);
+        // trigger show animation
+        requestAnimationFrame(() => toast.classList.add('show'));
+        const remove = () => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+        };
+        const to = setTimeout(remove, duration);
+        toast.querySelector('.toast-close').addEventListener('click', () => { clearTimeout(to); remove(); });
+        return toast;
+      } catch (e) { console.warn('Toast error', e); }
     }
 
     // Interactive Button Click Action
@@ -692,7 +730,26 @@
       }, { rootMargin: "200px" });
       
       document.querySelectorAll('.lazy-heatmap').forEach(img => heatmapObserver.observe(img));
+      // Wire mailto link to show a quick confirmation toast
+      const mailtoEl = document.getElementById('mailtoLink');
+      if (mailtoEl) {
+        mailtoEl.addEventListener('click', () => showToast('Opening your email client...', { duration: 2200, variant: 'success' }));
+      }
       setTimeout(() => showToast("👋 Still here? Let's build something amazing together."), 20000);
+
+      // Lightweight analytics loader (opt-in via meta[name="analytics-domain"])
+      try {
+        const meta = document.querySelector('meta[name="analytics-domain"]');
+        if (meta && meta.content && meta.content.trim().length > 0) {
+          const domain = meta.content.trim();
+          // Load Plausible analytics as a lightweight option
+          const s = document.createElement('script');
+          s.defer = true;
+          s.setAttribute('data-domain', domain);
+          s.src = 'https://plausible.io/js/plausible.js';
+          document.head.appendChild(s);
+        }
+      } catch (e) { console.warn('Analytics loader skipped', e); }
       
       console.log("%c🎉 Easter Egg Found!\nLooks like you're a developer exploring the portfolio.\nRespect.", "color: #6366f1; font-size: 16px; font-weight: bold; border: 1px solid #6366f1; padding: 10px; border-radius: 5px;");
       
