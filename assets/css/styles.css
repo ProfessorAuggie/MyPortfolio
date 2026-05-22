@@ -278,7 +278,27 @@ body.recruiter-mode .reveal {
 #dynamic-projects-container > .reveal { padding: 1.25rem; }
 #dynamic-projects-container .base-card { padding: 1rem; }
 
-/* Profiles & Networks styles removed - markup cleaned from index.html */
+/* Profiles & Networks tweaks to match screenshot */
+[data-social-profiles] a {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background: transparent;
+  transition: background-color 220ms ease, transform 180ms ease;
+}
+[data-social-profiles] a .icon-box {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-social-profiles] a:hover { transform: translateY(-4px); }
+[data-social-profiles] .handle { font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 
 /* About section readability improvements */
 .about-content {
@@ -289,7 +309,7 @@ body.recruiter-mode .reveal {
   line-height: 1.8;
   font-size: 1.0625rem;
   letter-spacing: -0.01em;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.6rem;
 }
 
 @media (min-width: 1024px) {
@@ -310,28 +330,28 @@ body.recruiter-mode .reveal {
 
 /* Reduce overall vertical whitespace for a tighter layout */
 section {
-  padding-top: 2rem !important;
-  padding-bottom: 2rem !important;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
 }
 
 /* Make hero less tall */
 #home {
-  min-height: 65vh !important;
-  padding-top: 4.5rem !important;
-  padding-bottom: 3rem !important;
+  min-height: 60vh !important;
+  padding-top: 4rem !important;
+  padding-bottom: 2.5rem !important;
 }
 
 /* Reduce header and card padding for denser layout */
 header .max-w-7xl {
-  padding-top: 0.6rem !important;
-  padding-bottom: 0.6rem !important;
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
 }
 .base-card {
-  padding: 1rem !important;
+  padding: 0.75rem !important;
 }
 
 /* Tighter spacing for long lists and grids */
-.grid, .flex { gap: 0.75rem !important; }
+.grid, .flex { gap: 0.5rem !important; }
 
 @media (max-width: 640px) {
   section { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
