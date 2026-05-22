@@ -117,7 +117,7 @@
 
       const projectsContainer = document.getElementById('dynamic-projects-container');
       if (projectsContainer) {
-        projectsContainer.innerHTML = PORTFOLIO_DATA.projects.map(proj => `
+        projectsContainer.innerHTML = PORTFOLIO_DATA.projects.map((proj, projIndex) => `
           <div class="reveal base-card p-8 glow-hover group relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-purple-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
             
@@ -136,6 +136,9 @@
                     Source Code <i class="fab fa-github shrink-0"></i>
                   </a>
                 ` : ''}
+                <button onclick="openProjectModal(${projIndex})" class="text-xs font-mono font-bold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-2 tracking-wider break-words text-center" aria-label="Details for ${proj.title}">
+                  Details <i class="fas fa-info-circle shrink-0"></i>
+                </button>
               </div>
             </div>
             
@@ -155,6 +158,29 @@
           </div>
         `).join('');
       }
+
+      // Open project details modal and populate content
+      window.openProjectModal = function(index) {
+        const proj = PORTFOLIO_DATA.projects[index];
+        if (!proj) return;
+        const titleEl = document.getElementById('projectModalTitle');
+        const pointsEl = document.getElementById('projectModalPoints');
+        const tagsEl = document.getElementById('projectModalTags');
+        const linksEl = document.getElementById('projectModalLinks');
+        if (titleEl) titleEl.textContent = proj.title;
+        if (pointsEl) pointsEl.innerHTML = proj.points.map(pt => `<li class="mb-2">${pt}</li>`).join('');
+        if (tagsEl) tagsEl.innerHTML = (proj.tags || []).map(tag => `<span class="px-2 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30 text-slate-700 dark:text-slate-300">${tag.name}</span>`).join('');
+        if (linksEl) {
+          linksEl.innerHTML = '';
+          if (proj.demoLink && proj.demoLink !== '#') {
+            linksEl.innerHTML += `<a href="${proj.demoLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-md text-sm font-mono">Live Demo</a>`;
+          }
+          if (proj.sourceLink) {
+            linksEl.innerHTML += `<a href="${proj.sourceLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-slate-300 dark:border-slate-700 ml-2 rounded-md text-sm font-mono">Source Code</a>`;
+          }
+        }
+        openModal('projectModal');
+      };
 
       const buildingContainer = document.getElementById('dynamic-building-container');
       if (buildingContainer) {
