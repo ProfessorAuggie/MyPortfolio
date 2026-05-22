@@ -545,8 +545,6 @@
 
         // Tech Galaxy initialization removed
 
-        initActivityHeatmap();
-
       const heatmapObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach(entry => {
               if (entry.isIntersecting) {
