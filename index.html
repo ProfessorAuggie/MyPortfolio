@@ -1059,30 +1059,8 @@
             <label class="block text-[10px] text-slate-500 dark:text-slate-500 uppercase tracking-wider font-mono font-bold mb-1.5">Message</label>
             <textarea id="modalBody" rows="5" oninput="updateMailtoLink()" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors resize-none">Hi Vaibhav,&#10;&#10;I was looking at your portfolio and wanted to connect!&#10;&#10;</textarea>
           </div>
-          <!-- Serverless contact form via FormSubmit -->
-          <form action="https://formsubmit.co/professorauggie@gmail.com" method="POST" target="_blank" class="space-y-3">
-            <input type="hidden" name="_subject" value="Contact via Portfolio">
-            <input type="hidden" name="_captcha" value="false">
-            <div>
-              <label class="sr-only">Name</label>
-              <input name="name" type="text" placeholder="Your name" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors" />
-            </div>
-            <div>
-              <label class="sr-only">Email</label>
-              <input name="email" type="email" placeholder="Your email" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors" />
-            </div>
-            <div>
-              <label class="sr-only">Message</label>
-              <textarea name="message" rows="4" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-colors"></textarea>
-            </div>
-            <button type="submit" onclick="setTimeout(()=>closeModal('contactModal'), 300)" class="w-full bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2">
-              <i class="fas fa-paper-plane"></i> Send Message
-            </button>
-          </form>
-
-          <div class="text-center text-xs text-slate-500 dark:text-slate-400 mt-2">Or</div>
           <a id="mailtoLink" href="mailto:professorauggie@gmail.com?subject=Hello%20from%20your%20Portfolio!&body=Hi%20Vaibhav,%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20wanted%20to%20connect!%0A%0A" target="_blank" rel="noopener noreferrer" onclick="setTimeout(()=>closeModal('contactModal'), 300)" class="w-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-mono font-medium text-sm py-3 rounded-lg transition-all hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2 group mt-2 cursor-pointer">
-            <i class="fas fa-envelope"></i> Open Email Client
+            <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i> Open Email Client
           </a>
         </div>
       </div>
