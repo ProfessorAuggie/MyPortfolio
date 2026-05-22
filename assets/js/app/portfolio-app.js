@@ -37,25 +37,7 @@
       });
     }
 
-    function renderSocialProfiles() {
-      const containers = document.querySelectorAll('[data-social-profiles]');
-      if (!containers.length) return;
-      const profileHTML = SOCIAL_LINKS.map(s => `
-        <a href="${s.link}" target="_blank" rel="noopener noreferrer" aria-label="${s.name} Profile" class="group flex items-center p-3 rounded-xl transition-all duration-300 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm ${s.wrapperHover}">
-          <div class="icon-box bg-white dark:bg-slate-900 rounded-lg transition-colors border border-slate-200 dark:border-slate-800 shrink-0 ${s.iconBgHover} ${s.iconTextHover}" aria-hidden="true">
-            <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">${s.icon}</div>
-          </div>
-          <div class="overflow-hidden ml-3">
-            <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-bold mb-0.5">${s.name}</p>
-            <p class="handle text-sm truncate">${s.handle}</p>
-          </div>
-        </a>
-      `).join('');
-
-      containers.forEach(container => {
-        container.innerHTML = profileHTML;
-      });
-    }
+    /* Social profile renderer removed — markup eliminated from index.html */
 
     function renderDynamicContent() {
       const skillsContainer = document.getElementById('dynamic-skills-container');
@@ -522,7 +504,6 @@
     function init() {
       renderSectionHeaders();
       renderDynamicContent();
-      renderSocialProfiles();
       
       setTimeout(type, 1000);
       

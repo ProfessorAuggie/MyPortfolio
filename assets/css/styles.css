@@ -278,27 +278,7 @@ body.recruiter-mode .reveal {
 #dynamic-projects-container > .reveal { padding: 1.25rem; }
 #dynamic-projects-container .base-card { padding: 1rem; }
 
-/* Profiles & Networks tweaks to match screenshot */
-[data-social-profiles] a {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
-  border-radius: 0.85rem;
-  background: transparent;
-  transition: background-color 220ms ease, transform 180ms ease;
-}
-[data-social-profiles] a .icon-box {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
-  border-radius: 0.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-[data-social-profiles] a:hover { transform: translateY(-4px); }
-[data-social-profiles] .handle { font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+/* Profiles & Networks styles removed - markup cleaned from index.html */
 
 /* About section readability improvements */
 .about-content {
