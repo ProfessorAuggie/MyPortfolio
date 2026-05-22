@@ -254,7 +254,20 @@ body.recruiter-mode .reveal {
   .hero-actions > * { width: 100%; }
   .max-w-3xl { padding-left: 0.75rem; padding-right: 0.75rem; }
 }
-au
+
+/* Skip offscreen work for below-the-fold content */
+#about,
+#projects,
+#contact,
+#dynamic-projects-container > .reveal,
+#dynamic-internships-container > .reveal,
+#dynamic-leadership-container > .reveal,
+#dynamic-gh-widgets-container > .reveal,
+#dynamic-team-container > div {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
+}
+
 /* CTA micro-interactions */
 .cta-primary { position: relative; overflow: hidden; }
 .cta-primary i { transform: translateY(0); transition: transform 220ms ease; }
