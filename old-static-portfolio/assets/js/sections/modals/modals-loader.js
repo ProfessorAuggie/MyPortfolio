@@ -1,4 +1,0 @@
-renderResumeModal();
-renderCSquareModal();
-renderContactModal();
-renderProjectModal();
