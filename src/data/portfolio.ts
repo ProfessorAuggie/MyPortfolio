@@ -90,7 +90,7 @@ export const EDUCATION = [
   {
     degree: "B.E. Computer Science & Engineering",
     institution: "Chandigarh University, Mohali",
-    date: "Aug 2022 — Present",
+    date: "Aug 2022 — June 2026",
     color: "#6366f1",
     isActive: true
   },
@@ -171,7 +171,7 @@ export const LEADERSHIP: ExperienceItem[] = [
   {
     title: "Secretary (Former President)",
     company: "C SQUARE CLUB",
-    date: "Jul 2023 – Present",
+    date: "Jul 2023 – June 2026",
     location: "Punjab, India",
     isActive: true,
     description: "Leading operations of a 4,000+ member technical community focused on coding, problem-solving, and skill development.",
@@ -186,7 +186,7 @@ export const LEADERSHIP: ExperienceItem[] = [
   {
     title: "Campus Ambassador",
     company: "Agnirva Space Community",
-    date: "Jul 2024 – Present",
+    date: "Jul 2024 – June 2026",
     location: "Remote",
     isActive: false,
     points: [
