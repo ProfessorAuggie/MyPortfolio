@@ -134,6 +134,18 @@ export default function Hero({ recruiterMode }: HeroProps) {
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6 flex flex-col lg:flex-row items-center gap-10">
         {/* Left Bio Column */}
         <div className="flex-1 space-y-6 text-center lg:text-left">
+          {/* Profile Avatar */}
+          <div className="relative group w-24 h-24 md:w-28 md:h-28 mx-auto lg:mx-0 mb-2">
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-purple-500 rounded-full blur opacity-45 group-hover:opacity-75 transition duration-500 animate-pulse-slow recruiter-hidden"></div>
+            <div className="relative w-full h-full rounded-full border border-border overflow-hidden bg-muted p-1">
+              <picture>
+                <source type="image/webp" srcSet="assets/images/Vaibhav-320.webp 320w, assets/images/Vaibhav-640.webp 640w, assets/images/Vaibhav-1280.webp 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px" />
+                <source type="image/jpeg" srcSet="assets/images/Vaibhav-320.jpg 320w, assets/images/Vaibhav-640.jpg 640w, assets/images/Vaibhav-1280.jpg 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px" />
+                <img src="assets/images/Vaibhav.jpeg" alt="Vaibhav Kushwaha" className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105" />
+              </picture>
+            </div>
+          </div>
+
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-mono recruiter-hidden">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             Open for 2026 Opportunities
