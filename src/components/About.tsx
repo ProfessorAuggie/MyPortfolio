@@ -23,7 +23,7 @@ export default function About() {
                     key={index}
                     className="about-text text-foreground font-sans text-justify"
                     dangerouslySetInnerHTML={{
-                      __html: `<span className="float-left text-5xl font-bold font-sans pr-2 pt-1 text-primary line-height-1 leading-none">H</span>${para.substring(
+                      __html: `<span class="float-left text-5xl font-bold font-sans pr-2 pt-1 text-primary line-height-1 leading-none">H</span>${para.substring(
                         2
                       )}`,
                     }}

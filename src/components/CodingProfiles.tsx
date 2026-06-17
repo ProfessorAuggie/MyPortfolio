@@ -255,7 +255,7 @@ export default function CodingProfiles({ theme, recruiterMode }: CodingProfilesP
                         color: profile.color,
                         borderColor: profile.color + "30",
                       }}
-                      className="h-8.5 w-8.5 rounded-lg flex items-center justify-center border transition-colors group-hover:bg-opacity-25"
+                      className="h-9 w-9 rounded-lg flex items-center justify-center border transition-colors group-hover:bg-opacity-25"
                     >
                       <Logo />
                     </span>

@@ -13,7 +13,7 @@ function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-3.8 w-3.8"
+      className="h-4 w-4"
       {...props}
     >
       <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
@@ -31,7 +31,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-3.8 w-3.8"
+      className="h-4 w-4"
       {...props}
     >
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -117,9 +117,9 @@ export default function Contact() {
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="h-7 w-7 rounded-md bg-secondary flex items-center justify-center text-muted-foreground group-hover:text-primary transition-colors shrink-0">
                       {link.icon === "Linkedin" ? (
-                        <LinkedinIcon className="h-3.8 w-3.8 fill-current" />
+                        <LinkedinIcon className="h-4 w-4 fill-current" />
                       ) : link.icon === "Github" ? (
-                        <GithubIcon className="h-3.8 w-3.8" />
+                        <GithubIcon className="h-4 w-4" />
                       ) : (
                         <span className="text-[10px] font-mono font-bold">#</span>
                       )}

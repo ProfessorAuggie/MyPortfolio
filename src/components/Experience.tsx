@@ -15,7 +15,7 @@ export default function Experience() {
           {/* Internships Column */}
           <div className="space-y-6">
             <h2 className="text-2xl font-bold font-sans tracking-tight flex items-center gap-2 mb-2">
-              <Briefcase className="h-5.5 w-5.5 text-primary" />
+              <Briefcase className="h-5 w-5 text-primary" />
               Professional Experience
             </h2>
 
@@ -75,7 +75,7 @@ export default function Experience() {
           {/* Leadership Column */}
           <div className="space-y-6">
             <h2 className="text-2xl font-bold font-sans tracking-tight flex items-center gap-2 mb-2">
-              <Users className="h-5.5 w-5.5 text-primary" />
+              <Users className="h-5 w-5 text-primary" />
               Leadership & Community
             </h2>
 

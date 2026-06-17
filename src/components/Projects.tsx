@@ -64,6 +64,7 @@ const getTagIcon = (iconName: string) => {
 
 export default function Projects({ recruiterMode }: { recruiterMode: boolean }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [activeCaseStudy, setActiveCaseStudy] = useState<number | null>(null);
 
   return (
     <section id="projects" className="py-16 border-b border-border/40">
@@ -74,7 +75,7 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
             Software Architecture & Projects
           </h2>
           <p className="text-muted-foreground text-xs font-mono mt-1">
-            Hover to slide open full architectural Case Studies (Problem / Solution / Outcome)
+            Hover or tap cards to slide open architectural Case Studies (Problem / Solution / Outcome)
           </p>
         </div>
 
@@ -82,14 +83,19 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PROJECTS.map((proj, idx) => {
             const ProjIcon = getProjectIcon(proj.icon);
-            const isHovered = hoveredIdx === idx && !recruiterMode;
+            const isOverlayOpen = (hoveredIdx === idx || activeCaseStudy === idx) && !recruiterMode;
 
             return (
               <div
                 key={idx}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                className="glass-panel border border-border/80 rounded-xl overflow-hidden shadow-md flex flex-col h-[400px] relative group transition-all duration-300 hover:border-primary/25 hover:shadow-lg"
+                onClick={(e) => {
+                  if (recruiterMode) return;
+                  if ((e.target as HTMLElement).closest("a")) return;
+                  setActiveCaseStudy(activeCaseStudy === idx ? null : idx);
+                }}
+                className="glass-panel border border-border/80 rounded-xl overflow-hidden shadow-md flex flex-col h-[400px] relative group transition-all duration-300 hover:border-primary/25 hover:shadow-lg cursor-pointer"
               >
                 {/* Standard Project Card Layout */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
@@ -170,10 +176,10 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                   </div>
                 )}
 
-                {/* Hover Overlay Case Study Panel (Slides Up on Desktop Hover) */}
+                {/* Hover/Tap Overlay Case Study Panel */}
                 <div
                   className={`absolute inset-0 bg-zinc-950/95 border-t border-primary/20 p-5 flex flex-col justify-between transition-all duration-300 pointer-events-none z-10 ${
-                    isHovered
+                    isOverlayOpen
                       ? "opacity-100 translate-y-0 pointer-events-auto"
                       : "opacity-0 translate-y-full"
                   }`}
