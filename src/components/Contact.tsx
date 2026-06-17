@@ -61,9 +61,14 @@ export default function Contact() {
     setStatus("loading");
 
     try {
-      const res = await fetch(GAS_ENDPOINT, {
+      // GAS blocks preflight (OPTIONS) requests caused by Content-Type: application/json.
+      // Using mode: "no-cors" + text/plain avoids the preflight check.
+      // The body is still valid JSON — GAS parses it fine server-side.
+      // An opaque (no-cors) response cannot be inspected, so no-exception = success.
+      await fetch(GAS_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
@@ -71,8 +76,6 @@ export default function Contact() {
           website: formData.website, // honeypot — should be empty
         }),
       });
-
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       setStatus("success");
       setFormData({ name: "", email: "", message: "", website: "" });
