@@ -25,22 +25,22 @@ export default function Skills() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   return (
-    <section id="skills" className="py-16 border-b border-border/40">
+    <section id="skills" className="py-16 border-b border-border/40 font-hand">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <h2 className="text-3xl font-bold font-sans tracking-tight flex items-center gap-2">
+            <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
               <Layers className="h-6 w-6 text-primary" />
-              Technical Arsenal
+              <span className="highlight hl-green">Technical Arsenal</span>
             </h2>
-            <p className="text-muted-foreground text-xs font-mono mt-1">
+            <p className="text-pencil text-xs font-hand mt-1">
               Click a category to focus its core competencies
             </p>
           </div>
           {activeCategory && (
             <button
               onClick={() => setActiveCategory(null)}
-              className="text-xs font-mono text-primary hover:underline cursor-pointer focus:outline-none"
+              className="text-xs font-hand text-red-pen font-bold hover:underline cursor-pointer focus:outline-none"
             >
               Reset view [show all]
             </button>
@@ -58,37 +58,30 @@ export default function Skills() {
               <div
                 key={idx}
                 onClick={() => setActiveCategory(isActive ? null : cat.title)}
-                className={`glass-panel p-5 rounded-xl border transition-all duration-300 cursor-pointer relative overflow-hidden group select-none ${
+                className={`sketch-box p-5 bg-[var(--card)] transition-all duration-300 cursor-pointer relative overflow-hidden group select-none ${
                   isActive
-                    ? "border-primary/60 bg-primary/5 shadow-[0_0_15px_rgba(99,102,241,0.1)] scale-[1.02]"
+                    ? "border-primary bg-highlight-yellow/5 scale-[1.02] rotate-1"
                     : isDimmed
-                    ? "opacity-40 scale-98 hover:opacity-60"
-                    : "border-border/80 hover:border-primary/25 hover:scale-[1.01]"
+                    ? "opacity-45 scale-98 hover:opacity-60"
+                    : "hover:scale-[1.01]"
                 }`}
               >
-                {/* Visual Card Accent */}
-                <div
-                  className={`absolute top-0 left-0 right-0 h-[2px] transition-all ${
-                    isActive ? "bg-primary" : "bg-transparent group-hover:bg-primary/20"
-                  }`}
-                />
-
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <span
-                      className={`h-9 w-9 rounded-lg flex items-center justify-center transition-all ${
+                      className={`h-9 w-9 rounded-lg flex items-center justify-center border-2 border-border transition-all ${
                         isActive
-                          ? "bg-primary text-white"
-                          : "bg-secondary text-muted-foreground group-hover:text-foreground group-hover:bg-primary/10"
+                          ? "bg-highlight-yellow text-ink"
+                          : "bg-secondary text-pencil group-hover:text-ink group-hover:bg-highlight-yellow/20"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="text-sm font-bold tracking-tight text-foreground">{cat.title}</h3>
+                    <h3 className="text-sm font-bold tracking-tight text-ink dark:text-foreground">{cat.title}</h3>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 text-muted-foreground/60 transition-transform ${
-                      isActive ? "rotate-90 text-primary" : "group-hover:translate-x-0.5"
+                    className={`h-4 w-4 text-pencil transition-transform ${
+                      isActive ? "rotate-90 text-red-pen" : "group-hover:translate-x-0.5"
                     }`}
                   />
                 </div>
@@ -97,10 +90,10 @@ export default function Skills() {
                   {cat.items.map((skill, sIdx) => (
                     <span
                       key={sIdx}
-                      className={`px-2 py-1 rounded-md text-[10px] md:text-xs font-mono font-medium transition-all ${
+                      className={`px-2 py-0.5 rounded border text-[10px] md:text-xs font-mono font-medium transition-all ${
                         isActive
-                          ? "bg-primary/15 text-primary border border-primary/20"
-                          : "bg-black/10 dark:bg-white/5 border border-border/40 text-muted-foreground group-hover:text-foreground hover:bg-primary/5 hover:border-primary/20"
+                          ? "bg-highlight-yellow/40 border-ink text-ink"
+                          : "bg-black/5 dark:bg-white/5 border-border/40 text-pencil group-hover:text-ink hover:bg-highlight-yellow/15"
                       }`}
                     >
                       {skill}

@@ -51,22 +51,27 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 pb-24 border-b border-border/40">
+    <section id="contact" className="py-16 pb-24 border-b border-border/40 font-hand relative">
+      {/* Push Pin decoration at the top of contact section */}
+      <div className="absolute top-4 left-1/2 -ml-3 w-6 h-6 rounded-full bg-red-pen shadow-md z-20 recruiter-hidden animate-wobble">
+        <div className="absolute top-1 left-1 w-2 h-2 bg-white rounded-full opacity-60"></div>
+      </div>
+
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        <h2 className="text-3xl font-bold font-sans tracking-tight mb-8 flex items-center gap-2">
+        <h2 className="text-3xl font-bold tracking-tight mb-8 flex items-center gap-2">
           <Mail className="h-6 w-6 text-primary" />
-          Let's Build Something
+          <span className="highlight hl-yellow">Let's Build Something</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           {/* Direct Email Card */}
-          <div className="md:col-span-5 glass-panel p-6 rounded-xl border border-border flex flex-col justify-between space-y-6">
+          <div className="md:col-span-5 sketch-box p-6 bg-[var(--card)] flex flex-col justify-between space-y-6 relative">
             <div className="space-y-2">
-              <span className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider">
+              <span className="text-[10px] font-mono font-bold text-red-pen uppercase tracking-wider">
                 Direct Communication
               </span>
-              <h3 className="text-lg font-bold text-foreground">Get In Touch</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <h3 className="text-lg font-bold text-ink dark:text-foreground">Get In Touch</h3>
+              <p className="text-xs text-pencil dark:text-slate-300 leading-relaxed">
                 Whether you have a vacancy, want to talk system design, Web3 protocols, or competitive coding, feel free to write.
               </p>
             </div>
@@ -74,7 +79,7 @@ export default function Contact() {
             <div className="space-y-2.5">
               <a
                 href="mailto:professorauggie@gmail.com"
-                className="w-full text-center py-2.5 bg-primary text-white text-xs font-semibold rounded-md shadow-md hover:bg-brand-600 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
+                className="w-full text-center py-2.5 bg-highlight-yellow text-ink border-2 border-border text-xs font-bold rounded-none shadow-sm hover:bg-yellow-400 hover:scale-102 transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
               >
                 <Mail className="h-4 w-4" />
                 Send Direct Email
@@ -82,16 +87,16 @@ export default function Contact() {
 
               <button
                 onClick={handleCopy}
-                className="w-full text-center py-2.5 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
+                className="w-full text-center py-2.5 border-2 border-border hover:bg-highlight-blue/30 text-ink text-xs font-bold rounded-none transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
               >
                 {copied ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-500" />
+                    <Check className="h-4 w-4 text-red-pen" />
                     Copied Address!
                   </>
                 ) : (
                   <>
-                    <Copy className="h-4 w-4 text-muted-foreground" />
+                    <Copy className="h-4 w-4 text-pencil" />
                     Copy Email Address
                   </>
                 )}
@@ -100,8 +105,9 @@ export default function Contact() {
           </div>
 
           {/* Social Network List */}
-          <div className="md:col-span-7 glass-panel p-6 rounded-xl border border-border space-y-4">
-            <h3 className="text-xs uppercase font-mono tracking-wider font-bold text-foreground">
+          <div className="md:col-span-7 sketch-box p-6 bg-[var(--card)] space-y-4 relative">
+            <div className="tape"></div>
+            <h3 className="text-xs uppercase font-mono tracking-wider font-bold text-ink dark:text-foreground">
               Social Networks
             </h3>
 
@@ -112,10 +118,10 @@ export default function Contact() {
                   href={link.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-lg border border-border bg-black/5 dark:bg-white/5 flex items-center justify-between group hover:border-primary/20 hover:bg-primary/5 transition-all focus:outline-none"
+                  className="p-3 rounded-none border-2 border-border bg-black/5 dark:bg-white/5 flex items-center justify-between group hover:border-red-pen hover:bg-highlight-pink/15 hover:scale-102 transition-all focus:outline-none"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="h-7 w-7 rounded-md bg-secondary flex items-center justify-center text-muted-foreground group-hover:text-primary transition-colors shrink-0">
+                    <span className="h-7 w-7 rounded border border-border bg-secondary flex items-center justify-center text-pencil group-hover:text-red-pen transition-colors shrink-0">
                       {link.icon === "Linkedin" ? (
                         <LinkedinIcon className="h-4 w-4 fill-current" />
                       ) : link.icon === "Github" ? (
@@ -125,15 +131,15 @@ export default function Contact() {
                       )}
                     </span>
                     <div className="min-w-0">
-                      <span className="text-[10px] font-semibold text-foreground block truncate">
+                      <span className="text-[10px] font-bold text-ink dark:text-foreground block truncate leading-none">
                         {link.name}
                       </span>
-                      <span className="text-[9px] font-mono text-muted-foreground block truncate">
+                      <span className="text-[9px] font-mono text-pencil dark:text-slate-400 block truncate mt-1 leading-none">
                         @{link.handle}
                       </span>
                     </div>
                   </div>
-                  <ExternalLink className="h-3 w-3 text-muted-foreground/50 group-hover:text-primary transition-colors shrink-0" />
+                  <ExternalLink className="h-3 w-3 text-pencil group-hover:text-red-pen transition-colors shrink-0" />
                 </a>
               ))}
             </div>

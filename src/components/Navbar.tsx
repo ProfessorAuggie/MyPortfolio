@@ -35,17 +35,17 @@ export default function Navbar({
   };
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl transition-all duration-300">
-      <div className="glass-panel rounded-full px-4 py-2.5 flex items-center justify-between shadow-lg backdrop-blur-md">
+    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl transition-all duration-300 animate-wobble" style={{ animationDuration: "6s" }}>
+      <div className="sketch-box px-4 py-2.5 flex items-center justify-between shadow-lg">
         {/* Logo / Branding */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="flex items-center gap-2 font-semibold tracking-tight hover:opacity-80 transition-opacity cursor-pointer focus:outline-none"
         >
-          <span className="h-7 w-7 rounded-full bg-primary flex items-center justify-center text-white text-xs font-mono">
+          <span className="h-7 w-7 rounded-full bg-primary flex items-center justify-center text-white text-xs font-mono font-bold border border-ink shadow-[1px_2px_0px_rgba(0,0,0,0.15)]">
             C++
           </span>
-          <span className="font-sans text-sm hidden sm:inline-block">Vaibhav.cpp</span>
+          <span className="font-hand text-sm font-bold hidden sm:inline-block">Vaibhav.cpp</span>
         </button>
 
         {/* Navigation items */}
@@ -56,11 +56,11 @@ export default function Navbar({
               <button
                 key={item.id}
                 onClick={() => handleScroll(item.id)}
-                className="p-1.5 sm:px-3 sm:py-1.5 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer flex items-center gap-1 focus:outline-none"
+                className="p-1.5 sm:px-3 sm:py-1 rounded-md text-xs font-bold text-muted-foreground hover:text-ink hover:bg-highlight-yellow/40 hover:-rotate-1 transition-all cursor-pointer flex items-center gap-1 focus:outline-none"
                 title={item.label}
               >
-                <Icon className="h-4 w-4" />
-                <span className="hidden md:inline">{item.label}</span>
+                <Icon className="h-3.5 w-3.5" />
+                <span className="hidden md:inline font-hand">{item.label}</span>
               </button>
             );
           })}
@@ -71,28 +71,28 @@ export default function Navbar({
           {/* Recruiter Mode Toggle */}
           <button
             onClick={toggleRecruiterMode}
-            className={`p-1.5 sm:p-2 rounded-full cursor-pointer flex items-center gap-1 transition-all text-xs font-mono font-bold focus:outline-none relative overflow-hidden group border ${
+            className={`p-1.5 sm:px-3 sm:py-1 rounded-md cursor-pointer flex items-center gap-1 transition-all text-xs font-hand font-bold focus:outline-none border-2 ${
               recruiterMode
-                ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400"
-                : "border-border hover:bg-secondary text-muted-foreground hover:text-foreground"
+                ? "bg-highlight-green text-ink border-ink rotate-1"
+                : "border-ink hover:bg-highlight-pink/30 hover:rotate-1"
             }`}
             title="Toggle Recruiter Mode (Tighter, simple, print-friendly review layout)"
           >
-            <Sparkles className={`h-4 w-4 ${recruiterMode ? "animate-pulse" : "group-hover:rotate-12 transition-transform"}`} />
+            <Sparkles className={`h-3.5 w-3.5 ${recruiterMode ? "animate-pulse" : "group-hover:rotate-12 transition-transform"}`} />
             <span className="hidden lg:inline">Recruiter Mode</span>
             <span className="hidden sm:inline lg:hidden">{recruiterMode ? "ON" : "OFF"}</span>
           </button>
 
           {/* Divider */}
-          <div className="h-5 w-[1px] bg-border recruiter-hidden mx-0.5" />
+          <div className="h-5 w-[2px] bg-border recruiter-hidden mx-0.5 border-dashed" />
 
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-1.5 sm:p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none recruiter-hidden"
+            className="p-1.5 sm:p-2 rounded-full border-2 border-border hover:bg-highlight-blue/30 text-ink dark:text-foreground transition-all cursor-pointer focus:outline-none recruiter-hidden"
             title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? <Sun className="h-4 w-4 text-highlight-yellow" /> : <Moon className="h-4 w-4" />}
           </button>
         </div>
       </div>

@@ -6,80 +6,87 @@ import { BIO, EDUCATION } from "@/data/portfolio";
 
 export default function About() {
   return (
-    <section id="about" className="py-16 border-b border-border/40">
+    <section id="about" className="py-16 border-b border-border/40 font-hand">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        <h2 className="text-3xl font-bold font-sans tracking-tight mb-8 flex items-center gap-2">
+        <h2 className="text-3xl font-bold tracking-tight mb-8 flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
-          About & Education
+          <span className="highlight hl-pink">About & Education</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Bio Column */}
-          <div className="md:col-span-7 space-y-4 text-sm md:text-base leading-relaxed text-muted-foreground">
-            {BIO.map((para, index) => {
-              if (index === 0) {
+          <div className="md:col-span-7 space-y-4 text-sm md:text-base leading-relaxed text-ink dark:text-slate-300 sketch-box p-6 bg-[var(--card)] relative">
+            {/* Lined paper margin effect */}
+            <div className="absolute top-0 bottom-0 left-4 w-[1px] bg-red-pen/20 border-r border-red-pen/10 mr-4 h-full pointer-events-none" />
+            
+            <div className="pl-6 space-y-4">
+              {BIO.map((para, index) => {
+                if (index === 0) {
+                  return (
+                    <p
+                      key={index}
+                      className="about-text text-justify font-hand"
+                      dangerouslySetInnerHTML={{
+                        __html: `<span class="float-left text-5xl font-bold pr-2 pt-1 text-red-pen leading-none font-hand">H</span>${para.substring(
+                          2
+                        )}`,
+                      }}
+                    />
+                  );
+                }
                 return (
-                  <p
-                    key={index}
-                    className="about-text text-foreground font-sans text-justify"
-                    dangerouslySetInnerHTML={{
-                      __html: `<span class="float-left text-5xl font-bold font-sans pr-2 pt-1 text-primary line-height-1 leading-none">H</span>${para.substring(
-                        2
-                      )}`,
-                    }}
-                  />
+                  <p key={index} className="about-text font-hand text-justify">
+                    {para}
+                  </p>
                 );
-              }
-              return (
-                <p key={index} className="about-text font-sans">
-                  {para}
-                </p>
-              );
-            })}
+              })}
+            </div>
           </div>
 
           {/* Education Timeline Column */}
           <div className="md:col-span-5 space-y-6">
-            <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold flex items-center gap-2">
+            <h3 className="text-xs uppercase tracking-wider text-pencil dark:text-slate-400 font-bold flex items-center gap-2">
               <Award className="h-4 w-4 text-primary" />
               Academic History
             </h3>
 
-            <div className="relative border-l border-border pl-6 space-y-8">
+            <div className="relative border-l-2 border-dashed border-border pl-6 space-y-8">
               {EDUCATION.map((edu, idx) => (
                 <div key={idx} className="relative">
-                  {/* Timeline Node */}
+                  {/* Timeline Node - Looks like a pushpin/thumb-tack */}
                   <span
-                    className={`absolute -left-[30px] top-1.5 h-4 w-4 rounded-full border-2 border-background flex items-center justify-center transition-all ${
-                      edu.isActive ? "bg-primary shadow-[0_0_10px_rgba(99,102,241,0.5)]" : "bg-muted-foreground/35"
+                    className={`absolute -left-[32px] top-1.5 h-4.5 w-4.5 rounded-full border-2 border-border flex items-center justify-center transition-all ${
+                      edu.isActive ? "bg-red-pen shadow-md animate-wobble" : "bg-pencil/40"
                     }`}
-                  />
+                  >
+                    {edu.isActive && <span className="h-1.5 w-1.5 rounded-full bg-white opacity-60" />}
+                  </span>
 
-                  <div className="glass-panel p-4 rounded-xl space-y-2.5 transition-all hover:border-primary/20">
+                  <div className="sketch-box p-4 bg-[var(--card)] space-y-2.5 transition-all hover:scale-102 hover:rotate-1">
                     <div className="flex items-center justify-between flex-wrap gap-1">
-                      <span className="text-xs font-mono font-medium text-primary flex items-center gap-1">
+                      <span className="text-xs font-hand font-bold text-red-pen flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
                         {edu.date}
                       </span>
                       {edu.isActive && (
-                        <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                        <span className="px-2 py-0.5 rounded bg-highlight-green text-ink text-[9px] font-hand font-bold border border-ink">
                           Active
                         </span>
                       )}
                     </div>
 
-                    <h4 className="text-sm font-bold text-foreground leading-tight">{edu.degree}</h4>
-                    <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                      <MapPin className="h-3 w-3 text-muted-foreground/80" />
+                    <h4 className="text-sm font-bold text-ink dark:text-foreground leading-tight">{edu.degree}</h4>
+                    <p className="text-xs text-pencil dark:text-slate-400 flex items-center gap-1.5">
+                      <MapPin className="h-3 w-3 text-red-pen" />
                       {edu.institution}
                     </p>
 
                     {edu.details && (
-                      <div className="mt-2 pt-2 border-t border-border/40 grid grid-cols-2 gap-2 text-[10px]">
+                      <div className="mt-2 pt-2 border-t border-dashed border-border/60 grid grid-cols-2 gap-2 text-[10px]">
                         {edu.details.map((det, dIdx) => (
-                          <div key={dIdx} className="bg-black/10 dark:bg-white/5 p-1.5 rounded">
-                            <span className="font-semibold block text-foreground">{det.label}</span>
-                            <span className="text-muted-foreground text-[9px]">{det.date}</span>
+                          <div key={dIdx} className="bg-black/5 dark:bg-white/5 border border-border/30 p-1.5 rounded transform rotate-1">
+                            <span className="font-bold block text-ink dark:text-slate-200">{det.label}</span>
+                            <span className="text-pencil dark:text-slate-400 text-[9px]">{det.date}</span>
                           </div>
                         ))}
                       </div>

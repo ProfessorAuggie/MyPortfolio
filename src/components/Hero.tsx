@@ -18,6 +18,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
   ]);
   const [copied, setCopied] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [revealFace, setRevealFace] = useState(false);
   const terminalBottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -128,67 +129,92 @@ export default function Hero({ recruiterMode }: HeroProps) {
       id="home"
       className="relative flex flex-col justify-center min-h-[70vh] py-20 border-b border-border/40 overflow-hidden"
     >
-      {/* Decorative Glow Elements */}
-      <div className="absolute top-1/4 left-1/3 w-72 h-72 bg-primary/10 rounded-full blur-3xl -z-10 animate-glow-pulse recruiter-hidden" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-brand-400/5 rounded-full blur-3xl -z-10 animate-glow-pulse recruiter-hidden" />
-
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6 flex flex-col lg:flex-row items-center gap-10">
         {/* Left Bio Column */}
         <div className="flex-1 space-y-6 text-center lg:text-left">
-          {/* Profile Avatar */}
-          <div className="relative group w-24 h-24 md:w-28 md:h-28 mx-auto lg:mx-0 mb-2">
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-purple-500 rounded-full blur opacity-45 group-hover:opacity-75 transition duration-500 animate-pulse-slow recruiter-hidden"></div>
-            <div className="relative w-full h-full rounded-full border border-border overflow-hidden bg-muted p-1">
-              <picture>
-                <source type="image/webp" srcSet="assets/images/Vaibhav-320.webp 320w, assets/images/Vaibhav-640.webp 640w, assets/images/Vaibhav-1280.webp 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px" />
-                <source type="image/jpeg" srcSet="assets/images/Vaibhav-320.jpg 320w, assets/images/Vaibhav-640.jpg 640w, assets/images/Vaibhav-1280.jpg 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px" />
-                <img src="assets/images/Vaibhav.jpeg" alt="Vaibhav Kushwaha" className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105" />
-              </picture>
+          {/* Profile Avatar as Polaroid */}
+          <div className="flex justify-center lg:justify-start">
+            <div
+              onClick={() => setRevealFace(!revealFace)}
+              className="polaroid transform rotate-3 max-w-[170px] md:max-w-[190px] relative group mb-2 cursor-pointer select-none"
+            >
+              <div className="tape"></div>
+              <div className="border border-ink overflow-hidden bg-muted relative aspect-square w-full flex items-center justify-center p-1 bg-white">
+                {revealFace ? (
+                  <picture>
+                    <source type="image/webp" srcSet="assets/images/Vaibhav-320.webp 320w, assets/images/Vaibhav-640.webp 640w, assets/images/Vaibhav-1280.webp 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px" />
+                    <source type="image/jpeg" srcSet="assets/images/Vaibhav-320.jpg 320w, assets/images/Vaibhav-640.jpg 640w, assets/images/Vaibhav-1280.jpg 1280w" sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px" />
+                    <img src="assets/images/Vaibhav.jpeg" alt="Vaibhav Kushwaha" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </picture>
+                ) : (
+                  <svg viewBox="0 0 200 200" className="w-full h-auto stroke-ink dark:stroke-slate-200">
+                    {/* Head */}
+                    <path d="M 50 100 C 40 40, 160 40, 150 100 C 160 160, 40 160, 50 100 Z" fill="none" strokeWidth="3"/>
+                    {/* Glasses */}
+                    <circle cx="80" cy="90" r="15" fill="none" strokeWidth="3"/>
+                    <circle cx="120" cy="90" r="15" fill="none" strokeWidth="3"/>
+                    <line x1="95" y1="90" x2="105" y2="90" strokeWidth="3"/>
+                    {/* Eyes */}
+                    <circle cx="80" cy="90" r="3" className="fill-ink dark:fill-slate-200"/>
+                    <circle cx="120" cy="90" r="3" className="fill-ink dark:fill-slate-200"/>
+                    {/* Mouth (Squiggly) */}
+                    <path d="M 85 120 Q 100 130 115 120" fill="none" strokeWidth="3"/>
+                    {/* Hair (Messy) */}
+                    <path d="M 40 80 Q 70 20 100 40 T 160 80 Q 130 30 100 50 T 40 80" fill="none" strokeWidth="3"/>
+                    {/* Body/Hoodie */}
+                    <path d="M 60 150 C 40 180, 20 200, 20 200 L 180 200 C 180 200, 160 180, 140 150 Z" fill="none" strokeWidth="3"/>
+                    <text x="75" y="185" fontFamily="'Kalam', cursive" fontSize="14" className="fill-ink dark:fill-slate-200" transform="rotate(-10 75 185)">&lt;code/&gt;</text>
+                  </svg>
+                )}
+              </div>
+              <p className="text-center mt-3 text-pencil text-xs font-hand">
+                {revealFace ? "OMG it's me! (Click to sketch)" : "Self Portrait (Click to see me!)"}
+              </p>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-mono recruiter-hidden">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-block transform -rotate-1 px-3 py-1 rounded border-2 border-dashed border-red-pen bg-highlight-yellow/10 text-red-pen text-xs font-hand font-bold mb-2 recruiter-hidden animate-wobble">
+            <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 animate-pulse mr-1.5" />
             Open for 2026 Opportunities
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-sans font-extrabold tracking-tight text-foreground">
-              Vaibhav Kushwaha
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-hand font-bold text-ink leading-tight">
+              Hi, I'm <span className="highlight hl-yellow">Vaibhav.</span>
             </h1>
             <div className="h-8 flex items-center justify-center lg:justify-start">
-              <span className="text-lg md:text-xl font-mono text-primary font-bold cursor-blink">
-                {ROLES[roleIndex]}
+              <span className="text-lg md:text-xl font-hand text-red-pen font-bold cursor-blink">
+                &lt;{ROLES[roleIndex]}/&gt;
               </span>
             </div>
           </div>
 
-          <p className="text-muted-foreground text-sm md:text-base max-w-lg leading-relaxed mx-auto lg:mx-0">
+          <p className="text-pencil text-sm md:text-base max-w-lg leading-relaxed mx-auto lg:mx-0 font-hand">
             I build resilient, distributed backend applications in Java & C++ and turn caffeine
             into robust, enterprise-grade software. Let's make something scalable.
           </p>
 
-          {/* Quick stats grid */}
-          <div className="grid grid-cols-3 gap-2.5 max-w-md mx-auto lg:mx-0 py-2 border-y border-border/50">
-            <div className="text-center lg:text-left">
-              <div className="text-lg md:text-xl font-bold font-mono text-primary">1000+</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">DSA Solved</div>
+          {/* Quick stats grid as post-it notes */}
+          <div className="flex flex-wrap justify-center lg:justify-start gap-4 py-4 recruiter-hidden">
+            <div className="post-it bg-[#fdfd96] p-3.5 text-center w-24 transform -rotate-2">
+              <div className="text-xl font-bold font-hand text-ink">1000+</div>
+              <div className="text-[10px] uppercase font-hand text-pencil leading-tight">DSA Solved</div>
             </div>
-            <div className="text-center lg:text-left">
-              <div className="text-lg md:text-xl font-bold font-mono text-primary">4000+</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Community</div>
+            <div className="post-it bg-[#ffb7b2] p-3.5 text-center w-24 transform rotate-3">
+              <div className="text-xl font-bold font-hand text-ink">4000+</div>
+              <div className="text-[10px] uppercase font-hand text-pencil leading-tight">Community</div>
             </div>
-            <div className="text-center lg:text-left">
-              <div className="text-lg md:text-xl font-bold font-mono text-primary">50+</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Articles</div>
+            <div className="post-it bg-[#b5ead7] p-3.5 text-center w-24 transform -rotate-1">
+              <div className="text-xl font-bold font-hand text-ink">50+</div>
+              <div className="text-[10px] uppercase font-hand text-pencil leading-tight">Articles</div>
             </div>
           </div>
 
-          {/* Call to Actions */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-2">
+          {/* Call to Actions as hand-drawn buttons */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 font-hand">
             <button
               onClick={() => setResumeOpen(true)}
-              className="px-5 py-2 bg-primary text-white text-xs font-semibold rounded-full shadow-md hover:bg-brand-600 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="sketch-box px-5 py-2 bg-highlight-yellow text-ink hover:bg-yellow-400 text-xs font-bold rounded-none shadow-sm hover:scale-102 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <FileText className="h-4 w-4" />
               View Resume
@@ -198,9 +224,9 @@ export default function Hero({ recruiterMode }: HeroProps) {
               href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
+              className="sketch-box px-5 py-2 hover:bg-highlight-blue/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <Download className="h-4 w-4 text-muted-foreground" />
+              <Download className="h-4 w-4 text-pencil" />
               Download Resume
             </a>
 
@@ -211,24 +237,24 @@ export default function Hero({ recruiterMode }: HeroProps) {
                   contactSec.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className="px-5 py-2 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
+              className="sketch-box px-5 py-2 hover:bg-highlight-green/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
             >
               Let's Talk Tech
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
+              <ArrowRight className="h-4 w-4 text-pencil animate-wobble" />
             </button>
 
             <button
               onClick={handleCopyEmail}
-              className="px-5 py-2 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
+              className="sketch-box px-5 py-2 hover:bg-highlight-pink/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
             >
               {copied ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                  <CheckCircle2 className="h-4 w-4 text-red-pen" />
                   Copied Email!
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4 text-muted-foreground" />
+                  <Copy className="h-4 w-4 text-pencil" />
                   Copy Email
                 </>
               )}
@@ -237,19 +263,26 @@ export default function Hero({ recruiterMode }: HeroProps) {
         </div>
 
         {/* Right Terminal Column */}
-        <div className="w-full lg:w-[450px] shrink-0 recruiter-hidden">
+        <div className="w-full lg:w-[450px] shrink-0 recruiter-hidden font-hand">
           <div
             onClick={focusTerminal}
-            className="w-full glass-panel border border-border/80 rounded-xl overflow-hidden shadow-2xl flex flex-col h-[280px] cursor-text transition-all duration-300 hover:shadow-primary/5 hover:border-border"
+            className="w-full sketch-box rounded-xl overflow-hidden shadow-2xl flex flex-col h-[285px] cursor-text bg-[var(--card)] relative"
           >
+            {/* Spiral Notepad Rings effect at the top of terminal */}
+            <div className="absolute top-0 left-0 right-0 flex justify-around px-6 pointer-events-none -translate-y-1 z-20">
+              {[...Array(8)].map((_, i) => (
+                <div key={i} className="w-2 h-4 rounded-full bg-slate-400/80 border border-slate-600 dark:bg-slate-700 shadow-[0px_1px_1px_rgba(0,0,0,0.2)]" />
+              ))}
+            </div>
+
             {/* Terminal Window Header */}
-            <div className="flex items-center justify-between px-4 py-2 border-b border-border/60 bg-black/20">
+            <div className="flex items-center justify-between px-4 pt-4 pb-2 border-b border-border/40 bg-black/5 dark:bg-white/5">
               <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                <div className="w-3 h-3 rounded-full bg-red-pen" />
+                <div className="w-3 h-3 rounded-full bg-highlight-yellow" />
+                <div className="w-3 h-3 rounded-full bg-highlight-green" />
               </div>
-              <div className="text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+              <div className="text-[11px] font-mono text-pencil flex items-center gap-1">
                 <Terminal className="h-3 w-3" />
                 vaibhav-kushwaha.sh
               </div>
@@ -257,7 +290,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
             </div>
 
             {/* Terminal Log Console */}
-            <div className="flex-1 p-4 overflow-y-auto font-mono text-xs text-brand-400 space-y-1">
+            <div className="flex-1 p-4 overflow-y-auto font-mono text-xs text-ink dark:text-slate-300 space-y-1 bg-paper/50 dark:bg-slate-900/50">
               {terminalHistory.map((line, idx) => (
                 <div
                   key={idx}
@@ -265,8 +298,8 @@ export default function Hero({ recruiterMode }: HeroProps) {
                     line.startsWith("guest@")
                       ? "text-primary font-bold"
                       : line.startsWith("  ")
-                      ? "text-muted-foreground"
-                      : "text-foreground"
+                      ? "text-pencil dark:text-slate-400"
+                      : "text-ink dark:text-slate-200"
                   }`}
                 >
                   {line}
@@ -276,7 +309,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
             </div>
 
             {/* Terminal Input Line */}
-            <div className="px-4 py-2 bg-black/30 border-t border-border/40 flex items-center gap-2">
+            <div className="px-4 py-2 bg-black/5 dark:bg-white/5 border-t border-border/40 flex items-center gap-2">
               <span className="text-xs font-mono text-primary font-bold">guest@vaibhav:~$</span>
               <input
                 ref={inputRef}
@@ -284,7 +317,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
                 value={terminalInput}
                 onChange={(e) => setTerminalInput(e.target.value)}
                 onKeyDown={handleKeyPress}
-                className="flex-1 bg-transparent border-none outline-none font-mono text-xs text-foreground placeholder-muted-foreground/40 focus:ring-0"
+                className="flex-1 bg-transparent border-none outline-none font-mono text-xs text-foreground placeholder-muted-foreground/45 focus:ring-0"
                 placeholder="Type 'help'..."
                 autoComplete="off"
                 autoCapitalize="off"
@@ -296,11 +329,11 @@ export default function Hero({ recruiterMode }: HeroProps) {
 
       {/* Resume Modal */}
       {resumeOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
-          <div className="relative w-full max-w-4xl h-[85vh] overflow-hidden glass-panel border border-border/80 rounded-2xl flex flex-col shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs transition-opacity duration-300">
+          <div className="relative w-full max-w-4xl h-[85vh] overflow-hidden bg-[var(--card)] border-2 border-border sketch-box rounded-2xl flex flex-col shadow-2xl">
             {/* Modal Header */}
-            <div className="flex justify-between items-center px-6 py-4 border-b border-border bg-black/20 shrink-0">
-              <h3 className="text-sm font-bold font-mono text-foreground flex items-center gap-2">
+            <div className="flex justify-between items-center px-6 py-4 border-b border-border bg-black/5 dark:bg-white/5 shrink-0">
+              <h3 className="text-sm font-bold font-hand text-foreground flex items-center gap-2">
                 <FileText className="h-4 w-4 text-primary" />
                 Resume Preview
               </h3>

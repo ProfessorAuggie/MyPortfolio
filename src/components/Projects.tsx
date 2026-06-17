@@ -67,14 +67,14 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
   const [activeCaseStudy, setActiveCaseStudy] = useState<number | null>(null);
 
   return (
-    <section id="projects" className="py-16 border-b border-border/40">
+    <section id="projects" className="py-16 border-b border-border/40 font-hand">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold font-sans tracking-tight flex items-center gap-2">
+          <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <FolderGit2Icon className="h-6 w-6 text-primary" />
-            Software Architecture & Projects
+            <span className="highlight hl-blue">Software Architecture & Projects</span>
           </h2>
-          <p className="text-muted-foreground text-xs font-mono mt-1">
+          <p className="text-pencil text-xs font-hand mt-1">
             Hover or tap cards to slide open architectural Case Studies (Problem / Solution / Outcome)
           </p>
         </div>
@@ -84,6 +84,7 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
           {PROJECTS.map((proj, idx) => {
             const ProjIcon = getProjectIcon(proj.icon);
             const isOverlayOpen = (hoveredIdx === idx || activeCaseStudy === idx) && !recruiterMode;
+            const rotation = idx % 2 === 0 ? "rotate(-1.5deg)" : "rotate(1.5deg)";
 
             return (
               <div
@@ -95,31 +96,42 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                   if ((e.target as HTMLElement).closest("a")) return;
                   setActiveCaseStudy(activeCaseStudy === idx ? null : idx);
                 }}
-                className="glass-panel border border-border/80 rounded-xl overflow-hidden shadow-md flex flex-col h-[400px] relative group transition-all duration-300 hover:border-primary/25 hover:shadow-lg cursor-pointer"
+                className="polaroid flex flex-col h-[400px] relative group cursor-pointer border-2 border-border bg-[var(--card)]"
+                style={{ transform: recruiterMode ? "none" : rotation }}
               >
+                <div className="tape"></div>
+
                 {/* Standard Project Card Layout */}
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
+                <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                  <div className="space-y-2">
+                    {/* Simulated hand-drawn app sketch */}
+                    <div className="h-28 bg-secondary border border-border/40 flex items-center justify-center relative overflow-hidden group-hover:border-red-pen transition-colors">
+                      <div className="absolute inset-0 opacity-15" style={{ background: "repeating-linear-gradient(45deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px)" }} />
+                      <span className="text-5xl z-10 transition-transform duration-300 group-hover:scale-110">
+                        {proj.icon === "Laptop" ? "💻" : proj.icon === "Database" ? "🗄️" : proj.icon === "Activity" ? "📈" : "⚙️"}
+                      </span>
+                    </div>
+
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <span className="h-9 w-9 rounded-lg bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
-                          <ProjIcon className="h-5 w-5" />
+                      <div className="flex items-center gap-2">
+                        <span className="h-7 w-7 rounded border border-border bg-highlight-yellow/10 text-ink flex items-center justify-center shrink-0">
+                          <ProjIcon className="h-4 w-4" />
                         </span>
-                        <h3 className="text-sm font-bold text-foreground tracking-tight">
+                        <h3 className="text-sm font-bold text-ink dark:text-foreground tracking-tight leading-none">
                           {proj.title}
                         </h3>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 z-20">
                         {proj.sourceLink && (
                           <a
                             href={proj.sourceLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground cursor-pointer focus:outline-none transition-all"
+                            className="p-1 rounded border border-border hover:bg-highlight-pink/30 text-pencil hover:text-ink cursor-pointer focus:outline-none transition-all"
                             title="View Github Code"
                           >
-                             <GithubIcon className="h-4 w-4" />
+                             <GithubIcon className="h-3.5 w-3.5" />
                           </a>
                         )}
                         {proj.demoLink && (
@@ -127,32 +139,43 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                             href={proj.demoLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground cursor-pointer focus:outline-none transition-all"
+                            className="p-1 rounded border border-border hover:bg-highlight-blue/30 text-pencil hover:text-ink cursor-pointer focus:outline-none transition-all"
                             title="Live Deployment"
                           >
-                            <ExternalLink className="h-4 w-4" />
+                            <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         )}
                       </div>
                     </div>
 
-                    <ul className="list-disc list-outside pl-4 text-xs text-muted-foreground space-y-1.5 leading-relaxed">
+                    <ul className="list-none text-[11px] text-pencil dark:text-slate-300 space-y-1 leading-relaxed">
                       {proj.points.map((pt, pIdx) => (
-                        <li key={pIdx}>{pt}</li>
+                        <li key={pIdx} className="flex items-start gap-1">
+                          <span className="text-red-pen font-bold shrink-0">✓</span>
+                          <span>{pt}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Tags & Action Row */}
-                  <div className="flex flex-wrap gap-1.5">
+                  {/* Tags Row */}
+                  <div className="flex flex-wrap gap-1 pt-1">
                     {proj.tags.map((tag, tIdx) => {
                       const TagIcon = getTagIcon(tag.icon);
+                      const tagColors = [
+                        "bg-highlight-yellow/20 text-ink border-amber-400",
+                        "bg-highlight-pink/20 text-ink border-pink-400",
+                        "bg-highlight-blue/20 text-ink border-blue-400",
+                        "bg-highlight-green/20 text-ink border-green-400",
+                      ];
+                      const selectedColor = tagColors[tIdx % tagColors.length];
+
                       return (
                         <span
                           key={tIdx}
-                          className="px-2 py-1 rounded bg-secondary/80 border border-border text-[9px] font-mono font-medium text-foreground/80 flex items-center gap-1"
+                          className={`px-1.5 py-0.5 rounded border text-[9px] font-mono font-medium flex items-center gap-0.5 ${selectedColor}`}
                         >
-                          <TagIcon className="h-3 w-3 text-muted-foreground" />
+                          <TagIcon className="h-2.5 w-2.5 shrink-0" />
                           {tag.name}
                         </span>
                       );
@@ -178,42 +201,42 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
 
                 {/* Hover/Tap Overlay Case Study Panel */}
                 <div
-                  className={`absolute inset-0 bg-zinc-950/95 border-t border-primary/20 p-5 flex flex-col justify-between transition-all duration-300 pointer-events-none z-10 ${
+                  className={`absolute inset-0 bg-[var(--card)] border-t-2 border-border p-5 flex flex-col justify-between transition-all duration-300 pointer-events-none z-10 font-hand ${
                     isOverlayOpen
-                      ? "opacity-100 translate-y-0 pointer-events-auto"
+                      ? "opacity-100 translate-y-0 pointer-events-auto shadow-inner"
                       : "opacity-0 translate-y-full"
                   }`}
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-primary">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-red-pen">
                       <ShieldCheck className="h-4 w-4" />
                       CASE STUDY SPECIFICATIONS
                     </div>
 
-                    <div className="space-y-3 overflow-y-auto max-h-[220px] text-xs">
+                    <div className="space-y-2.5 overflow-y-auto max-h-[200px] text-xs">
                       <div>
-                        <div className="font-bold text-foreground text-[10px] uppercase tracking-wide">
+                        <div className="font-bold text-ink dark:text-slate-200 text-[10px] uppercase tracking-wide">
                           The Problem
                         </div>
-                        <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        <p className="text-pencil dark:text-slate-400 mt-0.5 leading-normal">
                           {proj.caseStudy.problem}
                         </p>
                       </div>
 
                       <div>
-                        <div className="font-bold text-primary text-[10px] uppercase tracking-wide">
+                        <div className="font-bold text-red-pen text-[10px] uppercase tracking-wide">
                           The Architecture Solution
                         </div>
-                        <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        <p className="text-pencil dark:text-slate-400 mt-0.5 leading-normal">
                           {proj.caseStudy.solution}
                         </p>
                       </div>
 
                       <div>
-                        <div className="font-bold text-emerald-400 text-[10px] uppercase tracking-wide">
+                        <div className="font-bold text-ink dark:text-slate-200 text-[10px] uppercase tracking-wide">
                           Engineering Outcomes
                         </div>
-                        <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        <p className="text-pencil dark:text-slate-400 mt-0.5 leading-normal">
                           {proj.caseStudy.outcome}
                         </p>
                       </div>
@@ -221,10 +244,10 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                   </div>
 
                   {/* Highlights Grid */}
-                  <div className="grid grid-cols-2 gap-2 text-[9px] font-mono pt-3 border-t border-border/50">
+                  <div className="grid grid-cols-2 gap-2 text-[9px] font-mono pt-2 border-t border-dashed border-border/50">
                     {proj.caseStudy.keyFeatures.slice(0, 4).map((feat, fIdx) => (
-                      <div key={fIdx} className="text-muted-foreground flex items-center gap-1">
-                        <span className="h-1.5 w-1.5 bg-primary rounded-full shrink-0" />
+                      <div key={fIdx} className="text-pencil dark:text-slate-400 flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 bg-red-pen rounded-full shrink-0" />
                         {feat}
                       </div>
                     ))}
