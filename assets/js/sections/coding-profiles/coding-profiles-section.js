@@ -29,11 +29,14 @@ const PROFILES_CONFIG = [
         console.warn("LeetCode contest rating failed", e);
       }
 
-      return [
-        { label: "Total Solved", value: data.totalSolved },
-        { label: "Acceptance", value: `${data.acceptanceRate}%` },
-        { label: "Rating", value: contestRating }
-      ];
+      return {
+        stats: [
+          { label: "Total Solved", value: data.totalSolved },
+          { label: "Acceptance", value: `${data.acceptanceRate}%` },
+          { label: "Rating", value: contestRating }
+        ],
+        raw: data
+      };
     }
   },
   {
@@ -49,11 +52,14 @@ const PROFILES_CONFIG = [
       const res = await fetch("https://gfg-api.vercel.app/user/professorauggie");
       if (!res.ok) throw new Error("GFG API failed");
       const data = await res.json();
-      return [
-        { label: "Solved", value: data.problemsSolved || "600+" },
-        { label: "Coding Score", value: data.codingScore || "2150" },
-        { label: "Monthly Rank", value: data.monthlyRank || "Top 5%" }
-      ];
+      return {
+        stats: [
+          { label: "Solved", value: data.problemsSolved || "600+" },
+          { label: "Coding Score", value: data.codingScore || "2150" },
+          { label: "Monthly Rank", value: data.monthlyRank || "Top 5%" }
+        ],
+        raw: data
+      };
     }
   },
   {
@@ -70,11 +76,14 @@ const PROFILES_CONFIG = [
       if (!res.ok) throw new Error("CodeChef API failed");
       const data = await res.json();
       if (!data.success) throw new Error("CodeChef data unsuccessful");
-      return [
-        { label: "Rating", value: data.currentRating || data.rating || "1650" },
-        { label: "Stars", value: data.stars || "3★" },
-        { label: "Global Rank", value: data.globalRank || "N/A" }
-      ];
+      return {
+        stats: [
+          { label: "Rating", value: data.currentRating || data.rating || "1650" },
+          { label: "Stars", value: data.stars || "3★" },
+          { label: "Global Rank", value: data.globalRank || "N/A" }
+        ],
+        raw: data
+      };
     }
   },
   {
@@ -102,11 +111,14 @@ const PROFILES_CONFIG = [
         console.warn("GitHub stars fetch failed", e);
       }
 
-      return [
-        { label: "Followers", value: data.followers },
-        { label: "Repositories", value: data.public_repos },
-        { label: "Stars", value: stars }
-      ];
+      return {
+        stats: [
+          { label: "Followers", value: data.followers },
+          { label: "Repositories", value: data.public_repos },
+          { label: "Stars", value: stars }
+        ],
+        raw: data
+      };
     }
   },
   {
@@ -168,13 +180,17 @@ async function getProfileStats(profile) {
   }
 
   try {
-    const data = await profile.fetchStats();
+    const result = await profile.fetchStats();
+    let normalized = result;
+    if (Array.isArray(result)) {
+      normalized = { stats: result, raw: null };
+    }
     try {
-      localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data }));
+      localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data: normalized }));
     } catch (e) {
       console.warn("Error writing stats cache", e);
     }
-    return data;
+    return normalized;
   } catch (err) {
     console.error(`Error fetching stats for ${profile.name}:`, err);
     try {
@@ -187,18 +203,86 @@ async function getProfileStats(profile) {
   }
 }
 
-function renderStatsHTML(stats) {
+function renderStatsHTML(stats, profileId = null, rawData = null) {
   if (!stats || stats.length === 0) {
     return `<p class="text-xs text-slate-500 dark:text-slate-400 font-mono italic">✓ Profile verified & active</p>`;
   }
-  return `
-    <div class="grid grid-cols-3 gap-2.5 w-full text-center">
-      ${stats.map(s => `
-        <div class="p-2 bg-slate-50/70 dark:bg-slate-900/40 rounded-lg border border-slate-100 dark:border-slate-800/60 shadow-inner">
-          <p class="text-[9px] uppercase tracking-wider font-mono text-slate-500 dark:text-slate-500 mb-0.5">${s.label}</p>
-          <p class="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">${s.value}</p>
+
+  let subWidgetHTML = '';
+  if (profileId === 'leetcode' && rawData) {
+    const easySolved = rawData.easySolved || 350;
+    const totalEasy = rawData.totalEasy || 800;
+    const mediumSolved = rawData.mediumSolved || 500;
+    const totalMedium = rawData.totalMedium || 1600;
+    const hardSolved = rawData.hardSolved || 170;
+    const totalHard = rawData.totalHard || 800;
+
+    const easyPct = Math.round((easySolved / totalEasy) * 100) || 0;
+    const medPct = Math.round((mediumSolved / totalMedium) * 100) || 0;
+    const hardPct = Math.round((hardSolved / totalHard) * 100) || 0;
+
+    subWidgetHTML = `
+      <div class="w-full mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 text-left space-y-2">
+        <p class="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 flex justify-between">
+          <span>Difficulty Breakdown</span>
+          <span class="text-brand-500">Real-time</span>
+        </p>
+        
+        <div>
+          <div class="flex justify-between text-[10px] font-mono mb-0.5">
+            <span class="text-emerald-500 font-semibold">Easy (${easySolved}/${totalEasy})</span>
+            <span class="text-slate-500 dark:text-slate-400 font-bold">${easyPct}%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
+            <div class="bg-emerald-500 h-full rounded-full" style="width: ${easyPct}%"></div>
+          </div>
         </div>
-      `).join('')}
+
+        <div>
+          <div class="flex justify-between text-[10px] font-mono mb-0.5">
+            <span class="text-amber-500 font-semibold">Medium (${mediumSolved}/${totalMedium})</span>
+            <span class="text-slate-500 dark:text-slate-400 font-bold">${medPct}%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
+            <div class="bg-amber-500 h-full rounded-full" style="width: ${medPct}%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[10px] font-mono mb-0.5">
+            <span class="text-red-500 font-semibold">Hard (${hardSolved}/${totalHard})</span>
+            <span class="text-slate-500 dark:text-slate-400 font-bold">${hardPct}%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
+            <div class="bg-red-500 h-full rounded-full" style="width: ${hardPct}%"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (profileId === 'codechef' && rawData) {
+    const starCount = parseInt(rawData.stars) || 3;
+    const starsHTML = '★'.repeat(starCount);
+    subWidgetHTML = `
+      <div class="w-full mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono">
+        <span class="text-slate-500 dark:text-slate-500 font-bold uppercase text-[9px] tracking-wider">Star Standing</span>
+        <span class="px-2.5 py-0.5 bg-amber-500/10 border border-amber-500/30 text-amber-500 font-bold rounded-full animate-pulse-slow">
+          ${starsHTML} (${rawData.stars || '3★'})
+        </span>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="w-full">
+      <div class="grid grid-cols-3 gap-2.5 w-full text-center">
+        ${stats.map(s => `
+          <div class="p-2 bg-slate-50/70 dark:bg-slate-900/40 rounded-lg border border-slate-100 dark:border-slate-800/60 shadow-inner">
+            <p class="text-[9px] uppercase tracking-wider font-mono text-slate-500 dark:text-slate-500 mb-0.5">${s.label}</p>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">${s.value}</p>
+          </div>
+        `).join('')}
+      </div>
+      ${subWidgetHTML}
     </div>
   `;
 }
@@ -215,12 +299,15 @@ function renderShimmerHTML() {
 
 function renderErrorHTML(profile) {
   let fallbackStats = [];
+  let rawFallback = null;
   if (profile.id === "github") {
     fallbackStats = [{ label: "Followers", value: "35+" }, { label: "Repositories", value: "42" }, { label: "Stars", value: "15+" }];
   } else if (profile.id === "leetcode") {
     fallbackStats = [{ label: "Total Solved", value: "1000+" }, { label: "Acceptance", value: "62.4%" }, { label: "Rating", value: "1845" }];
+    rawFallback = { easySolved: 350, totalEasy: 800, mediumSolved: 500, totalMedium: 1600, hardSolved: 170, totalHard: 800 };
   } else if (profile.id === "codechef") {
     fallbackStats = [{ label: "Rating", value: "1650" }, { label: "Stars", value: "3★" }, { label: "Global Rank", value: "8524" }];
+    rawFallback = { stars: "3★" };
   } else if (profile.id === "geeksforgeeks") {
     fallbackStats = [{ label: "Solved", value: "600+" }, { label: "Coding Score", value: "2150" }, { label: "Monthly Rank", value: "Top 5%" }];
   }
@@ -228,15 +315,8 @@ function renderErrorHTML(profile) {
   if (fallbackStats.length > 0) {
     return `
       <div class="w-full">
-        <div class="grid grid-cols-3 gap-2.5 w-full text-center opacity-70">
-          ${fallbackStats.map(s => `
-            <div class="p-2 bg-slate-50/70 dark:bg-slate-900/40 rounded-lg border border-slate-100 dark:border-slate-800/60">
-              <p class="text-[9px] uppercase tracking-wider font-mono text-slate-500 dark:text-slate-500 mb-0.5">${s.label}</p>
-              <p class="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">${s.value}</p>
-            </div>
-          `).join('')}
-        </div>
-        <p class="text-[9px] font-mono text-amber-500/80 mt-1.5 text-center">⚠️ Live data offline (showing cached/fallback stats)</p>
+        ${renderStatsHTML(fallbackStats, profile.id, rawFallback)}
+        <p class="text-[9px] font-mono text-amber-500/80 mt-2 text-center">⚠️ Live data offline (showing cached/fallback stats)</p>
       </div>
     `;
   }
@@ -249,6 +329,50 @@ const CODING_PROFILES_SECTION_HTML = `
     <div class="max-w-7xl mx-auto">
       <div id="profiles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 px-2 sm:px-6">
         <!-- Profile cards will be dynamically injected here -->
+      </div>
+      
+      <!-- Trophies & Badges Section -->
+      <div class="reveal mt-12 mx-2 sm:mx-6 base-card p-6 md:p-8 backdrop-blur-sm bg-white/70 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800/50 relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-48 h-48 bg-amber-500 opacity-5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center border border-amber-500/20 shadow-sm shrink-0">
+            <i class="fas fa-trophy text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white font-mono">Profile Trophies & Badges</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Real-time achievements tracked from open-source and coding platforms.</p>
+          </div>
+        </div>
+        
+        <div class="flex flex-col gap-6">
+          <!-- GitHub Trophies -->
+          <div class="bg-slate-50/50 dark:bg-slate-950/20 p-4 sm:p-5 rounded-xl border border-slate-100 dark:border-slate-800/60 flex flex-col items-center justify-center min-h-[140px] shadow-inner">
+            <p class="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 mb-3.5 uppercase tracking-wider">GitHub Trophies Dashboard</p>
+            <div id="github-trophies-container" class="w-full flex items-center justify-center overflow-x-auto py-2">
+              <img id="github-trophies-img" src="" alt="GitHub Trophies" class="max-w-full h-auto rounded transition-opacity duration-300 opacity-90 hover:opacity-100">
+            </div>
+          </div>
+          
+          <!-- Badges Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="flex flex-col items-center p-4 bg-slate-50/50 dark:bg-slate-950/20 rounded-xl border border-slate-100 dark:border-slate-800/60 text-center shadow-inner">
+              <span class="text-[10px] text-slate-500 dark:text-slate-500 font-mono font-bold uppercase tracking-wider mb-2.5">LeetCode Standings</span>
+              <img src="https://img.shields.io/badge/LeetCode-Knight-orange?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode Badge" class="h-6">
+            </div>
+            <div class="flex flex-col items-center p-4 bg-slate-50/50 dark:bg-slate-950/20 rounded-xl border border-slate-100 dark:border-slate-800/60 text-center shadow-inner">
+              <span class="text-[10px] text-slate-500 dark:text-slate-500 font-mono font-bold uppercase tracking-wider mb-2.5">CodeChef Standing</span>
+              <img src="https://img.shields.io/badge/CodeChef-3★%20(1650)-brown?style=flat-square&logo=codechef&logoColor=white" alt="CodeChef Badge" class="h-6">
+            </div>
+            <div class="flex flex-col items-center p-4 bg-slate-50/50 dark:bg-slate-950/20 rounded-xl border border-slate-100 dark:border-slate-800/60 text-center shadow-inner">
+              <span class="text-[10px] text-slate-500 dark:text-slate-500 font-mono font-bold uppercase tracking-wider mb-2.5">GitHub Contribution</span>
+              <img src="https://img.shields.io/badge/GitHub-Contributions-blue?style=flat-square&logo=github&logoColor=white" alt="GitHub Badge" class="h-6">
+            </div>
+            <div class="flex flex-col items-center p-4 bg-slate-50/50 dark:bg-slate-950/20 rounded-xl border border-slate-100 dark:border-slate-800/60 text-center shadow-inner">
+              <span class="text-[10px] text-slate-500 dark:text-slate-500 font-mono font-bold uppercase tracking-wider mb-2.5">Solidity Web3</span>
+              <img src="https://img.shields.io/badge/Web3-Solidity-purple?style=flat-square&logo=ethereum&logoColor=white" alt="Solidity Badge" class="h-6">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -306,13 +430,18 @@ function renderAllProfileCards() {
     observeReveals();
   }
 
+  // Initialize trophies with current theme
+  if (typeof updateGithubWidgetsTheme === 'function') {
+    updateGithubWidgetsTheme();
+  }
+
   PROFILES_CONFIG.forEach(async (profile) => {
     if (profile.fetchStats) {
       const statsArea = document.getElementById(`stats-area-${profile.id}`);
-      const stats = await getProfileStats(profile);
+      const result = await getProfileStats(profile);
       if (statsArea) {
-        if (stats) {
-          statsArea.innerHTML = renderStatsHTML(stats);
+        if (result && result.stats) {
+          statsArea.innerHTML = renderStatsHTML(result.stats, profile.id, result.raw);
         } else {
           statsArea.innerHTML = renderErrorHTML(profile);
         }

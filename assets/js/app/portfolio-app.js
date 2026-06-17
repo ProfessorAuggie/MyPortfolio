@@ -347,6 +347,12 @@
         widgets[0].src = `https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=${statsTheme}`;
         widgets[1].src = `https://streak-stats.demolab.com?user=ProfessorAuggie&theme=${streakTheme}`;
       }
+
+      const trophiesImg = document.getElementById('github-trophies-img');
+      if (trophiesImg) {
+        const trophyTheme = isDark ? 'tokyonight' : 'flat';
+        trophiesImg.src = `https://github-profile-trophy.vercel.app/?username=ProfessorAuggie&theme=${trophyTheme}`;
+      }
     }
 
     function toggleTheme() {
