@@ -1,68 +1,36 @@
-# MyPortfolio
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-A static portfolio website built with HTML, Tailwind (CDN), and vanilla JavaScript.
+## Getting Started
 
-## Repository Structure
+First, run the development server:
 
-```text
-.
-├── index.html
-├── README.md
-└── assets
-    ├── css
-    │   └── styles.css
-    ├── images
-    │   └── Vaibhav.jpeg
-    └── js
-        ├── app
-        │   └── portfolio-app.js
-        ├── config
-        │   └── tailwind-config.js
-        ├── data
-        │   └── portfolio-data.js
-        └── sections
-            ├── about
-            │   ├── about-data.js
-            │   └── about-section.js
-            ├── building
-            │   ├── building-data.js
-            │   └── building-section.js
-            ├── coding-profiles
-            │   └── coding-profiles-section.js
-            ├── modals
-            │   ├── c-square-modal.js
-            │   ├── contact-modal.js
-            │   ├── modals-loader.js
-            │   ├── project-modal.js
-            │   └── resume-modal.js
-            ├── contact
-            │   ├── contact-data.js
-            │   └── contact-section.js
-            ├── experience
-            │   ├── experience-data.js
-            │   └── experience-section.js
-            ├── home
-            │   ├── home-data.js
-            │   └── home-section.js
-            └── projects
-                ├── projects-data.js
-                └── projects-section.js
-            ├── testimonials
-            │   └── testimonials-section.js
-            └── section-loader.js
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Notes
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-- `assets/js/config/tailwind-config.js`: Tailwind theme/config used by CDN setup.
-- `assets/js/sections/*/*-data.js`: Section-owned content split by portfolio area.
-- `assets/js/sections/*/*-section.js`: Section markup partials that hydrate placeholders in `index.html`.
-- `assets/js/sections/modals/*-modal.js`: Modal markup partials kept separate from the page shell.
-- `assets/js/sections/section-loader.js`: Hash router that swaps the visible page section based on the current route.
-- `assets/js/sections/modals/modals-loader.js`: Boots modal partials before the app initializes.
-- `assets/js/data/portfolio-data.js`: Portfolio content/data source.
-- `assets/js/app/portfolio-app.js`: UI behavior and interactive features.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## Run Locally
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Open `index.html` directly in a browser, or serve the folder with any static server.
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
