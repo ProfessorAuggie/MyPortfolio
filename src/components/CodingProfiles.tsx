@@ -10,77 +10,49 @@ interface CodingProfilesProps {
   recruiterMode: boolean;
 }
 
-// Custom SVG Logo Components for Platforms
+// Custom SVG/FontAwesome Logo Components for Platforms
 function LeetCodeLogo() {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M16.102 17.93l-2.69 2.607c-.466.451-1.211.451-1.677 0l-4.584-4.437a1.144 1.144 0 0 1 0-1.625l4.584-4.438a1.2 1.2 0 0 1 1.677 0l2.69 2.608a1.144 1.144 0 0 1 0 1.625l-2.69 2.607a1.2 1.2 0 0 1-1.677 0l-1.013-1.026.002-.002zM22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10zM10.515 6.486l-4.583 4.438a1.144 1.144 0 0 0 0 1.625l4.583 4.437a1.2 1.2 0 0 0 1.677 0l2.69-2.607a1.144 1.144 0 0 0 0-1.625l-2.69-2.608a1.2 1.2 0 0 0-1.677 0z" />
+    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+      <path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835s.513 2.853 1.494 3.835l4.349 4.379c.981.982 2.337 1.494 3.835 1.494s2.853-.513 3.835-1.494l2.609-2.637c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.899-.039zM20.811 13.01H10.666c-.702 0-1.27.604-1.27 1.346s.568 1.346 1.27 1.346h10.145c.701 0 1.27-.604 1.27-1.346s-.569-1.346-1.27-1.346z"/>
     </svg>
   );
 }
 
 function GfgLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5v-11l6 5.5-6 5.5z" />
-    </svg>
-  );
+  return <i className="fas fa-code text-base" aria-hidden="true" />;
 }
 
 function CodeChefLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M21.71 20.29l-3-3a9 9 0 10-1.42 1.42l3 3a1 1 0 001.42 0 1 1 0 000-1.42zM11 18a7 7 0 117-7 7 7 0 01-7 7z" />
-    </svg>
-  );
+  return <i className="fas fa-utensils text-base" aria-hidden="true" />;
 }
 
 function CodeforcesLogo() {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
+    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
       <path d="M4.5 9.5h3v11h-3zm6-5.5h3v16.5h-3zm6 9h3v7.5h-3z" />
     </svg>
   );
 }
 
 function HackerRankLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.3 14H7.7c-.39 0-.7-.31-.7-.7V8.7c0-.39.31-.7.7-.7h8.6c.39 0 .7.31.7.7v6.6c0 .39-.31.7-.7.7z" />
-    </svg>
-  );
+  return <i className="fab fa-hackerrank text-base" aria-hidden="true" />;
 }
 
 function HackerEarthLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-6H7v-2h4V7h2v3h4v2h-4v6z" />
-    </svg>
-  );
+  return <i className="fas fa-globe text-base" aria-hidden="true" />;
 }
 
 function Code360Logo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 6C13.6569 6 15 7.34315 15 9C15 10.6569 13.6569 12 12 12C10.3431 12 9 10.6569 9 9C9 7.34315 10.3431 6 12 6Z" />
-    </svg>
-  );
+  return <i className="fas fa-user-ninja text-base" aria-hidden="true" />;
 }
 
 function CodolioLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.5a.5.5 0 01-.5.5h-1a.5.5 0 01-.5-.5v-4a.5.5 0 01.5-.5h1a.5.5 0 01.5.5zm-.5-6a1 1 0 111-1 1 1 0 01-1 1z" />
-    </svg>
-  );
+  return <i className="fas fa-chart-pie text-base" aria-hidden="true" />;
 }
 
 function GithubLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
-      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-    </svg>
-  );
+  return <i className="fab fa-github text-xl" aria-hidden="true" />;
 }
 
 const getPlatformLogo = (logoName: string) => {
@@ -240,6 +212,26 @@ export default function CodingProfiles({ theme, recruiterMode }: CodingProfilesP
                 fill
                 className="object-contain p-2"
               />
+            </div>
+          </div>
+
+          {/* Shield Badges Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-border/40">
+            <div className="flex flex-col items-center p-3 bg-black/5 dark:bg-white/5 rounded-xl border border-border/50 text-center">
+              <span className="text-[9px] text-muted-foreground font-mono font-bold uppercase tracking-wider mb-2">LeetCode Standing</span>
+              <img src="https://img.shields.io/badge/LeetCode-Knight-orange?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode Badge" className="h-5" />
+            </div>
+            <div className="flex flex-col items-center p-3 bg-black/5 dark:bg-white/5 rounded-xl border border-border/50 text-center">
+              <span className="text-[9px] text-muted-foreground font-mono font-bold uppercase tracking-wider mb-2">CodeChef Standing</span>
+              <img src="https://img.shields.io/badge/CodeChef-3★%20(1650)-brown?style=flat-square&logo=codechef&logoColor=white" alt="CodeChef Badge" className="h-5" />
+            </div>
+            <div className="flex flex-col items-center p-3 bg-black/5 dark:bg-white/5 rounded-xl border border-border/50 text-center">
+              <span className="text-[9px] text-muted-foreground font-mono font-bold uppercase tracking-wider mb-2">GitHub Contribution</span>
+              <img src="https://img.shields.io/badge/GitHub-Contributions-blue?style=flat-square&logo=github&logoColor=white" alt="GitHub Badge" className="h-5" />
+            </div>
+            <div className="flex flex-col items-center p-3 bg-black/5 dark:bg-white/5 rounded-xl border border-border/50 text-center">
+              <span className="text-[9px] text-muted-foreground font-mono font-bold uppercase tracking-wider mb-2">Solidity Web3</span>
+              <img src="https://img.shields.io/badge/Web3-Solidity-purple?style=flat-square&logo=ethereum&logoColor=white" alt="Solidity Badge" className="h-5" />
             </div>
           </div>
         </div>
