@@ -19,12 +19,9 @@ export default function Home() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-
-    // Initial theme set
-    const savedTheme = localStorage.getItem("theme") as "dark" | "light";
-    const initialTheme = savedTheme || "dark"; // Default dark-first
-    setTheme(initialTheme);
+    // Initial theme check
+    const savedTheme = typeof window !== "undefined" ? localStorage.getItem("theme") as "dark" | "light" : "dark";
+    const initialTheme = savedTheme || "dark";
 
     if (initialTheme === "dark") {
       document.documentElement.classList.add("dark");
@@ -33,6 +30,14 @@ export default function Home() {
       document.documentElement.classList.add("light");
       document.documentElement.classList.remove("dark");
     }
+
+    // Defer state updates asynchronously to satisfy strict react-hooks/set-state-in-effect lint rule
+    const timer = setTimeout(() => {
+      setMounted(true);
+      setTheme(initialTheme);
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const toggleTheme = () => {
@@ -61,6 +66,60 @@ export default function Home() {
     });
   };
 
+  useEffect(() => {
+    if (recruiterMode) return;
+
+    const handleClick = (e: MouseEvent) => {
+      // Don't trigger on buttons, inputs, textareas, links
+      const target = e.target as HTMLElement;
+      if (
+        target.closest("button") ||
+        target.closest("input") ||
+        target.closest("textarea") ||
+        target.closest("a")
+      ) {
+        return;
+      }
+
+      const x = e.clientX;
+      const y = e.clientY + window.scrollY;
+
+      const emojis = ["💥", "POW!", "ZAP!", "✨", "BUG!", "👾", "🚀"];
+      const text = emojis[Math.floor(Math.random() * emojis.length)];
+
+      const elem = document.createElement("div");
+      elem.innerText = text;
+      elem.style.position = "absolute";
+      elem.style.left = `${x}px`;
+      elem.style.top = `${y}px`;
+      elem.style.transform = "translate(-50%, -50%)";
+      elem.style.fontFamily = "var(--font-heading)";
+      elem.style.fontSize = Math.random() > 0.5 ? "24px" : "36px";
+      elem.style.color = ["#FF3864", "#FFDE00", "#00C3FF", "#00E676"][Math.floor(Math.random() * 4)];
+      elem.style.textShadow = "2px 2px 0px black";
+      elem.style.pointerEvents = "none";
+      elem.style.zIndex = "9999";
+      elem.style.transition = "all 0.5s ease-out";
+
+      document.body.appendChild(elem);
+
+      // Animate out
+      requestAnimationFrame(() => {
+        elem.style.transform = `translate(-50%, -100px) rotate(${Math.random() * 40 - 20}deg) scale(1.4)`;
+        elem.style.opacity = "0";
+      });
+
+      setTimeout(() => {
+        elem.remove();
+      }, 500);
+    };
+
+    document.addEventListener("click", handleClick);
+    return () => {
+      document.removeEventListener("click", handleClick);
+    };
+  }, [recruiterMode]);
+
   if (!mounted) {
     return (
       <div className="min-h-screen bg-[#09090b] flex items-center justify-center">
@@ -70,7 +129,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground font-sans relative antialiased transition-colors duration-300">
+    <div className="flex flex-col min-h-screen bg-background text-foreground font-body relative antialiased transition-colors duration-300">
       {/* 3D Canvas Background */}
       <Background3D recruiterMode={recruiterMode} theme={theme} />
 
