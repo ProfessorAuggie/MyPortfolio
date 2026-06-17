@@ -50,7 +50,7 @@ export default function CurrentlyBuilding() {
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 text-foreground">
-                    <Icon className="h-4.5 w-4.5 text-primary" />
+                    <Icon className="h-5 w-5 text-primary" />
                     <h3 className="text-xs font-bold font-sans tracking-tight">{item.title}</h3>
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">

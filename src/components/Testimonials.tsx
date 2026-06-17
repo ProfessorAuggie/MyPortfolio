@@ -21,7 +21,7 @@ export default function Testimonials() {
             <div className="space-y-3">
               <div className="flex items-center gap-2.5">
                 <span className="h-9 w-9 rounded-lg bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
-                  <Quote className="h-4.5 w-4.5" />
+                  <Quote className="h-4 w-4" />
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-foreground">Leave a Note</h3>
@@ -95,7 +95,7 @@ export default function Testimonials() {
 
             <div className="p-4 rounded-lg bg-secondary/40 border border-border/50 text-xs text-muted-foreground space-y-1.5 leading-relaxed">
               <div className="font-bold text-foreground flex items-center gap-1">
-                <HeartHandshake className="h-4.5 w-4.5 text-primary" />
+                <HeartHandshake className="h-5 w-5 text-primary" />
                 Community Feedback Loop
               </div>
               <p className="text-[11px]">
