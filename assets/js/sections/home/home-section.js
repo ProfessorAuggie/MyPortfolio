@@ -74,7 +74,7 @@ const HOME_SECTION_HTML = `
             <span class="text-green-400 mr-2">$</span>
             <input type="text" id="miniTerminal" class="bg-transparent text-slate-200 outline-none w-full placeholder-slate-600 border-none focus:ring-0" placeholder="Type 'help'..." autocomplete="off" aria-label="Terminal Input">
           </div>
-          <p id="terminalOutput" class="text-xs font-mono text-brand-400 mt-2 min-h-[16px] whitespace-pre-wrap empty:hidden" aria-live="polite"></p>
+          <div id="terminalOutput" class="text-xs font-mono text-brand-400 mt-2 max-h-[160px] overflow-y-auto whitespace-pre-wrap empty:hidden" aria-live="polite"></div>
         </div>
       </div>
     </div>

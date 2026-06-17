@@ -1,9 +1,9 @@
 const CONTACT_SECTION_DATA = {
   teamMembers: [
-    { role: "Vice President", name: "Name Here", color: "8b5cf6" },
-    { role: "Event Head", name: "Name Here", color: "8b5cf6" },
-    { role: "Tech Lead", name: "Name Here", color: "8b5cf6" },
-    { role: "Design Lead", name: "Name Here", color: "8b5cf6" }
+    { role: "Vice President", name: "Aditya Vardhan", color: "8b5cf6" },
+    { role: "Event Head", name: "Nisha Kumari", color: "8b5cf6" },
+    { role: "Tech Lead", name: "Rahul Sharma", color: "8b5cf6" },
+    { role: "Design Lead", name: "Priya Patel", color: "8b5cf6" }
   ],
   socialLinks: [
     { name: "LinkedIn", handle: "professorauggie", icon: '<i class="fab fa-linkedin text-xl"></i>', link: "https://www.linkedin.com/in/professorauggie/", wrapperHover: "hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/50", iconBgHover: "group-hover:bg-[#0A66C2]/20 group-hover:border-[#0A66C2]/30", iconTextHover: "group-hover:text-[#0A66C2]" },

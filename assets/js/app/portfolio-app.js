@@ -337,6 +337,18 @@
       htmlEl.classList.add('light');
     }
 
+    function updateGithubWidgetsTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const statsTheme = isDark ? 'tokyonight' : 'default';
+      const streakTheme = isDark ? 'tokyonight' : 'default';
+
+      const widgets = document.querySelectorAll('#dynamic-gh-widgets-container img');
+      if (widgets && widgets.length >= 2) {
+        widgets[0].src = `https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=${statsTheme}`;
+        widgets[1].src = `https://streak-stats.demolab.com?user=ProfessorAuggie&theme=${streakTheme}`;
+      }
+    }
+
     function toggleTheme() {
       if (htmlEl.classList.contains('dark')) {
         htmlEl.classList.remove('dark');
@@ -347,8 +359,71 @@
         htmlEl.classList.remove('light');
         localStorage.theme = 'dark';
       }
+      updateGithubWidgetsTheme();
     }
     themeBtns.forEach(btn => btn.addEventListener('click', toggleTheme));
+
+    function initMiniTerminal() {
+      const input = document.getElementById('miniTerminal');
+      const output = document.getElementById('terminalOutput');
+      if (!input || !output) return;
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const command = input.value.trim().toLowerCase();
+          input.value = '';
+          if (!command) return;
+
+          let response = '';
+          switch (command) {
+            case 'help':
+              response = 'Available commands:\n  about           - Go to About section\n  experience      - Go to Experience section\n  projects        - Go to Projects section\n  coding-profiles - Go to Coding Profiles\n  testimonials    - Go to Testimonials & Recommendations\n  contact         - Go to Contact section\n  theme           - Toggle light/dark theme\n  clear           - Clear terminal output\n  help            - Show this menu';
+              break;
+            case 'about':
+              response = 'Navigating to ./about...';
+              setTimeout(() => { window.location.hash = '#/about'; }, 500);
+              break;
+            case 'experience':
+              response = 'Navigating to ./experience...';
+              setTimeout(() => { window.location.hash = '#/experience'; }, 500);
+              break;
+            case 'projects':
+              response = 'Navigating to ./projects...';
+              setTimeout(() => { window.location.hash = '#/projects'; }, 500);
+              break;
+            case 'coding-profiles':
+            case 'profiles':
+              response = 'Navigating to ./coding-profiles...';
+              setTimeout(() => { window.location.hash = '#/coding-profiles'; }, 500);
+              break;
+            case 'testimonials':
+              response = 'Navigating to ./testimonials...';
+              setTimeout(() => { window.location.hash = '#/testimonials'; }, 500);
+              break;
+            case 'contact':
+              response = 'Navigating to ./contact...';
+              setTimeout(() => { window.location.hash = '#/contact'; }, 500);
+              break;
+            case 'theme':
+              response = 'Toggling system theme...';
+              toggleTheme();
+              break;
+            case 'clear':
+              output.textContent = '';
+              return;
+            default:
+              response = `command not found: '${command}'. Type 'help' for a list of commands.`;
+          }
+          
+          if (output.textContent) {
+            output.textContent += `\n$ ${command}\n${response}`;
+          } else {
+            output.textContent = `$ ${command}\n${response}`;
+          }
+          output.scrollTop = output.scrollHeight;
+        }
+      });
+    }
 
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -532,9 +607,11 @@
       if (getCurrentRouteKey() === 'home') {
         updateHomeQuote();
         startTypingAnimation();
+        initMiniTerminal();
       } else {
         stopTypingAnimation();
       }
+      updateGithubWidgetsTheme();
     }
 
     window.addEventListener("scroll", () => {
