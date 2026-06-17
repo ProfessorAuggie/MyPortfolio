@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Terminal, Download, ArrowRight, CheckCircle2, Copy } from "lucide-react";
+import { Terminal, Download, ArrowRight, CheckCircle2, Copy, FileText, X } from "lucide-react";
 import { ROLES, QUOTES } from "@/data/portfolio";
 
 interface HeroProps {
@@ -17,6 +17,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
     "Type 'help' to see all available commands.",
   ]);
   const [copied, setCopied] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const terminalBottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -93,7 +94,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
         break;
       case "contact":
         output = [
-          "Email: vaibhavkushwaha.dev@gmail.com (or use the Contact section)",
+          "Email: professorauggie@gmail.com (or use the Contact section)",
           "LinkedIn: linkedin.com/in/professorauggie",
           "GitHub: github.com/ProfessorAuggie",
         ];
@@ -117,7 +118,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("vaibhavkushwaha.dev@gmail.com");
+    navigator.clipboard.writeText("professorauggie@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -184,7 +185,25 @@ export default function Hero({ recruiterMode }: HeroProps) {
           </div>
 
           {/* Call to Actions */}
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-2">
+            <button
+              onClick={() => setResumeOpen(true)}
+              className="px-5 py-2 bg-primary text-white text-xs font-semibold rounded-full shadow-md hover:bg-brand-600 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+            >
+              <FileText className="h-4 w-4" />
+              View Resume
+            </button>
+
+            <a
+              href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
+            >
+              <Download className="h-4 w-4 text-muted-foreground" />
+              Download Resume
+            </a>
+
             <button
               onClick={() => {
                 const contactSec = document.getElementById("contact");
@@ -192,15 +211,15 @@ export default function Hero({ recruiterMode }: HeroProps) {
                   contactSec.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className="w-full sm:w-auto px-6 py-2.5 bg-primary text-white text-xs font-semibold rounded-full shadow-md hover:bg-brand-600 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="px-5 py-2 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
             >
               Let's Talk Tech
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-muted-foreground" />
             </button>
 
             <button
               onClick={handleCopyEmail}
-              className="w-full sm:w-auto px-6 py-2.5 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="px-5 py-2 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
             >
               {copied ? (
                 <>
@@ -210,7 +229,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
               ) : (
                 <>
                   <Copy className="h-4 w-4 text-muted-foreground" />
-                  Copy Email Address
+                  Copy Email
                 </>
               )}
             </button>
@@ -274,6 +293,49 @@ export default function Hero({ recruiterMode }: HeroProps) {
           </div>
         </div>
       </div>
+
+      {/* Resume Modal */}
+      {resumeOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+          <div className="relative w-full max-w-4xl h-[85vh] overflow-hidden glass-panel border border-border/80 rounded-2xl flex flex-col shadow-2xl">
+            {/* Modal Header */}
+            <div className="flex justify-between items-center px-6 py-4 border-b border-border bg-black/20 shrink-0">
+              <h3 className="text-sm font-bold font-mono text-foreground flex items-center gap-2">
+                <FileText className="h-4 w-4 text-primary" />
+                Resume Preview
+              </h3>
+              <div className="flex items-center gap-3">
+                <a
+                  href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none"
+                  title="Download Resume"
+                >
+                  <Download className="h-4 w-4" />
+                </a>
+                <button
+                  onClick={() => setResumeOpen(false)}
+                  className="p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none"
+                  title="Close Modal"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Content - Iframe */}
+            <div className="flex-1 w-full bg-black/10 relative">
+              <iframe
+                src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
+                className="absolute inset-0 w-full h-full border-none"
+                allow="autoplay"
+                title="Resume Preview"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -45,7 +45,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText("vaibhavkushwaha.dev@gmail.com");
+    navigator.clipboard.writeText("professorauggie@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -73,7 +73,7 @@ export default function Contact() {
 
             <div className="space-y-2.5">
               <a
-                href="mailto:vaibhavkushwaha.dev@gmail.com"
+                href="mailto:professorauggie@gmail.com"
                 className="w-full text-center py-2.5 bg-primary text-white text-xs font-semibold rounded-md shadow-md hover:bg-brand-600 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
               >
                 <Mail className="h-4 w-4" />
