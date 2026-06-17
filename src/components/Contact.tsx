@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Check, Copy, ExternalLink } from "lucide-react";
+import { Mail, Check, Copy, ExternalLink, Send } from "lucide-react";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -43,11 +43,23 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   const handleCopy = () => {
     navigator.clipboard.writeText("professorauggie@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const handleReset = () => {
+    setFormData({ name: "", email: "", message: "" });
+    setSubmitted(false);
   };
 
   return (
@@ -58,91 +70,184 @@ export default function Contact() {
       </div>
 
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        <h2 className="text-3xl font-bold tracking-tight mb-8 flex items-center gap-2">
+        <h2 className="text-3xl font-bold tracking-tight mb-2 flex items-center gap-2">
           <Mail className="h-6 w-6 text-primary" />
-          <span className="highlight hl-yellow">Let's Build Something</span>
+          <span className="highlight hl-yellow">Ping Me!</span>
         </h2>
+        <p className="text-pencil dark:text-slate-400 text-xs mb-8 font-hand">
+          I'll reply as soon as I figure out why line 42 is throwing an error.
+        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-          {/* Direct Email Card */}
-          <div className="md:col-span-5 sketch-box p-6 bg-[var(--card)] flex flex-col justify-between space-y-6 relative">
-            <div className="space-y-2">
-              <span className="text-[10px] font-mono font-bold text-red-pen uppercase tracking-wider">
-                Direct Communication
-              </span>
-              <h3 className="text-lg font-bold text-ink dark:text-foreground">Get In Touch</h3>
-              <p className="text-xs text-pencil dark:text-slate-300 leading-relaxed">
-                Whether you have a vacancy, want to talk system design, Web3 protocols, or competitive coding, feel free to write.
-              </p>
-            </div>
 
-            <div className="space-y-2.5">
-              <a
-                href="mailto:professorauggie@gmail.com"
-                className="w-full text-center py-2.5 bg-highlight-yellow text-ink border-2 border-border text-xs font-bold rounded-none shadow-sm hover:bg-yellow-400 hover:scale-102 transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
-              >
-                <Mail className="h-4 w-4" />
-                Send Direct Email
-              </a>
+          {/* Left: Quirky Contact Form */}
+          <div className="md:col-span-7 sketch-box p-6 bg-[var(--card)] relative">
+            <div className="tape recruiter-hidden"></div>
 
-              <button
-                onClick={handleCopy}
-                className="w-full text-center py-2.5 border-2 border-border hover:bg-highlight-blue/30 text-ink text-xs font-bold rounded-none transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-4 w-4 text-red-pen" />
-                    Copied Address!
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4 text-pencil" />
-                    Copy Email Address
-                  </>
-                )}
-              </button>
-            </div>
+            {/* Success overlay */}
+            {submitted ? (
+              <div className="flex flex-col items-center justify-center text-center py-10 space-y-4">
+                <div className="text-5xl font-hand font-bold text-highlight-green animate-bounce">200</div>
+                <h3 className="text-2xl font-bold text-ink dark:text-foreground">Request OK!</h3>
+                <p className="text-sm text-pencil dark:text-slate-400">
+                  Your data packet has been received. I'll process it shortly — after coffee ☕
+                </p>
+                <button
+                  onClick={handleReset}
+                  className="sketch-box px-6 py-2 text-sm font-bold hover:bg-highlight-yellow/30 text-ink transition-all cursor-pointer mt-2"
+                >
+                  Send another payload
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Name field */}
+                <div>
+                  <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
+                    What does your compiler call you?
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Name / Gamer Tag / Stack Overflow username…"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full bg-transparent border-b-2 border-pencil dark:border-slate-600 focus:border-red-pen outline-none px-2 py-1.5 text-sm font-hand placeholder-pencil/40 dark:placeholder-slate-500 transition-colors text-ink dark:text-foreground"
+                  />
+                </div>
+
+                {/* Email field */}
+                <div>
+                  <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
+                    Where do I send the (non-spam) reply?
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email Address (or a very professional-looking one)"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full bg-transparent border-b-2 border-pencil dark:border-slate-600 focus:border-red-pen outline-none px-2 py-1.5 text-sm font-hand placeholder-pencil/40 dark:placeholder-slate-500 transition-colors text-ink dark:text-foreground"
+                  />
+                </div>
+
+                {/* Message field */}
+                <div>
+                  <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
+                    What's the tea? ☕
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    placeholder="Offer me a job, talk system design, point out a typo, or just say hi…"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-transparent border-2 border-pencil dark:border-slate-600 focus:border-red-pen rounded-none outline-none p-3 text-sm font-hand placeholder-pencil/40 dark:placeholder-slate-500 resize-none transition-colors text-ink dark:text-foreground"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <span className="text-[10px] text-pencil dark:text-slate-500 italic">
+                    * No spam, no trackers. Just genuine human communication.
+                  </span>
+                  <button
+                    type="submit"
+                    className="sketch-box px-6 py-2.5 bg-highlight-yellow text-ink font-bold text-sm hover:bg-yellow-400 hover:scale-102 transition-all flex items-center gap-2 cursor-pointer"
+                  >
+                    Execute Submit()
+                    <Send className="h-4 w-4" />
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
 
-          {/* Social Network List */}
-          <div className="md:col-span-7 sketch-box p-6 bg-[var(--card)] space-y-4 relative">
-            <div className="tape"></div>
-            <h3 className="text-xs uppercase font-mono tracking-wider font-bold text-ink dark:text-foreground">
-              Social Networks
-            </h3>
+          {/* Right: Direct email + Social links */}
+          <div className="md:col-span-5 flex flex-col gap-5">
 
-            <div className="grid grid-cols-2 gap-3">
-              {SOCIAL_LINKS.slice(0, 8).map((link, idx) => (
+            {/* Direct Email Card */}
+            <div className="sketch-box p-5 bg-[var(--card)] flex flex-col justify-between space-y-4">
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono font-bold text-red-pen uppercase tracking-wider">
+                  // Direct Communication
+                </span>
+                <h3 className="text-sm font-bold text-ink dark:text-foreground">
+                  Get In Touch
+                </h3>
+                <p className="text-xs text-pencil dark:text-slate-400 leading-relaxed">
+                  Whether you have a vacancy, want to talk system design, Web3 protocols, or competitive coding — feel free to write.
+                </p>
+              </div>
+
+              <div className="space-y-2">
                 <a
-                  key={idx}
-                  href={link.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-none border-2 border-border bg-black/5 dark:bg-white/5 flex items-center justify-between group hover:border-red-pen hover:bg-highlight-pink/15 hover:scale-102 transition-all focus:outline-none"
+                  href="mailto:professorauggie@gmail.com"
+                  className="w-full text-center py-2.5 bg-highlight-yellow text-ink border-2 border-border text-xs font-bold rounded-none hover:bg-yellow-400 hover:scale-102 transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="h-7 w-7 rounded border border-border bg-secondary flex items-center justify-center text-pencil group-hover:text-red-pen transition-colors shrink-0">
-                      {link.icon === "Linkedin" ? (
-                        <LinkedinIcon className="h-4 w-4 fill-current" />
-                      ) : link.icon === "Github" ? (
-                        <GithubIcon className="h-4 w-4" />
-                      ) : (
-                        <span className="text-[10px] font-mono font-bold">#</span>
-                      )}
-                    </span>
-                    <div className="min-w-0">
-                      <span className="text-[10px] font-bold text-ink dark:text-foreground block truncate leading-none">
-                        {link.name}
-                      </span>
-                      <span className="text-[9px] font-mono text-pencil dark:text-slate-400 block truncate mt-1 leading-none">
-                        @{link.handle}
-                      </span>
-                    </div>
-                  </div>
-                  <ExternalLink className="h-3 w-3 text-pencil group-hover:text-red-pen transition-colors shrink-0" />
+                  <Mail className="h-4 w-4" />
+                  Send Direct Email
                 </a>
-              ))}
+
+                <button
+                  onClick={handleCopy}
+                  className="w-full text-center py-2.5 border-2 border-border hover:bg-highlight-blue/30 text-ink text-xs font-bold rounded-none transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4 text-red-pen" />
+                      Copied Address! ✓
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-pencil" />
+                      Copy Email Address
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
+
+            {/* Social Network List */}
+            <div className="sketch-box p-5 bg-[var(--card)] space-y-3 relative flex-1">
+              <div className="tape recruiter-hidden"></div>
+              <h3 className="text-[10px] uppercase font-mono tracking-wider font-bold text-ink dark:text-foreground pt-1">
+                // Find Me Online
+              </h3>
+
+              <div className="flex flex-col gap-2.5">
+                {SOCIAL_LINKS.map((link, idx) => (
+                  <a
+                    key={idx}
+                    href={link.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-none border-2 border-border bg-black/5 dark:bg-white/5 flex items-center justify-between group hover:border-red-pen hover:bg-highlight-pink/15 hover:scale-102 transition-all focus:outline-none"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="h-7 w-7 rounded border border-border bg-secondary flex items-center justify-center text-pencil group-hover:text-red-pen transition-colors shrink-0">
+                        {link.icon === "Linkedin" ? (
+                          <LinkedinIcon className="h-4 w-4 fill-current" />
+                        ) : link.icon === "Github" ? (
+                          <GithubIcon className="h-4 w-4" />
+                        ) : (
+                          <span className="text-[10px] font-mono font-bold">#</span>
+                        )}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-bold text-ink dark:text-foreground block truncate leading-none">
+                          {link.name}
+                        </span>
+                        <span className="text-[9px] font-mono text-pencil dark:text-slate-400 block truncate mt-1 leading-none">
+                          @{link.handle}
+                        </span>
+                      </div>
+                    </div>
+                    <ExternalLink className="h-3 w-3 text-pencil group-hover:text-red-pen transition-colors shrink-0" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
       </div>

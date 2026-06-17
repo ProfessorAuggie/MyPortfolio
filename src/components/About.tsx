@@ -8,10 +8,13 @@ export default function About() {
   return (
     <section id="about" className="py-16 border-b border-border/40 font-hand">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        <h2 className="text-3xl font-bold tracking-tight mb-8 flex items-center gap-2">
+        <h2 className="text-3xl font-bold tracking-tight mb-2 flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
           <span className="highlight hl-pink">About & Education</span>
         </h2>
+        <p className="text-pencil dark:text-slate-400 text-xs mb-8 font-hand">
+          The unabridged story — no buzzwords harmed in the making of this bio.
+        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Bio Column */}

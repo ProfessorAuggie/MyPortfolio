@@ -29,12 +29,16 @@ export default function Skills() {
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
+            {/* Hand-drawn doodle divider */}
+            <svg className="w-full h-5 mb-4 opacity-60" preserveAspectRatio="none" viewBox="0 0 400 10">
+              <path d="M0 5 Q 100 0 200 5 T 400 5" fill="none" stroke="#d32f2f" strokeWidth="1.5" strokeDasharray="6 4"/>
+            </svg>
             <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
               <Layers className="h-6 w-6 text-primary" />
-              <span className="highlight hl-green">Technical Arsenal</span>
+              <span className="highlight hl-green">My Survival Kit</span>
             </h2>
-            <p className="text-pencil text-xs font-hand mt-1">
-              Click a category to focus its core competencies
+            <p className="text-pencil dark:text-slate-400 text-xs font-hand mt-1">
+              Click a category to zoom in — or just trust that I know what I'm doing.
             </p>
           </div>
           {activeCategory && (

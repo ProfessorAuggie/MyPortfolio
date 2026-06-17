@@ -17,7 +17,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
     "Type 'help' to see all available commands.",
   ]);
   const [copied, setCopied] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
+  const [rescueOpen, setRescueOpen] = useState(false);
   const [revealFace, setRevealFace] = useState(false);
   const terminalBottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -179,8 +179,10 @@ export default function Hero({ recruiterMode }: HeroProps) {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-hand font-bold text-ink leading-tight">
-              Hi, I'm <span className="highlight hl-yellow">Vaibhav.</span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-hand font-bold text-ink dark:text-foreground leading-tight">
+              Hi, I'm <span className="highlight hl-yellow">Vaibhav.</span><br />
+              I turn <span className="highlight hl-pink">caffeine</span> into<br />
+              unexpected features.
             </h1>
             <div className="h-8 flex items-center justify-center lg:justify-start">
               <span className="text-lg md:text-xl font-hand text-red-pen font-bold cursor-blink">
@@ -190,8 +192,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
           </div>
 
           <p className="text-pencil text-sm md:text-base max-w-lg leading-relaxed mx-auto lg:mx-0 font-hand">
-            I build resilient, distributed backend applications in Java & C++ and turn caffeine
-            into robust, enterprise-grade software. Let's make something scalable.
+            A CSE Grad who survived 1000+ Data Structures & Algorithms problems, and all I got was this lousy impostor syndrome. Fluent in Java, C++, and frantic 3 AM StackOverflow searches.
           </p>
 
           {/* Quick stats grid as post-it notes */}
@@ -211,54 +212,57 @@ export default function Hero({ recruiterMode }: HeroProps) {
           </div>
 
           {/* Call to Actions as hand-drawn buttons */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 font-hand">
-            <button
-              onClick={() => setResumeOpen(true)}
-              className="sketch-box px-5 py-2 bg-highlight-yellow text-ink hover:bg-yellow-400 text-xs font-bold rounded-none shadow-sm hover:scale-102 transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              <FileText className="h-4 w-4" />
-              View Resume
-            </button>
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 font-hand">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setRescueOpen(true)}
+                className="sketch-box px-8 py-3 bg-highlight-yellow text-ink hover:bg-yellow-400 text-base font-bold rounded-none shadow-md hover:scale-102 transition-all flex items-center gap-1.5 cursor-pointer relative group"
+              >
+                <span className="relative z-10">Rescue Me (Hire Me)</span>
+                {/* Scribble hover effect */}
+                <svg className="absolute inset-0 w-full h-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100">
+                  <path d="M 5 50 Q 25 10 50 50 T 95 50" fill="none" stroke="#ffeb3b" strokeWidth="15" opacity="0.5"/>
+                </svg>
+              </button>
 
-            <a
-              href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sketch-box px-5 py-2 hover:bg-highlight-blue/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="h-4 w-4 text-pencil" />
-              Download Resume
-            </a>
+              {/* Drawn arrow */}
+              <svg className="w-12 h-12 text-red-pen animate-wobble hidden sm:block shrink-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+                <path d="M5 12 Q 10 5 19 12" fill="none" stroke-dasharray="2 2" opacity="0.5"/>
+              </svg>
+            </div>
 
-            <button
-              onClick={() => {
-                const contactSec = document.getElementById("contact");
-                if (contactSec) {
-                  contactSec.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              className="sketch-box px-5 py-2 hover:bg-highlight-green/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              Let's Talk Tech
-              <ArrowRight className="h-4 w-4 text-pencil animate-wobble" />
-            </button>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <button
+                onClick={() => {
+                  const contactSec = document.getElementById("contact");
+                  if (contactSec) {
+                    contactSec.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="sketch-box px-5 py-2 hover:bg-highlight-green/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                Let's Talk Tech
+                <ArrowRight className="h-4 w-4 text-pencil animate-wobble" />
+              </button>
 
-            <button
-              onClick={handleCopyEmail}
-              className="sketch-box px-5 py-2 hover:bg-highlight-pink/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4 text-red-pen" />
-                  Copied Email!
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4 text-pencil" />
-                  Copy Email
-                </>
-              )}
-            </button>
+              <button
+                onClick={handleCopyEmail}
+                className="sketch-box px-5 py-2 hover:bg-highlight-pink/30 text-ink text-xs font-bold rounded-none transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <CheckCircle2 className="h-4 w-4 text-red-pen" />
+                    Copied Email!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4 text-pencil" />
+                    Copy Email
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -327,28 +331,29 @@ export default function Hero({ recruiterMode }: HeroProps) {
         </div>
       </div>
 
-      {/* Resume Modal */}
-      {resumeOpen && (
+      {/* Rescue Mission (Skills & Resume) Modal */}
+      {rescueOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs transition-opacity duration-300">
-          <div className="relative w-full max-w-4xl h-[85vh] overflow-hidden bg-[var(--card)] border-2 border-border sketch-box rounded-2xl flex flex-col shadow-2xl">
+          <div className="relative w-full max-w-5xl h-[90vh] md:h-[85vh] overflow-hidden bg-[var(--card)] border-2 border-border sketch-box rounded-2xl flex flex-col shadow-2xl">
             {/* Modal Header */}
             <div className="flex justify-between items-center px-6 py-4 border-b border-border bg-black/5 dark:bg-white/5 shrink-0">
-              <h3 className="text-sm font-bold font-hand text-foreground flex items-center gap-2">
-                <FileText className="h-4 w-4 text-primary" />
-                Resume Preview
+              <h3 className="text-sm md:text-base font-bold font-hand text-foreground flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-red-pen animate-wobble" />
+                <span>Rescue Mission Dashboard (Credentials & Skills)</span>
               </h3>
               <div className="flex items-center gap-3">
                 <a
                   href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none"
-                  title="Download Resume"
+                  className="p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none flex items-center gap-1 text-xs font-hand font-bold"
+                  title="Download Resume PDF"
                 >
                   <Download className="h-4 w-4" />
+                  <span className="hidden sm:inline">Download PDF</span>
                 </a>
                 <button
-                  onClick={() => setResumeOpen(false)}
+                  onClick={() => setRescueOpen(false)}
                   className="p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none"
                   title="Close Modal"
                 >
@@ -357,14 +362,99 @@ export default function Hero({ recruiterMode }: HeroProps) {
               </div>
             </div>
 
-            {/* Modal Content - Iframe */}
-            <div className="flex-1 w-full bg-black/10 relative">
-              <iframe
-                src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
-                className="absolute inset-0 w-full h-full border-none"
-                allow="autoplay"
-                title="Resume Preview"
-              />
+            {/* Modal Content - Split layout */}
+            <div className="flex-1 overflow-y-auto p-6 flex flex-col md:flex-row gap-6 bg-paper dark:bg-slate-900 font-hand">
+              {/* Left Column: Skills checklist */}
+              <div className="flex-1 sketch-box p-6 bg-white dark:bg-slate-950 flex flex-col justify-between relative">
+                <div className="absolute top-0 right-4 transform translate-y-[-10px] w-20 h-6 bg-highlight-yellow/50 shadow-sm rotate-2 pointer-events-none" />
+                
+                <div>
+                  <h4 className="text-lg font-bold text-ink dark:text-slate-100 mb-4 underline decoration-wavy decoration-red-pen">
+                    Skills Required for the Rescue
+                  </h4>
+                  <ul className="space-y-3.5 text-xs md:text-sm">
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-pen font-bold text-base shrink-0">✓</span>
+                      <div>
+                        <strong>Java & Spring Boot</strong>
+                        <span className="text-pencil dark:text-slate-400 block text-[11px] leading-snug">
+                          (Write once, debug everywhere. Best for building bulletproof backend bridges.)
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-pen font-bold text-base shrink-0">✓</span>
+                      <div>
+                        <strong>C++ & OOP</strong>
+                        <span className="text-pencil dark:text-slate-400 block text-[11px] leading-snug">
+                          (I manage my own memory, thanks. Garbage collector? I am the garbage collector.)
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-pen font-bold text-base shrink-0">✓</span>
+                      <div>
+                        <strong>1000+ DSA Problems Solved</strong>
+                        <span className="text-pencil dark:text-slate-400 block text-[11px] leading-snug">
+                          (Can navigate complex mazes and optimize runtime to O(1) in high-pressure scenarios.)
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-pen font-bold text-base shrink-0">✓</span>
+                      <div>
+                        <strong>Git & Teamwork</strong>
+                        <span className="text-pencil dark:text-slate-400 block text-[11px] leading-snug">
+                          (<code>git push --force</code> enthusiast, though I promise to use branch protection.)
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-pen font-bold text-base shrink-0">✓</span>
+                      <div>
+                        <strong>Docker & System Design</strong>
+                        <span className="text-pencil dark:text-slate-400 block text-[11px] leading-snug">
+                          ("It works on my machine" made portable. Ready to containerize everything.)
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-pen font-bold text-base shrink-0">✓</span>
+                      <div>
+                        <strong>Frantic 3 AM StackOverflow Searches</strong>
+                        <span className="text-pencil dark:text-slate-400 block text-[11px] leading-snug">
+                          (Fluent in copy-pasting obscure answers that magically fix production bugs.)
+                        </span>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2 text-pencil dark:text-slate-500 line-through">
+                      <span className="text-pencil dark:text-slate-500 font-bold text-base shrink-0">✗</span>
+                      <div>
+                        <strong>VIM Exiting Mastery</strong>
+                        <span className="text-pencil/70 dark:text-slate-500 block text-[11px] leading-snug">
+                          (Still pulling the plug on my laptop to exit a git merge commit edit.)
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-dashed border-border/80 text-[10px] text-pencil dark:text-slate-400 italic">
+                  Note: Stored in memory. Please hire soon to prevent memory leaks.
+                </div>
+              </div>
+
+              {/* Right Column: Resume Live Preview */}
+              <div className="flex-1 flex flex-col bg-white dark:bg-slate-950 border-2 border-border sketch-box overflow-hidden h-[45vh] md:h-auto">
+                <div className="flex-1 w-full bg-black/10 relative">
+                  <iframe
+                    src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
+                    className="absolute inset-0 w-full h-full border-none"
+                    allow="autoplay"
+                    title="Resume Preview"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
