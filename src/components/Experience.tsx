@@ -9,7 +9,7 @@ export default function Experience() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <section id="experience" className="py-16 border-b border-border/40">
+    <section id="experience" className="py-16 border-b border-border/40 font-hand">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Internships Column */}
@@ -150,7 +150,7 @@ export default function Experience() {
       {/* C Square Club Details Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
-          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto glass-panel border border-border/80 rounded-2xl p-6 shadow-2xl space-y-6">
+          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto sketch-box border border-border bg-[var(--card)] rounded-2xl p-6 shadow-2xl space-y-6">
             {/* Modal Close Button */}
             <button
               onClick={() => setModalOpen(false)}

@@ -1,4 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <path d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="none" stroke="#6366f1" stroke-width="8"/>
-  <circle cx="50" cy="50" r="15" fill="#a855f7"/>
+  <!-- Paper background -->
+  <rect width="100" height="100" rx="16" fill="#fdfcf8"/>
+  <!-- Graph paper lines light -->
+  <line x1="25" y1="0" x2="25" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="50" y1="0" x2="50" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="75" y1="0" x2="75" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="25" x2="100" y2="25" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="50" x2="100" y2="50" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="0" y1="75" x2="100" y2="75" stroke="#e5e7eb" stroke-width="1"/>
+  <!-- Pencil body rotated 45 degrees, centered -->
+  <g transform="translate(50,50) rotate(-45)">
+    <!-- Pencil shaft -->
+    <rect x="-8" y="-32" width="16" height="48" rx="2" fill="#f59e0b"/>
+    <!-- Pencil eraser band -->
+    <rect x="-8" y="-38" width="16" height="8" rx="1" fill="#e5e7eb"/>
+    <!-- Pencil eraser tip -->
+    <rect x="-8" y="-46" width="16" height="10" rx="3" fill="#fca5a5"/>
+    <!-- Pencil tip wooden part -->
+    <polygon points="-8,16 8,16 0,32" fill="#d97706"/>
+    <!-- Pencil tip graphite -->
+    <polygon points="-3,26 3,26 0,32" fill="#2c3e50"/>
+    <!-- Pencil highlight -->
+    <rect x="-3" y="-30" width="3" height="38" rx="1" fill="rgba(255,255,255,0.3)"/>
+  </g>
+  <!-- Red pen accent line at bottom (like underline) -->
+  <path d="M15 88 Q50 82 85 88" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linecap="round"/>
 </svg>

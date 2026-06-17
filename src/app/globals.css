@@ -25,7 +25,7 @@
   --secondary-foreground: #f1f5f9;
   --muted: rgba(255, 255, 255, 0.05);
   --muted-foreground: #94a3b8;
-  --border: #f1f5f9;
+  --border: #475569; /* softer slate-600 instead of near-white */
   --card: #1e293b;
   --card-foreground: #f1f5f9;
   --input: #1e293b;
@@ -94,9 +94,10 @@ body {
 
 .dark body {
   /* Blueprint grid pattern in dark mode */
+  background-color: #121824;
   background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(71, 85, 105, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(71, 85, 105, 0.35) 1px, transparent 1px);
   background-size: 25px 25px;
 }
 
@@ -120,7 +121,20 @@ body {
 }
 
 .dark .sketch-box:hover {
-  box-shadow: 6px 7px 0px rgba(255, 255, 255, 0.18);
+  box-shadow: 6px 7px 0px rgba(255, 255, 255, 0.12);
+}
+
+/* glass-panel — used in Experience section */
+.glass-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.dark .glass-panel {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(71, 85, 105, 0.6);
+  backdrop-filter: blur(4px);
 }
 
 /* Polaroid photo style */
