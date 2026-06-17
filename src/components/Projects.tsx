@@ -10,7 +10,7 @@ function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       className="h-4 w-4"
@@ -62,37 +62,28 @@ const getTagIcon = (iconName: string) => {
   }
 };
 
-const projectThemes = [
-  { bg: "bg-comic-blue", emoji: "💻", pattern: "radial-gradient(circle at 10px 10px, black 2px, transparent 0)", size: "20px 20px" },
-  { bg: "bg-comic-pink", emoji: "🗄️", pattern: "repeating-linear-gradient(45deg, #000 0, #000 2px, transparent 2px, transparent 10px)", size: "auto" },
-  { bg: "bg-comic-green", emoji: "⚡", pattern: "radial-gradient(circle at 12px 12px, black 1.5px, transparent 0)", size: "24px 24px" },
-  { bg: "bg-comic-yellow", emoji: "📊", pattern: "repeating-linear-gradient(-45deg, #000 0, #000 2px, transparent 2px, transparent 10px)", size: "auto" },
-];
-
 export default function Projects({ recruiterMode }: { recruiterMode: boolean }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [activeCaseStudy, setActiveCaseStudy] = useState<number | null>(null);
 
   return (
-    <section id="projects" className="py-16 border-b-4 border-black border-dashed">
+    <section id="projects" className="py-16 border-b border-border/40">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        
-        {/* Header Title */}
-        <div className="mb-10">
-          <h2 className="text-2xl md:text-3xl font-heading bg-comic-purple text-white px-4 py-2 border-3 border-black shadow-[4px_4px_0_0_#000] transform rotate-1 inline-block select-none mb-2">
-            Completed Quests (Projects)
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold font-sans tracking-tight flex items-center gap-2">
+            <FolderGit2Icon className="h-6 w-6 text-primary" />
+            Software Architecture & Projects
           </h2>
-          <p className="text-muted-foreground text-xs font-mono mt-2 select-none">
+          <p className="text-muted-foreground text-xs font-mono mt-1">
             Hover or tap cards to slide open architectural Case Studies (Problem / Solution / Outcome)
           </p>
         </div>
 
         {/* Projects Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PROJECTS.map((proj, idx) => {
             const ProjIcon = getProjectIcon(proj.icon);
             const isOverlayOpen = (hoveredIdx === idx || activeCaseStudy === idx) && !recruiterMode;
-            const theme = projectThemes[idx % projectThemes.length];
 
             return (
               <div
@@ -104,43 +95,28 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                   if ((e.target as HTMLElement).closest("a")) return;
                   setActiveCaseStudy(activeCaseStudy === idx ? null : idx);
                 }}
-                className={`border-3 border-black bg-white dark:bg-zinc-800 rounded-2xl overflow-hidden shadow-[6px_6px_0px_#000] hover:shadow-[10px_10px_0px_#000] hover:-translate-y-1 transition-all duration-300 flex flex-col relative group cursor-pointer ${
-                  recruiterMode ? "h-auto" : "h-[480px]"
-                }`}
+                className="glass-panel border border-border/80 rounded-xl overflow-hidden shadow-md flex flex-col h-[400px] relative group transition-all duration-300 hover:border-primary/25 hover:shadow-lg cursor-pointer"
               >
-                {/* Visual Banner Block (Hidden in recruiter mode) */}
-                {!recruiterMode && (
-                  <div className={`h-36 ${theme.bg} border-b-4 border-black flex items-center justify-center p-4 relative overflow-hidden select-none`}>
-                    <div
-                      className="absolute inset-0 opacity-15"
-                      style={{ backgroundImage: theme.pattern, backgroundSize: theme.size }}
-                    />
-                    <span className="text-6xl z-10 block transform group-hover:scale-115 transition duration-300">
-                      {theme.emoji}
-                    </span>
-                  </div>
-                )}
-
                 {/* Standard Project Card Layout */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        <span className="h-9 w-9 rounded-lg bg-comic-yellow text-black border-2 border-black flex items-center justify-center shadow-[1.5px_1.5px_0px_#000] select-none">
+                      <div className="flex items-center gap-3">
+                        <span className="h-9 w-9 rounded-lg bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
                           <ProjIcon className="h-5 w-5" />
                         </span>
-                        <h3 className="text-sm font-heading font-bold text-foreground tracking-tight">
+                        <h3 className="text-sm font-bold text-foreground tracking-tight">
                           {proj.title}
                         </h3>
                       </div>
 
-                      <div className="flex items-center gap-2 select-none">
+                      <div className="flex items-center gap-2">
                         {proj.sourceLink && (
                           <a
                             href={proj.sourceLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg border-2 border-black bg-white dark:bg-zinc-900 hover:bg-gray-100 text-black dark:text-white shadow-[2px_2px_0px_#000] active:translate-y-[1.5px] active:shadow-[0.5px_0.5px_0px_#000] transition-all cursor-pointer focus:outline-none"
+                            className="p-1.5 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground cursor-pointer focus:outline-none transition-all"
                             title="View Github Code"
                           >
                              <GithubIcon className="h-4 w-4" />
@@ -151,7 +127,7 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                             href={proj.demoLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg border-2 border-black bg-white dark:bg-zinc-900 hover:bg-gray-100 text-black dark:text-white shadow-[2px_2px_0px_#000] active:translate-y-[1.5px] active:shadow-[0.5px_0.5px_0px_#000] transition-all cursor-pointer focus:outline-none"
+                            className="p-1.5 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground cursor-pointer focus:outline-none transition-all"
                             title="Live Deployment"
                           >
                             <ExternalLink className="h-4 w-4" />
@@ -160,21 +136,21 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                       </div>
                     </div>
 
-                    <ul className="list-disc list-outside pl-4 text-xs text-foreground font-body space-y-1.5 leading-relaxed">
+                    <ul className="list-disc list-outside pl-4 text-xs text-muted-foreground space-y-1.5 leading-relaxed">
                       {proj.points.map((pt, pIdx) => (
                         <li key={pIdx}>{pt}</li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Tags Row */}
-                  <div className="flex flex-wrap gap-1.5 select-none">
+                  {/* Tags & Action Row */}
+                  <div className="flex flex-wrap gap-1.5">
                     {proj.tags.map((tag, tIdx) => {
                       const TagIcon = getTagIcon(tag.icon);
                       return (
                         <span
                           key={tIdx}
-                          className="px-2 py-0.5 border-2 border-black rounded bg-gray-50 dark:bg-zinc-700 text-[9px] font-heading font-extrabold text-foreground/85 flex items-center gap-1 shadow-[1.5px_1.5px_0px_#000]"
+                          className="px-2 py-1 rounded bg-secondary/80 border border-border text-[9px] font-mono font-medium text-foreground/80 flex items-center gap-1"
                         >
                           <TagIcon className="h-3 w-3 text-muted-foreground" />
                           {tag.name}
@@ -186,15 +162,15 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
 
                 {/* Recruiter Mode: Case Study Shown Inline Below */}
                 {recruiterMode && (
-                  <div className="p-4 border-t-2 border-black bg-gray-50 dark:bg-zinc-900/50 text-[10px] font-body space-y-2 leading-relaxed select-none">
+                  <div className="p-4 border-t border-border bg-secondary/30 text-[10px] space-y-2 leading-relaxed">
                     <div>
-                      <strong className="text-foreground font-heading">PROBLEM:</strong> {proj.caseStudy.problem}
+                      <strong className="text-foreground">PROBLEM:</strong> {proj.caseStudy.problem}
                     </div>
                     <div>
-                      <strong className="text-comic-pink font-heading">SOLUTION:</strong> {proj.caseStudy.solution}
+                      <strong className="text-primary">SOLUTION:</strong> {proj.caseStudy.solution}
                     </div>
                     <div>
-                      <strong className="text-emerald-600 font-heading">OUTCOME:</strong>{" "}
+                      <strong className="text-emerald-500">OUTCOME:</strong>{" "}
                       {proj.caseStudy.outcome}
                     </div>
                   </div>
@@ -202,42 +178,42 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
 
                 {/* Hover/Tap Overlay Case Study Panel */}
                 <div
-                  className={`absolute inset-0 bg-white dark:bg-zinc-900 border-t-4 border-black p-5 flex flex-col justify-between transition-all duration-300 pointer-events-none z-10 ${
+                  className={`absolute inset-0 bg-zinc-950/95 border-t border-primary/20 p-5 flex flex-col justify-between transition-all duration-300 pointer-events-none z-10 ${
                     isOverlayOpen
                       ? "opacity-100 translate-y-0 pointer-events-auto"
                       : "opacity-0 translate-y-full"
                   }`}
                 >
                   <div className="space-y-4">
-                    <div className="flex items-center gap-1.5 text-xs font-heading font-extrabold text-comic-pink select-none">
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-primary">
                       <ShieldCheck className="h-4 w-4" />
                       CASE STUDY SPECIFICATIONS
                     </div>
 
-                    <div className="space-y-3 overflow-y-auto max-h-[220px] text-xs font-body">
+                    <div className="space-y-3 overflow-y-auto max-h-[220px] text-xs">
                       <div>
-                        <div className="font-heading text-[10px] text-gray-500 uppercase tracking-wide">
+                        <div className="font-bold text-foreground text-[10px] uppercase tracking-wide">
                           The Problem
                         </div>
-                        <p className="text-foreground mt-0.5 leading-relaxed">
+                        <p className="text-muted-foreground mt-0.5 leading-relaxed">
                           {proj.caseStudy.problem}
                         </p>
                       </div>
 
                       <div>
-                        <div className="font-heading text-[10px] text-comic-pink uppercase tracking-wide">
+                        <div className="font-bold text-primary text-[10px] uppercase tracking-wide">
                           The Architecture Solution
                         </div>
-                        <p className="text-foreground mt-0.5 leading-relaxed">
+                        <p className="text-muted-foreground mt-0.5 leading-relaxed">
                           {proj.caseStudy.solution}
                         </p>
                       </div>
 
                       <div>
-                        <div className="font-heading text-[10px] text-comic-blue uppercase tracking-wide">
+                        <div className="font-bold text-emerald-400 text-[10px] uppercase tracking-wide">
                           Engineering Outcomes
                         </div>
-                        <p className="text-foreground mt-0.5 leading-relaxed">
+                        <p className="text-muted-foreground mt-0.5 leading-relaxed">
                           {proj.caseStudy.outcome}
                         </p>
                       </div>
@@ -245,10 +221,10 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                   </div>
 
                   {/* Highlights Grid */}
-                  <div className="grid grid-cols-2 gap-2 text-[9px] font-mono pt-3 border-t-2 border-black border-dashed select-none">
+                  <div className="grid grid-cols-2 gap-2 text-[9px] font-mono pt-3 border-t border-border/50">
                     {proj.caseStudy.keyFeatures.slice(0, 4).map((feat, fIdx) => (
                       <div key={fIdx} className="text-muted-foreground flex items-center gap-1">
-                        <span className="h-1.5 w-1.5 bg-comic-pink rounded-full shrink-0" />
+                        <span className="h-1.5 w-1.5 bg-primary rounded-full shrink-0" />
                         {feat}
                       </div>
                     ))}
@@ -260,5 +236,27 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
         </div>
       </div>
     </section>
+  );
+}
+
+// Temporary inline custom icon representing FolderGit2 to save file overhead
+function FolderGit2Icon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      <circle cx="12" cy="13" r="2" />
+      <path d="M12 15v3" />
+    </svg>
   );
 }

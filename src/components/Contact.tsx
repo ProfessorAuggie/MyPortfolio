@@ -4,14 +4,13 @@ import React, { useState } from "react";
 import { Mail, Check, Copy, ExternalLink } from "lucide-react";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
-// Custom Icon SVG imports to match original details
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       className="h-4 w-4"
@@ -29,7 +28,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       className="h-4 w-4"
@@ -52,35 +51,30 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 pb-24 border-b-4 border-black border-dashed">
+    <section id="contact" className="py-16 pb-24 border-b border-border/40">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        
-        {/* Header Block */}
-        <h2 className="text-2xl md:text-3xl font-heading bg-comic-blue text-black px-4 py-2 border-3 border-black shadow-[4px_4px_0_0_#000] transform -rotate-1 inline-block select-none mb-10">
-          Let&apos;s Build Something
+        <h2 className="text-3xl font-bold font-sans tracking-tight mb-8 flex items-center gap-2">
+          <Mail className="h-6 w-6 text-primary" />
+          Let's Build Something
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-          
           {/* Direct Email Card */}
-          <div className="md:col-span-5 border-3 border-black bg-white dark:bg-zinc-800 p-6 rounded-xl shadow-[4px_4px_0px_#000] flex flex-col justify-between space-y-6 relative overflow-hidden">
-            {/* Themed Accent line */}
-            <div className="absolute top-0 left-0 w-2 h-full bg-comic-blue select-none" />
-
-            <div className="space-y-3 pl-2">
-              <span className="text-[10px] font-heading font-extrabold text-comic-pink uppercase tracking-wider select-none">
+          <div className="md:col-span-5 glass-panel p-6 rounded-xl border border-border flex flex-col justify-between space-y-6">
+            <div className="space-y-2">
+              <span className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider">
                 Direct Communication
               </span>
-              <h3 className="text-lg font-heading font-extrabold text-foreground select-none">Get In Touch</h3>
-              <p className="text-xs text-muted-foreground font-body leading-relaxed">
+              <h3 className="text-lg font-bold text-foreground">Get In Touch</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 Whether you have a vacancy, want to talk system design, Web3 protocols, or competitive coding, feel free to write.
               </p>
             </div>
 
-            <div className="space-y-3 pl-2 select-none">
+            <div className="space-y-2.5">
               <a
                 href="mailto:professorauggie@gmail.com"
-                className="w-full text-center py-2.5 bg-comic-blue text-black border-2 border-black text-xs font-heading font-extrabold rounded-lg shadow-[3px_3px_0px_#000] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_#000] active:translate-y-[2px] active:shadow-[1px_1px_0px_#000] transition-all cursor-pointer flex items-center justify-center gap-2 focus:outline-none"
+                className="w-full text-center py-2.5 bg-primary text-white text-xs font-semibold rounded-md shadow-md hover:bg-brand-600 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
               >
                 <Mail className="h-4 w-4" />
                 Send Direct Email
@@ -88,11 +82,11 @@ export default function Contact() {
 
               <button
                 onClick={handleCopy}
-                className="w-full text-center py-2.5 bg-white dark:bg-zinc-950 text-foreground border-2 border-black text-xs font-heading font-extrabold rounded-lg shadow-[3px_3px_0px_#000] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_#000] active:translate-y-[2px] active:shadow-[1px_1px_0px_#000] transition-all cursor-pointer flex items-center justify-center gap-2 focus:outline-none"
+                className="w-full text-center py-2.5 border border-border hover:bg-secondary text-foreground text-xs font-semibold rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none"
               >
                 {copied ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-600" />
+                    <Check className="h-4 w-4 text-emerald-500" />
                     Copied Address!
                   </>
                 ) : (
@@ -106,32 +100,32 @@ export default function Contact() {
           </div>
 
           {/* Social Network List */}
-          <div className="md:col-span-7 border-3 border-black bg-white dark:bg-zinc-800 p-6 rounded-xl shadow-[4px_4px_0px_#000] space-y-4">
-            <h3 className="text-xs uppercase font-heading tracking-wider font-extrabold text-foreground select-none">
+          <div className="md:col-span-7 glass-panel p-6 rounded-xl border border-border space-y-4">
+            <h3 className="text-xs uppercase font-mono tracking-wider font-bold text-foreground">
               Social Networks
             </h3>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3">
               {SOCIAL_LINKS.slice(0, 8).map((link, idx) => (
                 <a
                   key={idx}
                   href={link.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-lg border-2 border-black bg-gray-50 dark:bg-zinc-900/50 flex items-center justify-between group shadow-[2px_2px_0px_#000] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_#000] transition-all focus:outline-none"
+                  className="p-3 rounded-lg border border-border bg-black/5 dark:bg-white/5 flex items-center justify-between group hover:border-primary/20 hover:bg-primary/5 transition-all focus:outline-none"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="h-7 w-7 rounded-md border-2 border-black bg-comic-yellow text-black flex items-center justify-center transition-colors shrink-0 shadow-[1px_1px_0px_#000] select-none">
+                    <span className="h-7 w-7 rounded-md bg-secondary flex items-center justify-center text-muted-foreground group-hover:text-primary transition-colors shrink-0">
                       {link.icon === "Linkedin" ? (
                         <LinkedinIcon className="h-4 w-4 fill-current" />
                       ) : link.icon === "Github" ? (
                         <GithubIcon className="h-4 w-4" />
                       ) : (
-                        <span className="text-[10px] font-heading font-bold">#</span>
+                        <span className="text-[10px] font-mono font-bold">#</span>
                       )}
                     </span>
                     <div className="min-w-0">
-                      <span className="text-[10px] font-heading font-extrabold text-foreground block truncate">
+                      <span className="text-[10px] font-semibold text-foreground block truncate">
                         {link.name}
                       </span>
                       <span className="text-[9px] font-mono text-muted-foreground block truncate">
@@ -139,12 +133,11 @@ export default function Contact() {
                       </span>
                     </div>
                   </div>
-                  <ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors shrink-0 select-none" />
+                  <ExternalLink className="h-3 w-3 text-muted-foreground/50 group-hover:text-primary transition-colors shrink-0" />
                 </a>
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>

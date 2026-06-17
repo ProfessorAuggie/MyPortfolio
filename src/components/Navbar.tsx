@@ -10,15 +10,6 @@ interface NavbarProps {
   toggleRecruiterMode: () => void;
 }
 
-const tabColors: Record<string, string> = {
-  about: "hover:bg-comic-blue hover:text-black hover:border-black",
-  skills: "hover:bg-comic-pink hover:text-white hover:border-black",
-  experience: "hover:bg-comic-green hover:text-black hover:border-black",
-  projects: "hover:bg-comic-yellow hover:text-black hover:border-black",
-  "coding-profiles": "hover:bg-comic-purple hover:text-white hover:border-black",
-  contact: "hover:bg-comic-pink hover:text-white hover:border-black"
-};
-
 export default function Navbar({
   theme,
   toggleTheme,
@@ -45,24 +36,27 @@ export default function Navbar({
 
   return (
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl transition-all duration-300">
-      <div className="glass-panel rounded-2xl md:rounded-full px-4 py-2.5 flex flex-col md:flex-row gap-3 md:gap-0 items-center justify-between shadow-[6px_6px_0px_#000] border-3 border-black bg-white dark:bg-zinc-900 transition-colors">
+      <div className="glass-panel rounded-full px-4 py-2.5 flex items-center justify-between shadow-lg backdrop-blur-md">
         {/* Logo / Branding */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-2 font-heading font-extrabold text-sm border-2 border-black bg-comic-yellow px-3.5 py-1.5 rounded-xl transform -rotate-2 hover:rotate-0 hover:translate-y-[-2px] hover:shadow-[4px_4px_0_0_#000] active:translate-y-[2px] active:shadow-[1px_1px_0_0_#000] shadow-[3px_3px_0_0_#000] transition-all duration-200 text-black cursor-pointer focus:outline-none"
+          className="flex items-center gap-2 font-semibold tracking-tight hover:opacity-80 transition-opacity cursor-pointer focus:outline-none"
         >
-          <span className="font-heading text-base">{ "{ Vaibhav.cpp }" }</span>
+          <span className="h-7 w-7 rounded-full bg-primary flex items-center justify-center text-white text-xs font-mono">
+            C++
+          </span>
+          <span className="font-sans text-sm hidden sm:inline-block">Vaibhav.cpp</span>
         </button>
 
         {/* Navigation items */}
-        <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-0.5 sm:gap-2">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <button
                 key={item.id}
                 onClick={() => handleScroll(item.id)}
-                className={`p-1.5 sm:px-3 sm:py-1.5 rounded-full text-xs font-bold font-heading border-2 border-transparent text-muted-foreground hover:text-foreground transition-all cursor-pointer flex items-center gap-1 focus:outline-none ${tabColors[item.id] || "hover:bg-white hover:border-black"}`}
+                className="p-1.5 sm:px-3 sm:py-1.5 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer flex items-center gap-1 focus:outline-none"
                 title={item.label}
               >
                 <Icon className="h-4 w-4" />
@@ -77,10 +71,10 @@ export default function Navbar({
           {/* Recruiter Mode Toggle */}
           <button
             onClick={toggleRecruiterMode}
-            className={`p-1.5 sm:px-3 sm:py-1.5 rounded-full border-2 border-black shadow-[3px_3px_0_0_#000] cursor-pointer flex items-center gap-1 transition-all text-xs font-heading font-bold focus:outline-none relative overflow-hidden group hover:translate-y-[-2px] hover:shadow-[4px_4px_0_0_#000] active:translate-y-[2px] active:shadow-[1px_1px_0_0_#000] ${
+            className={`p-1.5 sm:p-2 rounded-full cursor-pointer flex items-center gap-1 transition-all text-xs font-mono font-bold focus:outline-none relative overflow-hidden group border ${
               recruiterMode
-                ? "bg-comic-green text-black"
-                : "bg-white dark:bg-zinc-800 text-muted-foreground hover:text-foreground"
+                ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400"
+                : "border-border hover:bg-secondary text-muted-foreground hover:text-foreground"
             }`}
             title="Toggle Recruiter Mode (Tighter, simple, print-friendly review layout)"
           >
@@ -90,12 +84,12 @@ export default function Navbar({
           </button>
 
           {/* Divider */}
-          <div className="h-5 w-[2px] bg-black dark:bg-white recruiter-hidden mx-0.5" />
+          <div className="h-5 w-[1px] bg-border recruiter-hidden mx-0.5" />
 
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-1.5 sm:p-2 rounded-full border-2 border-black bg-white dark:bg-zinc-800 shadow-[3px_3px_0_0_#000] hover:translate-y-[-2px] hover:shadow-[4px_4px_0_0_#000] active:translate-y-[2px] active:shadow-[1px_1px_0_0_#000] text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none recruiter-hidden"
+            className="p-1.5 sm:p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none recruiter-hidden"
             title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar, MapPin, ArrowRight, X, User2, Image as ImageIcon } from "lucide-react";
+import { Briefcase, Users, Calendar, MapPin, ArrowRight, X, User2, Image as ImageIcon } from "lucide-react";
 import { INTERNSHIPS, LEADERSHIP, TEAM_MEMBERS } from "@/data/portfolio";
 import Image from "next/image";
 
@@ -9,59 +9,58 @@ export default function Experience() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <section id="experience" className="py-16 border-b-4 border-black border-dashed">
+    <section id="experience" className="py-16 border-b border-border/40">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Internships Column */}
           <div className="space-y-6">
-            <h2 className="text-xl md:text-2xl font-heading bg-comic-blue text-black px-4 py-2 border-3 border-black shadow-[4px_4px_0_0_#000] transform -rotate-1 inline-block select-none mb-2">
+            <h2 className="text-2xl font-bold font-sans tracking-tight flex items-center gap-2 mb-2">
+              <Briefcase className="h-5 w-5 text-primary" />
               Professional Experience
             </h2>
 
-            <div className="relative border-l-4 border-black pl-6 space-y-6 ml-3">
+            <div className="relative border-l border-border pl-5 space-y-6">
               {INTERNSHIPS.map((item, idx) => (
                 <div key={idx} className="relative">
-                  
-                  {/* Brutalist Node */}
+                  {/* Circle Indicator */}
                   <span
-                    className={`absolute -left-[35px] top-1.5 h-5 w-5 rounded-full border-3 border-black flex items-center justify-center transition-all select-none ${
+                    className={`absolute -left-[27px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-background flex items-center justify-center transition-all ${
                       item.isActive
-                        ? "bg-comic-pink shadow-[2px_2px_0px_#000]"
-                        : "bg-white"
+                        ? "bg-primary shadow-[0_0_8px_rgba(99,102,241,0.4)]"
+                        : "bg-muted-foreground/35"
                     }`}
                   />
 
-                  <div className="border-3 border-black bg-white dark:bg-zinc-800 p-5 rounded-xl space-y-3 hover:shadow-[6px_6px_0px_#000] hover:-translate-y-0.5 transition-all">
+                  <div className="glass-panel p-5 rounded-xl space-y-3 hover:border-primary/15 transition-all">
                     <div className="flex flex-wrap items-start justify-between gap-1.5">
                       <div>
-                        <h3 className="text-sm font-heading font-extrabold text-foreground">{item.title}</h3>
-                        <p className="text-xs font-heading font-bold text-comic-pink mt-0.5">
+                        <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
+                        <p className="text-xs font-mono font-medium text-primary mt-0.5">
                           {item.company}
                         </p>
                       </div>
-                      <span className="text-[9px] font-heading font-extrabold text-black bg-comic-yellow border-2 border-black px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-[2px_2px_0px_#000] select-none">
+                      <span className="text-[10px] font-mono font-medium text-muted-foreground flex items-center gap-1 bg-secondary px-2 py-0.5 rounded-full">
                         <Calendar className="h-3 w-3" />
                         {item.date}
                       </span>
                     </div>
 
-                    <div className="text-xs font-body text-muted-foreground flex items-center gap-1.5 select-none">
-                      <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
+                    <div className="text-xs text-muted-foreground/80 flex items-center gap-1.5">
+                      <MapPin className="h-3 w-3" />
                       {item.location}
                     </div>
 
-                    <ul className="list-disc list-outside pl-4 text-xs text-foreground font-body space-y-1.5 leading-relaxed">
+                    <ul className="list-disc list-outside pl-4 text-xs text-muted-foreground space-y-1.5 leading-relaxed">
                       {item.points.map((pt, pIdx) => (
                         <li key={pIdx}>{pt}</li>
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1 select-none">
+                    <div className="flex flex-wrap gap-1.5 pt-1">
                       {item.tags.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="px-2.5 py-1 border-2 border-black rounded bg-gray-50 dark:bg-zinc-700 text-[9px] font-heading font-extrabold text-muted-foreground shadow-[1px_1px_0px_#000]"
+                          className="px-2 py-0.5 rounded bg-black/10 dark:bg-white/5 border border-border/40 text-[9px] font-mono font-semibold text-muted-foreground"
                         >
                           {tag}
                         </span>
@@ -75,55 +74,55 @@ export default function Experience() {
 
           {/* Leadership Column */}
           <div className="space-y-6">
-            <h2 className="text-xl md:text-2xl font-heading bg-comic-purple text-white px-4 py-2 border-3 border-black shadow-[4px_4px_0_0_#000] transform rotate-1 inline-block select-none mb-2">
+            <h2 className="text-2xl font-bold font-sans tracking-tight flex items-center gap-2 mb-2">
+              <Users className="h-5 w-5 text-primary" />
               Leadership & Community
             </h2>
 
-            <div className="relative border-l-4 border-black pl-6 space-y-6 ml-3">
+            <div className="relative border-l border-border pl-5 space-y-6">
               {LEADERSHIP.map((item, idx) => (
                 <div key={idx} className="relative">
-                  
-                  {/* Brutalist Node */}
+                  {/* Circle Indicator */}
                   <span
-                    className={`absolute -left-[35px] top-1.5 h-5 w-5 rounded-full border-3 border-black flex items-center justify-center transition-all select-none ${
+                    className={`absolute -left-[27px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-background flex items-center justify-center transition-all ${
                       item.isActive
-                        ? "bg-comic-pink shadow-[2px_2px_0px_#000]"
-                        : "bg-white"
+                        ? "bg-primary shadow-[0_0_8px_rgba(99,102,241,0.4)]"
+                        : "bg-muted-foreground/35"
                     }`}
                   />
 
-                  <div className="border-3 border-black bg-white dark:bg-zinc-800 p-5 rounded-xl space-y-3 hover:shadow-[6px_6px_0px_#000] hover:-translate-y-0.5 transition-all">
+                  <div className="glass-panel p-5 rounded-xl space-y-3 hover:border-primary/15 transition-all">
                     <div className="flex flex-wrap items-start justify-between gap-1.5">
                       <div>
-                        <h3 className="text-sm font-heading font-extrabold text-foreground">{item.title}</h3>
-                        <p className="text-xs font-heading font-bold text-comic-pink mt-0.5">
+                        <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
+                        <p className="text-xs font-mono font-medium text-primary mt-0.5">
                           {item.company}
                         </p>
                       </div>
-                      <span className="text-[9px] font-heading font-extrabold text-black bg-comic-yellow border-2 border-black px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-[2px_2px_0px_#000] select-none">
+                      <span className="text-[10px] font-mono font-medium text-muted-foreground flex items-center gap-1 bg-secondary px-2 py-0.5 rounded-full">
                         <Calendar className="h-3 w-3" />
                         {item.date}
                       </span>
                     </div>
 
                     {item.description && (
-                      <p className="text-xs text-foreground font-body leading-relaxed italic border-l-2 border-comic-purple pl-2">
+                      <p className="text-xs text-foreground/80 leading-relaxed italic">
                         {item.description}
                       </p>
                     )}
 
-                    <ul className="list-disc list-outside pl-4 text-xs text-foreground font-body space-y-1.5 leading-relaxed">
+                    <ul className="list-disc list-outside pl-4 text-xs text-muted-foreground space-y-1.5 leading-relaxed">
                       {item.points.map((pt, pIdx) => (
                         <li key={pIdx}>{pt}</li>
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1 select-none">
-                      <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="flex flex-wrap gap-1">
                         {item.tags.map((tag, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2.5 py-1 border-2 border-black rounded bg-gray-50 dark:bg-zinc-700 text-[9px] font-heading font-extrabold text-muted-foreground shadow-[1px_1px_0px_#000]"
+                            className="px-2 py-0.5 rounded bg-black/10 dark:bg-white/5 border border-border/40 text-[9px] font-mono font-semibold text-muted-foreground"
                           >
                             {tag}
                           </span>
@@ -133,7 +132,7 @@ export default function Experience() {
                       {item.button && (
                         <button
                           onClick={() => setModalOpen(true)}
-                          className="px-3 py-1.5 bg-comic-yellow hover:bg-yellow-300 text-black border-2 border-black text-[10px] font-heading font-bold rounded-lg flex items-center gap-1 cursor-pointer transition-all active:translate-y-[2px] active:shadow-[0px_0px_0px_#000] shadow-[2px_2px_0px_#000] focus:outline-none"
+                          className="px-3 py-1 bg-primary/10 border border-primary/20 hover:bg-primary/20 text-primary text-[10px] font-semibold rounded-md flex items-center gap-1 cursor-pointer transition-all active:scale-95 focus:outline-none"
                         >
                           {item.button.text}
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -145,37 +144,35 @@ export default function Experience() {
               ))}
             </div>
           </div>
-
         </div>
       </div>
 
       {/* C Square Club Details Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm transition-opacity duration-300">
-          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-zinc-900 border-4 border-black rounded-2xl p-6 shadow-[8px_8px_0_0_#000] space-y-6">
-            
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto glass-panel border border-border/80 rounded-2xl p-6 shadow-2xl space-y-6">
             {/* Modal Close Button */}
             <button
               onClick={() => setModalOpen(false)}
-              className="absolute top-4 right-4 p-1.5 bg-comic-pink text-white rounded-lg border-2 border-black shadow-[2px_2px_0px_#000] active:translate-y-[1px] transition-all cursor-pointer focus:outline-none"
+              className="absolute top-4 right-4 p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Header */}
             <div>
-              <div className="inline-block text-[10px] font-heading font-bold bg-comic-blue border-2 border-black text-black px-2.5 py-0.5 rounded-full shadow-[2px_2px_0px_#000] mb-3 select-none">
+              <div className="inline-block text-[10px] font-mono font-bold text-primary px-2.5 py-0.5 rounded-full border border-primary/20 bg-primary/5 mb-2">
                 Executive Leadership
               </div>
-              <h3 className="text-xl font-heading font-extrabold tracking-tight text-foreground">
+              <h3 className="text-xl font-bold tracking-tight text-foreground">
                 C Square Club Timeline & Impact
               </h3>
-              <p className="text-xs text-muted-foreground mt-1 select-none">
+              <p className="text-xs text-muted-foreground mt-1">
                 Chandigarh University, Mohali • Strategic Operations
               </p>
             </div>
 
-            <p className="text-xs md:text-sm text-foreground font-body leading-relaxed">
+            <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
               As Secretary (and Former President), I managed operations for a student community
               scaling to 4,000+ members. Below are the key milestones and events organized during
               my tenure.
@@ -183,29 +180,29 @@ export default function Experience() {
 
             {/* Banners Grid */}
             <div className="space-y-4">
-              <h4 className="text-xs uppercase font-heading tracking-wider font-extrabold text-foreground flex items-center gap-1.5 select-none">
-                <ImageIcon className="h-4 w-4 text-comic-pink" />
+              <h4 className="text-xs uppercase font-mono tracking-wider font-bold text-foreground flex items-center gap-1.5">
+                <ImageIcon className="h-4 w-4 text-primary" />
                 Featured Initiatives
               </h4>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 select-none">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Event 1 */}
-                <div className="bg-white dark:bg-zinc-800 border-3 border-black rounded-xl overflow-hidden flex flex-col shadow-[4px_4px_0px_#000]">
-                  <div className="relative h-36 w-full bg-zinc-950 border-b-2 border-black">
+                <div className="bg-black/20 dark:bg-white/5 border border-border/40 rounded-xl overflow-hidden flex flex-col">
+                  <div className="relative h-36 w-full bg-zinc-950">
                     <Image
                       src="/assets/images/coding_geeks.png"
                       alt="Coding Geeks Event Banner"
                       fill
-                      className="object-cover opacity-85"
+                      className="object-cover opacity-80"
                     />
                   </div>
                   <div className="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[9px] font-heading font-extrabold text-comic-pink">
+                      <span className="text-[9px] font-mono text-pink-500 font-bold">
                         Squid Game themed
                       </span>
-                      <h5 className="text-xs font-heading font-bold text-foreground">Coding Geeks Hack</h5>
-                      <p className="text-[10px] text-muted-foreground font-body leading-normal mt-1">
+                      <h5 className="text-xs font-bold text-foreground">Coding Geeks Hack</h5>
+                      <p className="text-[10px] text-muted-foreground leading-normal mt-1">
                         Algorithmic competition modeled after survival rounds. Handled 1,000+ live
                         registrations.
                       </p>
@@ -214,22 +211,22 @@ export default function Experience() {
                 </div>
 
                 {/* Event 2 */}
-                <div className="bg-white dark:bg-zinc-800 border-3 border-black rounded-xl overflow-hidden flex flex-col shadow-[4px_4px_0px_#000]">
-                  <div className="relative h-36 w-full bg-zinc-950 border-b-2 border-black">
+                <div className="bg-black/20 dark:bg-white/5 border border-border/40 rounded-xl overflow-hidden flex flex-col">
+                  <div className="relative h-36 w-full bg-zinc-950">
                     <Image
                       src="/assets/images/cunifz_conference.png"
                       alt="CUNIFz Conference Banner"
                       fill
-                      className="object-cover opacity-85"
+                      className="object-cover opacity-80"
                     />
                   </div>
                   <div className="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[9px] font-heading font-extrabold text-comic-purple">
+                      <span className="text-[9px] font-mono text-purple-400 font-bold">
                         Web3 & AI Tech Event
                       </span>
-                      <h5 className="text-xs font-heading font-bold text-foreground">CUNIFz Tech Conference</h5>
-                      <p className="text-[10px] text-muted-foreground font-body leading-normal mt-1">
+                      <h5 className="text-xs font-bold text-foreground">CUNIFz Tech Conference</h5>
+                      <p className="text-[10px] text-muted-foreground leading-normal mt-1">
                         High-profile conference detailing smart contracts, distributed ledgers,
                         and Generative AI deployment.
                       </p>
@@ -240,22 +237,22 @@ export default function Experience() {
             </div>
 
             {/* Club Leadership Team */}
-            <div className="space-y-3 pt-4 border-t-2 border-black border-dashed">
-              <h4 className="text-xs uppercase font-heading tracking-wider font-extrabold text-foreground flex items-center gap-1.5 select-none">
-                <User2 className="h-4 w-4 text-comic-pink" />
+            <div className="space-y-3 pt-2 border-t border-border/40">
+              <h4 className="text-xs uppercase font-mono tracking-wider font-bold text-foreground flex items-center gap-1.5">
+                <User2 className="h-4 w-4 text-primary" />
                 Club Leadership Officers
               </h4>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 select-none">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {TEAM_MEMBERS.map((member, mIdx) => (
                   <div
                     key={mIdx}
-                    className="p-2.5 rounded-lg border-2 border-black bg-gray-50 dark:bg-zinc-800 text-center shadow-[2px_2px_0px_#000]"
+                    className="p-2.5 rounded-lg border border-border/50 bg-secondary/50 text-center"
                   >
-                    <span className="text-[10px] font-heading font-extrabold text-foreground block">
+                    <span className="text-[10px] font-semibold text-foreground block">
                       {member.name}
                     </span>
-                    <span className="text-[9px] font-mono font-bold text-muted-foreground mt-0.5 block">
+                    <span className="text-[9px] font-mono text-muted-foreground mt-0.5 block">
                       {member.role}
                     </span>
                   </div>

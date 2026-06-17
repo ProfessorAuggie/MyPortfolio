@@ -1,47 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F4F4F0;
-  --foreground: #000000;
-  --card: #ffffff;
-  --card-foreground: #000000;
-  --popover: #ffffff;
-  --popover-foreground: #000000;
-  --primary: #FF3864;
-  --primary-foreground: #ffffff;
-  --secondary: #E2E8F0;
-  --secondary-foreground: #000000;
-  --muted: #E2E8F0;
-  --muted-foreground: #4A5568;
-  --accent: #FFDE00;
-  --accent-foreground: #000000;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #09090b;
+  --popover-foreground: #fafafa;
+  --primary: #6366f1;
+  --primary-foreground: #e0e7ff;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
   --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #000000;
-  --input: #F4F4F0;
-  --ring: #00C3FF;
+  --destructive-foreground: #fafafa;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #6366f1;
 }
 
-.dark {
-  --background: #121214;
-  --foreground: #ffffff;
-  --card: #1E1E20;
-  --card-foreground: #ffffff;
-  --popover: #1E1E20;
-  --popover-foreground: #ffffff;
-  --primary: #FF3864;
+.light {
+  --background: #fbfbfd;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #4f46e5;
   --primary-foreground: #ffffff;
-  --secondary: #27272A;
-  --secondary-foreground: #ffffff;
-  --muted: #27272A;
-  --muted-foreground: #A0AEC0;
-  --accent: #FFDE00;
-  --accent-foreground: #000000;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #09090b;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #000000;
-  --input: #1E1E20;
-  --ring: #00C3FF;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #4f46e5;
 }
 
 @theme {
@@ -60,17 +60,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  
-  --color-comic-yellow: #FFDE00;
-  --color-comic-pink: #FF3864;
-  --color-comic-blue: #00C3FF;
-  --color-comic-green: #00E676;
-  --color-comic-purple: #B388FF;
-  --color-paper: #F4F4F0;
-
-  --font-heading: var(--font-heading), "Fredoka One", cursive;
-  --font-body: var(--font-body), "Space Mono", monospace;
-  
   --color-brand-50: #e0e7ff;
   --color-brand-100: #c7d2fe;
   --color-brand-200: #a5b4fc;
@@ -92,155 +81,97 @@ html, body {
   background-color: var(--background);
   color: var(--foreground);
   transition: background-color 0.3s ease, color 0.3s ease;
-  font-family: var(--font-body);
-  cursor: crosshair;
 }
 
-/* Light paper dot background */
-body {
-  background-image: radial-gradient(#000000 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
-}
-
-/* Dark paper dot background */
-.dark body {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
-}
-
-/* Glass panel styled as a comic box in themed mode */
+/* Base Glassmorphism classes */
 .glass-panel {
-  background: white;
-  border: 3px solid #000;
-  box-shadow: 6px 6px 0px #000;
-  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: rgba(24, 24, 27, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.dark .glass-panel {
-  background: #1e1e20;
-  border: 3px solid #000;
-  box-shadow: 6px 6px 0px #000;
+.light .glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
 }
 
-/* The signature comic-book/neo-brutalist box style */
-.comic-box {
-  border: 4px solid #000;
-  box-shadow: 8px 8px 0px #000;
-  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-  background-color: white;
+/* Technical dot grid pattern */
+.tech-grid {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.08) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
 }
 
-.dark .comic-box {
-  background-color: #1e1e20;
-  border: 4px solid #000;
-  box-shadow: 8px 8px 0px #000;
+.light .tech-grid {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.05) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
 }
 
-/* Interactive hover effect for boxes */
-.comic-box:hover, .glass-panel:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 12px 12px 0px #000;
+/* Custom glow animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(1.05);
+  }
 }
 
-.comic-box:active, .glass-panel:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0px 0px 0px #000;
+.animate-glow-pulse {
+  animation: pulse-glow 8s ease-in-out infinite;
 }
 
-/* Wiggle animation for elements */
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
-}
-.wiggle-on-hover:hover {
-  animation: wiggle 0.3s ease-in-out infinite;
+/* Blink cursor for interactive terminal */
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1.2s step-start infinite;
 }
 
-/* Floating animation */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-  100% { transform: translateY(0px); }
-}
-.animate-float {
-  animation: float 4s ease-in-out infinite;
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
-/* Pop in animation for page load */
-@keyframes popIn {
-  0% { transform: scale(0.85); opacity: 0; }
-  70% { transform: scale(1.02); opacity: 0.9; }
-  100% { transform: scale(1); opacity: 1; }
-}
-.pop-in {
-  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
 }
 
-/* Speech bubble arrow */
-.speech-bubble::after {
-  content: '';
-  position: absolute;
-  bottom: -20px;
-  left: 20%;
-  border-width: 20px 20px 0 0;
-  border-style: solid;
-  border-color: #000 transparent transparent transparent;
-}
-.speech-bubble-inner::after {
-  content: '';
-  position: absolute;
-  bottom: -12px;
-  left: 21%;
-  border-width: 14px 14px 0 0;
-  border-style: solid;
-  border-color: #fff transparent transparent transparent;
-  z-index: 10;
+::-webkit-scrollbar-track {
+  background: var(--background);
 }
 
-.dark .speech-bubble-inner::after {
-  border-color: #1e1e20 transparent transparent transparent;
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 8px;
 }
 
-::selection {
-  background-color: #FF3864;
-  color: white;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
 }
-
-/* Custom scrollbar */
-::-webkit-scrollbar { width: 12px; }
-::-webkit-scrollbar-track { background: var(--background); border-left: 2px solid #000; }
-::-webkit-scrollbar-thumb { background: #FFDE00; border: 2px solid #000; border-radius: 6px; }
 
 /* Recruiter Mode overrides */
 body.recruiter-mode {
   font-family: ui-sans-serif, system-ui, sans-serif !important;
-  background-image: none !important;
-  background-color: var(--background) !important;
-  cursor: default !important;
 }
 
 body.recruiter-mode .recruiter-hidden {
   display: none !important;
 }
 
-body.recruiter-mode .glass-panel, body.recruiter-mode .comic-box {
+body.recruiter-mode .glass-panel {
   background: transparent !important;
   backdrop-filter: none !important;
   border: 1px solid var(--border) !important;
   box-shadow: none !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-body.recruiter-mode .wiggle-on-hover:hover {
-  animation: none !important;
-}
-
-body.recruiter-mode .animate-float {
-  animation: none !important;
 }
 
 /* Safe outline for keyboard users */
 :focus-visible {
-  outline: 3px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }

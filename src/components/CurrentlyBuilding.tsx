@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Server, Network, Trophy, Edit3 } from "lucide-react";
+import { Server, Network, Trophy, Edit3, Heart } from "lucide-react";
 import { CURRENTLY_BUILDING } from "@/data/portfolio";
 
 const getBuildingIcon = (iconName: string) => {
@@ -21,51 +21,48 @@ const getBuildingIcon = (iconName: string) => {
 
 export default function CurrentlyBuilding() {
   return (
-    <section id="building" className="py-16 border-b-4 border-black border-dashed">
+    <section id="building" className="py-16 border-b border-border/40">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
-        
-        {/* Header Block */}
-        <div className="mb-10">
-          <h2 className="text-2xl md:text-3xl font-heading bg-comic-green text-black px-4 py-2 border-3 border-black shadow-[4px_4px_0_0_#000] transform -rotate-1 inline-block select-none mb-2">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold font-sans tracking-tight flex items-center gap-2">
+            <Heart className="h-6 w-6 text-primary animate-pulse" />
             Currently Building & Learning
           </h2>
-          <p className="text-muted-foreground text-xs font-mono mt-2 select-none">
+          <p className="text-muted-foreground text-xs font-mono mt-1">
             Focus areas and technical skills I am actively sharpening
           </p>
         </div>
 
-        {/* Grid Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {CURRENTLY_BUILDING.map((item, idx) => {
             const Icon = getBuildingIcon(item.icon);
 
-            let iconBg = "bg-comic-blue text-black";
-            if (item.title.toLowerCase().includes("system")) iconBg = "bg-comic-purple text-white";
-            if (item.title.toLowerCase().includes("competitive") || item.title.toLowerCase().includes("prog")) iconBg = "bg-comic-pink text-white";
-            if (item.title.toLowerCase().includes("writing")) iconBg = "bg-comic-green text-black";
+            // Resolve border classes for Next.js component to keep them clean
+            let borderStyle = "border-t-primary";
+            if (item.borderClass.includes("purple")) borderStyle = "border-t-purple-500";
+            if (item.borderClass.includes("pink")) borderStyle = "border-t-pink-500";
+            if (item.borderClass.includes("emerald")) borderStyle = "border-t-emerald-500";
 
             return (
               <div
                 key={idx}
-                className="border-3 border-black bg-white dark:bg-zinc-800 p-4 rounded-xl shadow-[4px_4px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:-translate-y-0.5 transition-all flex flex-col justify-between h-[155px]"
+                className={`glass-panel border-t-2 ${borderStyle} p-4 rounded-xl border border-border/80 flex flex-col justify-between h-[150px] transition-all hover:scale-[1.01] hover:shadow-sm`}
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2.5 text-foreground select-none">
-                    <span className={`h-8 w-8 rounded-lg border-2 border-black flex items-center justify-center shadow-[1.5px_1.5px_0px_#000] ${iconBg}`}>
-                      <Icon className="h-4.5 w-4.5" />
-                    </span>
-                    <h3 className="text-xs font-heading font-bold tracking-tight">{item.title}</h3>
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 text-foreground">
+                    <Icon className="h-5 w-5 text-primary" />
+                    <h3 className="text-xs font-bold font-sans tracking-tight">{item.title}</h3>
                   </div>
-                  <p className="text-[11px] text-muted-foreground font-body leading-relaxed">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 mt-2 select-none">
+                <div className="flex flex-wrap gap-1 mt-2">
                   {item.tags.map((tag, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-2 py-0.5 border-2 border-black rounded-md bg-gray-50 dark:bg-zinc-700 text-[9px] font-heading font-extrabold text-foreground/80 shadow-[1.5px_1.5px_0px_#000]"
+                      className="px-2 py-0.5 rounded bg-secondary text-[9px] font-mono font-medium text-foreground/80 border border-border"
                     >
                       {tag}
                     </span>
