@@ -41,10 +41,14 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+const GAS_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbyMo1SriOyP1y_np9OQ3axpvskFHjASiURPU4tmHXTYkE9nav64-2Dbnwij4WGvwWoP/exec";
+
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
+  // status: idle | loading | success | error
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   const handleCopy = () => {
     navigator.clipboard.writeText("professorauggie@gmail.com");
@@ -52,14 +56,34 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus("loading");
+
+    try {
+      const res = await fetch(GAS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          website: formData.website, // honeypot — should be empty
+        }),
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "", website: "" });
+    } catch {
+      setStatus("error");
+    }
   };
 
   const handleReset = () => {
-    setFormData({ name: "", email: "", message: "" });
-    setSubmitted(false);
+    setFormData({ name: "", email: "", message: "", website: "" });
+    setStatus("idle");
   };
 
   return (
@@ -85,12 +109,12 @@ export default function Contact() {
             <div className="tape recruiter-hidden"></div>
 
             {/* Success overlay */}
-            {submitted ? (
+            {status === "success" ? (
               <div className="flex flex-col items-center justify-center text-center py-10 space-y-4">
                 <div className="text-5xl font-hand font-bold text-highlight-green animate-bounce">200</div>
                 <h3 className="text-2xl font-bold text-ink dark:text-foreground">Request OK!</h3>
                 <p className="text-sm text-pencil dark:text-slate-400">
-                  Your data packet has been received. I'll process it shortly — after coffee ☕
+                  ✅ Message sent successfully! I'll reply after coffee ☕
                 </p>
                 <button
                   onClick={handleReset}
@@ -101,6 +125,18 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Honeypot — hidden from real users, catches bots */}
+                <input
+                  type="text"
+                  name="website"
+                  id="website"
+                  style={{ display: "none" }}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  tabIndex={-1}
+                />
+
                 {/* Name field */}
                 <div>
                   <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
@@ -146,16 +182,36 @@ export default function Contact() {
                   />
                 </div>
 
+                {/* Error feedback */}
+                {status === "error" && (
+                  <p className="text-xs text-red-pen font-hand font-bold">
+                    ❌ Failed to send message. Check your connection and try again.
+                  </p>
+                )}
+
                 <div className="flex items-center justify-between pt-2">
                   <span className="text-[10px] text-pencil dark:text-slate-500 italic">
                     * No spam, no trackers. Just genuine human communication.
                   </span>
                   <button
                     type="submit"
-                    className="sketch-box px-6 py-2.5 bg-highlight-yellow text-ink font-bold text-sm hover:bg-yellow-400 hover:scale-102 transition-all flex items-center gap-2 cursor-pointer"
+                    disabled={status === "loading"}
+                    className="sketch-box px-6 py-2.5 bg-highlight-yellow text-ink font-bold text-sm hover:bg-yellow-400 hover:scale-102 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
                   >
-                    Execute Submit()
-                    <Send className="h-4 w-4" />
+                    {status === "loading" ? (
+                      <>
+                        <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4z" />
+                        </svg>
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Execute Submit()
+                        <Send className="h-4 w-4" />
+                      </>
+                    )}
                   </button>
                 </div>
               </form>
