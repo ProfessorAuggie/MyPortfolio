@@ -440,7 +440,7 @@ export default function CodingProfiles({
             <div className="relative w-full h-[190px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
               <Image
                 unoptimized
-                src={`https://leetcode-stats.vercel.app/api?username=professorauggie&theme=${isDark ? "Dark" : "Light"}`}
+                src={`https://leetcard.jacoblin.cool/professorauggie?theme=${isDark ? "dark" : "light"}`}
                 alt="LeetCode Stats Card"
                 fill
                 className="object-contain p-2"
@@ -449,7 +449,7 @@ export default function CodingProfiles({
             <div className="relative w-full h-[190px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
               <Image
                 unoptimized
-                src="https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&animated=true"
+                src={`https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=${isDark ? "dark" : "light"}&animated=true&limit=4`}
                 alt="LeetCode Badge Showcase"
                 fill
                 className="object-contain p-2"
@@ -504,7 +504,7 @@ export default function CodingProfiles({
           <div className="relative w-full h-[100px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
             <Image
               unoptimized
-              src={`https://github-profile-trophy.vercel.app/?username=ProfessorAuggie&theme=${isDark ? "tokyonight" : "flat"}&margin-w=10&margin-h=10`}
+              src={`https://github-profile-trophy-fork-two.vercel.app/?username=ProfessorAuggie&theme=${isDark ? "tokyonight" : "flat"}&margin-w=10&margin-h=10`}
               alt="GitHub Profile Trophies"
               fill
               className="object-contain py-2 px-1"
