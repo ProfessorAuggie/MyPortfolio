@@ -435,9 +435,8 @@ export default function CodingProfiles({
             </a>
           </div>
 
-          {/* Stats + Badge widgets side by side */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex items-center justify-center min-h-[190px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <div className="bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex items-center justify-center min-h-[190px] md:sticky md:top-24">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`https://leetcard.jacoblin.cool/professorauggie?theme=${isDark ? "dark" : "light"}`}

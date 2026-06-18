@@ -412,3 +412,20 @@ img, picture, video, svg {
   [class*="text-[10px]"] { font-size: max(0.75rem, 12px) !important; }
   [class*="text-[11px]"] { font-size: max(0.8rem,  12px) !important; }
 }
+
+/* Global Typography Scaling Overrides for Kalam handwriting readability (disabled in recruiter-mode) */
+body:not(.recruiter-mode) {
+  font-size: 1.125rem;
+}
+body:not(.recruiter-mode) .text-xs { font-size: 0.875rem !important; } /* 14px */
+body:not(.recruiter-mode) .text-sm { font-size: 1rem !important; }    /* 16px */
+body:not(.recruiter-mode) .text-base { font-size: 1.125rem !important; } /* 18px */
+body:not(.recruiter-mode) .text-lg { font-size: 1.25rem !important; }   /* 20px */
+body:not(.recruiter-mode) .text-xl { font-size: 1.5rem !important; }    /* 24px */
+body:not(.recruiter-mode) .text-2xl { font-size: 1.875rem !important; } /* 30px */
+body:not(.recruiter-mode) .text-3xl { font-size: 2.25rem !important; }  /* 36px */
+body:not(.recruiter-mode) .text-4xl { font-size: 2.75rem !important; }  /* 44px */
+body:not(.recruiter-mode) .text-5xl { font-size: 3.5rem !important; }   /* 56px */
+body:not(.recruiter-mode) .text-6xl { font-size: 4.5rem !important; }   /* 72px */
+body:not(.recruiter-mode) .text-7xl { font-size: 5.5rem !important; }   /* 88px */
+
