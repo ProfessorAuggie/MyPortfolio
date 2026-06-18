@@ -14,6 +14,10 @@
   --card-foreground: #2c3e50;
   --input: #ffffff;
   --ring: #d32f2f;
+  
+  /* Dynamic Ink & Pencil colors */
+  --ink-color: #2c3e50;
+  --pencil-color: #595959;
 }
 
 .dark {
@@ -24,12 +28,16 @@
   --secondary: rgba(255, 255, 255, 0.08);
   --secondary-foreground: #f1f5f9;
   --muted: rgba(255, 255, 255, 0.05);
-  --muted-foreground: #94a3b8;
-  --border: #475569; /* softer slate-600 instead of near-white */
+  --muted-foreground: #cbd5e1; /* slate-300 instead of slate-400 */
+  --border: #64748b; /* slate-500 instead of slate-600 */
   --card: #1e293b;
   --card-foreground: #f1f5f9;
   --input: #1e293b;
   --ring: #ef4444;
+  
+  /* Dynamic Ink & Pencil colors in dark mode */
+  --ink-color: #f1f5f9;
+  --pencil-color: #cbd5e1;
 }
 
 @theme {
@@ -37,8 +45,8 @@
   --font-mono: var(--font-geist-mono), monospace;
   --font-hand: var(--font-kalam), cursive;
 
-  --color-ink: #2c3e50;
-  --color-pencil: #595959;
+  --color-ink: var(--ink-color);
+  --color-pencil: var(--pencil-color);
   --color-paper: #fdfcf8;
   --color-red-pen: #d32f2f;
   --color-highlight-yellow: #ffeb3b;
@@ -72,8 +80,8 @@ html, body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-kalam), cursive;
-  font-size: clamp(1rem, 1.1vw + 0.5rem, 1.2rem);
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
   
   /* Pencil cursor in Light Mode */
@@ -295,6 +303,7 @@ body.recruiter-mode .sketch-box {
   border-width: 1px !important;
   box-shadow: none !important;
   transform: none !important;
+  height: auto !important;
 }
 
 body.recruiter-mode .polaroid {
@@ -303,6 +312,8 @@ body.recruiter-mode .polaroid {
   padding: 0.75rem !important;
   border-width: 1px !important;
   transform: none !important;
+  height: auto !important;
+  min-height: 400px;
 }
 
 body.recruiter-mode .tape {
@@ -323,6 +334,19 @@ body.recruiter-mode .post-it::after {
 
 body.recruiter-mode .highlight::after {
   display: none !important;
+}
+
+/* Force sticky note post-its to keep dark ink text on their yellow/pink/blue paper backgrounds */
+.post-it, .post-it * {
+  color: #2c3e50 !important;
+}
+.dark .post-it, .dark .post-it * {
+  color: #2c3e50 !important;
+}
+
+/* On recruiter mode, post-its turn into standard cards, so they should dynamically match the theme text colors */
+body.recruiter-mode .post-it, body.recruiter-mode .post-it * {
+  color: var(--foreground) !important;
 }
 
 /* Safe focus outline */

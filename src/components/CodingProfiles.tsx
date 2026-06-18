@@ -7,6 +7,7 @@ import Image from "next/image";
 
 interface CodingProfilesProps {
   theme: "dark" | "light";
+  recruiterMode: boolean;
 }
 
 // Custom SVG/FontAwesome Logo Components for Platforms
@@ -79,7 +80,7 @@ const getPlatformLogo = (logoName: string) => {
   }
 };
 
-export default function CodingProfiles({ theme }: CodingProfilesProps) {
+export default function CodingProfiles({ theme, recruiterMode }: CodingProfilesProps) {
   const statsTheme = theme === "dark" ? "tokyonight" : "default";
 
   return (
@@ -241,7 +242,9 @@ export default function CodingProfiles({ theme }: CodingProfilesProps) {
               <div
                 key={profile.id}
                 style={{ borderColor: profile.color + "50" }}
-                className="sketch-box p-4 bg-[var(--card)] flex flex-col justify-between h-[130px] group transition-all duration-300 hover:scale-102 hover:-rotate-1"
+                className={`sketch-box p-4 bg-[var(--card)] flex flex-col justify-between group transition-all duration-300 hover:scale-102 hover:-rotate-1 ${
+                  recruiterMode ? "h-auto min-h-[130px]" : "h-[130px]"
+                }`}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">

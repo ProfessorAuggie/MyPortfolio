@@ -108,7 +108,9 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                   if ((e.target as HTMLElement).closest("a")) return;
                   setActiveCaseStudy(activeCaseStudy === idx ? null : idx);
                 }}
-                className="polaroid flex flex-col h-[400px] relative group cursor-pointer border-2 border-border bg-[var(--card)]"
+                className={`polaroid flex flex-col relative group cursor-pointer border-2 border-border bg-[var(--card)] ${
+                  recruiterMode ? "h-auto min-h-[400px]" : "h-[400px]"
+                }`}
                 style={{ transform: recruiterMode ? "none" : rotation }}
               >
                 <div className="tape"></div>

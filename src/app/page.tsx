@@ -150,9 +150,9 @@ export default function Home() {
         <About />
         <Skills />
         <Experience />
-        <CurrentlyBuilding />
+        <CurrentlyBuilding recruiterMode={recruiterMode} />
         <Projects recruiterMode={recruiterMode} />
-        <CodingProfiles theme={theme} />
+        <CodingProfiles theme={theme} recruiterMode={recruiterMode} />
         <Testimonials />
         <Contact />
       </main>

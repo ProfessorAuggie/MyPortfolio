@@ -19,7 +19,7 @@ const getBuildingIcon = (iconName: string) => {
   }
 };
 
-export default function CurrentlyBuilding() {
+export default function CurrentlyBuilding({ recruiterMode }: { recruiterMode: boolean }) {
   return (
     <section id="building" className="py-16 border-b border-border/40 font-hand">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
@@ -46,7 +46,9 @@ export default function CurrentlyBuilding() {
             return (
               <div
                 key={idx}
-                className={`sketch-box bg-[var(--card)] border-t-4 ${markerColor} p-4 flex flex-col justify-between h-[155px] transition-all hover:scale-102 hover:rotate-1`}
+                className={`sketch-box bg-[var(--card)] border-t-4 ${markerColor} p-4 flex flex-col justify-between transition-all hover:scale-102 hover:rotate-1 ${
+                  recruiterMode ? "h-auto min-h-[155px]" : "h-[155px]"
+                }`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 text-ink dark:text-foreground">

@@ -116,7 +116,7 @@ export default function Background3D({ recruiterMode, theme }: Background3DProps
       const isDark = theme === "dark";
 
       // Draw grid in background
-      ctx.strokeStyle = isDark ? "rgba(99, 102, 241, 0.02)" : "rgba(79, 70, 229, 0.015)";
+      ctx.strokeStyle = isDark ? "rgba(99, 102, 241, 0.06)" : "rgba(79, 70, 229, 0.015)";
       ctx.lineWidth = 1;
       const gridSize = 40;
       for (let x = 0; x < width; x += gridSize) {
