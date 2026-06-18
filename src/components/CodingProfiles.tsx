@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+
 import {
   Trophy,
   Flame,
@@ -437,22 +437,20 @@ export default function CodingProfiles({
 
           {/* Stats + Badge widgets side by side */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="relative w-full h-[190px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
-              <Image
-                unoptimized
+            <div className="bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex items-center justify-center min-h-[190px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={`https://leetcard.jacoblin.cool/professorauggie?theme=${isDark ? "dark" : "light"}`}
                 alt="LeetCode Stats Card"
-                fill
-                className="object-contain p-2"
+                className="max-w-full h-auto object-contain"
               />
             </div>
-            <div className="relative w-full h-[190px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
-              <Image
-                unoptimized
-                src={`https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=${isDark ? "dark" : "light"}&animated=true&limit=4`}
+            <div className="bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex items-center justify-center min-h-[190px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=transparent&animated=true&limit=4`}
                 alt="LeetCode Badge Showcase"
-                fill
-                className="object-contain p-2"
+                className="max-w-full h-auto object-contain"
               />
             </div>
           </div>
@@ -501,34 +499,31 @@ export default function CodingProfiles({
           </div>
 
           {/* Trophy widget */}
-          <div className="relative w-full h-[100px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
-            <Image
-              unoptimized
-              src={`https://github-profile-trophy-fork-two.vercel.app/?username=ProfessorAuggie&theme=${isDark ? "tokyonight" : "flat"}&margin-w=10&margin-h=10`}
+          <div className="w-full overflow-x-auto bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`https://github-profile-trophy-fork-two.vercel.app/?username=ProfessorAuggie&theme=${isDark ? "tokyonight" : "default"}&margin-w=15&margin-h=15`}
               alt="GitHub Profile Trophies"
-              fill
-              className="object-contain py-2 px-1"
+              className="max-w-full h-auto"
             />
           </div>
 
           {/* Stats + Streak */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="relative w-full h-[160px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
-              <Image
-                unoptimized
+            <div className="bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex items-center justify-center min-h-[160px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={`https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=${statsTheme}&hide_border=true&bg_color=00000000`}
                 alt="GitHub Stats Card"
-                fill
-                className="object-contain p-2"
+                className="max-w-full h-auto object-contain"
               />
             </div>
-            <div className="relative w-full h-[160px] rounded-lg overflow-hidden bg-black/5 dark:bg-white/5 border border-border/20">
-              <Image
-                unoptimized
-                src={`https://github-readme-streak-stats.herokuapp.com/?user=ProfessorAuggie&theme=${statsTheme}&hide_border=true`}
+            <div className="bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex items-center justify-center min-h-[160px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`https://github-readme-streak-stats.herokuapp.com/?user=ProfessorAuggie&theme=${statsTheme}&hide_border=true&background=transparent`}
                 alt="GitHub Streak Stats"
-                fill
-                className="object-contain p-2"
+                className="max-w-full h-auto object-contain"
               />
             </div>
           </div>
