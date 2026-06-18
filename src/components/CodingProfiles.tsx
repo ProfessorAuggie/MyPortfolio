@@ -448,7 +448,7 @@ export default function CodingProfiles({
             <div className="bg-black/5 dark:bg-white/5 border border-border/20 rounded-lg p-4 flex items-center justify-center min-h-[190px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=transparent&animated=true&limit=4`}
+                src={`https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=transparent&animated=true`}
                 alt="LeetCode Badge Showcase"
                 className="max-w-full h-auto object-contain"
               />
@@ -745,7 +745,7 @@ export default function CodingProfiles({
               href="https://codolio.com/profile/ProfessorAuggie"
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 sketch-box px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold flex items-center gap-2 transition-all hover:scale-105 no-underline shadow-lg shadow-purple-500/20"
+              className="shrink-0 sketch-box sketch-button-purple px-6 py-3 text-sm font-bold flex items-center gap-2 transition-all hover:scale-105 no-underline shadow-lg shadow-purple-500/20"
             >
               <Activity className="h-4 w-4" />
               Open Dashboard

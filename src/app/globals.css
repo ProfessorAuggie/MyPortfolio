@@ -133,6 +133,17 @@ body {
   box-shadow: 6px 7px 0px rgba(255, 255, 255, 0.12);
 }
 
+.sketch-button-purple {
+  background-color: #8b5cf6 !important;
+  color: #ffffff !important;
+  border-color: #7c3aed !important;
+}
+
+.sketch-button-purple:hover {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
 /* glass-panel — used in Experience section */
 .glass-panel {
   background: var(--card);
