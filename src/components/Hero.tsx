@@ -35,6 +35,15 @@ export default function Hero({ recruiterMode }: HeroProps) {
     return () => clearInterval(interval);
   }, []);
 
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setRescueOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
+
   // Rotate quirky tagline every 5 s with a fade
   useEffect(() => {
     const interval = setInterval(() => {
@@ -230,8 +239,14 @@ export default function Hero({ recruiterMode }: HeroProps) {
 
       {/* ── Rescue Mission Modal ── */}
       {rescueOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs transition-opacity duration-300">
-          <div className="relative w-full max-w-5xl h-[90vh] md:h-[85vh] overflow-hidden bg-[var(--card)] border-2 border-border sketch-box rounded-2xl flex flex-col shadow-2xl">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs transition-opacity duration-300"
+          onClick={() => setRescueOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-5xl h-[90vh] md:h-[85vh] overflow-hidden bg-[var(--card)] border-2 border-border sketch-box rounded-2xl flex flex-col shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
 
             {/* Modal Header */}
             <div className="flex justify-between items-center px-6 py-4 border-b border-border bg-black/5 dark:bg-white/5 shrink-0">

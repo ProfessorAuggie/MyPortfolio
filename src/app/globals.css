@@ -72,7 +72,8 @@ html, body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-kalam), cursive;
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 1.1vw + 0.5rem, 1.2rem);
+  line-height: 1.65;
   transition: background-color 0.3s ease, color 0.3s ease;
   
   /* Pencil cursor in Light Mode */
@@ -328,4 +329,39 @@ body.recruiter-mode .highlight::after {
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* Hide scrollbar but allow scrolling (used by navbar post-it row) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive section padding */
+section {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Prevent horizontal overflow on all elements */
+*, *::before, *::after {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+img, picture, video, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Larger readable body copy on small screens */
+@media (max-width: 640px) {
+  html, body {
+    font-size: 1.05rem;
+  }
+  h1 { font-size: clamp(2.5rem, 10vw, 4.5rem) !important; }
+  h2 { font-size: clamp(1.5rem, 6vw, 2.25rem) !important; }
+  h3 { font-size: clamp(1rem, 4vw, 1.5rem) !important; }
 }

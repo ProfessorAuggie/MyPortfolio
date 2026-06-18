@@ -1,12 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Briefcase, Users, Calendar, MapPin, ArrowRight, X, User2, Image as ImageIcon } from "lucide-react";
 import { INTERNSHIPS, LEADERSHIP, TEAM_MEMBERS } from "@/data/portfolio";
 import Image from "next/image";
 
 export default function Experience() {
   const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
 
   return (
     <section id="experience" className="py-16 border-b border-border/40 font-hand">
@@ -149,8 +157,14 @@ export default function Experience() {
 
       {/* C Square Club Details Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
-          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto sketch-box border border-border bg-[var(--card)] rounded-2xl p-6 shadow-2xl space-y-6">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto sketch-box border border-border bg-[var(--card)] rounded-2xl p-6 shadow-2xl space-y-6"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Modal Close Button */}
             <button
               onClick={() => setModalOpen(false)}
