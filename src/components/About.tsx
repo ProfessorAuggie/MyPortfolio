@@ -10,10 +10,10 @@ export default function About() {
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <h2 className="text-3xl font-bold tracking-tight mb-2 flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
-          <span className="highlight hl-pink">About & Education</span>
+          <span className="highlight hl-pink">Who Am I? (Best Guess)</span>
         </h2>
         <p className="text-pencil dark:text-slate-400 text-xs mb-8 font-hand">
-          The unabridged story — no buzzwords harmed in the making of this bio.
+          The unabridged origin story — no buzzwords harmed, one fern sacrificed.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -50,7 +50,7 @@ export default function About() {
           <div className="md:col-span-5 space-y-6">
             <h3 className="text-xs uppercase tracking-wider text-pencil dark:text-slate-400 font-bold flex items-center gap-2">
               <Award className="h-4 w-4 text-primary" />
-              Academic History
+              Certificates of Survival
             </h3>
 
             <div className="relative border-l-2 border-dashed border-border pl-6 space-y-8">

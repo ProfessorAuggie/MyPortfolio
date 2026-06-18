@@ -9,7 +9,7 @@ export default function Testimonials() {
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <h2 className="text-3xl font-bold tracking-tight mb-8 flex items-center gap-2 font-hand">
           <MessageSquare className="h-6 w-6 text-primary" />
-          <span className="highlight hl-yellow">Testimonials & Recommendations</span>
+          <span className="highlight hl-yellow">Things People Said (On Record)</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch font-hand">
@@ -24,8 +24,8 @@ export default function Testimonials() {
                   <Quote className="h-4 w-4" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-ink dark:text-foreground">Leave a Note</h3>
-                  <p className="text-[10px] font-mono text-pencil dark:text-slate-400">GitHub-backed storage</p>
+                  <h3 className="text-sm font-bold text-ink dark:text-foreground">Drop a Note (I Won't Cry)</h3>
+                  <p className="text-[10px] font-mono text-pencil dark:text-slate-400">GitHub-backed, peer-reviewed praise</p>
                 </div>
               </div>
 
@@ -71,7 +71,7 @@ export default function Testimonials() {
           <div className="md:col-span-7 sketch-box p-6 bg-[var(--card)] flex flex-col justify-between space-y-6 relative overflow-hidden">
             <div className="tape"></div>
             <h3 className="text-xs uppercase font-mono tracking-wider font-bold text-ink dark:text-foreground">
-              Featured Notes
+              Pinned Praise
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

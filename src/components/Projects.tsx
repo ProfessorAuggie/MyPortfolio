@@ -72,10 +72,10 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
         <div className="mb-8">
           <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <FolderGit2Icon className="h-6 w-6 text-primary" />
-            <span className="highlight hl-blue">Software Architecture & Projects</span>
+            <span className="highlight hl-blue">Stuff I Built</span>
           </h2>
-          <p className="text-pencil text-xs font-hand mt-1">
-            Hover or tap cards to slide open architectural Case Studies (Problem / Solution / Outcome)
+          <p className="text-pencil text-base font-hand mt-1 italic">
+            (Instead of going to parties)
           </p>
         </div>
 

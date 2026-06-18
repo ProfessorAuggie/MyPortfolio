@@ -38,7 +38,7 @@ export default function Skills() {
               <span className="highlight hl-green">My Survival Kit</span>
             </h2>
             <p className="text-pencil dark:text-slate-400 text-xs font-hand mt-1">
-              Click a category to zoom in — or just trust that I know what I'm doing.
+              Click to zoom in — or just assume I'm a 10x developer and move on.
             </p>
           </div>
           {activeCategory && (

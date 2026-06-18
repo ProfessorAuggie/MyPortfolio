@@ -14,9 +14,9 @@ export default function Experience() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Internships Column */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold font-sans tracking-tight flex items-center gap-2 mb-2">
+            <h2 className="text-2xl font-bold font-hand tracking-tight flex items-center gap-2 mb-2">
               <Briefcase className="h-5 w-5 text-primary" />
-              Professional Experience
+              <span className="highlight hl-pink">Companies That Trusted Me 😬</span>
             </h2>
 
             <div className="relative border-l border-border pl-5 space-y-6">
@@ -74,9 +74,9 @@ export default function Experience() {
 
           {/* Leadership Column */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold font-sans tracking-tight flex items-center gap-2 mb-2">
+            <h2 className="text-2xl font-bold font-hand tracking-tight flex items-center gap-2 mb-2">
               <Users className="h-5 w-5 text-primary" />
-              Leadership & Community
+              <span className="highlight hl-green">Humans I Didn't Disappoint</span>
             </h2>
 
             <div className="relative border-l border-border pl-5 space-y-6">

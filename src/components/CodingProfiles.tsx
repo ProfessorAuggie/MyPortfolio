@@ -93,10 +93,10 @@ export default function CodingProfiles({ theme, recruiterMode }: CodingProfilesP
         <div className="mb-8">
           <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <Trophy className="h-6 w-6 text-primary" />
-            <span className="highlight hl-yellow">Coding Stats & Profiles</span>
+            <span className="highlight hl-yellow">My Digital Report Card</span>
           </h2>
           <p className="text-pencil text-xs font-hand mt-1">
-            Visual highlights of competitive programming & open source contributions
+            Proof I didn't just talk about DSA — I actually did the problems (1000+ times).
           </p>
         </div>
 
