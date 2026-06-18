@@ -365,3 +365,15 @@ img, picture, video, svg {
   h2 { font-size: clamp(1.5rem, 6vw, 2.25rem) !important; }
   h3 { font-size: clamp(1rem, 4vw, 1.5rem) !important; }
 }
+
+/* Minimum readable sizes — override Tailwind arbitrary tiny values */
+/* Ensures text-[9px], text-[10px], text-[11px] are at least 11px desktop / 12px mobile */
+[class*="text-[9px]"]  { font-size: max(0.69rem, 11px) !important; }
+[class*="text-[10px]"] { font-size: max(0.7rem,  11px) !important; }
+[class*="text-[11px]"] { font-size: max(0.75rem, 11px) !important; }
+
+@media (max-width: 640px) {
+  [class*="text-[9px]"]  { font-size: max(0.75rem, 12px) !important; }
+  [class*="text-[10px]"] { font-size: max(0.75rem, 12px) !important; }
+  [class*="text-[11px]"] { font-size: max(0.8rem,  12px) !important; }
+}

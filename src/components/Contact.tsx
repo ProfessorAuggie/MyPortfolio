@@ -102,7 +102,7 @@ export default function Contact() {
           <span className="highlight hl-yellow">Ping Me!</span>
         </h2>
         <p className="text-pencil dark:text-slate-400 text-xs mb-8 font-hand">
-          I'll reply as soon as I figure out why line 42 is throwing an error.
+          I&apos;ll reply as soon as I figure out why line 42 is throwing an error.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
@@ -117,7 +117,7 @@ export default function Contact() {
                 <div className="text-5xl font-hand font-bold text-highlight-green animate-bounce">200</div>
                 <h3 className="text-2xl font-bold text-ink dark:text-foreground">Request OK!</h3>
                 <p className="text-sm text-pencil dark:text-slate-400">
-                  ✅ Message sent successfully! I'll reply after coffee ☕
+                  ✅ Message sent successfully! I&apos;ll reply after coffee ☕
                 </p>
                 <button
                   onClick={handleReset}
@@ -173,7 +173,7 @@ export default function Contact() {
                 {/* Message field */}
                 <div>
                   <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
-                    What's the tea? ☕
+                    What&apos;s the tea? ☕
                   </label>
                   <textarea
                     rows={4}
@@ -228,7 +228,7 @@ export default function Contact() {
             <div className="sketch-box p-5 bg-[var(--card)] flex flex-col justify-between space-y-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold text-red-pen uppercase tracking-wider">
-                  // Direct Communication
+                  {"// Direct Communication"}
                 </span>
                 <h3 className="text-sm font-bold text-ink dark:text-foreground">
                   Get In Touch
@@ -270,7 +270,7 @@ export default function Contact() {
             <div className="sketch-box p-5 bg-[var(--card)] space-y-3 relative flex-1">
               <div className="tape recruiter-hidden"></div>
               <h3 className="text-[10px] uppercase font-mono tracking-wider font-bold text-ink dark:text-foreground pt-1">
-                // Find Me Online
+                {"// Find Me Online"}
               </h3>
 
               <div className="flex flex-col gap-2.5">

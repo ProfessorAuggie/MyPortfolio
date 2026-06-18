@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MessageSquare, Quote, HeartHandshake, GitPullRequest, ArrowUpRight } from "lucide-react";
+import { MessageSquare, Quote, HeartHandshake, ArrowUpRight } from "lucide-react";
 
 export default function Testimonials() {
   return (
@@ -24,7 +24,7 @@ export default function Testimonials() {
                   <Quote className="h-4 w-4" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-ink dark:text-foreground">Drop a Note (I Won't Cry)</h3>
+                  <h3 className="text-sm font-bold text-ink dark:text-foreground">Drop a Note (I Won&apos;t Cry)</h3>
                   <p className="text-[10px] font-mono text-pencil dark:text-slate-400">GitHub-backed, peer-reviewed praise</p>
                 </div>
               </div>
@@ -77,7 +77,7 @@ export default function Testimonials() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="post-it bg-[#fdfd96] p-4 text-center transform -rotate-2 hover:rotate-0 hover:scale-102 transition-all cursor-pointer flex flex-col justify-between space-y-3 border border-border/10 text-ink">
                 <p className="text-xs text-pencil leading-relaxed italic">
-                  "Add a short quote here once you have a recommendation you want to feature on the site."
+                  &quot;Add a short quote here once you have a recommendation you want to feature on the site.&quot;
                 </p>
                 <span className="text-[10px] font-hand text-red-pen font-bold block">
                   — Featured when approved
@@ -86,7 +86,7 @@ export default function Testimonials() {
 
               <div className="post-it bg-[#ffb7b2] p-4 text-center transform rotate-2 hover:rotate-0 hover:scale-102 transition-all cursor-pointer flex flex-col justify-between space-y-3 border border-border/10 text-ink">
                 <p className="text-xs text-pencil leading-relaxed italic">
-                  "Public GitHub issues make testimonials easy to review, moderate, and publish later to the portfolio."
+                  &quot;Public GitHub issues make testimonials easy to review, moderate, and publish later to the portfolio.&quot;
                 </p>
                 <span className="text-[10px] font-hand text-red-pen font-bold block">
                   — GitHub-backed storage

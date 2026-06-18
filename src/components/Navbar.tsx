@@ -18,12 +18,12 @@ export default function Navbar({
 }: NavbarProps) {
   // Each nav item: label shown on the post-it, section id to scroll to, color classes, rotation
   const navItems = [
-    { label: "Who am I?",   id: "about",           bg: "bg-[#fdfd96]", rotate: "-rotate-2" },
-    { label: "My Spells",   id: "skills",           bg: "bg-[#ffb7b2]", rotate: "rotate-1"  },
-    { label: "Messy Code",  id: "projects",         bg: "bg-[#b5ead7]", rotate: "-rotate-1" },
-    { label: "Work Crimes", id: "experience",       bg: "bg-[#c9b1ff]", rotate: "rotate-2"  },
-    { label: "My Scores",   id: "coding-profiles",  bg: "bg-[#80d8ff]", rotate: "-rotate-1" },
-    { label: "Ping Me!",    id: "contact",          bg: "bg-[#ff80ab]", rotate: "rotate-1"  },
+    { label: "Who am I?",   short: "Me?",     id: "about",           bg: "bg-[#fdfd96]", rotate: "-rotate-2" },
+    { label: "My Spells",   short: "Skills",  id: "skills",           bg: "bg-[#ffb7b2]", rotate: "rotate-1"  },
+    { label: "Messy Code",  short: "Code",    id: "projects",         bg: "bg-[#b5ead7]", rotate: "-rotate-1" },
+    { label: "Work Crimes", short: "Work",    id: "experience",       bg: "bg-[#c9b1ff]", rotate: "rotate-2"  },
+    { label: "My Scores",   short: "Scores",  id: "coding-profiles",  bg: "bg-[#80d8ff]", rotate: "-rotate-1" },
+    { label: "Ping Me!",    short: "Ping!",   id: "contact",          bg: "bg-[#ff80ab]", rotate: "rotate-1"  },
   ];
 
   const handleScroll = (id: string) => {
@@ -60,8 +60,8 @@ export default function Navbar({
               onClick={() => handleScroll(item.id)}
               className={`
                 ${item.bg} ${item.rotate}
-                font-hand font-bold text-ink text-[11px] sm:text-xs
-                px-2.5 sm:px-3.5 py-1.5 sm:py-2
+                font-hand font-bold text-ink text-[10px] sm:text-xs
+                px-2 sm:px-3.5 py-1.5 sm:py-2
                 border border-ink/20
                 shadow-[1px_2px_3px_rgba(0,0,0,0.12)]
                 hover:scale-110 hover:rotate-0 hover:shadow-[2px_4px_6px_rgba(0,0,0,0.18)]
@@ -71,7 +71,8 @@ export default function Navbar({
               `}
               title={item.label}
             >
-              {item.label}
+              <span className="sm:hidden">{item.short}</span>
+              <span className="hidden sm:inline">{item.label}</span>
             </button>
           ))}
         </div>
@@ -93,8 +94,8 @@ export default function Navbar({
             <span className="hidden sm:inline lg:hidden">{recruiterMode ? "ON" : "OFF"}</span>
           </button>
 
-          {/* Divider */}
-          <div className="h-5 w-[2px] bg-border recruiter-hidden mx-0.5" />
+          {/* Divider - hidden on mobile */}
+          <div className="h-5 w-[2px] bg-border recruiter-hidden mx-0.5 hidden sm:block" />
 
           {/* Theme toggle */}
           <button

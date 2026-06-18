@@ -15,11 +15,7 @@ const QUIRKY_LINES = [
   "<console.log('why???') />",
 ];
 
-interface HeroProps {
-  recruiterMode: boolean;
-}
-
-export default function Hero({ recruiterMode }: HeroProps) {
+export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [quirkIndex, setQuirkIndex] = useState(0);
   const [quirkVisible, setQuirkVisible] = useState(true);
@@ -123,7 +119,7 @@ export default function Hero({ recruiterMode }: HeroProps) {
           {/* Primary — Rescue Me */}
           <button
             onClick={() => setRescueOpen(true)}
-            className="sketch-box px-8 py-3 bg-highlight-yellow text-ink hover:bg-yellow-400 text-base font-bold rounded-none shadow-md hover:scale-102 transition-all flex items-center gap-1.5 cursor-pointer relative group"
+            className="sketch-box px-8 py-3 bg-highlight-yellow dark:bg-highlight-yellow text-ink dark:text-ink hover:bg-yellow-400 dark:hover:bg-yellow-300 text-base font-bold rounded-none shadow-md hover:scale-102 transition-all flex items-center gap-1.5 cursor-pointer relative group"
           >
             <span className="relative z-10">Rescue Me (Hire Me)</span>
             <svg

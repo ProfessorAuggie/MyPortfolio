@@ -66,6 +66,18 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [activeCaseStudy, setActiveCaseStudy] = useState<number | null>(null);
 
+  React.useEffect(() => {
+    if (activeCaseStudy === null) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target && !target.closest(".polaroid")) {
+        setActiveCaseStudy(null);
+      }
+    };
+    document.addEventListener("click", handleOutsideClick);
+    return () => document.removeEventListener("click", handleOutsideClick);
+  }, [activeCaseStudy]);
+
   return (
     <section id="projects" className="py-16 border-b border-border/40 font-hand">
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">

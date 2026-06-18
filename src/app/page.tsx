@@ -11,6 +11,7 @@ import Projects from "@/components/Projects";
 import CodingProfiles from "@/components/CodingProfiles";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
+import Background3D from "@/components/Background3D";
 
 export default function Home() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -18,20 +19,22 @@ export default function Home() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    requestAnimationFrame(() => {
+      setMounted(true);
 
-    // Initial theme set
-    const savedTheme = localStorage.getItem("theme") as "dark" | "light";
-    const initialTheme = savedTheme || "dark"; // Default dark-first
-    setTheme(initialTheme);
+      // Initial theme set
+      const savedTheme = localStorage.getItem("theme") as "dark" | "light";
+      const initialTheme = savedTheme || "dark"; // Default dark-first
+      setTheme(initialTheme);
 
-    if (initialTheme === "dark") {
-      document.documentElement.classList.add("dark");
-      document.documentElement.classList.remove("light");
-    } else {
-      document.documentElement.classList.add("light");
-      document.documentElement.classList.remove("dark");
-    }
+      if (initialTheme === "dark") {
+        document.documentElement.classList.add("dark");
+        document.documentElement.classList.remove("light");
+      } else {
+        document.documentElement.classList.add("light");
+        document.documentElement.classList.remove("dark");
+      }
+    });
   }, []);
 
   // Ink splatter click listener
@@ -132,6 +135,7 @@ export default function Home() {
 
   return (
     <div className={`flex flex-col min-h-screen bg-background text-foreground relative antialiased transition-colors duration-300 ${recruiterMode ? 'font-sans' : 'font-hand'}`}>
+      <Background3D theme={theme} recruiterMode={recruiterMode} />
       {/* Floating Header Navbar */}
       <Navbar
         theme={theme}
@@ -142,13 +146,13 @@ export default function Home() {
 
       {/* Main Sections Wrapper */}
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 md:px-6 relative z-10 pt-16">
-        <Hero recruiterMode={recruiterMode} />
+        <Hero />
         <About />
         <Skills />
         <Experience />
         <CurrentlyBuilding />
         <Projects recruiterMode={recruiterMode} />
-        <CodingProfiles theme={theme} recruiterMode={recruiterMode} />
+        <CodingProfiles theme={theme} />
         <Testimonials />
         <Contact />
       </main>

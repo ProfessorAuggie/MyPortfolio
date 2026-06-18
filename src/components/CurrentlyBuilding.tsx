@@ -26,7 +26,7 @@ export default function CurrentlyBuilding() {
         <div className="mb-8">
           <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <Heart className="h-6 w-6 text-primary animate-pulse" />
-            <span className="highlight hl-yellow">What's Consuming My Sanity</span>
+            <span className="highlight hl-yellow">What&apos;s Consuming My Sanity</span>
           </h2>
           <p className="text-pencil text-xs font-hand mt-1">
             Things I obsess over at 3 AM instead of sleeping like a normal person.

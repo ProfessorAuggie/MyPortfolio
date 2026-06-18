@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ExternalLink, Trophy, ShieldCheck, Flame, Star, Award, BookOpen, GitFork } from "lucide-react";
+import React from "react";
+import { ExternalLink, Trophy, Flame, Star, BookOpen, GitFork } from "lucide-react";
 import { CODING_PROFILES } from "@/data/portfolio";
 import Image from "next/image";
 
 interface CodingProfilesProps {
   theme: "dark" | "light";
-  recruiterMode: boolean;
 }
 
 // Custom SVG/FontAwesome Logo Components for Platforms
@@ -80,12 +79,8 @@ const getPlatformLogo = (logoName: string) => {
   }
 };
 
-export default function CodingProfiles({ theme, recruiterMode }: CodingProfilesProps) {
-  const [statsTheme, setStatsTheme] = useState("tokyonight");
-
-  useEffect(() => {
-    setStatsTheme(theme === "dark" ? "tokyonight" : "default");
-  }, [theme]);
+export default function CodingProfiles({ theme }: CodingProfilesProps) {
+  const statsTheme = theme === "dark" ? "tokyonight" : "default";
 
   return (
     <section id="coding-profiles" className="py-16 border-b border-border/40 font-hand">
@@ -96,7 +91,7 @@ export default function CodingProfiles({ theme, recruiterMode }: CodingProfilesP
             <span className="highlight hl-yellow">My Digital Report Card</span>
           </h2>
           <p className="text-pencil text-xs font-hand mt-1">
-            Proof I didn't just talk about DSA — I actually did the problems (1000+ times).
+            Proof I didn&apos;t just talk about DSA — I actually did the problems (1000+ times).
           </p>
         </div>
 
