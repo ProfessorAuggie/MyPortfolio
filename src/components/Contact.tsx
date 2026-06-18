@@ -42,7 +42,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 const GAS_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbyMo1SriOyP1y_np9OQ3axpvskFHjASiURPU4tmHXTYkE9nav64-2Dbnwij4WGvwWoP/exec";
+  "https://script.google.com/macros/s/AKfycbx4XNupx8hljr9XyV1XpTtJhO3TnZvJqae4mt9WF2cKqYAq8GZdzPCjg0a9BCD6jjLi_A/exec";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
