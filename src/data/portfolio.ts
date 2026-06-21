@@ -26,6 +26,14 @@ export interface ExperienceItem {
   }[];
 }
 
+export interface CredentialItem {
+  title: string;
+  issuer: string;
+  date: string;
+  link?: string;
+  type: "recommendation" | "appreciation" | "participation" | "credential";
+}
+
 export interface ProjectTag {
   name: string;
   icon: string;
@@ -110,6 +118,37 @@ export const EDUCATION = [
       { label: "Class XII", date: "Apr 2019 — Jul 2020" },
       { label: "Class X", date: "Apr 2017 — May 2018" }
     ]
+  }
+];
+
+export const CREDENTIALS: CredentialItem[] = [
+  {
+    title: "Letter of Recommendation",
+    issuer: "C Square Club Director",
+    date: "Jun 2026",
+    link: "#",
+    type: "recommendation"
+  },
+  {
+    title: "Appreciation Letter: Squid Game Coding Geeks Hack",
+    issuer: "Chandigarh University",
+    date: "Oct 2025",
+    link: "#",
+    type: "appreciation"
+  },
+  {
+    title: "Event Organizing Appreciation Certificate",
+    issuer: "C Square Club",
+    date: "Mar 2025",
+    link: "#",
+    type: "participation"
+  },
+  {
+    title: "CUNIFz Tech Conference Organizer Appreciation",
+    issuer: "Agnirva Space Community",
+    date: "Feb 2025",
+    link: "#",
+    type: "appreciation"
   }
 ];
 
