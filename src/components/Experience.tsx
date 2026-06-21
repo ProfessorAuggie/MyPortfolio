@@ -102,9 +102,11 @@ export default function Experience() {
                   <div className="glass-panel p-5 rounded-xl space-y-3 hover:border-primary/15 transition-all">
                     <div className="flex flex-wrap items-start justify-between gap-1.5">
                       <div>
-                        <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
+                        <h3 className="text-sm font-bold text-foreground">
+                          {item.roles ? item.company : item.title}
+                        </h3>
                         <p className="text-xs font-mono font-medium text-primary mt-0.5">
-                          {item.company}
+                          {item.roles ? item.title : item.company}
                         </p>
                       </div>
                       <span className="text-[10px] font-mono font-medium text-muted-foreground flex items-center gap-1 bg-secondary px-2 py-0.5 rounded-full">
@@ -113,17 +115,48 @@ export default function Experience() {
                       </span>
                     </div>
 
-                    {item.description && (
-                      <p className="text-xs text-foreground/80 leading-relaxed italic">
-                        {item.description}
-                      </p>
-                    )}
+                    {item.roles ? (
+                      <div className="relative border-l border-dashed border-border/40 pl-4 ml-1.5 space-y-5 mt-2">
+                        {item.roles.map((role, rIdx) => (
+                          <div key={rIdx} className="relative">
+                            {/* Nested dot indicator */}
+                            <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full bg-primary" />
+                            <div className="space-y-1.5">
+                              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                <h4 className="text-xs font-bold text-foreground">{role.title}</h4>
+                                <span className="text-[9px] font-mono font-medium text-muted-foreground bg-secondary px-1.5 py-0.5 rounded-full">
+                                  {role.date}
+                                </span>
+                              </div>
+                              {role.description && (
+                                <p className="text-[11px] text-foreground/80 leading-relaxed italic">
+                                  {role.description}
+                                </p>
+                              )}
+                              <ul className="list-disc list-outside pl-3.5 text-[11px] text-muted-foreground space-y-1 leading-relaxed">
+                                {role.points.map((pt, pIdx) => (
+                                  <li key={pIdx}>{pt}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <>
+                        {item.description && (
+                          <p className="text-xs text-foreground/80 leading-relaxed italic">
+                            {item.description}
+                          </p>
+                        )}
 
-                    <ul className="list-disc list-outside pl-4 text-xs text-muted-foreground space-y-1.5 leading-relaxed">
-                      {item.points.map((pt, pIdx) => (
-                        <li key={pIdx}>{pt}</li>
-                      ))}
-                    </ul>
+                        <ul className="list-disc list-outside pl-4 text-xs text-muted-foreground space-y-1.5 leading-relaxed">
+                          {item.points.map((pt, pIdx) => (
+                            <li key={pIdx}>{pt}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <div className="flex flex-wrap gap-1">

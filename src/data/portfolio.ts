@@ -18,6 +18,12 @@ export interface ExperienceItem {
     icon: string;
     onclick: string;
   };
+  roles?: {
+    title: string;
+    date: string;
+    description?: string;
+    points: string[];
+  }[];
 }
 
 export interface ProjectTag {
@@ -92,7 +98,7 @@ export const EDUCATION = [
     institution: "Chandigarh University, Mohali",
     date: "Aug 2022 — June 2026",
     color: "#6366f1",
-    isActive: true
+    isActive: false
   },
   {
     degree: "High School (CISCE)",
@@ -169,19 +175,47 @@ export const INTERNSHIPS: ExperienceItem[] = [
 
 export const LEADERSHIP: ExperienceItem[] = [
   {
-    title: "Secretary (Former President)",
-    company: "C SQUARE CLUB",
-    date: "Jul 2023 – June 2026",
-    location: "Punjab, India",
+    title: "Campus Lead",
+    company: "HackerRank",
+    date: "Feb 2026 – Present",
+    location: "Remote",
     isActive: true,
-    description: "Leading operations of a 4,000+ member technical community focused on coding, problem-solving, and skill development.",
     points: [
-      "Managing strategic planning and execution of technical events.",
-      "Organized 10+ coding events and large-scale technical seminars, actively engaging 1000+ students.",
-      "Driving participation in technical initiatives and promoting CP culture."
+      "Elected as the supreme campus representative to recruit innocent minds into the cult of competitive programming.",
+      "Organized coding contests where the prize was bragging rights and a sudden realization that edge cases exist to ruin your day.",
+      "Served as a liaison between HackerRank and the student community, translating between platform metrics and human panic during live rounds."
     ],
+    tags: ["Competitive Programming", "Campus Outreach", "Event Coordination"]
+  },
+  {
+    title: "Secretary & President",
+    company: "C SQUARE CLUB",
+    date: "Aug 2023 – June 2026",
+    location: "Punjab, India (On-site)",
+    isActive: true,
+    points: [],
     tags: ["Leadership", "Event Management", "Community Building"],
-    button: { text: "View Full Journey", icon: "ArrowRight", onclick: "openModal" }
+    button: { text: "View Full Journey", icon: "ArrowRight", onclick: "openModal" },
+    roles: [
+      {
+        title: "Secretary",
+        date: "Jul 2024 – June 2026",
+        points: [
+          "Maintained order in a chaotic universe of 4,000+ coders, ensuring event loops ran smoother than O(1) operations.",
+          "Choreographed technical workshops and programming competitions for the massive student body.",
+          "Coordinated cross-functional teams to execute learning programs, translating 'I don't know what I'm doing' into actual code delivery."
+        ]
+      },
+      {
+        title: "President",
+        date: "Aug 2023 – Jun 2024",
+        points: [
+          "Commanded the strategic mothership of the club, directing our trajectory toward ultimate coding domination.",
+          "Supervised high-stakes coding wars and community-driven learning programs, making Data Structures sound less like a threat.",
+          "Mentored peers in complex DSA topics, proving that binary trees are not as scary as actual gardening."
+        ]
+      }
+    ]
   },
   {
     title: "Campus Ambassador",
@@ -190,11 +224,11 @@ export const LEADERSHIP: ExperienceItem[] = [
     location: "Remote",
     isActive: false,
     points: [
-      "Representing Agnirva Space Community at the campus level and promoting innovation-driven initiatives.",
-      "Creating awareness about space-tech and engaging students in technical learning programs.",
-      "Acting as a liaison between students and the organization."
+      "Represented Agnirva Space Community on campus while somehow also promoting Coding Ninjas (multitasking level: Ninja Astronaut 🚀🥷).",
+      "Created awareness about space-tech, convincing students that rocket science is just C++ with extra gravity.",
+      "Acted as a liaison between students and the organization, launching technical learning programs into orbit."
     ],
-    tags: ["Campus Outreach", "Technical Promotion"]
+    tags: ["Campus Outreach", "Technical Promotion", "Space-Tech"]
   },
   {
     title: "Campus Lead",
@@ -203,11 +237,11 @@ export const LEADERSHIP: ExperienceItem[] = [
     location: "Remote",
     isActive: false,
     points: [
-      "Led campus-level initiatives to promote coding education and structured learning programs.",
-      "Organized workshops and mentorship sessions, driving a 30% increase in student enrollment in programs.",
-      "Promoted DSA-focused learning and built technical community engagement."
+      "Built a local army of coding ninjas, converting rookie coders into stealthy problem solvers.",
+      "Organized bootcamps and workshops, resulting in a 30% increase in students choosing arrays over video games.",
+      "Advocated for DSA-focused learning, reminding everyone that nested loops are sometimes okay (but not really)."
     ],
-    tags: ["Student Engagement", "Technical Mentorship"]
+    tags: ["Student Engagement", "Technical Mentorship", "Community Growth"]
   }
 ];
 

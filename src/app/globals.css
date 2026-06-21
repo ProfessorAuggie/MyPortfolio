@@ -327,7 +327,8 @@ body.recruiter-mode .polaroid {
   min-height: 400px;
 }
 
-body.recruiter-mode .tape {
+body.recruiter-mode .tape,
+body.recruiter-mode .recruiter-hidden {
   display: none !important;
 }
 
