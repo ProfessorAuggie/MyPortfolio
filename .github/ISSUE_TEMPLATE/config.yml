@@ -1,5 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Submit a recommendation
-    url: https://github.com/ProfessorAuggie/MyPortfolio/issues/new?template=testimonial.yml
-    about: Leave a public testimonial or recommendation for the portfolio owner.
