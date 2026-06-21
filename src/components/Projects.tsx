@@ -147,26 +147,26 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="h-7 w-7 rounded border border-border bg-highlight-yellow/10 text-ink flex items-center justify-center shrink-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-2 min-w-0">
+                        <span className="h-7 w-7 rounded border border-border bg-highlight-yellow/10 text-ink flex items-center justify-center shrink-0 mt-0.5">
                           <ProjIcon className="h-4 w-4" />
                         </span>
-                        <h3 className="text-sm font-bold text-ink dark:text-foreground tracking-tight leading-none">
+                        <h3 className="text-sm font-bold text-ink dark:text-foreground tracking-tight leading-snug break-words">
                           {proj.title}
                         </h3>
                       </div>
 
-                      <div className="flex items-center gap-1.5 z-20">
+                      <div className="flex items-center gap-1.5 z-20 shrink-0">
                         {proj.sourceLink && (
                           <a
                             href={proj.sourceLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1 rounded border border-border hover:bg-highlight-pink/30 text-pencil hover:text-ink cursor-pointer focus:outline-none transition-all"
+                            className="p-1.5 rounded border border-border hover:bg-highlight-pink/30 text-pencil hover:text-ink cursor-pointer focus:outline-none transition-all shrink-0"
                             title="View Github Code"
                           >
-                             <GithubIcon className="h-3.5 w-3.5" />
+                             <GithubIcon className="h-4 w-4" />
                           </a>
                         )}
                         {proj.demoLink && (
@@ -174,10 +174,10 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                             href={proj.demoLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1 rounded border border-border hover:bg-highlight-blue/30 text-pencil hover:text-ink cursor-pointer focus:outline-none transition-all"
+                            className="p-1.5 rounded border border-border hover:bg-highlight-blue/30 text-pencil hover:text-ink cursor-pointer focus:outline-none transition-all shrink-0"
                             title="Live Deployment"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
+                            <ExternalLink className="h-4 w-4" />
                           </a>
                         )}
                       </div>
