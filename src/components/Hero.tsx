@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Download, CheckCircle2, Copy, X } from "lucide-react";
-import { ROLES } from "@/data/portfolio";
+import { Download, CheckCircle2, Copy, X, Zap, FileText } from "lucide-react";
+import { ROLES, SKILLS } from "@/data/portfolio";
 
 const QUIRKY_LINES = [
   "<sudo make me a sandwich />",
@@ -22,6 +22,7 @@ export default function Hero() {
   const [copied, setCopied] = useState(false);
   const [rescueOpen, setRescueOpen] = useState(false);
   const [revealFace, setRevealFace] = useState(false);
+  const [activeTab, setActiveTab] = useState<"skills" | "resume">("skills");
 
   // Rotate roles every 3.5 s
   useEffect(() => {
@@ -240,85 +241,181 @@ export default function Hero() {
           onClick={() => setRescueOpen(false)}
         >
           <div
-            className="relative w-full max-w-5xl h-[90vh] md:h-[85vh] overflow-hidden bg-[var(--card)] border-2 border-border sketch-box rounded-2xl flex flex-col shadow-2xl"
+            className="relative w-full max-w-4xl max-h-[92vh] overflow-hidden bg-[var(--card)] border-2 border-ink sketch-box rounded-none flex flex-col shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-
-            {/* Modal Header */}
-            <div className="flex justify-between items-center px-6 py-4 border-b border-border bg-black/5 dark:bg-white/5 shrink-0">
-              <h3 className="text-sm md:text-base font-bold font-hand text-foreground flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-red-pen animate-wobble" />
-                <span>Rescue Mission Dashboard (Credentials &amp; Skills)</span>
+            {/* ── Modal Header ── */}
+            <div className="flex justify-between items-center px-6 py-4 border-b-2 border-ink shrink-0 bg-[var(--card)]">
+              <h3 className="text-base md:text-lg font-hand font-bold text-ink dark:text-foreground">
+                Work with Vaibhav 🚀
               </h3>
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none flex items-center gap-1 text-xs font-hand font-bold"
-                  title="Download Resume PDF"
-                >
-                  <Download className="h-4 w-4" />
-                  <span className="hidden sm:inline">Download PDF</span>
-                </a>
-                <button
-                  onClick={() => setRescueOpen(false)}
-                  className="p-2 rounded-full border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer focus:outline-none"
-                  title="Close Modal"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <button
+                onClick={() => setRescueOpen(false)}
+                className="p-1.5 rounded-full border-2 border-ink hover:bg-highlight-pink/30 text-ink dark:text-foreground transition-all cursor-pointer focus:outline-none"
+                title="Close"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
-            {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-6 flex flex-col md:flex-row gap-6 bg-paper dark:bg-slate-900 font-hand">
+            {/* ── Tabs ── */}
+            <div className="flex items-center gap-3 px-6 pt-4 pb-0 shrink-0 bg-[var(--card)]">
+              <button
+                onClick={() => setActiveTab("skills")}
+                className={`flex items-center gap-1.5 px-5 py-2 font-hand font-bold text-sm border-2 border-ink transition-all cursor-pointer focus:outline-none ${
+                  activeTab === "skills"
+                    ? "bg-highlight-yellow text-ink shadow-[2px_2px_0px_rgba(0,0,0,0.5)]"
+                    : "bg-transparent text-ink/60 dark:text-foreground/60 hover:bg-highlight-yellow/30"
+                }`}
+              >
+                <Zap className="h-3.5 w-3.5" />
+                My Arsenal
+              </button>
+              <button
+                onClick={() => setActiveTab("resume")}
+                className={`flex items-center gap-1.5 px-5 py-2 font-hand font-bold text-sm border-2 border-ink transition-all cursor-pointer focus:outline-none ${
+                  activeTab === "resume"
+                    ? "bg-[var(--card)] text-ink dark:text-foreground shadow-[2px_2px_0px_rgba(0,0,0,0.5)]"
+                    : "bg-transparent text-ink/60 dark:text-foreground/60 hover:bg-white/20"
+                }`}
+              >
+                <FileText className="h-3.5 w-3.5" />
+                Resume PDF 📄
+              </button>
+            </div>
 
-              {/* Skills checklist */}
-              <div className="flex-1 sketch-box p-6 bg-white dark:bg-slate-950 flex flex-col justify-between relative">
-                <div className="absolute top-0 right-4 transform translate-y-[-10px] w-20 h-6 bg-highlight-yellow/50 shadow-sm rotate-2 pointer-events-none" />
-                <div>
-                  <h4 className="text-lg font-bold text-ink dark:text-slate-100 mb-4 underline decoration-wavy decoration-red-pen">
-                    Skills Required for the Rescue
-                  </h4>
-                  <ul className="space-y-3.5 text-xs md:text-sm">
-                    {[
-                      { ok: true,  title: "Java & Spring Boot",                   note: "(Write once, debug everywhere. Bulletproof backend bridges.)" },
-                      { ok: true,  title: "C++ & OOP",                            note: "(I manage my own memory. Garbage collector? I am the garbage collector.)" },
-                      { ok: true,  title: "1000+ DSA Problems Solved",            note: "(Can optimize runtime to O(1) in high-pressure scenarios.)" },
-                      { ok: true,  title: "Git & Teamwork",                       note: "(`git push --force` enthusiast, though I promise to use branch protection.)" },
-                      { ok: true,  title: "Docker & System Design",               note: "(\"It works on my machine\" made portable. Ready to containerize everything.)" },
-                      { ok: true,  title: "Frantic 3 AM StackOverflow Searches",  note: "(Fluent in copy-pasting obscure answers that fix production bugs.)" },
-                      { ok: false, title: "VIM Exiting Mastery",                  note: "(Still pulling the plug on my laptop to exit a git merge commit edit.)" },
-                    ].map((item, i) => (
-                      <li key={i} className={`flex items-start gap-2 ${!item.ok ? "text-pencil dark:text-slate-500 line-through" : ""}`}>
-                        <span className={`font-bold text-base shrink-0 ${item.ok ? "text-red-pen" : "text-pencil dark:text-slate-500"}`}>
-                          {item.ok ? "✓" : "✗"}
-                        </span>
-                        <div>
-                          <strong>{item.title}</strong>
-                          <span className="text-pencil dark:text-slate-400 block text-[11px] leading-snug">{item.note}</span>
+            {/* ── Divider ── */}
+            <div className="h-[2px] bg-ink mx-6 mt-3 shrink-0" />
+
+            {/* ── Tab Content ── */}
+            <div className="flex-1 overflow-y-auto bg-paper dark:bg-slate-900">
+
+              {/* ╌╌ SKILLS TAB ╌╌ */}
+              {activeTab === "skills" && (
+                <div className="p-6 flex flex-col gap-5">
+                  <p className="text-center font-hand text-sm text-pencil dark:text-slate-300 max-w-xl mx-auto">
+                    Here&apos;s a snapshot of my technical arsenal! Feel free to switch to the
+                    Resume tab to see my full PDF.
+                  </p>
+
+                  {/* Skill category cards — 3 per row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {([
+                      {
+                        title: "Languages",
+                        icon: "💻",
+                        bg: "bg-[#fdfd96] dark:bg-yellow-900/60",
+                        border: "border-ink",
+                        items: ["Java", "C++", "C#", "Python", "JavaScript", "TypeScript", "SQL", "Solidity"],
+                      },
+                      {
+                        title: "Frameworks & Libs",
+                        icon: "⚡",
+                        bg: "bg-[#80d8ff] dark:bg-cyan-900/60",
+                        border: "border-ink",
+                        items: ["Spring Boot", "Spring JPA", "Node.js", "Express.js", "React.js", "Next.js", "FastAPI"],
+                      },
+                      {
+                        title: "Databases",
+                        icon: "🗄️",
+                        bg: "bg-[#b5ead7] dark:bg-emerald-900/60",
+                        border: "border-ink",
+                        items: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+                      },
+                      {
+                        title: "Tools & Platforms",
+                        icon: "🔧",
+                        bg: "bg-[#ffb7b2] dark:bg-rose-900/60",
+                        border: "border-ink",
+                        items: ["Git", "Docker", "AWS", "Linux", "IntelliJ IDEA", "Postman", "Vercel"],
+                      },
+                      {
+                        title: "Expertise",
+                        icon: "🧠",
+                        bg: "bg-[#c9b1ff] dark:bg-violet-900/60",
+                        border: "border-ink",
+                        items: ["System Design", "DSA & Algorithms", "OOP Design Patterns", "RESTful APIs", "Distributed Systems", "Blockchain (Web3)"],
+                      },
+                      {
+                        title: "Bonus Powers",
+                        icon: "🚀",
+                        bg: "bg-[#ff80ab] dark:bg-pink-900/60",
+                        border: "border-ink",
+                        items: ["1000+ DSA Solved", "100K+ Readers (GFG)", "4000+ Community", "Technical Writing", "Competitive Prog."],
+                      },
+                    ] as const).map((cat, i) => (
+                      <div
+                        key={i}
+                        className={`${cat.bg} border-2 ${cat.border} sketch-box p-4 relative flex flex-col gap-3 hover:scale-[1.02] transition-transform duration-200`}
+                      >
+                        {/* Corner icon */}
+                        <span className="absolute top-3 right-3 text-base opacity-70">{cat.icon}</span>
+
+                        <h4 className="font-hand font-bold text-ink text-sm leading-tight pr-6">
+                          {cat.title}
+                        </h4>
+
+                        {/* Pill chips */}
+                        <div className="flex flex-wrap gap-1.5">
+                          {cat.items.map((skill, j) => (
+                            <span
+                              key={j}
+                              className="bg-white/80 dark:bg-black/30 border border-ink/30 text-ink dark:text-ink text-[10.5px] font-hand font-semibold px-2.5 py-0.5 rounded-full"
+                            >
+                              {skill}
+                            </span>
+                          ))}
                         </div>
-                      </li>
+                      </div>
                     ))}
-                  </ul>
-                </div>
-                <div className="mt-6 pt-4 border-t border-dashed border-border/80 text-[10px] text-pencil dark:text-slate-400 italic">
-                  Note: Stored in memory. Please hire soon to prevent memory leaks.
-                </div>
-              </div>
+                  </div>
 
-              {/* Resume Live Preview */}
-              <div className="flex-1 flex flex-col bg-white dark:bg-slate-950 border-2 border-border sketch-box overflow-hidden h-[45vh] md:h-auto">
-                <div className="flex-1 w-full bg-black/10 relative">
-                  <iframe
-                    src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
-                    className="absolute inset-0 w-full h-full border-none"
-                    allow="autoplay"
-                    title="Resume Preview"
-                  />
+                  {/* Bottom note */}
+                  <p className="text-center font-hand text-[11px] text-pencil dark:text-slate-400 italic mt-1">
+                    Note: Stored in memory. Please hire soon to prevent memory leaks. 🧠
+                  </p>
                 </div>
-              </div>
+              )}
+
+              {/* ╌╌ RESUME TAB ╌╌ */}
+              {activeTab === "resume" && (
+                <div className="flex flex-col h-full min-h-[400px]">
+                  <div className="flex-1 relative" style={{ minHeight: 400 }}>
+                    <iframe
+                      src="https://drive.google.com/file/d/1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC/preview"
+                      className="absolute inset-0 w-full h-full border-none"
+                      allow="autoplay"
+                      title="Resume Preview"
+                      style={{ minHeight: 400 }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* ── Footer CTA ── */}
+            <div className="shrink-0 px-6 py-4 border-t-2 border-ink bg-[var(--card)] flex flex-col sm:flex-row items-center gap-3">
+              <a
+                href="/resume"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3 px-6 bg-highlight-yellow border-2 border-ink font-hand font-bold text-ink text-sm uppercase tracking-widest sketch-box shadow-[3px_3px_0px_rgba(0,0,0,0.6)] hover:shadow-[5px_5px_0px_rgba(0,0,0,0.6)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all cursor-pointer"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                View Full Resume →
+              </a>
+              <a
+                href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-6 bg-[var(--card)] border-2 border-ink font-hand font-bold text-ink dark:text-foreground text-sm uppercase tracking-widest sketch-box shadow-[3px_3px_0px_rgba(0,0,0,0.6)] hover:shadow-[5px_5px_0px_rgba(0,0,0,0.6)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all cursor-pointer"
+              >
+                <Download className="h-4 w-4" />
+                Download PDF
+              </a>
             </div>
           </div>
         </div>
