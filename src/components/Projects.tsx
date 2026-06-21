@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Laptop, Database, Activity, Workflow, ExternalLink, Cpu, Layers, Palette, Code, GitBranch, Search, Eye, LineChart, ShieldCheck } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
+import Image from "next/image";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -118,12 +119,24 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                 {/* Standard Project Card Layout */}
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
-                    {/* Simulated hand-drawn app sketch */}
+                    {/* Simulated hand-drawn app sketch or screenshot */}
                     <div className="h-28 bg-secondary border border-border/40 flex items-center justify-center relative overflow-hidden group-hover:border-red-pen transition-colors">
-                      <div className="absolute inset-0 opacity-15" style={{ background: "repeating-linear-gradient(45deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px)" }} />
-                      <span className="text-5xl z-10 transition-transform duration-300 group-hover:scale-110">
-                        {proj.icon === "Laptop" ? "💻" : proj.icon === "Database" ? "🗄️" : proj.icon === "Activity" ? "📈" : "⚙️"}
-                      </span>
+                      {proj.image ? (
+                        <Image
+                          src={proj.image}
+                          alt={proj.title}
+                          fill
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                      ) : (
+                        <>
+                          <div className="absolute inset-0 opacity-15" style={{ background: "repeating-linear-gradient(45deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px)" }} />
+                          <span className="text-5xl z-10 transition-transform duration-300 group-hover:scale-110">
+                            {proj.icon === "Laptop" ? "💻" : proj.icon === "Database" ? "🗄️" : proj.icon === "Activity" ? "📈" : "⚙️"}
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <div className="flex items-center justify-between">

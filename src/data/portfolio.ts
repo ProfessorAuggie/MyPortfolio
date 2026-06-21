@@ -55,6 +55,7 @@ export interface ProjectItem {
   points: string[];
   tags: ProjectTag[];
   caseStudy: CaseStudy;
+  image?: string;
 }
 
 export interface CodingProfile {
@@ -307,6 +308,31 @@ export const LEADERSHIP: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    title: "AlgoNerve: Interactive Algorithm Visualizer",
+    icon: "Workflow",
+    demoLink: "https://algonerve.vercel.app/",
+    sourceLink: "https://github.com/ProfessorAuggie/AlgoNerve",
+    image: "/assets/images/algonerve.png",
+    points: [
+      "Interactive visualizer for graphs, trees, sorting, recursion, and dynamic programming with step-by-step algorithm execution.",
+      "Built a reusable execution engine supporting playback, pause, rewind, and code synchronization.",
+      "Lightweight, accessible UI with keyboard navigation, narration controls, and responsive visualizations."
+    ],
+    tags: [
+      { name: "React", icon: "Cpu" },
+      { name: "TypeScript", icon: "Code" },
+      { name: "D3.js", icon: "LineChart" },
+      { name: "Accessibility", icon: "Eye" }
+    ],
+    caseStudy: {
+      problem: "Traditional text explanations fail to clearly explain recursive stack traces, dynamic programming transitions, and graph traversal states.",
+      solution: "Created an interactive graphical visualizer rendering step-by-step transitions of stack frames, state changes, and graph node visits.",
+      challenges: "Designing a reusable execution engine that synchronizes code execution state backward and forward dynamically without rendering lag.",
+      outcome: "Empowers students and developers to understand complex algorithms through visual execution and interactive learning.",
+      keyFeatures: ["Playback, pause & rewind engine", "Synchronized code execution", "Narration & keyboard controls", "Responsive D3.js visuals"]
+    }
+  },
+  {
     title: "Personal Portfolio Website",
     icon: "Laptop",
     demoLink: "https://professorauggie.com",
@@ -376,29 +402,6 @@ export const PROJECTS: ProjectItem[] = [
       challenges: "Ensuring exactly-once message processing semantics without sacrificing pipeline ingestion throughput.",
       outcome: "Processed millions of event records smoothly, cutting latency by 40% using async IO operations, batch commits, and deduplication tables.",
       keyFeatures: ["At-least-once consumer design", "Multi-sink streaming adapters", "Batched async IO writers", "Backpressure handling mechanisms"]
-    }
-  },
-  {
-    title: "AlgoVisual: Interactive Algorithm Visualizer",
-    icon: "Workflow",
-    demoLink: "",
-    sourceLink: "https://github.com/ProfessorAuggie/AlgoVisual",
-    points: [
-      "Interactive visualizer for graphs, trees, and dynamic programming showing step-by-step algorithm execution.",
-      "Used to create tutorial series demonstrating algorithm optimization techniques to technical audiences.",
-      "Lightweight, accessible UI with keyboard controls for step navigation and narration."
-    ],
-    tags: [
-      { name: "React", icon: "Cpu" },
-      { name: "D3.js", icon: "LineChart" },
-      { name: "Accessibility", icon: "Eye" }
-    ],
-    caseStudy: {
-      problem: "Traditional text explanations fail to explain recursive stack traces, dynamic programming transitions, and graph search tree branches clearly.",
-      solution: "Created an interactive graphical visualizer rendering step-by-step transitions of stack allocations, heap changes, and graph node visit lists.",
-      challenges: "Synchronizing state steps backward and forward dynamically while managing large graph rendering layouts without lag.",
-      outcome: "Empowered over 100K readers and students to trace and master complex algorithms visually with step-by-step narration controls.",
-      keyFeatures: ["Interactive DP grid tracking", "DFS/BFS search tree animations", "Keyboard step navigation controls", "Accessible ARIA compliance"]
     }
   }
 ];
