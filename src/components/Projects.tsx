@@ -141,8 +141,12 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
 
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="h-7 w-7 rounded border border-border bg-highlight-yellow/10 text-ink flex items-center justify-center shrink-0">
-                          <ProjIcon className="h-4 w-4" />
+                        <span className="h-7 w-7 rounded border border-border bg-highlight-yellow/10 text-ink flex items-center justify-center shrink-0 p-1">
+                          {proj.customIcon ? (
+                            <img src={proj.customIcon} alt="" className="h-full w-full object-contain" />
+                          ) : (
+                            <ProjIcon className="h-4 w-4" />
+                          )}
                         </span>
                         <h3 className="text-sm font-bold text-ink dark:text-foreground tracking-tight leading-none">
                           {proj.title}
