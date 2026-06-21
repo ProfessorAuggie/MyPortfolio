@@ -19,7 +19,7 @@ const kalam = Kalam({
 });
 
 export const metadata: Metadata = {
-  title: "Vaibhav Kushwaha | Software Engineer | Java & Backend Developer Portfolio",
+  title: "Vaibhav Kushwaha",
   description:
     "Explore the software engineering portfolio of Vaibhav Kushwaha. Specializing in Java, Spring Boot, consistent hashing distributed caches, Kafka event streaming pipelines, and Web3 protocols. Secretary of C Square Club.",
   keywords: [
