@@ -71,5 +71,5 @@ npm run build
 ---
 
 ## 📄 License
-This project is licensed under the MIT License. Created by [Vaibhav Kushwaha](https://github.com/ProfessorAuggie).
+This project is licensed under the MIT License. Created by [Vaibhav Kushwaha](https://www.linkedin.com/in/professorauggie/).
 
