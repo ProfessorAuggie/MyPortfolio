@@ -9,7 +9,6 @@ import Experience from "@/components/Experience";
 import CurrentlyBuilding from "@/components/CurrentlyBuilding";
 import Projects from "@/components/Projects";
 import CodingProfiles from "@/components/CodingProfiles";
-import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Background3D from "@/components/Background3D";
 
@@ -153,7 +152,6 @@ export default function Home() {
         <CurrentlyBuilding recruiterMode={recruiterMode} />
         <Projects recruiterMode={recruiterMode} />
         <CodingProfiles theme={theme} recruiterMode={recruiterMode} />
-        <Testimonials />
         <Contact />
       </main>
 

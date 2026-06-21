@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
-import { GraduationCap, Calendar, MapPin, Award, ArrowUpRight, ShieldCheck } from "lucide-react";
-import { BIO, EDUCATION, CREDENTIALS } from "@/data/portfolio";
+import { GraduationCap, Calendar, MapPin, Award } from "lucide-react";
+import { BIO, EDUCATION } from "@/data/portfolio";
 
 export default function About() {
   return (
@@ -97,43 +96,6 @@ export default function About() {
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Verified Credentials Section */}
-            <div className="pt-6 border-t border-dashed border-border/40 space-y-4">
-              <h3 className="text-xs uppercase tracking-wider text-pencil dark:text-slate-400 font-bold flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-primary" />
-                Verified Credentials & Badges
-              </h3>
-              
-              <div className="space-y-3">
-                {CREDENTIALS.map((cred, idx) => (
-                  <div key={idx} className="sketch-box p-3 bg-[var(--card)] hover:scale-102 hover:rotate-1 transition-all flex items-center justify-between gap-4">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className={`h-2 w-2 rounded-full ${
-                          cred.type === "recommendation" ? "bg-highlight-pink animate-pulse" :
-                          cred.type === "appreciation" ? "bg-highlight-yellow" :
-                          "bg-highlight-blue"
-                        }`} />
-                        <h4 className="text-xs font-bold text-ink dark:text-foreground leading-tight">{cred.title}</h4>
-                      </div>
-                      <p className="text-[10px] text-pencil dark:text-slate-400 leading-normal">{cred.issuer} • {cred.date}</p>
-                    </div>
-                    {cred.link && (
-                      <a
-                        href={cred.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-2.5 py-1 rounded border border-border hover:bg-highlight-pink/30 text-pencil hover:text-ink cursor-pointer focus:outline-none transition-all flex items-center gap-0.5 text-[9px] font-mono font-bold shrink-0 bg-secondary/20"
-                      >
-                        View
-                        <ArrowUpRight className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
