@@ -100,7 +100,28 @@ export const BIO = [
   "Thank you for giving your precious time to read this. Have a nice day! 🚀"
 ];
 
+// ─── Real stats — single source of truth (updated June 2026, sourced from Codolio) ──
+export const STATS = {
+  totalQuestions:     2482,  // All questions solved across all platforms
+  totalActiveDays:    1025,  // Active coding days across all platforms
+  totalContests:        11,  // Contests participated in
+  totalAwards:          78,  // Awards / badges earned
+  dsaEasy:             732,  // Easy DSA problems solved
+  dsaMedium:          1141,  // Medium DSA problems solved
+  dsaHard:             306,  // Hard DSA problems solved
+  dsaTotal:           2179,  // Total DSA problems (Easy + Medium + Hard)
+  leetcodeRating:     1510,  // Current LeetCode rating
+  leetcodeMaxRating:  1663,  // All-time peak LeetCode rating
+  codeStudioRating:   1924,  // Code360 rating
+  cpTotal:             210,  // Competitive programming problems solved
+  profileViews:         15,  // Codolio profile views
+  commitCounts:       1323,  // GitHub commits (fallback if live API fails)
+  totalContributions: 1471,  // GitHub total contributions (fallback)
+  githubActiveDays:    304,  // GitHub active days (fallback)
+};
+
 export const EDUCATION = [
+
   {
     degree: "B.E. Computer Science & Engineering",
     institution: "Chandigarh University, Mohali",
@@ -154,7 +175,7 @@ export const CREDENTIALS: CredentialItem[] = [
 
 export const ROLES = [
   "Java Developer | Spring Boot Expert",
-  "DSA Problem Solver (1000+)",
+  "DSA Problem Solver (2179+)",
   "System Design Architect",
   "Technical Content Writer",
   "Community Builder (4000+ members)",

@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { Download, CheckCircle2, Copy, X, Zap, FileText } from "lucide-react";
-import { ROLES, SKILLS } from "@/data/portfolio";
+import { ROLES, SKILLS, STATS } from "@/data/portfolio";
+
 
 const QUIRKY_LINES = [
   "<sudo make me a sandwich />",
@@ -110,7 +111,7 @@ export default function Hero() {
 
         {/* Bio paragraph */}
         <p className="text-base md:text-lg text-pencil dark:text-slate-300 max-w-lg leading-relaxed mx-auto lg:mx-0 font-hand">
-          A CSE Grad who survived 1000+ Data Structures &amp; Algorithms problems, and all I got
+          A CSE Grad who survived {STATS.dsaTotal.toLocaleString()}+ Data Structures &amp; Algorithms problems, and all I got
           was this lousy impostor syndrome. Fluent in Java, C++, and frantic 3 AM StackOverflow
           searches.
         </p>
@@ -162,7 +163,7 @@ export default function Hero() {
         {/* Post-it stats */}
         <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-2 recruiter-hidden">
           <div className="post-it bg-[#fdfd96] p-3.5 text-center w-24 transform -rotate-2">
-            <div className="text-xl font-bold font-hand text-ink">1000+</div>
+            <div className="text-xl font-bold font-hand text-ink">{STATS.dsaTotal.toLocaleString()}+</div>
             <div className="text-[10px] uppercase font-hand text-pencil leading-tight">Problems<br />Yelped At</div>
           </div>
           <div className="post-it bg-[#ffb7b2] p-3.5 text-center w-24 transform rotate-3">
@@ -341,7 +342,7 @@ export default function Hero() {
                         icon: "🚀",
                         bg: "bg-[#ff80ab] dark:bg-pink-900/60",
                         border: "border-ink",
-                        items: ["1000+ DSA Solved", "100K+ Readers (GFG)", "4000+ Community", "Technical Writing", "Competitive Prog."],
+                        items: [`${STATS.dsaTotal.toLocaleString()}+ DSA Solved`, "100K+ Readers (GFG)", "4000+ Community", "Technical Writing", "Competitive Prog."],
                       },
                     ] as const).map((cat, i) => (
                       <div

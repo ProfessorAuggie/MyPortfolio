@@ -516,7 +516,7 @@ export default function ResumePage() {
                 Coding Profiles
               </div>
               {[
-                { name: 'LeetCode', handle: '1000+ problems', url: 'https://leetcode.com/professorauggie/' },
+                { name: 'LeetCode', handle: '2179+ DSA solved', url: 'https://leetcode.com/professorauggie/' },
                 { name: 'GeeksforGeeks', handle: '100K+ monthly readers', url: 'https://auth.geeksforgeeks.org/user/professorauggie/' },
                 { name: 'GitHub', handle: 'ProfessorAuggie', url: 'https://github.com/ProfessorAuggie' },
                 { name: 'CodeChef', handle: 'profauggie', url: 'https://www.codechef.com/users/profauggie' },

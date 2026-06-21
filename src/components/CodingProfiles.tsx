@@ -18,7 +18,7 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
-import { CODING_PROFILES } from "@/data/portfolio";
+import { CODING_PROFILES, STATS } from "@/data/portfolio";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -35,26 +35,7 @@ interface GithubStats {
   pushRequestsCount: number;
 }
 
-// ─── Static stats from Codolio (snapshot, updated June 2026) ─────────────────
-const STATS = {
-  totalQuestions: 2482,
-  totalActiveDays: 1025,
-  totalContests: 11,
-  totalAwards: 78,
-  dsaEasy: 732,
-  dsaMedium: 1141,
-  dsaHard: 306,
-  dsaTotal: 2179,
-  leetcodeRating: 1510,
-  leetcodeMaxRating: 1663,
-  codeStudioRating: 1924,
-  cpTotal: 210,
-  profileViews: 15,
-  // GitHub fallback (live from API)
-  commitCounts: 1323,
-  totalContributions: 1471,
-  githubActiveDays: 304,
-};
+
 
 // ─── Animated counter hook ────────────────────────────────────────────────────
 function useCountUp(
