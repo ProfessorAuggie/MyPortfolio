@@ -335,8 +335,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     title: "Personal Portfolio Website",
     icon: "Laptop",
-    demoLink: "https://professorauggie.com",
-    sourceLink: "https://github.com/ProfessorAuggie/MyPortfolio",
+    demoLink: "https://professor-auggie.vercel.app/",
     points: [
       "Built a responsive portfolio with dynamic content rendering and optimized hero imagery.",
       "Added dark and light themes, smooth motion, and modal-based project details for a cleaner browsing experience.",
