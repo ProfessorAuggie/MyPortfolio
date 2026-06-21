@@ -121,7 +121,7 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                   <div className="space-y-2">
                     {/* Simulated hand-drawn app sketch or screenshot */}
                     <div className="h-28 bg-secondary border border-border/40 flex items-center justify-center relative overflow-hidden group-hover:border-red-pen transition-colors">
-                      {proj.image ? (
+                      {proj.image && proj.image.endsWith(".png") ? (
                         <Image
                           src={proj.image}
                           alt={proj.title}
@@ -132,21 +132,25 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                       ) : (
                         <>
                           <div className="absolute inset-0 opacity-15" style={{ background: "repeating-linear-gradient(45deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px)" }} />
-                          <span className="text-5xl z-10 transition-transform duration-300 group-hover:scale-110">
-                            {proj.icon === "Laptop" ? "💻" : proj.icon === "Database" ? "🗄️" : proj.icon === "Activity" ? "📈" : "⚙️"}
-                          </span>
+                          {proj.image && proj.image.endsWith(".svg") ? (
+                            <img
+                              src={proj.image}
+                              alt=""
+                              className="h-16 w-16 z-10 transition-transform duration-300 group-hover:scale-110 object-contain"
+                            />
+                          ) : (
+                            <span className="text-5xl z-10 transition-transform duration-300 group-hover:scale-110">
+                              {proj.icon === "Laptop" ? "💻" : proj.icon === "Database" ? "🗄️" : proj.icon === "Activity" ? "📈" : "⚙️"}
+                            </span>
+                          )}
                         </>
                       )}
                     </div>
 
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="h-7 w-7 rounded border border-border bg-highlight-yellow/10 text-ink flex items-center justify-center shrink-0 p-1">
-                          {proj.customIcon ? (
-                            <img src={proj.customIcon} alt="" className="h-full w-full object-contain" />
-                          ) : (
-                            <ProjIcon className="h-4 w-4" />
-                          )}
+                        <span className="h-7 w-7 rounded border border-border bg-highlight-yellow/10 text-ink flex items-center justify-center shrink-0">
+                          <ProjIcon className="h-4 w-4" />
                         </span>
                         <h3 className="text-sm font-bold text-ink dark:text-foreground tracking-tight leading-none">
                           {proj.title}

@@ -56,7 +56,6 @@ export interface ProjectItem {
   tags: ProjectTag[];
   caseStudy: CaseStudy;
   image?: string;
-  customIcon?: string;
 }
 
 export interface CodingProfile {
@@ -313,8 +312,7 @@ export const PROJECTS: ProjectItem[] = [
     icon: "Workflow",
     demoLink: "https://algonerve.vercel.app/",
     sourceLink: "https://github.com/ProfessorAuggie/AlgoNerve",
-    image: "/assets/images/algonerve.png",
-    customIcon: "/assets/images/algonerve-logo.svg",
+    image: "/assets/images/algonerve-logo.svg",
     points: [
       "Interactive visualizer for graphs, trees, sorting, recursion, and dynamic programming with step-by-step algorithm execution.",
       "Built a reusable execution engine supporting playback, pause, rewind, and code synchronization.",
