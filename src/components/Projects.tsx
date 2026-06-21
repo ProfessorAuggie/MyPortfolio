@@ -120,7 +120,7 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
                     {/* Simulated hand-drawn app sketch or screenshot */}
-                    <div className="h-28 bg-secondary border border-border/40 flex items-center justify-center relative overflow-hidden group-hover:border-red-pen transition-colors">
+                    <div className="h-28 bg-secondary/40 border border-border/40 flex items-center justify-center relative overflow-hidden group-hover:border-red-pen transition-colors">
                       {proj.image && proj.image.endsWith(".png") ? (
                         <Image
                           src={proj.image}
@@ -131,7 +131,7 @@ export default function Projects({ recruiterMode }: { recruiterMode: boolean }) 
                         />
                       ) : (
                         <>
-                          <div className="absolute inset-0 opacity-15" style={{ background: "repeating-linear-gradient(45deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px)" }} />
+                          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)", backgroundSize: "14px 14px" }} />
                           {proj.image && proj.image.endsWith(".svg") ? (
                             <img
                               src={proj.image}
