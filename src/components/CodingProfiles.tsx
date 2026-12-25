@@ -239,7 +239,7 @@ export default function CodingProfiles({
         <div>
           <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <Trophy className="h-6 w-6 text-primary" />
-            <span className="highlight hl-yellow">Coding profiles</span>
+            <span className="highlight hl-yellow">My Digital Report Card</span>
           </h2>
           <p className="text-pencil dark:text-slate-400 text-xs font-hand mt-1">
             Proof I didn&apos;t just talk about DSA — I actually solved 2000+ problems and still

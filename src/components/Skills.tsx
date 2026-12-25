@@ -35,7 +35,7 @@ export default function Skills() {
             </svg>
             <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
               <Layers className="h-6 w-6 text-primary" />
-              <span className="highlight hl-green">Technical skills</span>
+              <span className="highlight hl-green">My Survival Kit</span>
             </h2>
             <p className="text-pencil dark:text-slate-400 text-xs font-hand mt-1">
               Click to zoom in — or just assume I&apos;m a 10x developer and move on.

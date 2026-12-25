@@ -94,8 +94,11 @@ export interface CurrentlyBuildingItem {
 }
 
 export const BIO = [
-  "I first used a computer in 2006. Today I work with Java, C++ and C#, and I’m especially interested in what happens when a system has to handle more traffic or a server goes offline.",
-  "One project I’d love to build is a voice interface for people in my neighborhood who find keyboards or written instructions difficult to use. I want them to be able to describe a task in their own words and have the computer carry it out."
+  "Hi! I am Vaibhav Kushwaha. I speak code and my blood group is C++. I fell in love with computers when I first pressed a key on the keyboard in 2006. Since then, I have been on a mission to turn caffeine into software. I have worked on multiple Computer Science projects and applications involving C++, C# and Java. I am deeply interested in Artificial Intelligence, Quantum Computing, and one day building my own version of JARVIS—hopefully with fewer bugs than Tony Stark had.",
+  "I had completed my college and now want to apply my knowledge to real-world projects and innovations. I have a dream where one day disabled or illiterate people in my neighborhood will be able to use computers using only their voice and simple random commands. Why my neighborhood first? Because changing the world sounds great, but every big revolution starts with fixing a small problem close to home.",
+  "I am looking forward to exploring the world of Computer Science and creating miracles through technology. Whether it's AI, Quantum Computing, scalable systems, or futuristic assistants, I love solving problems that make people say, \"Wait, that's actually possible?\"",
+  "I know many people share an interest in Artificial Intelligence and emerging technologies, and I can’t wait to collaborate, learn, build, and occasionally argue about tabs versus spaces.",
+  "Thank you for giving your precious time to read this. Have a nice day! 🚀"
 ];
 
 // ─── Real stats — single source of truth (updated June 2026, sourced from Codolio) ──
@@ -305,6 +308,54 @@ export const LEADERSHIP: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    title: "AlgoNerve: Interactive Algorithm Visualizer",
+    icon: "Workflow",
+    demoLink: "https://algonerve.vercel.app/",
+    sourceLink: "https://github.com/ProfessorAuggie/AlgoNerve",
+    image: "/assets/images/algonerve-logo.svg",
+    points: [
+      "Interactive visualizer for graphs, trees, sorting, recursion, and dynamic programming with step-by-step algorithm execution.",
+      "Built a reusable execution engine supporting playback, pause, rewind, and code synchronization.",
+      "Lightweight, accessible UI with keyboard navigation, narration controls, and responsive visualizations."
+    ],
+    tags: [
+      { name: "React", icon: "Cpu" },
+      { name: "TypeScript", icon: "Code" },
+      { name: "D3.js", icon: "LineChart" },
+      { name: "Accessibility", icon: "Eye" }
+    ],
+    caseStudy: {
+      problem: "Traditional text explanations fail to clearly explain recursive stack traces, dynamic programming transitions, and graph traversal states.",
+      solution: "Created an interactive graphical visualizer rendering step-by-step transitions of stack frames, state changes, and graph node visits.",
+      challenges: "Designing a reusable execution engine that synchronizes code execution state backward and forward dynamically without rendering lag.",
+      outcome: "Empowers students and developers to understand complex algorithms through visual execution and interactive learning.",
+      keyFeatures: ["Playback, pause & rewind engine", "Synchronized code execution", "Narration & keyboard controls", "Responsive D3.js visuals"]
+    }
+  },
+  {
+    title: "Personal Portfolio Website",
+    icon: "Laptop",
+    demoLink: "https://professor-auggie.vercel.app/",
+    points: [
+      "Built a responsive portfolio with dynamic content rendering and optimized hero imagery.",
+      "Added dark and light themes, smooth motion, and modal-based project details for a cleaner browsing experience.",
+      "Organized the site around GitHub, LeetCode, Codeforces, and GeeksforGeeks profiles without extra clutter."
+    ],
+    tags: [
+      { name: "React", icon: "Cpu" },
+      { name: "Next.js 15", icon: "Layers" },
+      { name: "Tailwind CSS", icon: "Palette" },
+      { name: "TypeScript", icon: "Code" }
+    ],
+    caseStudy: {
+      problem: "Static portfolio sites often look generic, lack interactive features to engage recruiters, and require manually rebuilding code for stats updates.",
+      solution: "Redesigned as an interactive Next.js 15 app router application with high-performance glassmorphism, an executable CLI mini-terminal, and automated dashboard statistics.",
+      challenges: "Mitigating GitHub rate-limiting for unauthenticated visitor traffic and providing smooth page routing transitions.",
+      outcome: "An elite, responsive developer dashboard loading in under 1 second with a 100/100 Lighthouse performance index, featuring dynamic caching of live coding APIs.",
+      keyFeatures: ["Interactive CLI Terminal", "Theme-synced GitHub Trophies", "Recruiter mode filter toggle", "Sub-second load speed"]
+    }
+  },
+  {
     title: "ScaleCache: Distributed Cache Service",
     icon: "Database",
     demoLink: "",
@@ -351,55 +402,7 @@ export const PROJECTS: ProjectItem[] = [
       outcome: "Processed millions of event records smoothly, cutting latency by 40% using async IO operations, batch commits, and deduplication tables.",
       keyFeatures: ["At-least-once consumer design", "Multi-sink streaming adapters", "Batched async IO writers", "Backpressure handling mechanisms"]
     }
-  },
-  {
-    title: "AlgoNerve: Interactive Algorithm Visualizer",
-    icon: "Workflow",
-    demoLink: "https://algonerve.vercel.app/",
-    sourceLink: "https://github.com/ProfessorAuggie/AlgoNerve",
-    image: "/assets/images/algonerve-logo.svg",
-    points: [
-      "Interactive visualizer for graphs, trees, sorting, recursion, and dynamic programming with step-by-step algorithm execution.",
-      "Built a reusable execution engine supporting playback, pause, rewind, and code synchronization.",
-      "Lightweight, accessible UI with keyboard navigation, narration controls, and responsive visualizations."
-    ],
-    tags: [
-      { name: "React", icon: "Cpu" },
-      { name: "TypeScript", icon: "Code" },
-      { name: "D3.js", icon: "LineChart" },
-      { name: "Accessibility", icon: "Eye" }
-    ],
-    caseStudy: {
-      problem: "Traditional text explanations fail to clearly explain recursive stack traces, dynamic programming transitions, and graph traversal states.",
-      solution: "Created an interactive graphical visualizer rendering step-by-step transitions of stack frames, state changes, and graph node visits.",
-      challenges: "Designing a reusable execution engine that synchronizes code execution state backward and forward dynamically without rendering lag.",
-      outcome: "Empowers students and developers to understand complex algorithms through visual execution and interactive learning.",
-      keyFeatures: ["Playback, pause & rewind engine", "Synchronized code execution", "Narration & keyboard controls", "Responsive D3.js visuals"]
-    }
-  },
-  {
-    title: "Personal Portfolio Website",
-    icon: "Laptop",
-    sourceLink: "https://github.com/ProfessorAuggie/MyPortfolio",
-    points: [
-      "Built a responsive portfolio with dynamic content rendering and optimized hero imagery.",
-      "Added dark and light themes, smooth motion, and expandable project details for a cleaner browsing experience.",
-      "Organized the site around GitHub, LeetCode, Codeforces, and GeeksforGeeks profiles without extra clutter."
-    ],
-    tags: [
-      { name: "React", icon: "Cpu" },
-      { name: "Next.js 16", icon: "Layers" },
-      { name: "Tailwind CSS", icon: "Palette" },
-      { name: "TypeScript", icon: "Code" }
-    ],
-    caseStudy: {
-      problem: "Static portfolio sites often look generic, lack interactive features to engage recruiters, and require manually rebuilding code for stats updates.",
-      solution: "Redesigned as an interactive Next.js 16 app router application with high-performance glassmorphism, an executable CLI mini-terminal, and automated dashboard statistics.",
-      challenges: "Mitigating GitHub rate-limiting for unauthenticated visitor traffic and providing smooth page routing transitions.",
-      outcome: "An elite, responsive developer dashboard loading in under 1 second with a 100/100 Lighthouse performance index, featuring dynamic caching of live coding APIs.",
-      keyFeatures: ["Interactive CLI Terminal", "Theme-synced GitHub Trophies", "Recruiter mode filter toggle", "Sub-second load speed"]
-    }
-  },
+  }
 ];
 
 export const CODING_PROFILES: CodingProfile[] = [

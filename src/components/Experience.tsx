@@ -24,7 +24,7 @@ export default function Experience() {
           <div className="space-y-6">
             <h2 className="text-2xl font-bold font-hand tracking-tight flex items-center gap-2 mb-2">
               <Briefcase className="h-5 w-5 text-primary" />
-              <span className="highlight hl-pink">Experience</span>
+              <span className="highlight hl-pink">Companies That Trusted Me 😬</span>
             </h2>
 
             <div className="relative border-l border-border pl-5 space-y-6">
@@ -84,7 +84,7 @@ export default function Experience() {
           <div className="space-y-6">
             <h2 className="text-2xl font-bold font-hand tracking-tight flex items-center gap-2 mb-2">
               <Users className="h-5 w-5 text-primary" />
-              <span className="highlight hl-green">Leadership</span>
+              <span className="highlight hl-green">Humans I Didn&apos;t Disappoint</span>
             </h2>
 
             <div className="relative border-l border-border pl-5 space-y-6">

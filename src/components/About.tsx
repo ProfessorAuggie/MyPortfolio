@@ -9,10 +9,10 @@ export default function About() {
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <h2 className="text-3xl font-bold tracking-tight mb-2 flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
-          <span className="highlight hl-pink">About me</span>
+          <span className="highlight hl-pink">Who Am I? (Best Guess)</span>
         </h2>
         <p className="text-pencil dark:text-slate-400 text-xs mb-8 font-hand">
-          Background and education
+          The unabridged origin story — no buzzwords harmed, one fern sacrificed.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -22,7 +22,26 @@ export default function About() {
             <div className="absolute top-0 bottom-0 left-4 w-[1px] bg-red-pen/20 border-r border-red-pen/10 mr-4 h-full pointer-events-none" />
             
             <div className="pl-6 space-y-4">
-              {BIO.map(para => <p key={para}>{para}</p>)}
+              {BIO.map((para, index) => {
+                if (index === 0) {
+                  return (
+                    <p
+                      key={index}
+                      className="about-text text-justify font-hand"
+                      dangerouslySetInnerHTML={{
+                        __html: `<span class="float-left text-5xl font-bold pr-2 pt-1 text-red-pen leading-none font-hand">Hi</span>${para.substring(
+                          2
+                        )}`,
+                      }}
+                    />
+                  );
+                }
+                return (
+                  <p key={index} className="about-text font-hand text-justify">
+                    {para}
+                  </p>
+                );
+              })}
             </div>
           </div>
 

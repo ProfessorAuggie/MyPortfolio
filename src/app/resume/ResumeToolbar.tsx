@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 export default function ResumeToolbar() {
   return (
     <div
@@ -46,7 +45,7 @@ export default function ResumeToolbar() {
 
       {/* Right: Actions */}
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-        <Link
+        <a
           href="/"
           style={{
             display: "inline-flex", alignItems: "center", gap: 6,
@@ -67,7 +66,7 @@ export default function ResumeToolbar() {
           }}
         >
           ← Portfolio
-        </Link>
+        </a>
 
         <a
           href="https://drive.google.com/uc?export=download&id=1lOvxXtlDxYG_eqsnZZmWpS8iCA1HfQcC"
