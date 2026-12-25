@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^6.0.0",
+    "@fontsource/kalam": "^6.0.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@types/canvas-confetti": "^1.9.0",

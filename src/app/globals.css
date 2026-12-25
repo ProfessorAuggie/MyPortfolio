@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
 :root {
   --background: #fdfcf8;
   --foreground: #2c3e50;
@@ -376,31 +377,12 @@ body.recruiter-mode .post-it, body.recruiter-mode .post-it * {
   display: none;
 }
 
-/* Responsive section padding */
-section {
-  padding-left: max(1rem, env(safe-area-inset-left));
-  padding-right: max(1rem, env(safe-area-inset-right));
-}
 
-/* Prevent horizontal overflow on all elements */
-*, *::before, *::after {
-  box-sizing: border-box;
-  max-width: 100%;
-}
 img, picture, video, svg {
   max-width: 100%;
   height: auto;
 }
 
-/* Larger readable body copy on small screens */
-@media (max-width: 640px) {
-  html, body {
-    font-size: 1.05rem;
-  }
-  h1 { font-size: clamp(2.5rem, 10vw, 4.5rem) !important; }
-  h2 { font-size: clamp(1.5rem, 6vw, 2.25rem) !important; }
-  h3 { font-size: clamp(1rem, 4vw, 1.5rem) !important; }
-}
 
 /* Minimum readable sizes — override Tailwind arbitrary tiny values */
 /* Ensures text-[9px], text-[10px], text-[11px] are at least 11px desktop / 12px mobile */
@@ -414,19 +396,24 @@ img, picture, video, svg {
   [class*="text-[11px]"] { font-size: max(0.8rem,  12px) !important; }
 }
 
-/* Global Typography Scaling Overrides for Kalam handwriting readability (disabled in recruiter-mode) */
-body:not(.recruiter-mode) {
-  font-size: 1.125rem;
-}
-body:not(.recruiter-mode) .text-xs { font-size: 0.875rem !important; } /* 14px */
-body:not(.recruiter-mode) .text-sm { font-size: 1rem !important; }    /* 16px */
-body:not(.recruiter-mode) .text-base { font-size: 1.125rem !important; } /* 18px */
-body:not(.recruiter-mode) .text-lg { font-size: 1.25rem !important; }   /* 20px */
-body:not(.recruiter-mode) .text-xl { font-size: 1.5rem !important; }    /* 24px */
-body:not(.recruiter-mode) .text-2xl { font-size: 1.875rem !important; } /* 30px */
-body:not(.recruiter-mode) .text-3xl { font-size: 2.25rem !important; }  /* 36px */
-body:not(.recruiter-mode) .text-4xl { font-size: 2.75rem !important; }  /* 44px */
-body:not(.recruiter-mode) .text-5xl { font-size: 3.5rem !important; }   /* 56px */
-body:not(.recruiter-mode) .text-6xl { font-size: 4.5rem !important; }   /* 72px */
-body:not(.recruiter-mode) .text-7xl { font-size: 5.5rem !important; }   /* 88px */
 
+
+:root {
+  --font-geist-sans: "Geist Variable", Arial;
+  --font-geist-mono: ui-monospace;
+  --font-kalam: Kalam;
+}
+html, body { overflow-x: clip; cursor: auto; font-family: var(--font-sans); }
+.dark body { cursor: auto; }
+main section { scroll-margin-top: 6rem; }
+main section:not(#home), main section:not(#home) .font-hand { font-family: var(--font-sans); }
+main section .text-xs { font-size: .875rem; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

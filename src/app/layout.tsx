@@ -1,58 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Kalam } from "next/font/google";
+import "@fontsource-variable/geist/index.css";
+import "@fontsource/kalam/latin-700.css";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const kalam = Kalam({
-  weight: ["300", "400", "700"],
-  variable: "--font-kalam",
-  subsets: ["latin"],
-});
+const title = "Vaibhav Kushwaha | Backend Software Engineer";
+const description = "Explore Vaibhav’s Java and Spring Boot projects, from distributed caching and Kafka pipelines to interactive algorithm visualizations.";
 
 export const metadata: Metadata = {
-  title: "Vaibhav Kushwaha",
-  description:
-    "Explore the software engineering portfolio of Vaibhav Kushwaha. Specializing in Java, Spring Boot, consistent hashing distributed caches, Kafka event streaming pipelines, and Web3 protocols. Secretary of C Square Club.",
-  keywords: [
-    "Vaibhav Kushwaha",
-    "Software Engineer Portfolio",
-    "Java Backend Developer",
-    "Spring Boot Expert",
-    "Distributed Systems Caching",
-    "Kafka Ingestion Pipeline",
-    "Competitive Programming LeetCode",
-    "C Square Club President Secretary",
-  ],
+  title, description,
+  metadataBase: new URL("https://professor-auggie.vercel.app"),
+  openGraph: { title, description, images: [{url: "/assets/images/Vaibhav-640.jpg", alt: "Vaibhav Kushwaha"}] },
   authors: [{ name: "Vaibhav Kushwaha" }],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${kalam.variable} h-full antialiased`}
-    >
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        />
-      </head>
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en" className="dark antialiased">
+    <body>{children}</body>
+  </html>;
 }
-

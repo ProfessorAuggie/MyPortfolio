@@ -41,9 +41,6 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const GAS_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbzseeH7s2aH-M-KKBV1nnVddqG8jJnnDSXctjWq5gjYmNN24cnEqBde9-4-DaN_N8NV0g/exec";
-
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
@@ -61,21 +58,12 @@ export default function Contact() {
     setStatus("loading");
 
     try {
-      // GAS blocks preflight (OPTIONS) requests caused by Content-Type: application/json.
-      // Using mode: "no-cors" + text/plain avoids the preflight check.
-      // The body is still valid JSON — GAS parses it fine server-side.
-      // An opaque (no-cors) response cannot be inspected, so no-exception = success.
-      await fetch(GAS_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          website: formData.website, // honeypot — should be empty
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
       });
+      if (!response.ok) throw new Error("Unconfirmed submission");
 
       setStatus("success");
       setFormData({ name: "", email: "", message: "", website: "" });
@@ -99,10 +87,10 @@ export default function Contact() {
       <div className="w-full max-w-4xl mx-auto px-4 md:px-6">
         <h2 className="text-3xl font-bold tracking-tight mb-2 flex items-center gap-2">
           <Mail className="h-6 w-6 text-primary" />
-          <span className="highlight hl-yellow">Ping Me!</span>
+          <span className="highlight hl-yellow">Contact</span>
         </h2>
         <p className="text-pencil dark:text-slate-400 text-xs mb-8 font-hand">
-          I&apos;ll reply as soon as I figure out why line 42 is throwing an error.
+          Email <a className="underline" href="mailto:professorauggie@gmail.com">professorauggie@gmail.com</a> or send a message below.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
@@ -142,14 +130,11 @@ export default function Contact() {
 
                 {/* Name field */}
                 <div>
-                  <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
-                    What does your compiler call you?
-                  </label>
+                  <label htmlFor="name" className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">Name</label>
                   <input
                     type="text"
                     required
-                    placeholder="Name / Gamer Tag / Stack Overflow username…"
-                    value={formData.name}
+                    id="name" maxLength={100} value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full bg-transparent border-b-2 border-pencil dark:border-slate-600 focus:border-red-pen outline-none px-2 py-1.5 text-sm font-hand placeholder-pencil/40 dark:placeholder-slate-500 transition-colors text-ink dark:text-foreground"
                   />
@@ -157,14 +142,11 @@ export default function Contact() {
 
                 {/* Email field */}
                 <div>
-                  <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
-                    Where do I send the (non-spam) reply?
-                  </label>
+                  <label htmlFor="email" className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">Email</label>
                   <input
                     type="email"
                     required
-                    placeholder="Email Address (or a very professional-looking one)"
-                    value={formData.email}
+                    id="email" maxLength={254} value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-transparent border-b-2 border-pencil dark:border-slate-600 focus:border-red-pen outline-none px-2 py-1.5 text-sm font-hand placeholder-pencil/40 dark:placeholder-slate-500 transition-colors text-ink dark:text-foreground"
                   />
@@ -172,14 +154,11 @@ export default function Contact() {
 
                 {/* Message field */}
                 <div>
-                  <label className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">
-                    What&apos;s the tea? ☕
-                  </label>
+                  <label htmlFor="message" className="block text-sm font-bold mb-1.5 text-ink dark:text-foreground">Message</label>
                   <textarea
                     rows={4}
                     required
-                    placeholder="Offer me a job, talk system design, point out a typo, or just say hi…"
-                    value={formData.message}
+                    id="message" maxLength={4000} value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full bg-transparent border-2 border-pencil dark:border-slate-600 focus:border-red-pen rounded-none outline-none p-3 text-sm font-hand placeholder-pencil/40 dark:placeholder-slate-500 resize-none transition-colors text-ink dark:text-foreground"
                   />
@@ -187,8 +166,8 @@ export default function Contact() {
 
                 {/* Error feedback */}
                 {status === "error" && (
-                  <p className="text-xs text-red-pen font-hand font-bold">
-                    ❌ Failed to send message. Check your connection and try again.
+                  <p role="alert" className="text-xs text-red-pen font-hand font-bold">
+                    Receipt could not be confirmed. You can email me directly above.
                   </p>
                 )}
 
